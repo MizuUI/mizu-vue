@@ -1,0 +1,21 @@
+/* ==========================================
+   MizuUI - Shared Component Styling
+   ========================================== */
+
+.mizu-component {
+  box-sizing: border-box;
+  font-family: var(--mizu-font-family);
+  color: var(--mizu-text);
+}
+
+/* Keyboard accessibility */
+.mizu-component:focus-visible {
+  outline: 2px solid var(--mizu-focus);
+  outline-offset: 3px;
+}
+
+/* Disabled state */
+.mizu-component:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,202 @@
+/* ==========================================
+   MizuUI - Glass Surface
+   ========================================== */
+
+.mizu-glass {
+  position: relative;
+  isolation: isolate;
+
+  --mizu-glass-fill: var(--mizu-glass-bg);
+  --mizu-glass-fill-hover: var(--mizu-glass-bg-hover);
+  --mizu-glass-edge-color: 255, 255, 255;
+  --mizu-glass-glow: rgba(15, 23, 42, 0.08);
+
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.10),
+      transparent 55%
+    ),
+    var(--mizu-glass-fill);
+
+  -webkit-backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 5px 14px var(--mizu-glass-glow);
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   Coloured Glass
+   ========================================== */
+
+.mizu-glass--tinted {
+  --mizu-glass-fill:
+    color-mix(
+      in srgb,
+      var(--mizu-button-color) 32%,
+      var(--mizu-glass-bg)
+    );
+
+  --mizu-glass-fill-hover:
+    color-mix(
+      in srgb,
+      var(--mizu-button-color) 40%,
+      var(--mizu-glass-bg-hover)
+    );
+
+  --mizu-glass-glow:
+    color-mix(
+      in srgb,
+      var(--mizu-button-color) 20%,
+      transparent
+    );
+}
+
+/* ==========================================
+   Illuminated Glass Edge
+   ========================================== */
+
+.mizu-glass::after {
+  content: '';
+
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+
+  padding: 1px;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    155deg,
+    rgba(var(--mizu-glass-edge-color), 0.35) 0%,
+    rgba(var(--mizu-glass-edge-color), 0.18) 25%,
+    rgba(var(--mizu-glass-edge-color), 0.07) 55%,
+    rgba(var(--mizu-glass-edge-color), 0.02) 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   Hover
+   ========================================== */
+
+.mizu-glass:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14),
+      transparent 55%
+    ),
+    var(--mizu-glass-fill-hover);
+
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.08),
+    0 7px 18px var(--mizu-glass-glow);
+}
+
+.mizu-glass:hover:not(:disabled)::after {
+  background: linear-gradient(
+    155deg,
+    rgba(var(--mizu-glass-edge-color), 0.45) 0%,
+    rgba(var(--mizu-glass-edge-color), 0.22) 30%,
+    rgba(var(--mizu-glass-edge-color), 0.08) 65%,
+    transparent 100%
+  );
+}
+
+/* ==========================================
+   Dark Mode
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+  .mizu-glass {
+    --mizu-glass-glow: rgba(0, 0, 0, 0.18);
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.055),
+        transparent 55%
+      ),
+      var(--mizu-glass-fill);
+
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.15),
+      0 5px 16px var(--mizu-glass-glow);
+  }
+
+  .mizu-glass--tinted {
+    --mizu-glass-glow:
+      color-mix(
+        in srgb,
+        var(--mizu-button-color) 24%,
+        transparent
+      );
+  }
+
+  .mizu-glass:hover:not(:disabled) {
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08),
+        transparent 55%
+      ),
+      var(--mizu-glass-fill-hover);
+  }
+}
+
+/* ==========================================
+   Disabled
+   ========================================== */
+
+.mizu-glass:disabled {
+  box-shadow: none;
+}
+
+.mizu-glass:disabled::after {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-glass {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   Browser Fallback
+   ========================================== */
+
+@supports not (
+  (backdrop-filter: blur(1px)) or
+  (-webkit-backdrop-filter: blur(1px))
+) {
+  .mizu-glass {
+    background: var(--mizu-surface);
+  }
+}

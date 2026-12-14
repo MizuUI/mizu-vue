@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import { Button } from '../../src/index.js'
 
 const colors = [
-  'neutral',
   'blue',
   'green',
   'red',
@@ -33,30 +32,31 @@ function handleClick(color, variant) {
     <h2>Button</h2>
 
     <p>
-      A flexible button component with modern glass styling,
-      multiple colours and four appearance variants.
+      A versatile button component featuring MizuUI's
+      signature frosted-glass styling, seven colours
+      and four appearance variants.
     </p>
   </section>
 
   <!-- Default -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Default</h3>
+      <h3>Default Glass</h3>
 
       <p>
-        The default button uses MizuUI's neutral
-        frosted-glass appearance.
+        Buttons use MizuUI's signature glass appearance
+        when no colour or variant is specified.
       </p>
     </div>
 
     <div class="docs-preview">
       <Button
-        label="Default Button"
-        @click="handleClick('neutral', 'glass')"
+        label="Glass"
+        @click="handleClick('glass', 'default')"
       />
 
       <Button
-        label="Disabled Button"
+        label="Disabled"
         disabled
       />
     </div>
@@ -92,7 +92,7 @@ function handleClick(color, variant) {
       <h3>Colours</h3>
 
       <p>
-        MizuUI provides seven optional colours.
+        Seven optional colours are available.
         Glass is the default appearance.
       </p>
     </div>
@@ -127,6 +127,13 @@ function handleClick(color, variant) {
         <h4>{{ variant }}</h4>
 
         <div class="docs-preview">
+          <Button
+            v-if="variant === 'glass'"
+            label="Glass"
+            :variant="variant"
+            @click="handleClick('glass', variant)"
+          />
+
           <Button
             v-for="color in colors"
             :key="color"
@@ -173,7 +180,10 @@ function handleClick(color, variant) {
     </div>
 
     <div class="docs-preview">
-      <span class="docs-interaction" aria-live="polite">
+      <span
+        class="docs-interaction"
+        aria-live="polite"
+      >
         Last clicked: {{ lastAction }}
       </span>
     </div>
@@ -211,29 +221,29 @@ function handleClick(color, variant) {
           <tr>
             <td>color</td>
             <td>String</td>
-            <td>neutral</td>
-            <td>Button colour</td>
+            <td>''</td>
+            <td>Optional button colour</td>
           </tr>
 
           <tr>
             <td>variant</td>
             <td>String</td>
             <td>glass</td>
-            <td>Button appearance</td>
+            <td>glass, solid, outlined or text</td>
           </tr>
 
           <tr>
             <td>size</td>
             <td>String</td>
             <td>md</td>
-            <td>Button size</td>
+            <td>sm, md or lg</td>
           </tr>
 
           <tr>
             <td>rounded</td>
             <td>Boolean</td>
             <td>true</td>
-            <td>Uses pill-shaped corners when enabled</td>
+            <td>Uses pill-shaped corners</td>
           </tr>
 
           <tr>

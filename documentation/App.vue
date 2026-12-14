@@ -4,13 +4,15 @@ import ButtonDocs from './pages/Button.vue'
 import CardDocs from './pages/Card.vue'
 import DialogDocs from './pages/Dialog.vue'
 import InputDocs from './pages/Input.vue'
+import TextareaDocs from './pages/Textarea.vue'
 
 // Available documentation pages
 const navigation = [
   { label: 'Button', component: ButtonDocs },
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },
-  { label: 'Input', component: InputDocs, },
+  { label: 'Input', component: InputDocs },
+  { label: 'Textarea', component: TextareaDocs }
 ]
 
 // Currently selected documentation page

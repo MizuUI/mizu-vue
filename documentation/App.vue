@@ -3,12 +3,14 @@ import { shallowRef } from 'vue'
 import ButtonDocs from './pages/Button.vue'
 import CardDocs from './pages/Card.vue'
 import DialogDocs from './pages/Dialog.vue'
+import InputDocs from './pages/Input.vue'
 
 // Available documentation pages
 const navigation = [
   { label: 'Button', component: ButtonDocs },
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },
+  { label: 'Input', component: InputDocs, },
 ]
 
 // Currently selected documentation page

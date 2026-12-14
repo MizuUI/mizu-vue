@@ -1,0 +1,60 @@
+/* ==========================================
+   MizuUI - Design Tokens
+   ========================================== */
+
+:root {
+  /* Typography */
+  --mizu-font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Text */
+  --mizu-text: #172033;
+  --mizu-text-muted: #64748b;
+
+  /* Surfaces */
+  --mizu-surface: #ffffff;
+  --mizu-border: #dce5f0;
+
+  /* Glass */
+  --mizu-glass-bg: rgba(255, 255, 255, 0.35);
+  --mizu-glass-bg-hover: rgba(255, 255, 255, 0.5);
+  --mizu-glass-border: rgba(255, 255, 255, 0.3);
+  --mizu-glass-blur: 12px;
+  --mizu-glass-saturate: 160%;
+
+  /* Shape */
+  --mizu-radius: 9999px;
+
+  /* Focus */
+  --mizu-focus: #5275f5;
+
+  /* Colours */
+  --mizu-blue: #3b82f6;
+  --mizu-green: #22c55e;
+  --mizu-red: #ef4444;
+  --mizu-amber: #f59e0b;
+  --mizu-cyan: #06b6d4;
+  --mizu-purple: #8b5cf6;
+  --mizu-gray: #6b7280;
+}
+
+/* ==========================================
+   Dark Mode
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --mizu-text: #f5f5f7;
+    --mizu-text-muted: #a1a1aa;
+
+    --mizu-surface: #1b1b20;
+    --mizu-border: #34343c;
+
+    --mizu-glass-bg: rgba(40, 40, 48, 0.4);
+    --mizu-glass-bg-hover: rgba(55, 55, 65, 0.55);
+    --mizu-glass-border: rgba(255, 255, 255, 0.12);
+
+    --mizu-focus: #8b8cff;
+  }
+}

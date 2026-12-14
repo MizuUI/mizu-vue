@@ -1,3 +1,5 @@
 // MizuUI public component exports
 
-export const version = '0.1.0'
+import './styles/tokens.css'
+
+export { default as Button } from './components/Button.vue'

@@ -7,6 +7,7 @@ import InputDocs from './pages/Input.vue'
 import TextareaDocs from './pages/Textarea.vue'
 import CheckboxDocs from './pages/Checkbox.vue'
 import RadioDocs from './pages/Radio.vue'
+import SelectDocs from './pages/Select.vue'
 
 // Available documentation pages
 const navigation = [
@@ -16,7 +17,8 @@ const navigation = [
   { label: 'Input', component: InputDocs },
   { label: 'Textarea', component: TextareaDocs },
   { label: 'Checkbox', component: CheckboxDocs },
-  { label: 'Radio', component: RadioDocs }
+  { label: 'Radio', component: RadioDocs },
+  { label: 'Select', component: SelectDocs }
 ]
 
 // Currently selected documentation page

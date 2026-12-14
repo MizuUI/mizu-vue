@@ -1,0 +1,302 @@
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    default: false,
+  },
+  label: {
+    type: String,
+    default: '',
+  },
+  color: {
+    type: String,
+    default: 'glass',
+    validator: (value) =>
+      [
+        'glass',
+        'mizu',
+        'blue',
+        'green',
+        'red',
+        'amber',
+        'cyan',
+        'purple',
+        'gray',
+        'black',
+        'white',
+        'pink',
+      ].includes(value),
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  required: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const emit = defineEmits(['update:modelValue', 'change'])
+
+const classes = computed(() => [
+  'mizu-checkbox',
+  `mizu-checkbox--${props.color}`,
+])
+
+const checkboxStyle = computed(() => ({
+  '--mizu-checkbox-color':
+    props.color === 'glass'
+      ? 'var(--mizu-focus)'
+      : `var(--mizu-${props.color})`,
+}))
+
+function handleChange(event) {
+  const checked = event.target.checked
+
+  emit('update:modelValue', checked)
+  emit('change', checked)
+}
+</script>
+
+<template>
+  <label
+    :class="classes"
+    :style="checkboxStyle"
+  >
+    <input
+      type="checkbox"
+      class="mizu-checkbox__input"
+      :checked="modelValue"
+      :disabled="disabled"
+      :required="required"
+      @change="handleChange"
+    />
+
+    <span class="mizu-checkbox__box" aria-hidden="true">
+      <svg
+        class="mizu-checkbox__check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12l5 5L19 7" />
+      </svg>
+    </span>
+
+    <span v-if="label" class="mizu-checkbox__label">
+      {{ label }}
+    </span>
+  </label>
+</template>
+
+<style scoped>
+/* ==========================================
+   MizuUI - Checkbox
+   ========================================== */
+
+.mizu-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  position: relative;
+
+  font-family: var(--mizu-font-family);
+  font-size: 0.95rem;
+  color: var(--mizu-text);
+
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ==========================================
+   Native Input
+   ========================================== */
+
+.mizu-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ==========================================
+   Glass Box - Default / Unchecked
+   ========================================== */
+
+.mizu-checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 6px;
+
+  background: var(--mizu-glass-bg);
+
+  -webkit-backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 5px rgba(0, 0, 0, 0.08);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   Checked - Coloured
+   ========================================== */
+
+.mizu-checkbox__input:checked + .mizu-checkbox__box {
+  background: var(--mizu-checkbox-color);
+  border-color: transparent;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   Checked - Mizu Gradient
+   ========================================== */
+
+.mizu-checkbox--mizu
+.mizu-checkbox__input:checked + .mizu-checkbox__box {
+  background: var(--mizu-gradient);
+}
+
+/* ==========================================
+   Checked - Neutral Glass
+   ========================================== */
+
+.mizu-checkbox--glass
+.mizu-checkbox__input:checked + .mizu-checkbox__box {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 65%
+    ),
+    var(--mizu-glass-bg-hover);
+
+  border-color: var(--mizu-glass-border);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   Checkmark
+   ========================================== */
+
+.mizu-checkbox__check {
+  width: 14px;
+  height: 14px;
+
+  color: #ffffff;
+
+  opacity: 0;
+  transform: scale(0.6);
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.mizu-checkbox__input:checked
++ .mizu-checkbox__box
+.mizu-checkbox__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Neutral glass uses theme-aware checkmark */
+.mizu-checkbox--glass .mizu-checkbox__check {
+  color: var(--mizu-text);
+}
+
+/* White checkbox needs dark checkmark */
+.mizu-checkbox--white .mizu-checkbox__check {
+  color: #171717;
+}
+
+/* ==========================================
+   Hover
+   ========================================== */
+
+.mizu-checkbox:hover
+.mizu-checkbox__input:not(:disabled)
++ .mizu-checkbox__box {
+  border-color: var(--mizu-checkbox-color);
+}
+
+/* Neutral glass retains a neutral border on hover */
+.mizu-checkbox--glass:hover
+.mizu-checkbox__input:not(:disabled)
++ .mizu-checkbox__box {
+  border-color: var(--mizu-glass-border);
+  background: var(--mizu-glass-bg-hover);
+}
+
+/* ==========================================
+   Focus
+   ========================================== */
+
+.mizu-checkbox__input:focus-visible
++ .mizu-checkbox__box {
+  outline: 2px solid var(--mizu-focus);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   Disabled
+   ========================================== */
+
+.mizu-checkbox:has(.mizu-checkbox__input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Label
+   ========================================== */
+
+.mizu-checkbox__label {
+  line-height: 1.4;
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-checkbox__box,
+  .mizu-checkbox__check {
+    transition: none;
+  }
+}
+</style>

@@ -5,6 +5,7 @@ import CardDocs from './pages/Card.vue'
 import DialogDocs from './pages/Dialog.vue'
 import InputDocs from './pages/Input.vue'
 import TextareaDocs from './pages/Textarea.vue'
+import CheckboxDocs from './pages/Checkbox.vue'
 
 // Available documentation pages
 const navigation = [
@@ -12,7 +13,8 @@ const navigation = [
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },
   { label: 'Input', component: InputDocs },
-  { label: 'Textarea', component: TextareaDocs }
+  { label: 'Textarea', component: TextareaDocs },
+  { label: 'Checkbox', component: CheckboxDocs }
 ]
 
 // Currently selected documentation page

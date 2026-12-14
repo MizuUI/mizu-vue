@@ -1,0 +1,37 @@
+{
+  "name": "@mizuui/vue",
+  "version": "0.1.0",
+  "description": "Lightweight Vue 3 UI components with modern glass styling",
+  "type": "module",
+  "private": true,
+  "main": "./dist/mizu-vue.js",
+  "module": "./dist/mizu-vue.js",
+  "exports": {
+    ".": {
+      "import": "./dist/mizu-vue.js"
+    },
+    "./styles.css": "./dist/mizu-vue.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MizuUI/mizu-vue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MizuUI/mizu-vue/issues"
+  },
+  "homepage": "https://github.com/MizuUI/mizu-vue#readme",
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.3",
+    "vue": "^3.5.47"
+  }
+}

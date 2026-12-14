@@ -178,7 +178,8 @@ function handleClick(event) {
     background 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
 .mizu-button__content {
@@ -275,7 +276,10 @@ function handleClick(event) {
   color: #171717;
 }
 
-/* Mizu solid: brand gradient and glow */
+/* ==========================================
+   Mizu Solid - Brand Gradient
+   ========================================== */
+
 .mizu-button--solid.mizu-button--mizu {
   border: 0;
   background: var(--mizu-gradient);
@@ -288,14 +292,21 @@ function handleClick(event) {
     0 1px 2px rgba(15, 23, 42, 0.2);
 }
 
+/* Darken the gradient on hover */
 .mizu-button--solid.mizu-button--mizu:hover:not(:disabled) {
   background: var(--mizu-gradient);
+  filter: brightness(0.85);
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -1px 0 rgba(0, 0, 0, 0.12),
     0 14px 28px -10px var(--mizu-glow),
     0 1px 2px rgba(15, 23, 42, 0.2);
+}
+
+/* Darken further while pressed */
+.mizu-button--solid.mizu-button--mizu:active:not(:disabled) {
+  filter: brightness(0.75);
 }
 
 /* ==========================================

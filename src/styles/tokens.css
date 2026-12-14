@@ -35,6 +35,17 @@
   --mizu-cyan: #06b6d4;
   --mizu-purple: #8b5cf6;
   --mizu-gray: #6b7280;
+
+    /* Mizu brand */
+  --mizu-mizu: #6d5dfc;
+  --mizu-gradient: linear-gradient(
+    273deg,
+    #20c8ff 0%,
+    #1d9ce0 32%,
+    #8b4dff 62%,
+    #ed38ff 100%
+  );
+  --mizu-glow: rgba(139, 77, 255, 0.55);
 }
 
 /* ==========================================
@@ -56,5 +67,15 @@
     --mizu-glass-border: rgba(255, 255, 255, 0.12);
 
     --mizu-focus: #8b8cff;
+
+    --mizu-mizu: #8b7dff;
+    --mizu-gradient: linear-gradient(
+      273deg,
+      #087da8 0%,
+      #119fd5 30%,
+      #7035c5 65%,
+      #a51fc4 100%
+    );
+    --mizu-glow: rgba(165, 31, 196, 0.5);
   }
 }

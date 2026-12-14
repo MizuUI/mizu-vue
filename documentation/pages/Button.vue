@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { Button } from '../../src/index.js'
 
 const colors = [
+  'mizu',
   'blue',
   'green',
   'red',
@@ -33,8 +34,8 @@ function handleClick(color, variant) {
 
     <p>
       A versatile button component featuring MizuUI's
-      signature frosted-glass styling, seven colours
-      and four appearance variants.
+      signature frosted-glass styling, eight optional colours,
+      four appearance variants and optional interaction effects.
     </p>
   </section>
 
@@ -44,7 +45,7 @@ function handleClick(color, variant) {
       <h3>Default Glass</h3>
 
       <p>
-        Buttons use MizuUI's signature glass appearance
+        Buttons use MizuUI's signature neutral glass appearance
         when no colour or variant is specified.
       </p>
     </div>
@@ -52,7 +53,7 @@ function handleClick(color, variant) {
     <div class="docs-preview">
       <Button
         label="Glass"
-        @click="handleClick('glass', 'default')"
+        @click="handleClick('neutral', 'glass')"
       />
 
       <Button
@@ -92,7 +93,8 @@ function handleClick(color, variant) {
       <h3>Colours</h3>
 
       <p>
-        Seven optional colours are available.
+        Eight optional colours are available, including MizuUI's
+        signature cyan-to-violet brand colour.
         Glass is the default appearance.
       </p>
     </div>
@@ -115,6 +117,7 @@ function handleClick(color, variant) {
 
       <p>
         Choose between glass, solid, outlined and text appearances.
+        The Mizu solid variant includes the signature brand gradient.
       </p>
     </div>
 
@@ -131,7 +134,7 @@ function handleClick(color, variant) {
             v-if="variant === 'glass'"
             label="Glass"
             :variant="variant"
-            @click="handleClick('glass', variant)"
+            @click="handleClick('neutral', variant)"
           />
 
           <Button
@@ -144,6 +147,56 @@ function handleClick(color, variant) {
           />
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Effects -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Effects</h3>
+
+      <p>
+        Ripple, sheen and lift can be enabled independently or combined.
+        All effects are disabled by default and respect reduced-motion
+        accessibility preferences.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Button
+        label="Glass Ripple"
+        ripple
+        @click="handleClick('neutral', 'ripple')"
+      />
+
+      <Button
+        label="Sheen"
+        sheen
+        @click="handleClick('neutral', 'sheen')"
+      />
+
+      <Button
+        label="Lift"
+        lift
+        @click="handleClick('neutral', 'lift')"
+      />
+
+      <Button
+        label="Sheen + Lift"
+        sheen
+        lift
+        @click="handleClick('neutral', 'sheen + lift')"
+      />
+
+      <Button
+        label="All Effects"
+        color="mizu"
+        variant="solid"
+        ripple
+        sheen
+        lift
+        @click="handleClick('mizu', 'all effects')"
+      />
     </div>
   </section>
 
@@ -176,6 +229,7 @@ function handleClick(color, variant) {
 
       <p>
         Buttons emit a standard click event.
+        The result below updates when an example button is clicked.
       </p>
     </div>
 
@@ -221,8 +275,11 @@ function handleClick(color, variant) {
           <tr>
             <td>color</td>
             <td>String</td>
-            <td>''</td>
-            <td>Optional button colour</td>
+            <td>neutral</td>
+            <td>
+              Optional colour: neutral, mizu, blue, green,
+              red, amber, cyan, purple or gray
+            </td>
           </tr>
 
           <tr>
@@ -243,7 +300,28 @@ function handleClick(color, variant) {
             <td>rounded</td>
             <td>Boolean</td>
             <td>true</td>
-            <td>Uses pill-shaped corners</td>
+            <td>Uses pill-shaped corners when enabled</td>
+          </tr>
+
+          <tr>
+            <td>ripple</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Enables a ripple effect when pressed</td>
+          </tr>
+
+          <tr>
+            <td>sheen</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Enables a sweeping light reflection on hover</td>
+          </tr>
+
+          <tr>
+            <td>lift</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Raises the button slightly on hover</td>
           </tr>
 
           <tr>
@@ -264,7 +342,7 @@ function handleClick(color, variant) {
             <td>type</td>
             <td>String</td>
             <td>button</td>
-            <td>Native HTML button type</td>
+            <td>button, submit or reset</td>
           </tr>
         </tbody>
       </table>

@@ -10,7 +10,20 @@ const props = defineProps({
     type: String,
     default: 'neutral',
     validator: (value) =>
-      ['neutral', 'mizu', 'blue', 'green', 'red', 'amber', 'cyan', 'purple', 'gray'].includes(value),
+      [
+        'neutral',
+        'mizu',
+        'blue',
+        'green',
+        'red',
+        'amber',
+        'cyan',
+        'purple',
+        'gray',
+        'black',
+        'white',
+        'pink',
+      ].includes(value),
   },
   variant: {
     type: String,
@@ -211,13 +224,13 @@ function handleClick(event) {
 .mizu-button--glass.mizu-button--colored {
   --mizu-glass-bg: color-mix(
     in srgb,
-    var(--mizu-button-color) 15%,
+    var(--mizu-button-color) 35%,
     transparent
   );
 
   --mizu-glass-bg-hover: color-mix(
     in srgb,
-    var(--mizu-button-color) 25%,
+    var(--mizu-button-color) 45%,
     transparent
   );
 }
@@ -226,16 +239,16 @@ function handleClick(event) {
 .mizu-button--glass.mizu-button--mizu {
   --mizu-glass-bg: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.22),
-    rgba(139, 77, 255, 0.22) 62%,
-    rgba(237, 56, 255, 0.22)
+    rgba(32, 200, 255, 0.35),
+    rgba(139, 77, 255, 0.35) 62%,
+    rgba(237, 56, 255, 0.35)
   );
 
   --mizu-glass-bg-hover: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.32),
-    rgba(139, 77, 255, 0.32) 62%,
-    rgba(237, 56, 255, 0.32)
+    rgba(32, 200, 255, 0.45),
+    rgba(139, 77, 255, 0.45) 62%,
+    rgba(237, 56, 255, 0.45)
   );
 }
 
@@ -255,6 +268,11 @@ function handleClick(event) {
     var(--mizu-button-color) 85%,
     black
   );
+}
+
+/* White solid needs dark text */
+.mizu-button--solid.mizu-button--white {
+  color: #171717;
 }
 
 /* Mizu solid: brand gradient and glow */
@@ -334,17 +352,11 @@ function handleClick(event) {
    Mizu Gradient Outline
    ========================================== */
 
-/*
-  Uses a masked pseudo-element so the inside
-  remains transparent rather than opaque.
-*/
-
 .mizu-button--mizu.mizu-button--outlined {
   border: 1px solid transparent;
   background: transparent;
 }
 
-/* Gradient border */
 .mizu-button--mizu.mizu-button--outlined::after {
   content: '';
   position: absolute;
@@ -366,7 +378,6 @@ function handleClick(event) {
   pointer-events: none;
 }
 
-/* Subtle hover tint */
 .mizu-button--mizu.mizu-button--outlined:hover:not(:disabled) {
   background: color-mix(
     in srgb,
@@ -375,7 +386,6 @@ function handleClick(event) {
   );
 }
 
-/* Mizu text stays transparent */
 .mizu-button--mizu.mizu-button--text {
   background: transparent;
   border: 1px solid transparent;

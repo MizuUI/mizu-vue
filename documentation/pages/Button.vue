@@ -11,6 +11,9 @@ const colors = [
   'cyan',
   'purple',
   'gray',
+  'black',
+  'white',
+  'pink',
 ]
 
 const variants = ['glass', 'solid', 'outlined', 'text']
@@ -34,7 +37,7 @@ function handleClick(color, variant) {
 
     <p>
       A versatile button component featuring MizuUI's
-      signature frosted-glass styling, eight optional colours,
+      signature frosted-glass styling, eleven optional colours,
       four appearance variants and optional interaction effects.
     </p>
   </section>

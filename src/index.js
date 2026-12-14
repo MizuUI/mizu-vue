@@ -5,3 +5,5 @@ import './styles/glass.css'
 import './styles/components.css'
 
 export { default as Button } from './components/Button.vue'
+export { default as Card } from './components/Card.vue'
+export { default as Dialog } from './components/Dialog.vue'

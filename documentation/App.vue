@@ -1,13 +1,14 @@
 <script setup>
 import { shallowRef } from 'vue'
 import ButtonDocs from './pages/Button.vue'
+import CardDocs from './pages/Card.vue'
+import DialogDocs from './pages/Dialog.vue'
 
 // Available documentation pages
 const navigation = [
-  {
-    label: 'Button',
-    component: ButtonDocs,
-  },
+  { label: 'Button', component: ButtonDocs },
+  { label: 'Card', component: CardDocs },
+  { label: 'Dialog', component: DialogDocs },
 ]
 
 // Currently selected documentation page

@@ -8,6 +8,8 @@ import TextareaDocs from './pages/Textarea.vue'
 import CheckboxDocs from './pages/Checkbox.vue'
 import RadioDocs from './pages/Radio.vue'
 import SelectDocs from './pages/Select.vue'
+import DatePickerDocs from './pages/DatePicker.vue'
+import TimePickerDocs from './pages/TimePicker.vue'
 
 // Available documentation pages
 const navigation = [
@@ -18,7 +20,9 @@ const navigation = [
   { label: 'Textarea', component: TextareaDocs },
   { label: 'Checkbox', component: CheckboxDocs },
   { label: 'Radio', component: RadioDocs },
-  { label: 'Select', component: SelectDocs }
+  { label: 'Select', component: SelectDocs },
+  { label: 'DatePicker', component: DatePickerDocs },
+  { label: 'TimePicker', component: TimePickerDocs },
 ]
 
 // Currently selected documentation page

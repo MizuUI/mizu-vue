@@ -1,0 +1,787 @@
+<script setup>
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useId,
+} from 'vue'
+import Button from './Button.vue'
+
+const props = defineProps({
+  modelValue: {
+    type: String,
+    default: null,
+  },
+  placeholder: {
+    type: String,
+    default: 'Select a time',
+  },
+  step: {
+    type: Number,
+    default: 15,
+    validator: (value) => value >= 1 && value <= 60,
+  },
+  min: {
+    type: String,
+    default: undefined,
+  },
+  max: {
+    type: String,
+    default: undefined,
+  },
+  color: {
+    type: String,
+    default: 'glass',
+    validator: (value) =>
+      [
+        'glass',
+        'mizu',
+        'blue',
+        'green',
+        'red',
+        'amber',
+        'cyan',
+        'purple',
+        'gray',
+        'black',
+        'white',
+        'pink',
+      ].includes(value),
+  },
+  id: {
+    type: String,
+    default: undefined,
+  },
+  name: {
+    type: String,
+    default: undefined,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  required: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const emit = defineEmits(['update:modelValue', 'change'])
+
+/* ==========================================
+   Time helpers
+
+   Times are always 'HH:mm' (24-hour) strings,
+   a wall-clock value with no time zone.
+   ========================================== */
+
+const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/
+
+function pad(value) {
+  return String(value).padStart(2, '0')
+}
+
+function toTime(hour, minute) {
+  return `${pad(hour)}:${pad(minute)}`
+}
+
+function parseTime(value) {
+  if (typeof value !== 'string') return null
+
+  const match = value.match(TIME_PATTERN)
+
+  if (!match) return null
+
+  return { hour: Number(match[1]), minute: Number(match[2]) }
+}
+
+function isTimeDisabled(time) {
+  return Boolean(
+    (props.min && time < props.min) || (props.max && time > props.max)
+  )
+}
+
+function clampToRange(time) {
+  if (props.min && time < props.min) return props.min
+  if (props.max && time > props.max) return props.max
+  return time
+}
+
+/* ==========================================
+   Options
+   ========================================== */
+
+const hours = Array.from({ length: 24 }, (_, index) => index)
+
+const minutes = computed(() => {
+  const step = Math.min(Math.max(Math.round(props.step), 1), 60)
+  const list = []
+
+  for (let minute = 0; minute < 60; minute += step) {
+    list.push(minute)
+  }
+
+  return list
+})
+
+function isHourDisabled(hour) {
+  return minutes.value.every((minute) =>
+    isTimeDisabled(toTime(hour, minute))
+  )
+}
+
+function firstEnabledMinute(hour) {
+  return minutes.value.find(
+    (minute) => !isTimeDisabled(toTime(hour, minute))
+  )
+}
+
+const firstEnabledHour = computed(() =>
+  hours.find((hour) => !isHourDisabled(hour))
+)
+
+/* ==========================================
+   State
+   ========================================== */
+
+const generatedId = useId()
+const triggerId = computed(() => props.id || `${generatedId}-time`)
+const panelId = computed(() => `${triggerId.value}-panel`)
+
+const root = ref(null)
+const trigger = ref(null)
+const panel = ref(null)
+
+const isOpen = ref(false)
+
+const selected = computed(() => parseTime(props.modelValue))
+
+const activeHour = computed(() => selected.value?.hour ?? null)
+const activeMinute = computed(() => selected.value?.minute ?? null)
+
+const baseHour = computed(() => activeHour.value ?? firstEnabledHour.value)
+
+const focusHour = computed(() => baseHour.value)
+
+const focusMinute = computed(() =>
+  minutes.value.includes(activeMinute.value)
+    ? activeMinute.value
+    : firstEnabledMinute(baseHour.value)
+)
+
+function isMinuteDisabled(minute) {
+  if (baseHour.value === undefined) return true
+  return isTimeDisabled(toTime(baseHour.value, minute))
+}
+
+const classes = computed(() => [
+  'mizu-time-picker',
+  `mizu-time-picker--${props.color}`,
+  { 'mizu-time-picker--open': isOpen.value },
+])
+
+const pickerStyle = computed(() => ({
+  '--mizu-picker-color':
+    props.color === 'glass'
+      ? 'var(--mizu-text)'
+      : `var(--mizu-${props.color})`,
+}))
+
+const buttonColor = computed(() =>
+  props.color === 'glass' ? 'neutral' : props.color
+)
+
+/* ==========================================
+   Value
+   ========================================== */
+
+function setValue(value) {
+  emit('update:modelValue', value)
+  emit('change', value)
+}
+
+function pickHour(hour) {
+  if (isHourDisabled(hour)) return
+
+  const current = activeMinute.value
+  const minute =
+    minutes.value.includes(current) &&
+    !isTimeDisabled(toTime(hour, current))
+      ? current
+      : firstEnabledMinute(hour)
+
+  setValue(toTime(hour, minute))
+}
+
+function pickMinute(minute) {
+  const hour = baseHour.value
+
+  if (hour === undefined) return
+
+  const time = toTime(hour, minute)
+
+  if (isTimeDisabled(time)) return
+
+  setValue(time)
+  close(true)
+}
+
+function setNow() {
+  const now = new Date()
+  const minute =
+    minutes.value.filter((value) => value <= now.getMinutes()).at(-1) ?? 0
+
+  setValue(clampToRange(toTime(now.getHours(), minute)))
+  close(true)
+}
+
+function clear() {
+  setValue(null)
+  close(true)
+}
+
+/* ==========================================
+   Open / Close
+   ========================================== */
+
+function scrollColumn(column) {
+  const item = panel.value?.querySelector(
+    `[data-col="${column}"][tabindex="0"]`
+  )
+  const container = item?.parentElement
+
+  if (item && container) {
+    container.scrollTop =
+      item.offsetTop - container.clientHeight / 2 + item.offsetHeight / 2
+  }
+
+  return item
+}
+
+function open() {
+  if (props.disabled || isOpen.value) return
+
+  isOpen.value = true
+
+  nextTick(() => {
+    const hourItem = scrollColumn('hour')
+    scrollColumn('minute')
+    hourItem?.focus({ preventScroll: true })
+  })
+}
+
+function close(returnFocus = false) {
+  if (!isOpen.value) return
+
+  isOpen.value = false
+
+  if (returnFocus) {
+    trigger.value?.focus()
+  }
+}
+
+function toggle() {
+  isOpen.value ? close() : open()
+}
+
+/* ==========================================
+   Keyboard
+   ========================================== */
+
+function handleTriggerKeydown(event) {
+  if (event.key === 'ArrowDown') {
+    event.preventDefault()
+    open()
+  }
+}
+
+function handlePanelKeydown(event) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    close(true)
+    return
+  }
+
+  const column = event.target?.dataset?.col
+
+  if (!column) return
+
+  const items = [
+    ...panel.value.querySelectorAll(
+      `[data-col="${column}"]:not(:disabled)`
+    ),
+  ]
+  const index = items.indexOf(event.target)
+  const otherColumn = column === 'hour' ? 'minute' : 'hour'
+
+  let target = null
+
+  switch (event.key) {
+    case 'ArrowDown':
+      target = items[index + 1]
+      break
+
+    case 'ArrowUp':
+      target = items[index - 1]
+      break
+
+    case 'Home':
+      target = items[0]
+      break
+
+    case 'End':
+      target = items.at(-1)
+      break
+
+    case 'ArrowRight':
+    case 'ArrowLeft':
+      if (
+        (event.key === 'ArrowRight' && column === 'hour') ||
+        (event.key === 'ArrowLeft' && column === 'minute')
+      ) {
+        target =
+          panel.value.querySelector(
+            `[data-col="${otherColumn}"][tabindex="0"]:not(:disabled)`
+          ) ||
+          panel.value.querySelector(
+            `[data-col="${otherColumn}"]:not(:disabled)`
+          )
+      }
+      break
+  }
+
+  if (target) {
+    event.preventDefault()
+    target.focus()
+  }
+}
+
+/* ==========================================
+   Click / Focus Outside
+   ========================================== */
+
+function handlePointerDown(event) {
+  if (isOpen.value && root.value && !root.value.contains(event.target)) {
+    close()
+  }
+}
+
+function handleFocusOut(event) {
+  const next = event.relatedTarget
+
+  if (isOpen.value && next && root.value && !root.value.contains(next)) {
+    close()
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', handlePointerDown)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', handlePointerDown)
+})
+</script>
+
+<template>
+  <div
+    ref="root"
+    :class="classes"
+    :style="pickerStyle"
+    @focusout="handleFocusOut"
+  >
+    <!-- Trigger -->
+    <button
+      :id="triggerId"
+      ref="trigger"
+      type="button"
+      class="mizu-component mizu-glass mizu-time-picker__trigger"
+      :disabled="disabled"
+      aria-haspopup="dialog"
+      :aria-expanded="isOpen"
+      :aria-controls="panelId"
+      :aria-required="required || undefined"
+      @click="toggle"
+      @keydown="handleTriggerKeydown"
+    >
+      <span
+        class="mizu-time-picker__value"
+        :class="{ 'mizu-time-picker__value--placeholder': !selected }"
+      >
+        {{ selected ? modelValue : placeholder }}
+      </span>
+
+      <svg
+        class="mizu-time-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+    </button>
+
+    <!-- Native form participation: submits HH:mm -->
+    <input
+      v-if="name || required"
+      class="mizu-time-picker__native"
+      type="text"
+      tabindex="-1"
+      aria-hidden="true"
+      :name="name"
+      :value="selected ? modelValue : ''"
+      :required="required"
+      :disabled="disabled"
+    />
+
+    <!-- Panel -->
+    <div
+      v-if="isOpen"
+      :id="panelId"
+      ref="panel"
+      role="dialog"
+      aria-label="Choose time"
+      class="mizu-time-picker__panel"
+      @keydown="handlePanelKeydown"
+    >
+      <div class="mizu-time-picker__labels" aria-hidden="true">
+        <span>Hour</span>
+        <span>Min</span>
+      </div>
+
+      <div class="mizu-time-picker__columns">
+        <div
+          class="mizu-time-picker__column"
+          role="group"
+          aria-label="Hour"
+        >
+          <button
+            v-for="hour in hours"
+            :key="`hour-${hour}`"
+            type="button"
+            class="mizu-time-picker__option"
+            :class="{
+              'mizu-time-picker__option--selected': hour === activeHour,
+            }"
+            data-col="hour"
+            :tabindex="hour === focusHour ? 0 : -1"
+            :disabled="isHourDisabled(hour)"
+            :aria-pressed="hour === activeHour"
+            :aria-label="`${pad(hour)} hours`"
+            @click="pickHour(hour)"
+          >
+            {{ pad(hour) }}
+          </button>
+        </div>
+
+        <div
+          class="mizu-time-picker__column"
+          role="group"
+          aria-label="Minute"
+        >
+          <button
+            v-for="minute in minutes"
+            :key="`minute-${minute}`"
+            type="button"
+            class="mizu-time-picker__option"
+            :class="{
+              'mizu-time-picker__option--selected': minute === activeMinute,
+            }"
+            data-col="minute"
+            :tabindex="minute === focusMinute ? 0 : -1"
+            :disabled="isMinuteDisabled(minute)"
+            :aria-pressed="minute === activeMinute"
+            :aria-label="`${pad(minute)} minutes`"
+            @click="pickMinute(minute)"
+          >
+            {{ pad(minute) }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mizu-time-picker__footer">
+        <Button
+          label="Now"
+          size="sm"
+          variant="text"
+          :color="buttonColor"
+          @click="setNow"
+        />
+
+        <Button
+          v-if="!required"
+          label="Clear"
+          size="sm"
+          variant="text"
+          color="gray"
+          @click="clear"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+/* ==========================================
+   MizuUI - TimePicker
+   ========================================== */
+
+.mizu-time-picker {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  min-width: 0;
+
+  font-family: var(--mizu-font-family);
+}
+
+/* ==========================================
+   Trigger
+   ========================================== */
+
+.mizu-time-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  width: 100%;
+  padding: 0.7rem 1rem;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.5rem;
+
+  font-size: 1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  color: var(--mizu-text);
+
+  cursor: pointer;
+}
+
+.mizu-time-picker--open .mizu-time-picker__trigger {
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-picker-color) 55%,
+    var(--mizu-glass-border)
+  );
+}
+
+.mizu-time-picker__value--placeholder {
+  color: var(--mizu-text-muted);
+}
+
+.mizu-time-picker__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  color: var(--mizu-text-muted);
+}
+
+/* ==========================================
+   Native Input
+   ========================================== */
+
+.mizu-time-picker__native {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================
+   Panel
+   ========================================== */
+
+.mizu-time-picker__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+
+  width: 200px;
+  padding: 10px;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.75rem;
+
+  background: color-mix(
+    in srgb,
+    var(--mizu-surface) 85%,
+    transparent
+  );
+
+  -webkit-backdrop-filter:
+    blur(16px)
+    saturate(var(--mizu-glass-saturate));
+
+  backdrop-filter:
+    blur(16px)
+    saturate(var(--mizu-glass-saturate));
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.mizu-time-picker__labels,
+.mizu-time-picker__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mizu-time-picker__labels {
+  margin-bottom: 6px;
+}
+
+.mizu-time-picker__labels span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--mizu-text-muted);
+}
+
+.mizu-time-picker__column {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  max-height: 224px;
+  overflow-y: auto;
+  padding: 2px;
+
+  scrollbar-width: thin;
+}
+
+/* ==========================================
+   Options
+   ========================================== */
+
+.mizu-time-picker__option {
+  flex-shrink: 0;
+
+  padding: 0.4rem 0;
+
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+
+  background: transparent;
+  color: var(--mizu-text);
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mizu-time-picker__option:not(.mizu-time-picker__option--selected):hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--mizu-picker-color) 15%,
+    transparent
+  );
+}
+
+.mizu-time-picker--glass
+.mizu-time-picker__option:not(.mizu-time-picker__option--selected):hover:not(:disabled) {
+  background: var(--mizu-glass-bg-hover);
+}
+
+/* Selected - coloured */
+.mizu-time-picker__option--selected {
+  background: var(--mizu-picker-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Selected - Mizu gradient */
+.mizu-time-picker--mizu .mizu-time-picker__option--selected {
+  background: var(--mizu-gradient);
+}
+
+/* Selected - neutral glass */
+.mizu-time-picker--glass .mizu-time-picker__option--selected {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 65%
+    ),
+    var(--mizu-glass-bg-hover);
+
+  border-color: var(--mizu-glass-border);
+  color: var(--mizu-text);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Selected - white needs dark text */
+.mizu-time-picker--white .mizu-time-picker__option--selected {
+  color: #171717;
+}
+
+.mizu-time-picker__option:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.mizu-time-picker__option:focus-visible {
+  outline: 2px solid var(--mizu-focus);
+  outline-offset: -2px;
+}
+
+/* ==========================================
+   Footer
+   ========================================== */
+
+.mizu-time-picker__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 10px;
+  padding-top: 10px;
+
+  border-top: 1px solid var(--mizu-glass-border);
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-time-picker__option {
+    transition: none;
+  }
+}
+</style>

@@ -12,7 +12,7 @@ AI can generate a button, input, or dialog in seconds. But without shared conven
 
 MizuUI provides a small set of predictable building blocks:
 
-- **Familiar names:** `Button`, `Input`, `Textarea`, and `Dialog`.
+- **Familiar names:** components are named after the HTML elements and UI patterns developers and AI already know.
 - **Simple APIs:** straightforward props and standard Vue `v-model` patterns.
 - **Consistent design:** shared colours, light/dark tokens, and signature glass styling.
 - **Native foundations:** built on HTML elements and Vue 3, not a heavyweight UI framework.
@@ -22,7 +22,7 @@ MizuUI is deliberately focused on common, everyday application controls. It is *
 
 ## Installation
 
-> **Package publication is planned.** The following command will work once the package is published under this name.
+**Package publication is planned.** The following command will work once the package is published under this name.
 
 **Vue 3**
 
@@ -48,25 +48,19 @@ Vue 3 is required in the consuming application.
 
 ## Components
 
-| Component | Purpose |
-| --- | --- |
-| `Button` | Actions with glass, solid, outlined, and text appearances |
-| `Input` | Native text and number inputs with `v-model` |
-| `Textarea` | Multiline input, non-resizable by default |
-| `Dialog` | Modal content with configurable dismissal behaviour |
+MizuUI covers the everyday controls most business applications need, including buttons, form inputs, selection controls, date and time pickers, and dialogs.
 
-The library grows when real application needs justify new components.
+The component set is evolving quickly, so the **documentation app is the source of truth** for what is available. Every component has a live page showing its examples, colours, states, keyboard support, and full list of properties.
+
+To browse it, run the documentation app locally (see #local-development).
+
+The library grows only when real application needs justify new components.
 
 ## The MizuUI look
 
 MizuUI's signature is **frosted glass**: translucent surfaces, subtle highlights, illuminated edges, and soft depth. Components follow the operating system's light or dark preference.
 
-Buttons also support:
-
-- Named colours, including the Mizu brand gradient
-- `glass` (default), `solid`, `outlined`, and `text` variants
-- `sm`, `md`, and `lg` sizes
-- Optional `ripple`, `sheen`, and `lift` effects
+**Glass is the default.** Components look like MizuUI without any styling props. Colour is an explicit choice, using a shared palette that includes the Mizu brand gradient.
 
 ```vue
 <template>
@@ -77,13 +71,36 @@ Buttons also support:
 </template>
 ```
 
-Motion effects are optional and respect reduced-motion preferences.
+Optional motion effects respect reduced-motion preferences.
+
+## Icons
+
+Components that support icons accept a CSS class string, so you can use any icon font. MizuUI is designed to pair with [MizuIcons](https://github.com/MizuUI/mizu-icons), but has no dependency on it.
+
+```vue
+<script setup>
+import '@mizuui/mizuicons/mizuicons.css'
+</script>
+
+<template>
+  <Button icon="pi pi-save" label="Save" color="mizu" variant="solid" />
+  <Button icon="pi pi-trash" color="red" aria-label="Delete" />
+</template>
+```
+
+Icon-only controls must always have an `aria-label`.
+
+## Dates and times
+
+Date and time values are plain strings in the same formats as native HTML inputs: `'YYYY-MM-DD'` for dates and `'HH:mm'` for times. They are never JavaScript `Date` objects, so a selected day cannot shift when converted between time zones.
+
+Store them as `DATE` and `TIME` columns on the server.
 
 ## AI-first development
 
 When using MizuUI with an AI coding assistant, give it a short instruction such as:
 
-> Use the existing MizuUI components for common controls. Import components explicitly from `@mizuui/mizuvue`. Follow the documented props and native HTML conventions. Do not recreate or restyle a control when an appropriate MizuUI component already exists. Use application-level CSS for layout rather than modifying the library.
+> Use the existing MizuUI components for common controls. Follow the documented props and native HTML conventions. Do not recreate or restyle a control when an appropriate MizuUI component already exists. Use application-level CSS for layout rather than modifying the library.
 
 This guidance improves consistency, but an instruction file alone cannot guarantee that an AI assistant will follow every rule.
 
@@ -108,6 +125,8 @@ npm run build
 - `src/styles/` contains design tokens and shared styling.
 - `src/index.js` defines public exports.
 - `documentation/` contains live examples and component documentation; it is not part of the published library.
+
+Contributors and AI agents working on the library itself should follow AGENTS.md.
 
 ## Philosophy
 

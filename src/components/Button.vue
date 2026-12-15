@@ -6,6 +6,15 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  icon: {
+    type: String,
+    default: '',
+  },
+  iconPos: {
+    type: String,
+    default: 'left',
+    validator: (value) => ['left', 'right'].includes(value),
+  },
   color: {
     type: String,
     default: 'neutral',
@@ -82,6 +91,7 @@ const classes = computed(() => [
     'mizu-button--rounded': props.rounded,
     'mizu-button--sheen': props.sheen,
     'mizu-button--lift': props.lift,
+    'mizu-button--icon-only': props.icon && !props.label,
   },
 ])
 
@@ -134,7 +144,21 @@ function handleClick(event) {
     @click="handleClick"
   >
     <span class="mizu-button__content">
-      <slot>{{ label }}</slot>
+      <slot>
+        <span
+          v-if="icon && iconPos === 'left'"
+          :class="['mizu-button__icon', icon]"
+          aria-hidden="true"
+        />
+
+        <span v-if="label">{{ label }}</span>
+
+        <span
+          v-if="icon && iconPos === 'right'"
+          :class="['mizu-button__icon', icon]"
+          aria-hidden="true"
+        />
+      </slot>
     </span>
 
     <span
@@ -189,6 +213,28 @@ function handleClick(event) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* ==========================================
+   Icons
+   ========================================== */
+
+.mizu-button__icon {
+  font-size: 1em;
+  line-height: 1;
+}
+
+/* Icon-only buttons are square, or circular when rounded */
+.mizu-button--icon-only.mizu-button--sm {
+  padding: 0.45rem;
+}
+
+.mizu-button--icon-only.mizu-button--md {
+  padding: 0.7rem;
+}
+
+.mizu-button--icon-only.mizu-button--lg {
+  padding: 0.95rem;
 }
 
 /* ==========================================

@@ -10,6 +10,8 @@ import RadioDocs from './pages/Radio.vue'
 import SelectDocs from './pages/Select.vue'
 import DatePickerDocs from './pages/DatePicker.vue'
 import TimePickerDocs from './pages/TimePicker.vue'
+import ToggleButtonDocs from './pages/ToggleButton.vue'
+import ToggleSwitchDocs from './pages/ToggleSwitch.vue'
 
 // Available documentation pages
 const navigation = [
@@ -23,6 +25,8 @@ const navigation = [
   { label: 'Select', component: SelectDocs },
   { label: 'DatePicker', component: DatePickerDocs },
   { label: 'TimePicker', component: TimePickerDocs },
+  { label: 'ToggleButton', component: ToggleButtonDocs },
+  { label: 'ToggleSwitch', component: ToggleSwitchDocs },
 ]
 
 // Currently selected documentation page

@@ -12,6 +12,8 @@ import DatePickerDocs from './pages/DatePicker.vue'
 import TimePickerDocs from './pages/TimePicker.vue'
 import ToggleButtonDocs from './pages/ToggleButton.vue'
 import ToggleSwitchDocs from './pages/ToggleSwitch.vue'
+import DividerDocs from './pages/Divider.vue'
+import IconDocs from './pages/Icon.vue'
 
 // Available documentation pages
 const navigation = [
@@ -27,6 +29,8 @@ const navigation = [
   { label: 'TimePicker', component: TimePickerDocs },
   { label: 'ToggleButton', component: ToggleButtonDocs },
   { label: 'ToggleSwitch', component: ToggleSwitchDocs },
+  { label: 'Divider', component: DividerDocs },
+  { label: 'Icon', component: IconDocs },
 ]
 
 // Currently selected documentation page

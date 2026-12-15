@@ -24,6 +24,25 @@ const lastAction = ref('No button clicked yet')
 function handleClick(color, variant) {
   lastAction.value = `${color} / ${variant}`
 }
+
+const usageCode = `<script setup>
+import { Button } from '@mizuui/mizuvue'
+import '@mizuui/mizuvue/styles.css'
+
+function save() {
+  // ...
+}
+<\/script>
+
+<template>
+  <Button
+    label="Save"
+    icon="mi mi-save"
+    color="mizu"
+    variant="solid"
+    @click="save"
+  />
+</template>`
 </script>
 
 <template>
@@ -38,8 +57,22 @@ function handleClick(color, variant) {
     <p>
       A versatile button component featuring MizuUI's
       signature frosted-glass styling, eleven optional colours,
-      four appearance variants and optional interaction effects.
+      four appearance variants, icons and optional interaction effects.
     </p>
+  </section>
+
+  <!-- Usage -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Usage</h3>
+
+      <p>
+        Import Button from MizuUI and include the stylesheet once,
+        usually in main.js.
+      </p>
+    </div>
+
+    <DocsCode :code="usageCode" />
   </section>
 
   <!-- Default -->
@@ -90,13 +123,66 @@ function handleClick(color, variant) {
     </div>
   </section>
 
+  <!-- Icons -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Icons</h3>
+
+      <p>
+        Add an icon from the MizuUI icon set, for example mi mi-save.
+        Use iconPos to place it on the right.
+        Icon-only buttons must have an aria-label.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Button
+        icon="mi mi-save"
+        label="Save"
+        color="blue"
+        variant="solid"
+        @click="handleClick('blue', 'icon left')"
+      />
+
+      <Button
+        icon="mi mi-arrow-right"
+        icon-pos="right"
+        label="Next"
+        @click="handleClick('neutral', 'icon right')"
+      />
+
+      <Button
+        icon="mi mi-star"
+        label="Favourite"
+        color="mizu"
+        variant="outlined"
+        @click="handleClick('mizu', 'outlined icon')"
+      />
+
+      <Button
+        icon="mi mi-trash"
+        color="red"
+        aria-label="Delete"
+        @click="handleClick('red', 'icon only')"
+      />
+
+      <Button
+        icon="mi mi-star"
+        color="mizu"
+        variant="solid"
+        aria-label="Favourite"
+        @click="handleClick('mizu', 'icon only')"
+      />
+    </div>
+  </section>
+
   <!-- Colours -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Colours</h3>
 
       <p>
-        Eight optional colours are available, including MizuUI's
+        Eleven optional colours are available, including MizuUI's
         signature cyan-to-violet brand colour.
         Glass is the default appearance.
       </p>
@@ -276,12 +362,26 @@ function handleClick(color, variant) {
           </tr>
 
           <tr>
+            <td>icon</td>
+            <td>String</td>
+            <td>''</td>
+            <td>Icon from the MizuUI icon set, e.g. mi mi-save</td>
+          </tr>
+
+          <tr>
+            <td>iconPos</td>
+            <td>String</td>
+            <td>left</td>
+            <td>left or right</td>
+          </tr>
+
+          <tr>
             <td>color</td>
             <td>String</td>
             <td>neutral</td>
             <td>
               Optional colour: neutral, mizu, blue, green,
-              red, amber, cyan, purple or gray
+              red, amber, cyan, purple, gray, black, white or pink
             </td>
           </tr>
 

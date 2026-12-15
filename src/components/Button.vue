@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import Icon from './Icon.vue'
 
 const props = defineProps({
   label: {
@@ -103,6 +104,24 @@ const buttonStyle = computed(() => ({
 }))
 
 /* ==========================================
+   Icon
+   ========================================== */
+
+// Accepts "mi mi-save", "mi-save" or "save"
+const iconName = computed(() =>
+  props.icon.trim().replace(/^(mi\s+)?mi-/, '')
+)
+
+// Mizu outlined/text buttons have transparent text for the gradient,
+// so their icons need a solid colour
+const iconColor = computed(() =>
+  props.color === 'mizu' &&
+  (props.variant === 'outlined' || props.variant === 'text')
+    ? 'var(--mizu-mizu)'
+    : undefined
+)
+
+/* ==========================================
    Ripple
    ========================================== */
 
@@ -145,18 +164,20 @@ function handleClick(event) {
   >
     <span class="mizu-button__content">
       <slot>
-        <span
+        <Icon
           v-if="icon && iconPos === 'left'"
-          :class="['mizu-button__icon', icon]"
-          aria-hidden="true"
+          :name="iconName"
+          :color="iconColor"
+          class="mizu-button__icon"
         />
 
         <span v-if="label">{{ label }}</span>
 
-        <span
+        <Icon
           v-if="icon && iconPos === 'right'"
-          :class="['mizu-button__icon', icon]"
-          aria-hidden="true"
+          :name="iconName"
+          :color="iconColor"
+          class="mizu-button__icon"
         />
       </slot>
     </span>

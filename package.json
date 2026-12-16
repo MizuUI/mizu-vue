@@ -1,9 +1,12 @@
 {
-  "name": "@mizuui/vue",
+  "name": "@mizuui/mizuvue",
   "version": "0.1.0",
   "description": "Lightweight Vue 3 UI components with modern glass styling",
   "type": "module",
-  "private": true,
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/mizu-vue.js",
   "module": "./dist/mizu-vue.js",
   "exports": {

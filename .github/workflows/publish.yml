@@ -1,0 +1,126 @@
+# ==========================================
+# MizuUI - npm package publishing
+#
+# Publishes @mizuui/mizuvue to npm.
+# Runs only on pushes to main.
+# Disabled until NPM_PUBLISH_ENABLED is true.
+# ==========================================
+
+name: Publish MizuUI to npm
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.NPM_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install npm CLI
+        run: npm install -g npm@11
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Determine version
+        id: version
+        shell: bash
+        run: |
+          PACKAGE=$(node -p "require('./package.json').name")
+          LOCAL=$(node -p "require('./package.json').version")
+
+          echo "Package: $PACKAGE"
+          echo "Local version: $LOCAL"
+
+          if npm view "$PACKAGE" versions --json > versions.json 2>/dev/null; then
+            :
+          else
+            echo "Cannot read published versions from npm."
+            exit 1
+          fi
+
+          NEXT=$(node -e '
+            const fs = require("fs");
+            const local = process.argv[1];
+            const raw = JSON.parse(fs.readFileSync("versions.json", "utf8"));
+            const versions = Array.isArray(raw) ? raw : [raw];
+
+            function parse(v) {
+              if (!/^\d+\.\d+\.\d+$/.test(v)) {
+                throw new Error("Unsupported version: " + v);
+              }
+              return v.split(".").map(Number);
+            }
+
+            function compare(a, b) {
+              const x = parse(a);
+              const y = parse(b);
+              for (let i = 0; i < 3; i++) {
+                if (x[i] !== y[i]) return x[i] - y[i];
+              }
+              return 0;
+            }
+
+            const latest = versions.sort(compare).at(-1);
+
+            if (compare(local, latest) > 0) {
+              console.log(local);
+            } else {
+              const parts = parse(latest);
+              parts[2]++;
+              console.log(parts.join("."));
+            }
+          ' "$LOCAL")
+
+          echo "Publishing version: $NEXT"
+          echo "version=$NEXT" >> "$GITHUB_OUTPUT"
+
+      - name: Update package version
+        run: |
+          npm version "${{ steps.version.outputs.version }}" \
+            --no-git-tag-version
+
+      - name: Build package
+        run: npm run build
+
+      - name: Verify package contents
+        run: npm pack --dry-run
+
+      - name: Publish to npm
+        run: npm publish --access public
+
+      - name: Commit version and create tag
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add package.json package-lock.json
+          git commit -m "chore: release v$VERSION"
+          git tag "v$VERSION"
+
+          git push origin HEAD:main
+          git push origin "v$VERSION"

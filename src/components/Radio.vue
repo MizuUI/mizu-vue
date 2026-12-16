@@ -127,7 +127,7 @@ function handleChange() {
 }
 
 /* ==========================================
-   Glass Circle - Default / Unchecked
+   Glass Circle - Default
    ========================================== */
 
 .mizu-radio__circle {
@@ -163,6 +163,43 @@ function handleChange() {
     background 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   Coloured Glass - Unselected
+   ========================================== */
+
+.mizu-radio:not(.mizu-radio--glass)
+.mizu-radio__input:not(:checked)
++ .mizu-radio__circle {
+  background: color-mix(
+    in srgb,
+    var(--mizu-radio-color) 35%,
+    transparent
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-radio-color) 45%,
+    var(--mizu-glass-border)
+  );
+}
+
+/* ==========================================
+   Mizu Gradient - Unselected
+   ========================================== */
+
+.mizu-radio--mizu
+.mizu-radio__input:not(:checked)
++ .mizu-radio__circle {
+  background: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.35),
+    rgba(139, 77, 255, 0.35) 62%,
+    rgba(237, 56, 255, 0.35)
+  );
+
+  border-color: rgba(139, 77, 255, 0.4);
 }
 
 /* ==========================================
@@ -246,18 +283,44 @@ function handleChange() {
 }
 
 /* ==========================================
-   Hover
+   Hover - Coloured
    ========================================== */
 
-.mizu-radio:hover
-.mizu-radio__input:not(:disabled)
+.mizu-radio:not(.mizu-radio--glass):hover
+.mizu-radio__input:not(:disabled):not(:checked)
 + .mizu-radio__circle {
+  background: color-mix(
+    in srgb,
+    var(--mizu-radio-color) 45%,
+    transparent
+  );
+
   border-color: var(--mizu-radio-color);
 }
 
-/* Neutral glass retains a neutral border on hover */
+/* ==========================================
+   Hover - Mizu Gradient
+   ========================================== */
+
+.mizu-radio--mizu:hover
+.mizu-radio__input:not(:disabled):not(:checked)
++ .mizu-radio__circle {
+  background: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.45),
+    rgba(139, 77, 255, 0.45) 62%,
+    rgba(237, 56, 255, 0.45)
+  );
+
+  border-color: rgba(139, 77, 255, 0.6);
+}
+
+/* ==========================================
+   Hover - Neutral Glass
+   ========================================== */
+
 .mizu-radio--glass:hover
-.mizu-radio__input:not(:disabled)
+.mizu-radio__input:not(:disabled):not(:checked)
 + .mizu-radio__circle {
   border-color: var(--mizu-glass-border);
   background: var(--mizu-glass-bg-hover);

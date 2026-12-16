@@ -1,366 +1,227 @@
 <script setup>
-import { computed } from 'vue'
+import { ref } from 'vue'
+import { Radio } from '../../src/index.js'
 
-const props = defineProps({
-  modelValue: {
-    type: [String, Number, Boolean],
-    default: null,
-  },
-  value: {
-    type: [String, Number, Boolean],
-    required: true,
-  },
-  name: {
-    type: String,
-    default: undefined,
-  },
-  label: {
-    type: String,
-    default: '',
-  },
-  color: {
-    type: String,
-    default: 'glass',
-    validator: (value) =>
-      [
-        'glass',
-        'mizu',
-        'blue',
-        'green',
-        'red',
-        'amber',
-        'cyan',
-        'purple',
-        'gray',
-        'black',
-        'white',
-        'pink',
-      ].includes(value),
-  },
-  disabled: {
-    type: Boolean,
-    default: false,
-  },
-  required: {
-    type: Boolean,
-    default: false,
-  },
-})
+const colors = [
+  'glass',
+  'mizu',
+  'blue',
+  'green',
+  'red',
+  'amber',
+  'cyan',
+  'purple',
+  'gray',
+  'black',
+  'white',
+  'pink',
+]
 
-const emit = defineEmits(['update:modelValue', 'change'])
-
-const isChecked = computed(() => props.modelValue === props.value)
-
-const classes = computed(() => [
-  'mizu-radio',
-  `mizu-radio--${props.color}`,
-])
-
-const radioStyle = computed(() => ({
-  '--mizu-radio-color':
-    props.color === 'glass'
-      ? 'var(--mizu-focus)'
-      : `var(--mizu-${props.color})`,
-}))
-
-function handleChange() {
-  emit('update:modelValue', props.value)
-  emit('change', props.value)
-}
+const size = ref('md')
+const selectedColor = ref('glass')
+const disabledValue = ref('a')
+const requiredValue = ref(null)
+const numberValue = ref(1)
 </script>
 
 <template>
-  <label
-    :class="classes"
-    :style="radioStyle"
-  >
-    <input
-      type="radio"
-      class="mizu-radio__input"
-      :name="name"
-      :value="value"
-      :checked="isChecked"
-      :disabled="disabled"
-      :required="required"
-      @change="handleChange"
-    />
+  <!-- Introduction -->
+  <section class="docs-intro">
+    <div class="docs-breadcrumb">
+      Components / Radio
+    </div>
 
-    <span class="mizu-radio__circle" aria-hidden="true">
-      <span class="mizu-radio__dot" />
-    </span>
+    <h2>Radio</h2>
 
-    <span v-if="label" class="mizu-radio__label">
-      {{ label }}
-    </span>
-  </label>
+    <p>
+      A native HTML radio button with MizuUI's signature frosted-glass
+      appearance and optional colours. Radios that share a name and
+      v-model form a group.
+    </p>
+  </section>
+
+  <!-- Default -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Default Glass</h3>
+
+      <p>
+        Radios use neutral frosted glass by default.
+        Bind each option to the same v-model and give them the same name.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Radio v-model="choice" name="choice" value="option1" label="Option 1" />
+      <Radio v-model="choice" name="choice" value="option2" label="Option 2" />
+      <Radio v-model="choice" name="choice" value="option3" label="Option 3" />
+
+      <span class="docs-interaction" aria-live="polite">
+        Selected: {{ size }}
+      </span>
+    </div>
+  </section>
+
+  <!-- Colours -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Colours</h3>
+
+      <p>
+        Twelve colour options are available, including glass and
+        MizuUI's signature gradient. Select an option to see its colour.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Radio
+        v-for="color in colors"
+        :key="color"
+        v-model="selectedColor"
+        name="colour"
+        :value="color"
+        :color="color"
+        :label="color"
+      />
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Value Types</h3>
+
+      <p>
+        Values can be strings, numbers or Booleans.
+        The bound value keeps its original type.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Radio v-model="numberValue" name="priority" :value="1" label="Low" color="green" />
+      <Radio v-model="numberValue" name="priority" :value="2" label="Medium" color="amber" />
+      <Radio v-model="numberValue" name="priority" :value="3" label="High" color="red" />
+
+      <span class="docs-interaction" aria-live="polite">
+        Value: {{ numberValue }} ({{ typeof numberValue }})
+      </span>
+    </div>
+  </section>
+
+  <!-- States -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>States</h3>
+
+      <p>
+        Disabled radios cannot be selected.
+        Both selected and unselected disabled states are supported.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Radio v-model="disabledValue" name="disabled" value="a" label="Disabled selected" disabled />
+      <Radio v-model="disabledValue" name="disabled" value="b" label="Disabled unselected" disabled />
+    </div>
+  </section>
+
+  <!-- Required -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Required</h3>
+
+      <p>
+        Uses native HTML required validation.
+        One option in the group must be selected before a containing
+        form can submit.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Radio v-model="requiredValue" name="contact" value="email" label="Email" required />
+      <Radio v-model="requiredValue" name="contact" value="phone" label="Phone" required />
+
+      <span class="docs-interaction" aria-live="polite">
+        Selected: {{ requiredValue ?? '(none)' }}
+      </span>
+    </div>
+  </section>
+
+  <!-- Properties -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Properties</h3>
+
+      <p>
+        Available properties for the Radio component.
+      </p>
+    </div>
+
+    <div class="docs-table-wrapper">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>modelValue</td>
+            <td>String | Number | Boolean</td>
+            <td>null</td>
+            <td>Selected value used by v-model</td>
+          </tr>
+
+          <tr>
+            <td>value</td>
+            <td>String | Number | Boolean</td>
+            <td>required</td>
+            <td>Value this radio represents</td>
+          </tr>
+
+          <tr>
+            <td>name</td>
+            <td>String</td>
+            <td>undefined</td>
+            <td>Native group name; use the same name for every option</td>
+          </tr>
+
+          <tr>
+            <td>label</td>
+            <td>String</td>
+            <td>''</td>
+            <td>Optional radio label</td>
+          </tr>
+
+          <tr>
+            <td>color</td>
+            <td>String</td>
+            <td>glass</td>
+            <td>
+              glass, mizu, blue, green, red, amber, cyan,
+              purple, gray, black, white or pink
+            </td>
+          </tr>
+
+          <tr>
+            <td>disabled</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Disables interaction</td>
+          </tr>
+
+          <tr>
+            <td>required</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Enables native required validation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </template>
-
-<style scoped>
-/* ==========================================
-   MizuUI - Radio
-   ========================================== */
-
-.mizu-radio {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-
-  position: relative;
-
-  font-family: var(--mizu-font-family);
-  font-size: 0.95rem;
-  color: var(--mizu-text);
-
-  cursor: pointer;
-  user-select: none;
-}
-
-/* ==========================================
-   Native Input
-   ========================================== */
-
-.mizu-radio__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-/* ==========================================
-   Glass Circle - Default
-   ========================================== */
-
-.mizu-radio__circle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-
-  position: relative;
-  overflow: hidden;
-
-  border: 1px solid var(--mizu-glass-border);
-  border-radius: 50%;
-
-  background: var(--mizu-glass-bg);
-
-  -webkit-backdrop-filter:
-    blur(var(--mizu-glass-blur))
-    saturate(var(--mizu-glass-saturate));
-
-  backdrop-filter:
-    blur(var(--mizu-glass-blur))
-    saturate(var(--mizu-glass-saturate));
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 2px 5px rgba(0, 0, 0, 0.08);
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-/* ==========================================
-   Coloured Glass - Unselected
-   ========================================== */
-
-.mizu-radio:not(.mizu-radio--glass)
-.mizu-radio__input:not(:checked)
-+ .mizu-radio__circle {
-  background: color-mix(
-    in srgb,
-    var(--mizu-radio-color) 35%,
-    transparent
-  );
-
-  border-color: color-mix(
-    in srgb,
-    var(--mizu-radio-color) 45%,
-    var(--mizu-glass-border)
-  );
-}
-
-/* ==========================================
-   Mizu Gradient - Unselected
-   ========================================== */
-
-.mizu-radio--mizu
-.mizu-radio__input:not(:checked)
-+ .mizu-radio__circle {
-  background: linear-gradient(
-    273deg,
-    rgba(32, 200, 255, 0.35),
-    rgba(139, 77, 255, 0.35) 62%,
-    rgba(237, 56, 255, 0.35)
-  );
-
-  border-color: rgba(139, 77, 255, 0.4);
-}
-
-/* ==========================================
-   Checked - Coloured
-   ========================================== */
-
-.mizu-radio__input:checked + .mizu-radio__circle {
-  background: var(--mizu-radio-color);
-  border-color: transparent;
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 2px 6px rgba(0, 0, 0, 0.12);
-}
-
-/* ==========================================
-   Checked - Mizu Gradient
-   ========================================== */
-
-.mizu-radio--mizu
-.mizu-radio__input:checked + .mizu-radio__circle {
-  background: var(--mizu-gradient);
-}
-
-/* ==========================================
-   Checked - Neutral Glass
-   ========================================== */
-
-.mizu-radio--glass
-.mizu-radio__input:checked + .mizu-radio__circle {
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.16),
-      transparent 65%
-    ),
-    var(--mizu-glass-bg-hover);
-
-  border-color: var(--mizu-glass-border);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 6px rgba(0, 0, 0, 0.12);
-}
-
-/* ==========================================
-   Dot
-   ========================================== */
-
-.mizu-radio__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-
-  background: #ffffff;
-
-  opacity: 0;
-  transform: scale(0.4);
-
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-
-.mizu-radio__input:checked
-+ .mizu-radio__circle
-.mizu-radio__dot {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Neutral glass uses a theme-aware dot */
-.mizu-radio--glass .mizu-radio__dot {
-  background: var(--mizu-text);
-}
-
-/* White radio needs a dark dot */
-.mizu-radio--white .mizu-radio__dot {
-  background: #171717;
-}
-
-/* ==========================================
-   Hover - Coloured
-   ========================================== */
-
-.mizu-radio:not(.mizu-radio--glass):hover
-.mizu-radio__input:not(:disabled):not(:checked)
-+ .mizu-radio__circle {
-  background: color-mix(
-    in srgb,
-    var(--mizu-radio-color) 45%,
-    transparent
-  );
-
-  border-color: var(--mizu-radio-color);
-}
-
-/* ==========================================
-   Hover - Mizu Gradient
-   ========================================== */
-
-.mizu-radio--mizu:hover
-.mizu-radio__input:not(:disabled):not(:checked)
-+ .mizu-radio__circle {
-  background: linear-gradient(
-    273deg,
-    rgba(32, 200, 255, 0.45),
-    rgba(139, 77, 255, 0.45) 62%,
-    rgba(237, 56, 255, 0.45)
-  );
-
-  border-color: rgba(139, 77, 255, 0.6);
-}
-
-/* ==========================================
-   Hover - Neutral Glass
-   ========================================== */
-
-.mizu-radio--glass:hover
-.mizu-radio__input:not(:disabled):not(:checked)
-+ .mizu-radio__circle {
-  border-color: var(--mizu-glass-border);
-  background: var(--mizu-glass-bg-hover);
-}
-
-/* ==========================================
-   Focus
-   ========================================== */
-
-.mizu-radio__input:focus-visible
-+ .mizu-radio__circle {
-  outline: 2px solid var(--mizu-focus);
-  outline-offset: 3px;
-}
-
-/* ==========================================
-   Disabled
-   ========================================== */
-
-.mizu-radio:has(.mizu-radio__input:disabled) {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ==========================================
-   Label
-   ========================================== */
-
-.mizu-radio__label {
-  line-height: 1.4;
-}
-
-/* ==========================================
-   Reduced Motion
-   ========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .mizu-radio__circle,
-  .mizu-radio__dot {
-    transition: none;
-  }
-}
-</style>

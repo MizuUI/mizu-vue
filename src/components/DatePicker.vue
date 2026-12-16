@@ -77,11 +77,10 @@ const emit = defineEmits(['update:modelValue', 'change'])
 /* ==========================================
    Timezone-safe date helpers
 
-   Dates are always 'YYYY-MM-DD' strings.
-   Never parse them with new Date(string),
-   which treats them as UTC. Internal Date
-   objects are built from parts at local
-   midday, so DST changes cannot shift the day.
+   Dates are always YYYY-MM-DD strings.
+   Never parse them with new Date(string).
+   Internal Date objects use local midday
+   to avoid DST-related day shifts.
    ========================================== */
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
@@ -432,7 +431,7 @@ onBeforeUnmount(() => {
       </svg>
     </button>
 
-    <!-- Native form participation: submits YYYY-MM-DD -->
+    <!-- Native form participation -->
     <input
       v-if="name || required"
       class="mizu-date-picker__native"
@@ -576,26 +575,82 @@ onBeforeUnmount(() => {
   gap: 0.75rem;
 
   width: 100%;
-  padding: 0.7rem 1rem;
+  min-height: var(--mizu-control-height-md);
+  padding: 0 var(--mizu-control-padding-md);
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.5rem;
 
-  font-size: 1rem;
+  font-size: var(--mizu-font-size-md);
   line-height: 1.4;
   text-align: left;
   color: var(--mizu-text);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+/* ==========================================
+   Coloured Glass
+
+   Matches Button's glass colour tint.
+   ========================================== */
+
+.mizu-date-picker:not(.mizu-date-picker--glass) {
+  --mizu-glass-bg: color-mix(
+    in srgb,
+    var(--mizu-picker-color) 35%,
+    transparent
+  );
+
+  --mizu-glass-bg-hover: color-mix(
+    in srgb,
+    var(--mizu-picker-color) 45%,
+    transparent
+  );
+}
+
+/* Mizu brand gradient */
+.mizu-date-picker--mizu {
+  --mizu-glass-bg: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.35),
+    rgba(139, 77, 255, 0.35) 62%,
+    rgba(237, 56, 255, 0.35)
+  );
+
+  --mizu-glass-bg-hover: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.45),
+    rgba(139, 77, 255, 0.45) 62%,
+    rgba(237, 56, 255, 0.45)
+  );
+}
+
+/* Slightly stronger tint when open */
 .mizu-date-picker--open .mizu-date-picker__trigger {
+  background: var(--mizu-glass-bg-hover);
+
   border-color: color-mix(
     in srgb,
     var(--mizu-picker-color) 55%,
     var(--mizu-glass-border)
   );
 }
+
+/* Neutral glass retains neutral border */
+.mizu-date-picker--glass.mizu-date-picker--open
+.mizu-date-picker__trigger {
+  border-color: var(--mizu-glass-border);
+}
+
+/* ==========================================
+   Value
+   ========================================== */
 
 .mizu-date-picker__value {
   overflow: hidden;
@@ -607,9 +662,13 @@ onBeforeUnmount(() => {
   color: var(--mizu-text-muted);
 }
 
+/* ==========================================
+   Icon
+   ========================================== */
+
 .mizu-date-picker__icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 
   color: var(--mizu-text-muted);
@@ -868,6 +927,7 @@ onBeforeUnmount(() => {
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .mizu-date-picker__trigger,
   .mizu-date-picker__day {
     transition: none;
   }

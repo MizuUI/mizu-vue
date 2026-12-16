@@ -8,6 +8,12 @@ const price = ref(19.99)
 const requiredValue = ref('')
 const disabledValue = ref('Cannot edit this value')
 const readonlyValue = ref('Read-only information')
+
+// Icon examples
+const searchValue = ref('')
+const emailValue = ref('')
+const referenceValue = ref('')
+const iconQuantity = ref(10)
 </script>
 
 <template>
@@ -21,7 +27,8 @@ const readonlyValue = ref('Read-only information')
 
     <p>
       A lightweight input component supporting native HTML text
-      and number inputs, with MizuUI's signature glass appearance.
+      and number inputs, with MizuUI's signature glass appearance
+      and optional SVG icons.
     </p>
   </section>
 
@@ -29,6 +36,7 @@ const readonlyValue = ref('Read-only information')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Text</h3>
+
       <p>
         Text is the default input type. Use v-model to bind its value.
       </p>
@@ -51,10 +59,95 @@ const readonlyValue = ref('Read-only information')
     </div>
   </section>
 
+  <!-- Icons -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Icons</h3>
+
+      <p>
+        Add an SVG icon using the icon property.
+        Icons can appear on the left or right using iconPos.
+        They inherit MizuUI's theme colours and are decorative,
+        so they do not interfere with input interaction.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <!-- Search -->
+      <div class="docs-input-example">
+        <label for="search-input">Search</label>
+
+        <Input
+          id="search-input"
+          v-model="searchValue"
+          icon="mi mi-search"
+          placeholder="Search..."
+        />
+
+        <span class="docs-input-value">
+          Value: {{ searchValue || '(empty)' }}
+        </span>
+      </div>
+
+      <!-- Email -->
+      <div class="docs-input-example">
+        <label for="email-input">Email</label>
+
+        <Input
+          id="email-input"
+          v-model="emailValue"
+          icon="mi mi-envelope"
+          icon-pos="right"
+          placeholder="Enter email address"
+        />
+
+        <span class="docs-input-value">
+          Value: {{ emailValue || '(empty)' }}
+        </span>
+      </div>
+
+      <!-- Reference -->
+      <div class="docs-input-example">
+        <label for="reference-input">Reference</label>
+
+        <Input
+          id="reference-input"
+          v-model="referenceValue"
+          icon="mi mi-tag"
+          placeholder="Enter reference"
+        />
+
+        <span class="docs-input-value">
+          Value: {{ referenceValue || '(empty)' }}
+        </span>
+      </div>
+
+      <!-- Number -->
+      <div class="docs-input-example">
+        <label for="icon-quantity">Quantity</label>
+
+        <Input
+          id="icon-quantity"
+          v-model="iconQuantity"
+          type="number"
+          icon="mi mi-calculator"
+          :min="0"
+          :max="100"
+          placeholder="Enter quantity"
+        />
+
+        <span class="docs-input-value">
+          Value: {{ iconQuantity === '' ? '(empty)' : iconQuantity }}
+        </span>
+      </div>
+    </div>
+  </section>
+
   <!-- Number -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Number</h3>
+
       <p>
         Number inputs support minimum, maximum and step values.
         Empty values remain empty rather than becoming zero.
@@ -103,6 +196,7 @@ const readonlyValue = ref('Read-only information')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Required</h3>
+
       <p>
         Uses native HTML required validation.
       </p>
@@ -132,6 +226,7 @@ const readonlyValue = ref('Read-only information')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>States</h3>
+
       <p>
         Disabled inputs cannot be interacted with.
         Readonly inputs remain focusable but cannot be edited.
@@ -165,6 +260,7 @@ const readonlyValue = ref('Read-only information')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Properties</h3>
+
       <p>
         Available properties for the Input component.
       </p>
@@ -201,6 +297,23 @@ const readonlyValue = ref('Read-only information')
             <td>String</td>
             <td>''</td>
             <td>Placeholder text</td>
+          </tr>
+
+          <tr>
+            <td>icon</td>
+            <td>String</td>
+            <td>''</td>
+            <td>
+              Optional SVG icon from MizuUI's icon set,
+              for example mi mi-search
+            </td>
+          </tr>
+
+          <tr>
+            <td>iconPos</td>
+            <td>String</td>
+            <td>left</td>
+            <td>left or right</td>
           </tr>
 
           <tr>

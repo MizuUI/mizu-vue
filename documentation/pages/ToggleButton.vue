@@ -24,6 +24,12 @@ const following = ref(false)
 const disabledOn = ref(true)
 const disabledOff = ref(false)
 
+// Icon examples
+const favourite = ref(false)
+const notifications = ref(false)
+const pinned = ref(false)
+const liked = ref(false)
+
 const colorValues = ref(
   Object.fromEntries(colors.map((color) => [color, true]))
 )
@@ -45,6 +51,7 @@ const sizeValues = ref(
     <p>
       A button that stays pressed. Built on MizuUI's Button,
       using aria-pressed so assistive technology announces its state.
+      Supports optional SVG icons and different labels for each state.
     </p>
   </section>
 
@@ -59,7 +66,10 @@ const sizeValues = ref(
     </div>
 
     <div class="docs-preview">
-      <ToggleButton v-model="bold" label="Bold" />
+      <ToggleButton
+        v-model="bold"
+        label="Bold"
+      />
 
       <span class="docs-interaction" aria-live="polite">
         On: {{ bold }}
@@ -88,6 +98,59 @@ const sizeValues = ref(
       <span class="docs-interaction" aria-live="polite">
         On: {{ following }}
       </span>
+    </div>
+  </section>
+
+  <!-- Icons -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Icons</h3>
+
+      <p>
+        ToggleButton supports MizuUI's SVG icons.
+        Use icon for a fixed icon, or onIcon and offIcon to change
+        the icon with the selected state.
+        Icons can also appear on the right or without a text label.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <!-- Changing icons -->
+      <ToggleButton
+        v-model="favourite"
+        on-icon="mi mi-star-fill"
+        off-icon="mi mi-star"
+        on-label="Favourited"
+        off-label="Favourite"
+        color="amber"
+      />
+
+      <!-- Fixed icon -->
+      <ToggleButton
+        v-model="notifications"
+        icon="mi mi-bell"
+        label="Notifications"
+        color="blue"
+      />
+
+      <!-- Right-aligned icon -->
+      <ToggleButton
+        v-model="pinned"
+        icon="mi mi-thumbtack"
+        icon-pos="right"
+        on-label="Pinned"
+        off-label="Pin"
+        color="purple"
+      />
+
+      <!-- Icon only -->
+      <ToggleButton
+        v-model="liked"
+        on-icon="mi mi-heart-fill"
+        off-icon="mi mi-heart"
+        color="pink"
+        aria-label="Like"
+      />
     </div>
   </section>
 
@@ -146,8 +209,18 @@ const sizeValues = ref(
     </div>
 
     <div class="docs-preview">
-      <ToggleButton v-model="disabledOn" label="Disabled on" color="blue" disabled />
-      <ToggleButton v-model="disabledOff" label="Disabled off" disabled />
+      <ToggleButton
+        v-model="disabledOn"
+        label="Disabled on"
+        color="blue"
+        disabled
+      />
+
+      <ToggleButton
+        v-model="disabledOff"
+        label="Disabled off"
+        disabled
+      />
     </div>
   </section>
 
@@ -199,6 +272,43 @@ const sizeValues = ref(
             <td>String</td>
             <td>undefined</td>
             <td>Text when off; falls back to label</td>
+          </tr>
+
+          <tr>
+            <td>icon</td>
+            <td>String</td>
+            <td>''</td>
+            <td>
+              Fixed SVG icon used in both states,
+              for example mi mi-bell
+            </td>
+          </tr>
+
+          <tr>
+            <td>onIcon</td>
+            <td>String</td>
+            <td>undefined</td>
+            <td>
+              SVG icon displayed when on;
+              falls back to icon
+            </td>
+          </tr>
+
+          <tr>
+            <td>offIcon</td>
+            <td>String</td>
+            <td>undefined</td>
+            <td>
+              SVG icon displayed when off;
+              falls back to icon
+            </td>
+          </tr>
+
+          <tr>
+            <td>iconPos</td>
+            <td>String</td>
+            <td>left</td>
+            <td>left or right</td>
           </tr>
 
           <tr>

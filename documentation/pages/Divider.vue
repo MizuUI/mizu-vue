@@ -29,6 +29,7 @@ const colors = [
     <p>
       A native hr with MizuUI's glass styling: a crisp line with
       feathered ends and a soft glow above and below.
+      Horizontal dividers also support labels and SVG icons.
     </p>
   </section>
 
@@ -65,11 +66,66 @@ const colors = [
 
     <div class="docs-preview">
       <div class="docs-divider-content">
-        <Button label="Sign in with Microsoft" color="mizu" variant="solid" block />
+        <Button
+          label="Sign in with Microsoft"
+          color="mizu"
+          variant="solid"
+          block
+        />
 
         <Divider label="or" />
 
-        <Button label="Sign in with email" block />
+        <Button
+          label="Sign in with email"
+          block
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Icons -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Icons</h3>
+
+      <p>
+        Horizontal dividers can display an SVG icon on its own
+        or alongside a label. Use the same mi mi-* icon names
+        as Button.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-divider-content">
+        <!-- Icon only -->
+        <Divider icon="mi mi-star" />
+
+        <!-- Icon with label -->
+        <Divider
+          icon="mi mi-lock"
+          label="Secure area"
+        />
+
+        <!-- Coloured icon -->
+        <Divider
+          icon="mi mi-heart"
+          label="Favourites"
+          color="pink"
+        />
+
+        <!-- Mizu gradient -->
+        <Divider
+          icon="mi mi-sparkles"
+          label="Featured"
+          color="mizu"
+        />
+
+        <!-- Blue -->
+        <Divider
+          icon="mi mi-info-circle"
+          label="Information"
+          color="blue"
+        />
       </div>
     </div>
   </section>
@@ -105,6 +161,7 @@ const colors = [
       <p>
         Separate groups of actions in a row, such as a toolbar.
         Vertical dividers stretch to the height of their container.
+        Icons and labels are only supported on horizontal dividers.
       </p>
     </div>
 
@@ -151,7 +208,20 @@ const colors = [
             <td>label</td>
             <td>String</td>
             <td>''</td>
-            <td>Optional centred label; horizontal only. A default slot is also supported.</td>
+            <td>
+              Optional centred label; horizontal only.
+              A default slot is also supported.
+            </td>
+          </tr>
+
+          <tr>
+            <td>icon</td>
+            <td>String</td>
+            <td>''</td>
+            <td>
+              Optional SVG icon from MizuUI's icon set,
+              for example mi mi-star. Horizontal only.
+            </td>
           </tr>
 
           <tr>

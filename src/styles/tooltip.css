@@ -1,0 +1,69 @@
+/* ==========================================
+   MizuUI - Tooltip
+   ========================================== */
+
+.mizu-tooltip {
+  position: fixed;
+  z-index: 10000;
+
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 0.45rem 0.7rem;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.5rem;
+
+  background: color-mix(
+    in srgb,
+    var(--mizu-surface) 88%,
+    transparent
+  );
+
+  -webkit-backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 20px rgba(15, 23, 42, 0.16);
+
+  font-family: var(--mizu-font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--mizu-text);
+
+  overflow-wrap: anywhere;
+  pointer-events: none;
+
+  animation: mizu-tooltip-enter 150ms ease-out both;
+}
+
+/* ==========================================
+   Animation
+   ========================================== */
+
+@keyframes mizu-tooltip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-tooltip {
+    animation: none;
+  }
+}

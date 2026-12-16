@@ -1,9 +1,10 @@
-// MizuUI public component exports
-
+// MizuUI styles
 import './styles/tokens.css'
 import './styles/glass.css'
 import './styles/components.css'
+import './styles/tooltip.css'
 
+// MizuUI public component exports
 export { default as Button } from './components/Button.vue'
 export { default as Card } from './components/Card.vue'
 export { default as Dialog } from './components/Dialog.vue'
@@ -20,3 +21,6 @@ export { default as Divider } from './components/Divider.vue'
 export { default as Icon } from './components/Icon.vue'
 export { default as Menu } from './components/Menu.vue'
 export { default as SplitButton } from './components/SplitButton.vue'
+
+// Directives
+export { default as Tooltip } from './directives/tooltip.js'

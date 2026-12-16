@@ -1,6 +1,11 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import { Tooltip } from '../src/index.js'
 
 import '../src/styles/tokens.css'
 
-createApp(App).mount('#app')
+const app = createApp(App)
+
+app.directive('tooltip', Tooltip)
+
+app.mount('#app')

@@ -270,19 +270,25 @@ function handleClick(event) {
    Sizes
    ========================================== */
 
+/* Small */
 .mizu-button--sm {
-  padding: 0.45rem 0.95rem;
-  font-size: 0.875rem;
+  min-height: var(--mizu-control-height-sm);
+  padding: 0 var(--mizu-control-padding-sm);
+  font-size: var(--mizu-font-size-sm);
 }
 
+/* Medium - Default */
 .mizu-button--md {
-  padding: 0.7rem 1.35rem;
-  font-size: 1rem;
+  min-height: var(--mizu-control-height-md);
+  padding: 0 var(--mizu-control-padding-md);
+  font-size: var(--mizu-font-size-md);
 }
 
+/* Large */
 .mizu-button--lg {
-  padding: 0.95rem 1.9rem;
-  font-size: 1.125rem;
+  min-height: var(--mizu-control-height-lg);
+  padding: 0 var(--mizu-control-padding-lg);
+  font-size: var(--mizu-font-size-lg);
 }
 
 /* ==========================================

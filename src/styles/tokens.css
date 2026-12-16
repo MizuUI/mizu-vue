@@ -82,3 +82,29 @@
     --mizu-glow: rgba(165, 31, 196, 0.5);
   }
 }
+
+/* ==========================================
+   Component Sizing
+   ========================================== */
+
+:root {
+  /* Standard control heights */
+  --mizu-control-height-sm: 30px;
+  --mizu-control-height-md: 36px;
+  --mizu-control-height-lg: 44px;
+
+  /* Font sizes */
+  --mizu-font-size-sm: 0.75rem;
+  --mizu-font-size-md: 0.875rem;
+  --mizu-font-size-lg: 1rem;
+
+  /* Horizontal padding */
+  --mizu-control-padding-sm: 0.75rem;
+  --mizu-control-padding-md: 1rem;
+  --mizu-control-padding-lg: 1.25rem;
+
+  /* Default sizing */
+  --mizu-control-height: var(--mizu-control-height-md);
+  --mizu-control-font-size: var(--mizu-font-size-md);
+  --mizu-control-padding: var(--mizu-control-padding-md);
+}

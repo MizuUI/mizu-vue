@@ -17,7 +17,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "docs:build": "vite build --mode docs",
+    "docs:preview": "vite preview --mode docs"
   },
   "repository": {
     "type": "git",

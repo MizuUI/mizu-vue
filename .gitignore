@@ -18,6 +18,7 @@ pnpm-debug.log*
 # Vue / Vite
 dist/
 dist-ssr/
+docs-dist/
 .vite/
 *.local
 

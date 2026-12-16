@@ -1,5 +1,6 @@
 <script setup>
 import { shallowRef } from 'vue'
+import { version } from '../package.json'
 import ButtonDocs from './pages/Button.vue'
 import CardDocs from './pages/Card.vue'
 import DialogDocs from './pages/Dialog.vue'
@@ -14,6 +15,9 @@ import ToggleButtonDocs from './pages/ToggleButton.vue'
 import ToggleSwitchDocs from './pages/ToggleSwitch.vue'
 import DividerDocs from './pages/Divider.vue'
 import IconDocs from './pages/Icon.vue'
+
+// Base path: '/' in dev, '/mizu-vue/' on GitHub Pages
+const baseUrl = import.meta.env.BASE_URL
 
 // Available documentation pages
 const navigation = [
@@ -48,17 +52,17 @@ function selectPage(component) {
     <header class="docs-header">
       <div class="docs-brand">
         <div class="docs-logo">
-            <img
-                src="/logo-light.png"
-                alt="MizuUI"
-                class="docs-logo-light"
-            />
+          <img
+            :src="`${baseUrl}logo-light.png`"
+            alt="MizuUI"
+            class="docs-logo-light"
+          />
 
-            <img
-                src="/logo-dark.png"
-                alt="MizuUI"
-                class="docs-logo-dark"
-            />
+          <img
+            :src="`${baseUrl}logo-dark.png`"
+            alt="MizuUI"
+            class="docs-logo-dark"
+          />
         </div>
 
         <div>
@@ -67,7 +71,7 @@ function selectPage(component) {
         </div>
       </div>
 
-      <span class="docs-version">v0.1.0</span>
+      <span class="docs-version">v{{ version }}</span>
     </header>
 
     <!-- Main layout -->

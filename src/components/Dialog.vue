@@ -1,5 +1,14 @@
 <script setup>
-import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  useId,
+  useSlots,
+  watch,
+} from 'vue'
+import Icon from './Icon.vue'
 
 const props = defineProps({
   visible: {
@@ -28,35 +37,93 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['update:visible'])
+const emit = defineEmits(['update:visible', 'show', 'hide'])
+
+const slots = useSlots()
+
+// Must match the exit animation duration in the CSS below
+const CLOSE_DURATION = 200
 
 const dialogRef = ref(null)
+const isClosing = ref(false)
+let closeTimer = null
+
+const titleId = `${useId()}-title`
+
+const hasTitle = computed(() => Boolean(props.title || slots.header))
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+}
+
+/* ==========================================
+   Open
+   ========================================== */
 
 async function openDialog() {
+  clearTimeout(closeTimer)
+  closeTimer = null
+  isClosing.value = false
+
   await nextTick()
 
-  if (dialogRef.value && !dialogRef.value.open) {
-    dialogRef.value.showModal()
+  const dialog = dialogRef.value
+
+  if (!dialog || dialog.open) return
+
+  dialog.showModal()
+
+  // Focus the dialog itself so the close button
+  // doesn't show a focus ring as soon as it opens
+  dialog.focus()
+
+  emit('show')
+}
+
+/* ==========================================
+   Close
+   ========================================== */
+
+function finishClose() {
+  clearTimeout(closeTimer)
+  closeTimer = null
+  isClosing.value = false
+
+  if (dialogRef.value?.open) {
+    dialogRef.value.close()
+    emit('hide')
   }
 }
 
 function closeDialog() {
-  if (dialogRef.value?.open) {
-    dialogRef.value.close()
+  if (!dialogRef.value?.open || isClosing.value) return
+
+  if (prefersReducedMotion()) {
+    finishClose()
+    return
   }
+
+  // Play the exit animation, then close the native dialog
+  isClosing.value = true
+  closeTimer = setTimeout(finishClose, CLOSE_DURATION)
 }
 
 function requestClose() {
-  if (props.closable) {
+  if (props.closable && !isClosing.value) {
     emit('update:visible', false)
   }
 }
 
+/* ==========================================
+   Escape and Backdrop
+   ========================================== */
+
 function handleCancel(event) {
-  if (!props.closable) {
-    event.preventDefault()
-  } else {
-    event.preventDefault()
+  // Always stop the browser closing the dialog itself;
+  // closing goes through v-model so the animation plays
+  event.preventDefault()
+
+  if (props.closable) {
     requestClose()
   }
 }
@@ -71,6 +138,10 @@ function handleBackdropClick(event) {
   }
 }
 
+/* ==========================================
+   Visibility
+   ========================================== */
+
 watch(
   () => props.visible,
   (visible) => {
@@ -84,7 +155,11 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  closeDialog()
+  clearTimeout(closeTimer)
+
+  if (dialogRef.value?.open) {
+    dialogRef.value.close()
+  }
 })
 </script>
 
@@ -93,14 +168,17 @@ onBeforeUnmount(() => {
     <dialog
       ref="dialogRef"
       class="mizu-dialog mizu-glass"
+      :class="{ 'mizu-dialog--closing': isClosing }"
       :style="{ '--mizu-dialog-width': width }"
-      :aria-label="title || 'Dialog'"
+      tabindex="-1"
+      :aria-labelledby="hasTitle ? titleId : undefined"
+      :aria-label="hasTitle ? undefined : 'Dialog'"
       @cancel="handleCancel"
       @click="handleBackdropClick"
     >
       <!-- Header -->
       <header class="mizu-dialog__header">
-        <div class="mizu-dialog__title">
+        <div :id="titleId" class="mizu-dialog__title">
           <slot name="header">
             {{ title }}
           </slot>
@@ -113,7 +191,7 @@ onBeforeUnmount(() => {
           aria-label="Close dialog"
           @click="requestClose"
         >
-          &times;
+          <Icon name="times" />
         </button>
       </header>
 
@@ -151,6 +229,16 @@ onBeforeUnmount(() => {
   overflow: visible;
 }
 
+/* The dialog receives focus on open; no ring needed */
+.mizu-dialog:focus {
+  outline: none;
+}
+
+/* Ignore clicks while the exit animation plays */
+.mizu-dialog--closing {
+  pointer-events: none;
+}
+
 /* ==========================================
    Frosted Backdrop
    ========================================== */
@@ -183,6 +271,10 @@ onBeforeUnmount(() => {
 }
 
 .mizu-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -195,6 +287,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 
   width: 2rem;
   height: 2rem;
@@ -205,8 +298,12 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--mizu-text-muted);
 
-  font-size: 1.5rem;
+  font-size: 1rem;
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .mizu-dialog__close:hover {
@@ -239,5 +336,90 @@ onBeforeUnmount(() => {
 
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--mizu-border);
+}
+
+/* ==========================================
+   Animation
+
+   Enter uses "backwards" so no transform remains
+   once it finishes; a lingering transform would
+   affect fixed-position content inside the dialog.
+   ========================================== */
+
+.mizu-dialog[open] {
+  animation: mizu-dialog-enter 250ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.mizu-dialog[open]::backdrop {
+  animation: mizu-backdrop-enter 250ms ease-out backwards;
+}
+
+.mizu-dialog--closing[open] {
+  animation: mizu-dialog-exit 200ms ease-in forwards;
+}
+
+.mizu-dialog--closing[open]::backdrop {
+  animation: mizu-backdrop-exit 200ms ease-in forwards;
+}
+
+@keyframes mizu-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mizu-dialog-exit {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+@keyframes mizu-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mizu-backdrop-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-dialog[open],
+  .mizu-dialog[open]::backdrop,
+  .mizu-dialog--closing[open],
+  .mizu-dialog--closing[open]::backdrop {
+    animation: none;
+  }
+
+  .mizu-dialog__close {
+    transition: none;
+  }
 }
 </style>

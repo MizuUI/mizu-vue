@@ -15,8 +15,9 @@ const showFixedDialog = ref(false)
     <h2>Dialog</h2>
 
     <p>
-      A modal dialog with MizuUI's signature glass appearance
-      and a heavily frosted background.
+      A modal dialog featuring MizuUI's signature frosted-glass
+      appearance, smooth opening and closing animations,
+      and configurable dismissal behaviour.
     </p>
   </section>
 
@@ -34,6 +35,30 @@ const showFixedDialog = ref(false)
       <Button
         label="Open Dialog"
         color="blue"
+        @click="showDialog = true"
+      />
+    </div>
+  </section>
+
+  <!-- Animations -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Animations</h3>
+
+      <p>
+        Dialogs smoothly fade and scale into view.
+        Closing uses a shorter exit animation, while the
+        frosted backdrop fades independently.
+        Animations automatically respect reduced-motion preferences.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Button
+        label="Preview Animation"
+        icon="mi mi-external-link"
+        color="mizu"
+        variant="solid"
         @click="showDialog = true"
       />
     </div>

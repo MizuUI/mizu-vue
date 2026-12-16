@@ -80,8 +80,12 @@ defineProps({
   border-top: 1px solid var(--mizu-border);
 }
 
-/* Glass cards don't need button hover behaviour */
+/* Smooth glass hover transition */
 .mizu-card.mizu-glass {
-  transition: none;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 </style>

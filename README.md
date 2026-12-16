@@ -2,10 +2,6 @@
 
 **Beautiful, lightweight Vue components. Built for developers. Designed for AI.**
 
-# MizuUI
-
-**Beautiful, lightweight Vue components. Built for developers. Designed for AI.**
-
 MizuUI is an AI-first component library for Vue 3. It provides familiar, reusable interface components with consistent styling, accessible native behaviour, and a distinctive frosted-glass design.
 
 The goal is simple: **make it easy for AI coding assistants to build polished applications without reinventing the interface every time.**

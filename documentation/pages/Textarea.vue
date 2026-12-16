@@ -2,11 +2,33 @@
 import { ref } from 'vue'
 import { Textarea } from '../../src/index.js'
 
+const colors = [
+  'glass',
+  'mizu',
+  'blue',
+  'green',
+  'red',
+  'amber',
+  'cyan',
+  'purple',
+  'gray',
+  'black',
+  'white',
+  'pink',
+]
+
 const description = ref('')
 const notes = ref('')
 const requiredText = ref('')
 const disabledText = ref('This textarea is disabled.')
 const readonlyText = ref('This information cannot be edited.')
+
+// Independent values for each colour
+const colorValues = ref(
+  Object.fromEntries(
+    colors.map((color) => [color, ''])
+  )
+)
 </script>
 
 <template>
@@ -19,17 +41,20 @@ const readonlyText = ref('This information cannot be edited.')
     <h2>Textarea</h2>
 
     <p>
-      A multiline text input with MizuUI's signature glass appearance.
-      Resizing is disabled by default.
+      A multiline text input with MizuUI's signature frosted-glass
+      appearance and optional colours. Resizing is disabled by default,
+      with support for vertical resizing when needed.
     </p>
   </section>
 
   <!-- Default -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Default</h3>
+      <h3>Default Glass</h3>
+
       <p>
-        A standard three-row textarea with resizing disabled.
+        A standard three-row textarea using neutral frosted glass.
+        Resizing is disabled by default.
       </p>
     </div>
 
@@ -50,12 +75,48 @@ const readonlyText = ref('This information cannot be edited.')
     </div>
   </section>
 
+  <!-- Colours -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Colours</h3>
+
+      <p>
+        Glass is the default appearance.
+        Optional colours apply a translucent tint that becomes
+        slightly stronger on hover or focus.
+        Mizu uses the signature cyan-to-purple brand gradient.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div
+        v-for="color in colors"
+        :key="color"
+        class="docs-textarea-example"
+      >
+        <label :for="`textarea-${color}`">
+          {{ color }}
+        </label>
+
+        <Textarea
+          :id="`textarea-${color}`"
+          v-model="colorValues[color]"
+          :color="color"
+          :rows="3"
+          :placeholder="`Enter ${color} text...`"
+        />
+      </div>
+    </div>
+  </section>
+
   <!-- Resizable -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Resizable</h3>
+
       <p>
         Enable vertical resizing with the resizable property.
+        The rows property controls the initial height.
       </p>
     </div>
 
@@ -78,8 +139,10 @@ const readonlyText = ref('This information cannot be edited.')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Required</h3>
+
       <p>
         Uses native HTML required validation.
+        The textarea must contain a value before its form can submit.
       </p>
     </div>
 
@@ -101,8 +164,10 @@ const readonlyText = ref('This information cannot be edited.')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>States</h3>
+
       <p>
-        Disabled and readonly textareas.
+        Disabled textareas cannot be interacted with.
+        Readonly textareas remain focusable but cannot be edited.
       </p>
     </div>
 
@@ -133,6 +198,7 @@ const readonlyText = ref('This information cannot be edited.')
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Properties</h3>
+
       <p>
         Available properties for the Textarea component.
       </p>
@@ -179,6 +245,16 @@ const readonlyText = ref('This information cannot be edited.')
           </tr>
 
           <tr>
+            <td>color</td>
+            <td>String</td>
+            <td>glass</td>
+            <td>
+              glass, mizu, blue, green, red, amber, cyan,
+              purple, gray, black, white or pink
+            </td>
+          </tr>
+
+          <tr>
             <td>disabled</td>
             <td>Boolean</td>
             <td>false</td>
@@ -205,10 +281,15 @@ const readonlyText = ref('This information cannot be edited.')
 </template>
 
 <style scoped>
+/* ==========================================
+   Textarea Documentation
+   ========================================== */
+
 .docs-textarea-example {
   display: flex;
   flex-direction: column;
   gap: 8px;
+
   width: 100%;
   max-width: 420px;
 }

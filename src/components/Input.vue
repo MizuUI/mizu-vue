@@ -25,6 +25,25 @@ const props = defineProps({
     default: 'left',
     validator: (value) => ['left', 'right'].includes(value),
   },
+  color: {
+    type: String,
+    default: 'glass',
+    validator: (value) =>
+      [
+        'glass',
+        'mizu',
+        'blue',
+        'green',
+        'red',
+        'amber',
+        'cyan',
+        'purple',
+        'gray',
+        'black',
+        'white',
+        'pink',
+      ].includes(value),
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -66,6 +85,7 @@ const iconName = computed(() =>
 
 const classes = computed(() => [
   'mizu-input-wrapper',
+  `mizu-input-wrapper--${props.color}`,
   {
     'mizu-input-wrapper--icon-left':
       props.icon && props.iconPos === 'left',
@@ -73,6 +93,13 @@ const classes = computed(() => [
       props.icon && props.iconPos === 'right',
   },
 ])
+
+const inputStyle = computed(() => ({
+  '--mizu-input-color':
+    props.color === 'glass'
+      ? 'var(--mizu-text)'
+      : `var(--mizu-${props.color})`,
+}))
 
 function handleInput(event) {
   const value = event.target.value
@@ -95,7 +122,10 @@ defineExpose({ focus })
 </script>
 
 <template>
-  <span :class="classes">
+  <span
+    :class="classes"
+    :style="inputStyle"
+  >
     <input
       ref="inputRef"
       :type="type"
@@ -138,17 +168,85 @@ defineExpose({ focus })
   width: 100%;
   min-width: 0;
 
-  padding: 0.7rem 1rem;
+  min-height: var(--mizu-control-height-md);
+  padding: 0 var(--mizu-control-padding-md);
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.5rem;
 
-  font-size: 1rem;
+  font-size: var(--mizu-font-size-md);
   line-height: 1.4;
 
   color: var(--mizu-text);
 
   outline: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   Coloured Glass
+
+   Matches Button, Select and DatePicker.
+   ========================================== */
+
+.mizu-input-wrapper:not(.mizu-input-wrapper--glass) {
+  --mizu-glass-bg: color-mix(
+    in srgb,
+    var(--mizu-input-color) 35%,
+    transparent
+  );
+
+  --mizu-glass-bg-hover: color-mix(
+    in srgb,
+    var(--mizu-input-color) 45%,
+    transparent
+  );
+}
+
+/* Mizu brand gradient */
+.mizu-input-wrapper--mizu {
+  --mizu-glass-bg: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.35),
+    rgba(139, 77, 255, 0.35) 62%,
+    rgba(237, 56, 255, 0.35)
+  );
+
+  --mizu-glass-bg-hover: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.45),
+    rgba(139, 77, 255, 0.45) 62%,
+    rgba(237, 56, 255, 0.45)
+  );
+}
+
+/* Coloured appearance at rest */
+.mizu-input-wrapper:not(.mizu-input-wrapper--glass) .mizu-input {
+  background: var(--mizu-glass-bg);
+}
+
+/* ==========================================
+   Hover / Focus
+   ========================================== */
+
+.mizu-input-wrapper:not(.mizu-input-wrapper--glass)
+.mizu-input:hover:not(:disabled):not(:read-only),
+.mizu-input-wrapper:not(.mizu-input-wrapper--glass)
+.mizu-input:focus:not(:disabled) {
+  background: var(--mizu-glass-bg-hover);
+}
+
+.mizu-input-wrapper:not(.mizu-input-wrapper--glass)
+.mizu-input:focus {
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-input-color) 55%,
+    var(--mizu-glass-border)
+  );
 }
 
 /* ==========================================
@@ -159,18 +257,18 @@ defineExpose({ focus })
   position: absolute;
   left: 1rem;
 
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--mizu-text-muted);
 
   pointer-events: none;
 }
 
 .mizu-input-wrapper--icon-left .mizu-input {
-  padding-left: 2.75rem;
+  padding-left: 2.5rem;
 }
 
 .mizu-input-wrapper--icon-right .mizu-input {
-  padding-right: 2.75rem;
+  padding-right: 2.5rem;
 }
 
 .mizu-input-wrapper--icon-right .mizu-input__icon {

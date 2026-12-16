@@ -2,6 +2,21 @@
 import { ref } from 'vue'
 import { Input } from '../../src/index.js'
 
+const colors = [
+  'glass',
+  'mizu',
+  'blue',
+  'green',
+  'red',
+  'amber',
+  'cyan',
+  'purple',
+  'gray',
+  'black',
+  'white',
+  'pink',
+]
+
 const customerName = ref('')
 const quantity = ref(1)
 const price = ref(19.99)
@@ -14,6 +29,13 @@ const searchValue = ref('')
 const emailValue = ref('')
 const referenceValue = ref('')
 const iconQuantity = ref(10)
+
+// Independent values for each colour
+const colorValues = ref(
+  Object.fromEntries(
+    colors.map((color) => [color, ''])
+  )
+)
 </script>
 
 <template>
@@ -27,8 +49,8 @@ const iconQuantity = ref(10)
 
     <p>
       A lightweight input component supporting native HTML text
-      and number inputs, with MizuUI's signature glass appearance
-      and optional SVG icons.
+      and number inputs, with MizuUI's signature frosted-glass
+      appearance, optional colours and SVG icons.
     </p>
   </section>
 
@@ -39,6 +61,7 @@ const iconQuantity = ref(10)
 
       <p>
         Text is the default input type. Use v-model to bind its value.
+        Inputs use neutral frosted glass unless a colour is specified.
       </p>
     </div>
 
@@ -55,6 +78,39 @@ const iconQuantity = ref(10)
         <span class="docs-input-value">
           Value: {{ customerName || '(empty)' }}
         </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colours -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Colours</h3>
+
+      <p>
+        Glass is the default appearance.
+        Optional colours apply a translucent tint to the input,
+        becoming slightly stronger on hover or focus.
+        Mizu uses the signature brand gradient.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div
+        v-for="color in colors"
+        :key="color"
+        class="docs-input-example"
+      >
+        <label :for="`input-${color}`">
+          {{ color }}
+        </label>
+
+        <Input
+          :id="`input-${color}`"
+          v-model="colorValues[color]"
+          :color="color"
+          :placeholder="`Enter ${color} value`"
+        />
       </div>
     </div>
   </section>
@@ -300,6 +356,16 @@ const iconQuantity = ref(10)
           </tr>
 
           <tr>
+            <td>color</td>
+            <td>String</td>
+            <td>glass</td>
+            <td>
+              glass, mizu, blue, green, red, amber, cyan,
+              purple, gray, black, white or pink
+            </td>
+          </tr>
+
+          <tr>
             <td>icon</td>
             <td>String</td>
             <td>''</td>
@@ -372,6 +438,7 @@ const iconQuantity = ref(10)
   display: flex;
   flex-direction: column;
   gap: 8px;
+
   width: 100%;
   max-width: 280px;
 }

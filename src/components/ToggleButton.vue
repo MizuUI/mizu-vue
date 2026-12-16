@@ -72,6 +72,10 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
+/* ==========================================
+   Labels and Icons
+   ========================================== */
+
 const currentLabel = computed(() =>
   props.modelValue
     ? props.onLabel ?? props.label
@@ -84,17 +88,27 @@ const currentIcon = computed(() =>
     : props.offIcon ?? props.icon
 )
 
-const isColouredOn = computed(
-  () => props.modelValue && props.color !== 'glass'
-)
+/* ==========================================
+   Appearance
+   ========================================== */
 
+// Glass maps to Button's neutral colour.
+// All other colours remain visible in both states.
 const buttonColor = computed(() =>
-  isColouredOn.value ? props.color : 'neutral'
+  props.color === 'glass' ? 'neutral' : props.color
 )
 
+// Off uses coloured glass; on uses solid colour.
+// Neutral glass stays glass in both states.
 const buttonVariant = computed(() =>
-  isColouredOn.value ? 'solid' : 'glass'
+  props.modelValue && props.color !== 'glass'
+    ? 'solid'
+    : 'glass'
 )
+
+/* ==========================================
+   Toggle
+   ========================================== */
 
 function toggle() {
   if (props.disabled) return
@@ -121,7 +135,7 @@ function toggle() {
     :aria-pressed="modelValue"
     @click="toggle"
   >
-    <!-- Only override Button's content when custom content is provided -->
+    <!-- Preserve optional custom content -->
     <template v-if="$slots.default" #default>
       <slot :on="modelValue" />
     </template>
@@ -132,12 +146,16 @@ function toggle() {
 /* ==========================================
    MizuUI - ToggleButton
 
-   Glass "on" state: brighter, pressed-in glass.
-   Coloured "on" states use Button's solid styling.
+   Off: coloured or neutral glass.
+   On: solid colour or pressed-in neutral glass.
    ========================================== */
 
-.mizu-toggle-button--on.mizu-button--glass,
-.mizu-toggle-button--on.mizu-button--glass:hover:not(:disabled) {
+/* ==========================================
+   Glass - Pressed State
+   ========================================== */
+
+:deep(.mizu-toggle-button--on.mizu-button--glass),
+:deep(.mizu-toggle-button--on.mizu-button--glass:hover:not(:disabled)) {
   background:
     linear-gradient(
       135deg,

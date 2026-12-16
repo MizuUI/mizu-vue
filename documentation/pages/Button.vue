@@ -72,7 +72,6 @@ function save() {
       </p>
     </div>
 
-    <DocsCode :code="usageCode" />
   </section>
 
   <!-- Default -->

@@ -127,7 +127,7 @@ function handleChange(event) {
 }
 
 /* ==========================================
-   Glass Box - Default / Unchecked
+   Glass Box - Default
    ========================================== */
 
 .mizu-checkbox__box {
@@ -163,6 +163,45 @@ function handleChange(event) {
     background 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   Coloured Glass - Unchecked
+
+   Matches Button, Select and DatePicker.
+   ========================================== */
+
+.mizu-checkbox:not(.mizu-checkbox--glass)
+.mizu-checkbox__input:not(:checked)
++ .mizu-checkbox__box {
+  background: color-mix(
+    in srgb,
+    var(--mizu-checkbox-color) 35%,
+    transparent
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-checkbox-color) 45%,
+    var(--mizu-glass-border)
+  );
+}
+
+/* ==========================================
+   Mizu Gradient - Unchecked
+   ========================================== */
+
+.mizu-checkbox--mizu
+.mizu-checkbox__input:not(:checked)
++ .mizu-checkbox__box {
+  background: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.35),
+    rgba(139, 77, 255, 0.35) 62%,
+    rgba(237, 56, 255, 0.35)
+  );
+
+  border-color: rgba(139, 77, 255, 0.4);
 }
 
 /* ==========================================
@@ -245,16 +284,42 @@ function handleChange(event) {
 }
 
 /* ==========================================
-   Hover
+   Hover - Coloured
    ========================================== */
 
-.mizu-checkbox:hover
-.mizu-checkbox__input:not(:disabled)
+.mizu-checkbox:not(.mizu-checkbox--glass):hover
+.mizu-checkbox__input:not(:disabled):not(:checked)
 + .mizu-checkbox__box {
+  background: color-mix(
+    in srgb,
+    var(--mizu-checkbox-color) 45%,
+    transparent
+  );
+
   border-color: var(--mizu-checkbox-color);
 }
 
-/* Neutral glass retains a neutral border on hover */
+/* ==========================================
+   Hover - Mizu Gradient
+   ========================================== */
+
+.mizu-checkbox--mizu:hover
+.mizu-checkbox__input:not(:disabled):not(:checked)
++ .mizu-checkbox__box {
+  background: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.45),
+    rgba(139, 77, 255, 0.45) 62%,
+    rgba(237, 56, 255, 0.45)
+  );
+
+  border-color: rgba(139, 77, 255, 0.6);
+}
+
+/* ==========================================
+   Hover - Neutral Glass
+   ========================================== */
+
 .mizu-checkbox--glass:hover
 .mizu-checkbox__input:not(:disabled)
 + .mizu-checkbox__box {

@@ -123,7 +123,7 @@ function handleChange(event) {
 }
 
 /* ==========================================
-   Track - Glass / Off
+   Track - Default Glass
    ========================================== */
 
 .mizu-switch__track {
@@ -179,8 +179,50 @@ function handleChange(event) {
     background 0.2s ease;
 }
 
-.mizu-switch__input:checked + .mizu-switch__track .mizu-switch__thumb {
+.mizu-switch__input:checked
++ .mizu-switch__track
+.mizu-switch__thumb {
   transform: translateX(18px);
+}
+
+/* ==========================================
+   Coloured Glass - Off
+
+   More subtle than Checkbox and Radio to
+   keep the off state clearly distinguishable.
+   ========================================== */
+
+.mizu-switch:not(.mizu-switch--glass)
+.mizu-switch__input:not(:checked)
++ .mizu-switch__track {
+  background: color-mix(
+    in srgb,
+    var(--mizu-switch-color) 20%,
+    transparent
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-switch-color) 35%,
+    var(--mizu-glass-border)
+  );
+}
+
+/* ==========================================
+   Mizu Gradient - Off
+   ========================================== */
+
+.mizu-switch--mizu
+.mizu-switch__input:not(:checked)
++ .mizu-switch__track {
+  background: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.2),
+    rgba(139, 77, 255, 0.2) 62%,
+    rgba(237, 56, 255, 0.2)
+  );
+
+  border-color: rgba(139, 77, 255, 0.35);
 }
 
 /* ==========================================
@@ -192,13 +234,21 @@ function handleChange(event) {
   border-color: transparent;
 }
 
-/* On - Mizu gradient */
-.mizu-switch--mizu .mizu-switch__input:checked + .mizu-switch__track {
+/* ==========================================
+   On - Mizu Gradient
+   ========================================== */
+
+.mizu-switch--mizu
+.mizu-switch__input:checked + .mizu-switch__track {
   background: var(--mizu-gradient);
 }
 
-/* On - neutral glass */
-.mizu-switch--glass .mizu-switch__input:checked + .mizu-switch__track {
+/* ==========================================
+   On - Neutral Glass
+   ========================================== */
+
+.mizu-switch--glass
+.mizu-switch__input:checked + .mizu-switch__track {
   background:
     linear-gradient(
       135deg,
@@ -211,24 +261,63 @@ function handleChange(event) {
 }
 
 .mizu-switch--glass
-.mizu-switch__input:checked + .mizu-switch__track
+.mizu-switch__input:checked
++ .mizu-switch__track
 .mizu-switch__thumb {
   background: var(--mizu-text);
 }
 
-/* On - white needs a dark thumb */
+/* ==========================================
+   White Switch
+   ========================================== */
+
 .mizu-switch--white
-.mizu-switch__input:checked + .mizu-switch__track
+.mizu-switch__input:checked
++ .mizu-switch__track
 .mizu-switch__thumb {
   background: #171717;
 }
 
 /* ==========================================
-   Hover
+   Hover - Coloured Off
    ========================================== */
 
-.mizu-switch:hover
-.mizu-switch__input:not(:disabled):not(:checked) + .mizu-switch__track {
+.mizu-switch:not(.mizu-switch--glass):hover
+.mizu-switch__input:not(:disabled):not(:checked)
++ .mizu-switch__track {
+  background: color-mix(
+    in srgb,
+    var(--mizu-switch-color) 30%,
+    transparent
+  );
+
+  border-color: var(--mizu-switch-color);
+}
+
+/* ==========================================
+   Hover - Mizu Gradient Off
+   ========================================== */
+
+.mizu-switch--mizu:hover
+.mizu-switch__input:not(:disabled):not(:checked)
++ .mizu-switch__track {
+  background: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.3),
+    rgba(139, 77, 255, 0.3) 62%,
+    rgba(237, 56, 255, 0.3)
+  );
+
+  border-color: rgba(139, 77, 255, 0.5);
+}
+
+/* ==========================================
+   Hover - Neutral Glass
+   ========================================== */
+
+.mizu-switch--glass:hover
+.mizu-switch__input:not(:disabled):not(:checked)
++ .mizu-switch__track {
   background: var(--mizu-glass-bg-hover);
 }
 
@@ -236,7 +325,8 @@ function handleChange(event) {
    Focus
    ========================================== */
 
-.mizu-switch__input:focus-visible + .mizu-switch__track {
+.mizu-switch__input:focus-visible
++ .mizu-switch__track {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 3px;
 }

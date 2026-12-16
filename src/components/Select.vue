@@ -137,6 +137,17 @@ const nativeValue = computed(() => {
 })
 
 /* ==========================================
+   State
+   ========================================== */
+
+const root = ref(null)
+const trigger = ref(null)
+const optionRefs = ref([])
+
+const isOpen = ref(false)
+const activeIndex = ref(-1)
+
+/* ==========================================
    Styling
    ========================================== */
 
@@ -157,21 +168,18 @@ const selectStyle = computed(() => ({
 }))
 
 /* ==========================================
-   Open / Close
+   Active Option
    ========================================== */
-
-const root = ref(null)
-const trigger = ref(null)
-const optionRefs = ref([])
-
-const isOpen = ref(false)
-const activeIndex = ref(-1)
 
 function setActive(index) {
   if (!props.options.length) return
 
   const lastIndex = props.options.length - 1
-  activeIndex.value = Math.min(Math.max(index, 0), lastIndex)
+
+  activeIndex.value = Math.min(
+    Math.max(index, 0),
+    lastIndex
+  )
 
   nextTick(() => {
     optionRefs.value[activeIndex.value]?.scrollIntoView({
@@ -180,11 +188,20 @@ function setActive(index) {
   })
 }
 
+/* ==========================================
+   Open / Close
+   ========================================== */
+
 function open() {
   if (props.disabled || isOpen.value) return
 
   isOpen.value = true
-  setActive(selectedIndex.value >= 0 ? selectedIndex.value : 0)
+
+  setActive(
+    selectedIndex.value >= 0
+      ? selectedIndex.value
+      : 0
+  )
 }
 
 function close(returnFocus = false) {
@@ -205,6 +222,10 @@ function toggle() {
     open()
   }
 }
+
+/* ==========================================
+   Selection
+   ========================================== */
 
 function select(index) {
   const option = props.options[index]
@@ -229,12 +250,20 @@ function handleKeydown(event) {
   switch (event.key) {
     case 'ArrowDown':
       event.preventDefault()
-      isOpen.value ? setActive(activeIndex.value + 1) : open()
+
+      isOpen.value
+        ? setActive(activeIndex.value + 1)
+        : open()
+
       break
 
     case 'ArrowUp':
       event.preventDefault()
-      isOpen.value ? setActive(activeIndex.value - 1) : open()
+
+      isOpen.value
+        ? setActive(activeIndex.value - 1)
+        : open()
+
       break
 
     case 'Home':
@@ -280,7 +309,11 @@ function handleKeydown(event) {
    ========================================== */
 
 function handlePointerDown(event) {
-  if (isOpen.value && root.value && !root.value.contains(event.target)) {
+  if (
+    isOpen.value &&
+    root.value &&
+    !root.value.contains(event.target)
+  ) {
     close()
   }
 }
@@ -313,14 +346,18 @@ onBeforeUnmount(() => {
       :aria-controls="listboxId"
       :aria-required="required || undefined"
       :aria-activedescendant="
-        isOpen && activeIndex >= 0 ? optionId(activeIndex) : undefined
+        isOpen && activeIndex >= 0
+          ? optionId(activeIndex)
+          : undefined
       "
       @click="toggle"
       @keydown="handleKeydown"
     >
       <span
         class="mizu-select__value"
-        :class="{ 'mizu-select__value--placeholder': !hasValue }"
+        :class="{
+          'mizu-select__value--placeholder': !hasValue,
+        }"
       >
         {{ hasValue ? getLabel(selectedOption) : placeholder }}
       </span>
@@ -368,8 +405,10 @@ onBeforeUnmount(() => {
         role="option"
         class="mizu-select__option"
         :class="{
-          'mizu-select__option--active': index === activeIndex,
-          'mizu-select__option--selected': index === selectedIndex,
+          'mizu-select__option--active':
+            index === activeIndex,
+          'mizu-select__option--selected':
+            index === selectedIndex,
         }"
         :aria-selected="index === selectedIndex"
         @mousedown.prevent
@@ -423,6 +462,7 @@ onBeforeUnmount(() => {
 .mizu-select {
   position: relative;
   display: inline-block;
+
   width: 100%;
   min-width: 0;
 
@@ -440,17 +480,77 @@ onBeforeUnmount(() => {
   gap: 0.75rem;
 
   width: 100%;
-  padding: 0.7rem 1rem;
+  min-height: var(--mizu-control-height-md);
+  padding: 0 var(--mizu-control-padding-md);
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.5rem;
 
-  font-size: 1rem;
+  font-size: var(--mizu-font-size-md);
   line-height: 1.4;
   text-align: left;
   color: var(--mizu-text);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   Coloured Glass
+
+   Matches Button, DatePicker and TimePicker.
+   ========================================== */
+
+.mizu-select:not(.mizu-select--glass) {
+  --mizu-glass-bg: color-mix(
+    in srgb,
+    var(--mizu-select-color) 35%,
+    transparent
+  );
+
+  --mizu-glass-bg-hover: color-mix(
+    in srgb,
+    var(--mizu-select-color) 45%,
+    transparent
+  );
+}
+
+/* Mizu brand gradient */
+.mizu-select--mizu {
+  --mizu-glass-bg: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.35),
+    rgba(139, 77, 255, 0.35) 62%,
+    rgba(237, 56, 255, 0.35)
+  );
+
+  --mizu-glass-bg-hover: linear-gradient(
+    273deg,
+    rgba(32, 200, 255, 0.45),
+    rgba(139, 77, 255, 0.45) 62%,
+    rgba(237, 56, 255, 0.45)
+  );
+}
+
+/* Coloured appearance at rest */
+.mizu-select:not(.mizu-select--glass)
+.mizu-select__trigger {
+  background: var(--mizu-glass-bg);
+}
+
+/* ==========================================
+   Hover / Open
+   ========================================== */
+
+.mizu-select:not(.mizu-select--glass)
+.mizu-select__trigger:hover:not(:disabled),
+.mizu-select:not(.mizu-select--glass).mizu-select--open
+.mizu-select__trigger {
+  background: var(--mizu-glass-bg-hover);
 }
 
 .mizu-select--open .mizu-select__trigger {
@@ -461,7 +561,19 @@ onBeforeUnmount(() => {
   );
 }
 
+/* Neutral glass retains a neutral border */
+.mizu-select--glass.mizu-select--open
+.mizu-select__trigger {
+  border-color: var(--mizu-glass-border);
+}
+
+/* ==========================================
+   Value
+   ========================================== */
+
 .mizu-select__value {
+  min-width: 0;
+
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -471,9 +583,13 @@ onBeforeUnmount(() => {
   color: var(--mizu-text-muted);
 }
 
+/* ==========================================
+   Chevron
+   ========================================== */
+
 .mizu-select__chevron {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 
   color: var(--mizu-text-muted);
@@ -583,7 +699,10 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
-/* Active (hover / keyboard) */
+/* ==========================================
+   Active Option
+   ========================================== */
+
 .mizu-select__option--active {
   background: color-mix(
     in srgb,
@@ -592,7 +711,7 @@ onBeforeUnmount(() => {
   );
 }
 
-/* Glass uses the neutral glass hover surface */
+/* Glass uses neutral hover */
 .mizu-select--glass .mizu-select__option--active {
   background: var(--mizu-glass-bg-hover);
 }
@@ -635,10 +754,29 @@ onBeforeUnmount(() => {
 }
 
 /* ==========================================
+   Disabled
+   ========================================== */
+
+.mizu-select__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Focus
+   ========================================== */
+
+.mizu-select__trigger:focus-visible {
+  outline: 2px solid var(--mizu-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================
    Reduced Motion
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .mizu-select__trigger,
   .mizu-select__chevron {
     transition: none;
   }

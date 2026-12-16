@@ -12,30 +12,30 @@ AI can generate a button, input, or dialog in seconds. But without shared conven
 
 MizuUI provides a small set of predictable building blocks:
 
-- **Familiar names:** components are named after the HTML elements and UI patterns developers and AI already know.
-- **Simple APIs:** straightforward props and standard Vue `v-model` patterns.
-- **Consistent design:** shared colours, light/dark tokens, and signature glass styling.
-- **Native foundations:** built on HTML elements and Vue 3, not a heavyweight UI framework.
-- **AI-friendly usage:** easy to discover, import, and reuse in generated code.
+- **Familiar names:** Components are named after the HTML elements and UI patterns developers and AI already know.
+- **Simple APIs:** Straightforward props and standard Vue `v-model` patterns.
+- **Consistent design:** Shared colours, light/dark tokens, and signature glass styling.
+- **Native foundations:** Built on HTML elements and Vue 3, not a heavyweight UI framework.
+- **AI-friendly usage:** Easy to discover, import, and reuse in generated code.
 
 MizuUI is deliberately focused on common, everyday application controls. It is **not** intended to recreate every component or feature of a large UI framework.
 
 ## Installation
 
-**Package publication is planned.** The following command will work once the package is published under this name.
+MizuUI is available on npm.
 
 **Vue 3**
 
 ```bash
-npm install @mizuui/mizuvue
+npm install @mizuui/mizu-vue
 ```
 
-Import the components and the compiled stylesheet:
+Import the components and compiled stylesheet:
 
 ```vue
 <script setup>
-import { Button, Input } from '@mizuui/mizuvue'
-import '@mizuui/mizuvue/styles.css'
+import { Button, Input } from '@mizuui/mizu-vue'
+import '@mizuui/mizu-vue/styles.css'
 </script>
 
 <template>
@@ -46,21 +46,57 @@ import '@mizuui/mizuvue/styles.css'
 
 Vue 3 is required in the consuming application.
 
+**npm package:** [@mizuui/mizu-vue](https://www.npmjs.com/package/@mizuui/mizu-vue)
+
+## Documentation
+
+**MizuUI - Vue Component Library**
+
+The MizuUI documentation site provides interactive examples and detailed component references.
+
+Each component has a dedicated page covering:
+
+- Available properties and configuration
+- Colours, variants, and visual effects
+- Interactive examples
+- Form validation and accessibility
+- Keyboard interactions and component behaviour
+
+The documentation is built using Vue 3 and Vite and deployed through GitHub Pages.
+
+Documentation is automatically rebuilt when changes are pushed to the `main` branch.
+
+You can also run the documentation locally using the instructions below.
+
 ## Components
 
-MizuUI covers the everyday controls most business applications need, including buttons, form inputs, selection controls, date and time pickers, and dialogs.
+MizuUI covers the everyday controls most business applications need, including:
 
-The component set is evolving quickly, so the **documentation app is the source of truth** for what is available. Every component has a live page showing its examples, colours, states, keyboard support, and full list of properties.
+- Buttons and interactive controls
+- Text inputs and text areas
+- Checkboxes and radio buttons
+- Selection controls
+- Date and time pickers
+- Toggle buttons and switches
+- Cards and dialogs
+- Dividers
+- Icon-enabled controls
 
-To browse it, run the documentation app locally (see #local-development).
+The component set continues to evolve.
+
+The **documentation application is the source of truth** for available components, their properties, and usage examples.
 
 The library grows only when real application needs justify new components.
 
-## The MizuUI look
+## The MizuUI Look
 
-MizuUI's signature is **frosted glass**: translucent surfaces, subtle highlights, illuminated edges, and soft depth. Components follow the operating system's light or dark preference.
+MizuUI's signature is **frosted glass**: translucent surfaces, subtle highlights, illuminated edges, and soft depth.
 
-**Glass is the default.** Components look like MizuUI without any styling props. Colour is an explicit choice, using a shared palette that includes the Mizu brand gradient.
+Components follow the operating system's light or dark preference.
+
+**Glass is the default.** Components look like MizuUI without any styling props.
+
+Colour is an explicit choice, using a shared palette that includes the Mizu brand gradient.
 
 ```vue
 <template>
@@ -75,69 +111,177 @@ Optional motion effects respect reduced-motion preferences.
 
 ## Icons
 
-Components that support icons accept a CSS class string, so you can use any icon font. MizuUI is designed to pair with [MizuIcons](https://github.com/MizuUI/mizu-icons), but has no dependency on it.
+Components that support icons accept a CSS class string, allowing them to work with compatible icon fonts.
+
+MizuUI is designed to pair with **MizuIcons**, but has no dependency on it.
+
+MizuIcons is maintained separately:
+
+[MizuUI / mizu-icons](https://github.com/MizuUI/mizu-icons)
+
+Example using icon classes:
 
 ```vue
-<script setup>
-import '@mizuui/mizuicons/mizuicons.css'
-</script>
-
 <template>
   <Button icon="pi pi-save" label="Save" color="mizu" variant="solid" />
   <Button icon="pi pi-trash" color="red" aria-label="Delete" />
 </template>
 ```
 
+The example assumes a compatible icon stylesheet is already loaded.
+
 Icon-only controls must always have an `aria-label`.
 
-## Dates and times
+## Dates and Times
 
-Date and time values are plain strings in the same formats as native HTML inputs: `'YYYY-MM-DD'` for dates and `'HH:mm'` for times. They are never JavaScript `Date` objects, so a selected day cannot shift when converted between time zones.
+Date and time values use plain strings in the same formats as native HTML inputs:
 
-Store them as `DATE` and `TIME` columns on the server.
+- **Dates:** `YYYY-MM-DD`
+- **Times:** `HH:mm`
 
-## AI-first development
+They are never JavaScript `Date` objects.
 
-When using MizuUI with an AI coding assistant, give it a short instruction such as:
+This avoids timezone conversion problems where a selected calendar day can unexpectedly shift when converted between time zones.
 
-> Use the existing MizuUI components for common controls. Follow the documented props and native HTML conventions. Do not recreate or restyle a control when an appropriate MizuUI component already exists. Use application-level CSS for layout rather than modifying the library.
+For database-backed applications, these values can be stored using appropriate `DATE` and `TIME` column types.
 
-This guidance improves consistency, but an instruction file alone cannot guarantee that an AI assistant will follow every rule.
+## AI-First Development
 
-## Local development
+MizuUI is designed to make AI-generated interfaces more consistent and maintainable.
+
+Rather than generating new buttons, inputs, and dialogs for every application, AI assistants can reuse established components with predictable APIs and styling.
+
+When using MizuUI with an AI coding assistant, provide guidance such as:
+
+> Use the existing MizuUI components for common controls.
+>
+> Follow the documented props and native HTML conventions.
+>
+> Do not recreate or restyle a control when an appropriate MizuUI component already exists.
+>
+> Use application-level CSS for layout rather than modifying the library.
+
+This guidance improves consistency, although an instruction file alone cannot guarantee that an AI assistant will follow every rule.
+
+## Local Development
 
 The repository contains both the component library and a lightweight documentation application.
 
+Install dependencies:
+
 ```bash
 npm install
+```
+
+Start the documentation application:
+
+```bash
 npm run dev
 ```
 
 Open the local URL shown by Vite to explore and test components.
 
-Build the distributable library with:
+### Building the Library
+
+Build the distributable component library:
 
 ```bash
 npm run build
 ```
 
+The compiled JavaScript and CSS are generated in `dist/`.
+
+### Building the Documentation
+
+Build the documentation site:
+
+```bash
+npm run docs:build
+```
+
+Preview the production documentation build:
+
+```bash
+npm run docs:preview
+```
+
+### Project Structure
+
 - `src/components/` contains reusable Vue components.
 - `src/styles/` contains design tokens and shared styling.
 - `src/index.js` defines public exports.
-- `documentation/` contains live examples and component documentation; it is not part of the published library.
+- `documentation/` contains live examples and component documentation.
+- `.github/workflows/` contains automated deployment and publishing workflows.
 
-Contributors and AI agents working on the library itself should follow AGENTS.md.
+The documentation application is not included in the published npm package.
+
+Contributors and AI agents working on the library itself should follow `AGENTS.md`.
+
+## Releases and Versioning
+
+MizuUI uses semantic versioning.
+
+Versions follow the format:
+
+`MAJOR.MINOR.PATCH`
+
+For example:
+
+- `0.1.0` - Initial public release
+- `0.1.1` - Patch release
+- `0.2.0` - Minor release
+- `1.0.0` - First stable major release
+
+The repository uses three primary branches:
+
+| Branch | Purpose |
+|--------|---------|
+| `develop` | Ongoing development |
+| `release` | Release preparation and testing |
+| `main` | Production-ready releases |
+
+The publishing workflow is designed to publish new npm versions automatically when changes reach `main`.
+
+Patch versions increment automatically, while manually specified higher versions are respected.
+
+Publishing uses npm Trusted Publishing with GitHub Actions, avoiding the need for long-lived npm authentication tokens.
+
+Documentation deployment and npm package publishing are managed by separate workflows.
 
 ## Philosophy
 
 **As simple as possible, but no simpler.**
 
-MizuUI prioritises everyday usefulness, recognisable APIs, visual consistency, and maintainable code over feature count. It is designed to be shared across applications, including lightweight AI-generated tools and larger developer-maintained systems.
+MizuUI prioritises:
+
+- Everyday usefulness
+- Recognisable APIs
+- Visual consistency
+- Native HTML behaviour
+- Maintainable code
+- AI-friendly conventions
+
+It is designed to be shared across applications, including lightweight AI-generated tools and larger developer-maintained systems.
+
+MizuUI is intentionally not a replacement for every feature offered by large component frameworks.
+
+It provides the common controls developers use every day, with a consistent design language and minimal unnecessary complexity.
 
 ## Status
 
-MizuUI is under active development. APIs, package naming, and publishing details may change before the first public release.
+**MizuUI is publicly available on npm and under active development.**
 
-## Repository
+Current public release: `0.1.0`
 
-[MizuUI / mizu-vue](https://github.com/MizuUI/mizu-vue)
+The component library is evolving, and APIs may change as new components and improvements are introduced.
+
+## Links
+
+- **Repository:** [MizuUI / mizu-vue](https://github.com/MizuUI/mizu-vue)
+- **npm:** [@mizuui/mizu-vue](https://www.npmjs.com/package/@mizuui/mizu-vue)
+- **Icons:** [MizuUI / mizu-icons](https://github.com/MizuUI/mizu-icons)
+- **Issues:** [GitHub Issues](https://github.com/MizuUI/mizu-vue/issues)
+
+---
+
+**MizuUI - Build beautiful interfaces. Keep development simple.**

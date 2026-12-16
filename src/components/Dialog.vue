@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
   border-radius: 1.25rem;
   color: var(--mizu-text);
 
-  overflow: auto;
+  overflow: visible;
 }
 
 /* ==========================================

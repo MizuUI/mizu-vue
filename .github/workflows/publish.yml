@@ -1,16 +1,24 @@
 # ==========================================
 # MizuUI - npm package publishing
 #
-# Publishes @mizuui/mizuvue to npm.
+# Publishes @mizuui/mizu-vue to npm.
 # Runs only on pushes to main.
-# Disabled until NPM_PUBLISH_ENABLED is true.
+#
+# Versioning:
+# - Automatically increments patch versions.
+# - Respects manually increased versions.
+# - Uses npm as the version source of truth.
+# - Creates Git tags without modifying main.
+#
+# Publishing requires NPM_PUBLISH_ENABLED=true.
 # ==========================================
 
 name: Publish MizuUI to npm
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -22,79 +30,92 @@ concurrency:
 
 jobs:
   publish:
+    name: Build and publish
     if: vars.NPM_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      # ------------------------------------------
+      # Checkout
+      # ------------------------------------------
+
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Node
+      # ------------------------------------------
+      # Node.js
+      # ------------------------------------------
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
 
-      - name: Install npm CLI
+      - name: Update npm
         run: npm install -g npm@11
+
+      # ------------------------------------------
+      # Dependencies
+      # ------------------------------------------
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Determine version
+      # ------------------------------------------
+      # Versioning
+      # ------------------------------------------
+
+      - name: Determine next version
         id: version
         shell: bash
         run: |
           PACKAGE=$(node -p "require('./package.json').name")
           LOCAL=$(node -p "require('./package.json').version")
+          PUBLISHED=$(npm view "$PACKAGE" version)
 
           echo "Package: $PACKAGE"
           echo "Local version: $LOCAL"
-
-          if npm view "$PACKAGE" versions --json > versions.json 2>/dev/null; then
-            :
-          else
-            echo "Cannot read published versions from npm."
-            exit 1
-          fi
+          echo "Published version: $PUBLISHED"
 
           NEXT=$(node -e '
-            const fs = require("fs");
             const local = process.argv[1];
-            const raw = JSON.parse(fs.readFileSync("versions.json", "utf8"));
-            const versions = Array.isArray(raw) ? raw : [raw];
+            const published = process.argv[2];
 
-            function parse(v) {
-              if (!/^\d+\.\d+\.\d+$/.test(v)) {
-                throw new Error("Unsupported version: " + v);
+            function parse(version) {
+              if (!/^\d+\.\d+\.\d+$/.test(version)) {
+                throw new Error("Invalid version: " + version);
               }
-              return v.split(".").map(Number);
+
+              return version.split(".").map(Number);
             }
 
             function compare(a, b) {
               const x = parse(a);
               const y = parse(b);
+
               for (let i = 0; i < 3; i++) {
-                if (x[i] !== y[i]) return x[i] - y[i];
+                if (x[i] !== y[i]) {
+                  return x[i] - y[i];
+                }
               }
+
               return 0;
             }
 
-            const latest = versions.sort(compare).at(-1);
-
-            if (compare(local, latest) > 0) {
+            if (compare(local, published) > 0) {
               console.log(local);
             } else {
-              const parts = parse(latest);
+              const parts = parse(published);
               parts[2]++;
               console.log(parts.join("."));
             }
-          ' "$LOCAL")
+          ' "$LOCAL" "$PUBLISHED")
 
-          echo "Publishing version: $NEXT"
+          echo "Next version: $NEXT"
           echo "version=$NEXT" >> "$GITHUB_OUTPUT"
 
       - name: Update package version
@@ -102,25 +123,33 @@ jobs:
           npm version "${{ steps.version.outputs.version }}" \
             --no-git-tag-version
 
+      # ------------------------------------------
+      # Build
+      # ------------------------------------------
+
       - name: Build package
         run: npm run build
 
-      - name: Verify package contents
+      - name: Verify package
         run: npm pack --dry-run
+
+      # ------------------------------------------
+      # Publish
+      # ------------------------------------------
 
       - name: Publish to npm
         run: npm publish --access public
 
-      - name: Commit version and create tag
+      # ------------------------------------------
+      # Git release tag
+      # ------------------------------------------
+
+      - name: Create Git tag
         run: |
           VERSION="${{ steps.version.outputs.version }}"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add package.json package-lock.json
-          git commit -m "chore: release v$VERSION"
           git tag "v$VERSION"
-
-          git push origin HEAD:main
           git push origin "v$VERSION"

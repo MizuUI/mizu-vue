@@ -15,6 +15,7 @@ import ToggleButtonDocs from './pages/ToggleButton.vue'
 import ToggleSwitchDocs from './pages/ToggleSwitch.vue'
 import DividerDocs from './pages/Divider.vue'
 import IconDocs from './pages/Icon.vue'
+import SplitButtonDocs from './pages/SplitButton.vue'
 
 // Base path: '/' in dev, '/mizu-vue/' on GitHub Pages
 const baseUrl = import.meta.env.BASE_URL
@@ -35,6 +36,7 @@ const navigation = [
   { label: 'ToggleSwitch', component: ToggleSwitchDocs },
   { label: 'Divider', component: DividerDocs },
   { label: 'Icon', component: IconDocs },
+  { label: 'SplitButton', component: SplitButtonDocs },
 ]
 
 // Currently selected documentation page

@@ -24,6 +24,7 @@ export { default as SplitButton } from './components/SplitButton.vue'
 export { default as Label } from './components/Label.vue'
 export { default as FormField } from './components/FormField.vue'
 export { default as Toast } from './components/Toast.vue'
+export { default as Tag } from './components/Tag.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

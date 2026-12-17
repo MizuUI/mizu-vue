@@ -2,6 +2,7 @@
 import { shallowRef } from 'vue'
 import { version } from '../package.json'
 import InstallationDocs from './pages/getting-started/Installation.vue'
+import ToastDocs from './pages/components/Toast.vue'
 import ButtonDocs from './pages/components/Button.vue'
 import CardDocs from './pages/components/Card.vue'
 import DialogDocs from './pages/components/Dialog.vue'
@@ -19,8 +20,7 @@ import IconDocs from './pages/components/Icon.vue'
 import SplitButtonDocs from './pages/components/SplitButton.vue'
 import TooltipDocs from './pages/components/Tooltip.vue'
 import FormFieldDocs from './pages/components/FormField.vue'
-import ToastDocs from './pages/components/Toast.vue'
-
+import TagDocs from './pages/components/Tag.vue'
 
 // Base path: '/' in dev, '/mizu-vue/' on GitHub Pages
 const baseUrl = import.meta.env.BASE_URL
@@ -28,6 +28,7 @@ const baseUrl = import.meta.env.BASE_URL
 // Available documentation pages
 const navigation = [
   { label: 'Installation', component: InstallationDocs },
+  { label: 'Toast', component: ToastDocs },
   { label: 'Button', component: ButtonDocs },
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },
@@ -45,7 +46,7 @@ const navigation = [
   { label: 'SplitButton', component: SplitButtonDocs },
   { label: 'ToolTip', component: TooltipDocs },
   { label: 'FormField', component: FormFieldDocs },
-  { label: 'Toast', component: ToastDocs },
+  { label: 'Tag', component: TagDocs },
 ]
 
 // Currently selected documentation page

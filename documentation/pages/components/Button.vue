@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Button } from '../../src/index.js'
+import { Button } from '@/index.js'
 
 const colors = [
   'mizu',

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Textarea } from '../../src/index.js'
+import { Textarea } from '@/index.js'
 
 const colors = [
   'glass',

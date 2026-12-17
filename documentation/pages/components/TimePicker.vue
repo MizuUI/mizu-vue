@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { Button, DatePicker, TimePicker } from '../../src/index.js'
+import { Button, DatePicker, TimePicker } from '@/index.js'
 
 const colors = [
   'glass',

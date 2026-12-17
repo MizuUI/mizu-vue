@@ -1,22 +1,23 @@
 <script setup>
 import { shallowRef } from 'vue'
 import { version } from '../package.json'
-import ButtonDocs from './pages/Button.vue'
-import CardDocs from './pages/Card.vue'
-import DialogDocs from './pages/Dialog.vue'
-import InputDocs from './pages/Input.vue'
-import TextareaDocs from './pages/Textarea.vue'
-import CheckboxDocs from './pages/Checkbox.vue'
-import RadioDocs from './pages/Radio.vue'
-import SelectDocs from './pages/Select.vue'
-import DatePickerDocs from './pages/DatePicker.vue'
-import TimePickerDocs from './pages/TimePicker.vue'
-import ToggleButtonDocs from './pages/ToggleButton.vue'
-import ToggleSwitchDocs from './pages/ToggleSwitch.vue'
-import DividerDocs from './pages/Divider.vue'
-import IconDocs from './pages/Icon.vue'
-import SplitButtonDocs from './pages/SplitButton.vue'
-import TooltipDocs from './pages/Tooltip.vue'
+import InstallationDocs from './pages/getting-started/Installation.vue'
+import ButtonDocs from './pages/components/Button.vue'
+import CardDocs from './pages/components/Card.vue'
+import DialogDocs from './pages/components/Dialog.vue'
+import InputDocs from './pages/components/Input.vue'
+import TextareaDocs from './pages/components/Textarea.vue'
+import CheckboxDocs from './pages/components/Checkbox.vue'
+import RadioDocs from './pages/components/Radio.vue'
+import SelectDocs from './pages/components/Select.vue'
+import DatePickerDocs from './pages/components/DatePicker.vue'
+import TimePickerDocs from './pages/components/TimePicker.vue'
+import ToggleButtonDocs from './pages/components/ToggleButton.vue'
+import ToggleSwitchDocs from './pages/components/ToggleSwitch.vue'
+import DividerDocs from './pages/components/Divider.vue'
+import IconDocs from './pages/components/Icon.vue'
+import SplitButtonDocs from './pages/components/SplitButton.vue'
+import TooltipDocs from './pages/components/Tooltip.vue'
 
 
 // Base path: '/' in dev, '/mizu-vue/' on GitHub Pages
@@ -24,6 +25,7 @@ const baseUrl = import.meta.env.BASE_URL
 
 // Available documentation pages
 const navigation = [
+  { label: 'Installation', component: InstallationDocs },
   { label: 'Button', component: ButtonDocs },
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },

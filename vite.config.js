@@ -2,12 +2,19 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
+const resolve = {
+  alias: {
+    '@': fileURLToPath(new URL('./src', import.meta.url)),
+  },
+}
+
 export default defineConfig(({ mode }) => {
   // Documentation site (GitHub Pages): npm run docs:build
   if (mode === 'docs') {
     return {
       plugins: [vue()],
       base: '/mizu-vue/',
+      resolve,
 
       build: {
         outDir: 'docs-dist',
@@ -18,6 +25,7 @@ export default defineConfig(({ mode }) => {
   // Library build (npm run build) and local dev server (npm run dev)
   return {
     plugins: [vue()],
+    resolve,
 
     build: {
       lib: {

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { Icon } from '../../src/index.js'
+import { Icon } from '@/index.js'
 
 const search = ref('')
 const copiedIcon = ref('')

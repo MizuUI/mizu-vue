@@ -1,5 +1,5 @@
 <script setup>
-import { Button, Divider } from '../../src/index.js'
+import { Button, Divider } from '@/index.js'
 
 const colors = [
   'glass',

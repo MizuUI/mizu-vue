@@ -1,5 +1,5 @@
 <script setup>
-import { Button, Card } from '../../src/index.js'
+import { Button, Card } from '@/index.js'
 </script>
 
 <template>

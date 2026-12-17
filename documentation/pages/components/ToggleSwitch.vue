@@ -1,8 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Checkbox } from '../../src/index.js'
-
-const accepted = ref(false)
+import { Button, ToggleSwitch } from '@/index.js'
 
 const colors = [
   'glass',
@@ -19,32 +17,33 @@ const colors = [
   'pink',
 ]
 
+const notifications = ref(false)
+const disabledOn = ref(true)
+const disabledOff = ref(false)
+const accepted = ref(false)
+const formResult = ref('Not submitted')
+
 const colorValues = ref(
   Object.fromEntries(colors.map((color) => [color, true]))
 )
 
-const uncheckedValues = ref(
-  Object.fromEntries(colors.map((color) => [color, false]))
-)
-
-const disabledChecked = ref(true)
-const disabledUnchecked = ref(false)
-const requiredValue = ref(false)
+function handleSubmit() {
+  formResult.value = 'Submitted'
+}
 </script>
 
 <template>
   <!-- Introduction -->
   <section class="docs-intro">
     <div class="docs-breadcrumb">
-      Components / Checkbox
+      Components / ToggleSwitch
     </div>
 
-    <h2>Checkbox</h2>
+    <h2>ToggleSwitch</h2>
 
     <p>
-      A native HTML checkbox with MizuUI's signature frosted-glass
-      appearance, eleven optional colours and simple Boolean
-      v-model support.
+      An on/off switch built on a native checkbox with role="switch",
+      featuring MizuUI's frosted-glass track and optional colours.
     </p>
   </section>
 
@@ -54,20 +53,18 @@ const requiredValue = ref(false)
       <h3>Default Glass</h3>
 
       <p>
-        Checkboxes use neutral frosted glass by default.
-        When checked, the glass remains translucent and displays
-        a theme-aware checkmark.
+        Switches use neutral frosted glass by default.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Checkbox
-        v-model="accepted"
-        label="I agree"
+      <ToggleSwitch
+        v-model="notifications"
+        label="Notifications"
       />
 
       <span class="docs-interaction" aria-live="polite">
-        Checked: {{ accepted }}
+        On: {{ notifications }}
       </span>
     </div>
   </section>
@@ -78,40 +75,15 @@ const requiredValue = ref(false)
       <h3>Colours</h3>
 
       <p>
-        Eleven optional colours are available, including MizuUI's
-        signature cyan-to-violet gradient.
-        When checked, the checkbox displays its selected colour.
+        Colour is applied to the track when the switch is on.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Checkbox
+      <ToggleSwitch
         v-for="color in colors"
         :key="color"
         v-model="colorValues[color]"
-        :color="color"
-        :label="color"
-      />
-    </div>
-  </section>
-
-  <!-- Unchecked -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Unchecked</h3>
-
-      <p>
-        All checkboxes share the same neutral glass appearance when
-        unchecked, regardless of their selected colour.
-        Select a checkbox to see its colour.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Checkbox
-        v-for="color in colors"
-        :key="color"
-        v-model="uncheckedValues[color]"
         :color="color"
         :label="color"
       />
@@ -124,23 +96,13 @@ const requiredValue = ref(false)
       <h3>States</h3>
 
       <p>
-        Disabled checkboxes cannot be changed.
-        Both checked and unchecked disabled states are supported.
+        Disabled switches cannot be changed.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Checkbox
-        v-model="disabledChecked"
-        label="Disabled checked"
-        disabled
-      />
-
-      <Checkbox
-        v-model="disabledUnchecked"
-        label="Disabled unchecked"
-        disabled
-      />
+      <ToggleSwitch v-model="disabledOn" label="Disabled on" disabled />
+      <ToggleSwitch v-model="disabledOff" label="Disabled off" disabled />
     </div>
   </section>
 
@@ -150,21 +112,27 @@ const requiredValue = ref(false)
       <h3>Required</h3>
 
       <p>
-        Uses native HTML required validation.
-        The checkbox must be selected before a containing form can submit.
+        Uses native required validation. The switch must be on
+        before a containing form can submit.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Checkbox
-        v-model="requiredValue"
-        label="Accept terms and conditions"
-        required
-      />
+      <form class="docs-toggle-form" @submit.prevent="handleSubmit">
+        <ToggleSwitch
+          v-model="accepted"
+          name="terms"
+          label="I accept the terms"
+          color="mizu"
+          required
+        />
 
-      <span class="docs-interaction" aria-live="polite">
-        Accepted: {{ requiredValue }}
-      </span>
+        <Button label="Submit" type="submit" color="blue" />
+
+        <span class="docs-interaction" aria-live="polite">
+          {{ formResult }}
+        </span>
+      </form>
     </div>
   </section>
 
@@ -174,7 +142,7 @@ const requiredValue = ref(false)
       <h3>Properties</h3>
 
       <p>
-        Available properties for the Checkbox component.
+        Available properties for the ToggleSwitch component.
       </p>
     </div>
 
@@ -194,14 +162,14 @@ const requiredValue = ref(false)
             <td>modelValue</td>
             <td>Boolean</td>
             <td>false</td>
-            <td>Checked state used by v-model</td>
+            <td>On state used by v-model</td>
           </tr>
 
           <tr>
             <td>label</td>
             <td>String</td>
             <td>''</td>
-            <td>Optional checkbox label</td>
+            <td>Optional label</td>
           </tr>
 
           <tr>
@@ -212,6 +180,13 @@ const requiredValue = ref(false)
               glass, mizu, blue, green, red, amber, cyan,
               purple, gray, black, white or pink
             </td>
+          </tr>
+
+          <tr>
+            <td>name</td>
+            <td>String</td>
+            <td>undefined</td>
+            <td>Form field name for native form submission</td>
           </tr>
 
           <tr>
@@ -232,3 +207,12 @@ const requiredValue = ref(false)
     </div>
   </section>
 </template>
+
+<style scoped>
+.docs-toggle-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+</style>

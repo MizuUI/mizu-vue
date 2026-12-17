@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { ToggleButton } from '../../src/index.js'
+import { ToggleButton } from '@/index.js'
 
 const colors = [
   'glass',

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Button, Input, Icon } from '../../src/index.js'
+import { Button, Input, Icon } from '@/index.js'
 
 const tooltipText = ref('This tooltip text can change')
 const inputValue = ref('')

@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Input } from '../../src/index.js'
+import { Input } from '@/index.js'
 
 const colors = [
   'glass',

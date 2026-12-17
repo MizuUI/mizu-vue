@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { SplitButton } from '../../src/index.js'
+import { SplitButton } from '@/index.js'
 
 const colors = [
   'glass',

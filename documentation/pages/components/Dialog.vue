@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Button, Dialog } from '../../src/index.js'
+import { Button, Dialog } from '@/index.js'
 
 const showDialog = ref(false)
 const showFixedDialog = ref(false)

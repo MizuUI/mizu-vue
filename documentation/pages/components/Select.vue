@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Button, Select } from '../../src/index.js'
+import { Button, Select } from '@/index.js'
 
 const dataTypes = [
   { id: 1, name: 'String', description: 'Stores text values' },

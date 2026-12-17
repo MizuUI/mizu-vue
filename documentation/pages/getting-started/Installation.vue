@@ -7,6 +7,7 @@ import {
   Select,
   FormField,
   Toast,
+  Tag,
   useToast,
 } from '@/index.js'
 
@@ -151,6 +152,7 @@ import {
   Label,
   FormField,
   Toast,
+  Tag,
 } from '@mizuui/mizu-vue'
 
 /* ==========================================
@@ -258,6 +260,7 @@ export default {
       Label,
       FormField,
       Toast,
+      Tag,
     }
 
     Object.entries(components).forEach(([name, component]) => {
@@ -290,6 +293,8 @@ const accepted = ref(false)
     v-model="accepted"
     label="Accept terms"
   />
+
+  <Tag label="Active" color="green" />
 
   <Button label="Save" />
 </template>`
@@ -404,6 +409,32 @@ toast.add({
 toast.clear()`
 
 /* ==========================================
+   Tag Examples
+   ========================================== */
+
+const tagUsageCode = `<script setup>
+import { Tag } from '@mizuui/mizu-vue'
+<\/script>
+
+<template>
+  <!-- Neutral glass by default -->
+  <Tag label="Draft" />
+
+  <!-- Coloured statuses -->
+  <Tag label="Active" color="green" />
+  <Tag label="Pending" color="amber" />
+  <Tag label="Overdue" color="red" />
+
+  <!-- Mizu gradient -->
+  <Tag label="New" color="mizu" />
+
+  <!-- Slot content -->
+  <Tag color="blue">
+    Approved
+  </Tag>
+</template>`
+
+/* ==========================================
    Overrides
    ========================================== */
 
@@ -424,6 +455,12 @@ const overrideCode = `<template>
     color="glass"
     placeholder="Customer name"
   />
+
+  <!-- Tag remains neutral by default -->
+  <Tag label="Draft" />
+
+  <!-- Explicit Tag colour -->
+  <Tag label="Active" color="green" />
 </template>`
 
 /* ==========================================
@@ -513,7 +550,7 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 
       <p>
         Once registered, components such as Button, Input,
-        Select, FormField and Toast can be used directly
+        Select, FormField, Toast and Tag can be used directly
         without importing them into every page.
       </p>
     </div>
@@ -544,8 +581,9 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       </p>
 
       <p>
-        Label, FormField and Toast are registered without colour
-        defaults. They retain MizuUI's neutral styling.
+        Label, FormField, Toast and Tag are registered without
+        colour defaults. Tag therefore retains its neutral
+        glass appearance unless a colour is explicitly supplied.
       </p>
 
       <p>
@@ -705,6 +743,50 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
     <div class="docs-install-note">
       Toast notifications disappear after 3,000 milliseconds
       by default. Set life to 0 for persistent notifications.
+    </div>
+  </section>
+
+  <!-- Tag -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Tag and Status Indicators</h3>
+
+      <p>
+        Tag is a lightweight, display-only component for
+        communicating statuses, categories and short labels.
+      </p>
+
+      <p>
+        Tags use neutral frosted glass by default.
+        Optional colours provide subtle tinted backgrounds
+        with stronger, matching text.
+      </p>
+
+      <p>
+        Tag does not require a composable, notification host
+        or additional configuration.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-install-tags">
+        <Tag label="Draft" />
+        <Tag label="Active" color="green" />
+        <Tag label="Pending" color="amber" />
+        <Tag label="Overdue" color="red" />
+        <Tag label="Approved" color="blue" />
+        <Tag label="New" color="mizu" />
+      </div>
+    </div>
+
+    <pre class="docs-install-code"><code>{{ tagUsageCode }}</code></pre>
+
+    <div class="docs-install-note">
+      <strong>Application defaults:</strong>
+      The example global registration plugin deliberately
+      excludes Tag from colour defaults. This preserves
+      its neutral glass appearance unless the application
+      explicitly selects a colour.
     </div>
   </section>
 
@@ -1019,6 +1101,15 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
           </tr>
 
           <tr>
+            <td>Tag indicators</td>
+            <td>
+              Use Tag for display-only statuses and categories.
+              Keep neutral glass as the default and apply
+              colours explicitly where they convey meaning.
+            </td>
+          </tr>
+
+          <tr>
             <td>Accessibility</td>
             <td>
               Connect controls to their labels and error messages
@@ -1122,6 +1213,19 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
   font-size: 13px;
   font-weight: 600;
   color: var(--mizu-text);
+}
+
+/* ==========================================
+   Tag Examples
+   ========================================== */
+
+.docs-install-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
 }
 
 /* ==========================================

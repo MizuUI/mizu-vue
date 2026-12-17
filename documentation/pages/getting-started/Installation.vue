@@ -1,6 +1,12 @@
 <script setup>
-import { ref } from 'vue'
-import { Button, Input, Checkbox, Select } from '@/index.js'
+import { computed, ref } from 'vue'
+import {
+  Button,
+  Input,
+  Checkbox,
+  Select,
+  FormField,
+} from '@/index.js'
 
 /* ==========================================
    Live Examples
@@ -9,12 +15,55 @@ import { Button, Input, Checkbox, Select } from '@/index.js'
 const customerName = ref('')
 const accepted = ref(false)
 const selectedType = ref(null)
+const submitted = ref(false)
+const formResult = ref('')
 
 const customerTypes = [
   { id: 1, name: 'Individual' },
   { id: 2, name: 'Business' },
   { id: 3, name: 'Government' },
 ]
+
+const customerError = computed(() =>
+  submitted.value && !customerName.value.trim()
+    ? 'Required'
+    : ''
+)
+
+const typeError = computed(() =>
+  submitted.value && selectedType.value === null
+    ? 'Required'
+    : ''
+)
+
+const acceptedError = computed(() =>
+  submitted.value && !accepted.value
+    ? 'Required'
+    : ''
+)
+
+function saveCustomer() {
+  submitted.value = true
+  formResult.value = ''
+
+  if (
+    customerError.value ||
+    typeError.value ||
+    acceptedError.value
+  ) {
+    return
+  }
+
+  formResult.value = 'Customer details validated successfully.'
+}
+
+function resetCustomer() {
+  customerName.value = ''
+  selectedType.value = null
+  accepted.value = false
+  submitted.value = false
+  formResult.value = ''
+}
 
 /* ==========================================
    Installation Examples
@@ -30,8 +79,15 @@ const name = ref('')
 <\/script>
 
 <template>
-  <Input v-model="name" placeholder="Customer name" />
-  <Button label="Save" color="blue" />
+  <Input
+    v-model="name"
+    placeholder="Customer name"
+  />
+
+  <Button
+    label="Save"
+    color="blue"
+  />
 </template>`
 
 const mainCode = `import { createApp } from 'vue'
@@ -68,9 +124,14 @@ import {
   Icon,
   Tooltip,
   SplitButton,
+  Label,
+  FormField,
 } from '@mizuui/mizu-vue'
 
-// Application-specific defaults
+/* ==========================================
+   Application Defaults
+   ========================================== */
+
 const defaults = {
   color: 'blue',
 
@@ -83,10 +144,14 @@ const defaults = {
   },
 }
 
-// Apply defaults without modifying MizuVue
+/* ==========================================
+   Component Wrapper
+   ========================================== */
+
 function withDefaults(Component, componentDefaults = {}) {
   return defineComponent({
     name: 'ConfiguredMizuComponent',
+
     inheritAttrs: false,
 
     setup(_, { attrs, slots }) {
@@ -102,6 +167,10 @@ function withDefaults(Component, componentDefaults = {}) {
     },
   })
 }
+
+/* ==========================================
+   MizuVue Plugin
+   ========================================== */
 
 export default {
   install(app) {
@@ -157,16 +226,19 @@ export default {
         rounded: defaults.button.rounded,
       }),
 
+      /* Components without colour defaults */
       Card,
       Dialog,
       Icon,
+      Label,
+      FormField,
     }
 
     Object.entries(components).forEach(([name, component]) => {
       app.component(name, component)
     })
 
-    // Directives are registered separately
+    /* Directives */
     app.directive('tooltip', Tooltip)
   },
 }`
@@ -192,11 +264,60 @@ const accepted = ref(false)
   <Button label="Save" />
 </template>`
 
+/* ==========================================
+   FormField Example
+   ========================================== */
+
+const formFieldCode = `<script setup>
+import { computed, ref } from 'vue'
+
+const customerName = ref('')
+const submitted = ref(false)
+
+const nameError = computed(() =>
+  submitted.value && !customerName.value.trim()
+    ? 'Required'
+    : ''
+)
+<\/script>
+
+<template>
+  <form
+    novalidate
+    @submit.prevent="submitted = true"
+  >
+    <FormField
+      label="Customer Name"
+      variant="floating"
+      :model-value="customerName"
+      required
+      :error="nameError"
+    >
+      <template
+        #default="{ id, invalid, required, describedby }"
+      >
+        <Input
+          :id="id"
+          v-model="customerName"
+          :invalid="invalid"
+          :required="required"
+          :aria-describedby="describedby"
+        />
+      </template>
+    </FormField>
+
+    <Button
+      label="Save"
+      type="submit"
+    />
+  </form>
+</template>`
+
 const overrideCode = `<template>
   <!-- Uses application defaults -->
   <Button label="Save" />
 
-  <!-- Overrides the application defaults -->
+  <!-- Overrides application defaults -->
   <Button
     label="Delete"
     color="red"
@@ -205,7 +326,10 @@ const overrideCode = `<template>
   />
 
   <!-- Restores neutral glass -->
-  <Input color="glass" placeholder="Customer name" />
+  <Input
+    color="glass"
+    placeholder="Customer name"
+  />
 </template>`
 
 const tooltipCode = `<template>
@@ -229,10 +353,10 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
     <h2>Installation & Configuration</h2>
 
     <p>
-      MizuUI is designed to work with Vue 3 applications,
-      from small projects to reusable application templates.
-      Install individual components or register the library
-      globally with application-specific defaults.
+      MizuUI is designed for Vue 3 applications, from small
+      projects to reusable application templates.
+      Import individual components or register them globally
+      with application-specific defaults.
     </p>
   </section>
 
@@ -268,8 +392,8 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       </p>
 
       <p>
-        This approach keeps dependencies explicit and allows
-        modern build tools to optimise unused components.
+        This keeps dependencies explicit and allows modern
+        build tools to optimise unused components.
       </p>
     </div>
 
@@ -287,8 +411,9 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       </p>
 
       <p>
-        Once registered, components such as Button, Input and Select
-        can be used directly without importing them into every page.
+        Once registered, components such as Button, Input,
+        Select and FormField can be used directly without
+        importing them into every page.
       </p>
     </div>
 
@@ -299,7 +424,7 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
     </div>
   </section>
 
-  <!-- Plugin File -->
+  <!-- Plugin -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Create the MizuUI Plugin</h3>
@@ -318,8 +443,13 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       </p>
 
       <p>
-        It uses Vue's native component registration and rendering
-        APIs, without additional dependencies.
+        Label and FormField are registered without colour defaults.
+        They retain MizuUI's neutral label and validation styling.
+      </p>
+
+      <p>
+        The plugin uses Vue's native component registration
+        and rendering APIs without additional dependencies.
       </p>
     </div>
 
@@ -337,17 +467,17 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       </p>
 
       <p>
-        This keeps the application entry point clean and
-        separates component configuration from application startup.
+        This keeps application startup separate from
+        component configuration.
       </p>
     </div>
 
     <pre class="docs-install-code"><code>{{ mainCode }}</code></pre>
 
     <div class="docs-install-note">
-      The router and application stylesheet shown above are
-      examples from an application template. Adjust those imports
-      to match your own project.
+      The router and application stylesheet shown above
+      are examples from an application template.
+      Adjust those imports to match your project.
     </div>
   </section>
 
@@ -368,6 +498,44 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
     </div>
 
     <pre class="docs-install-code"><code>{{ usageCode }}</code></pre>
+  </section>
+
+  <!-- FormField -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>FormField and Validation</h3>
+
+      <p>
+        FormField provides consistent labels, floating labels,
+        help text and validation messages around MizuUI controls.
+      </p>
+
+      <p>
+        Validation rules belong to the application.
+        FormField displays the error message, while the control
+        uses its invalid property for visual feedback.
+      </p>
+
+      <p>
+        FormField supports standard, inline and floating labels.
+        The floating label uses a neutral glass appearance.
+      </p>
+
+      <p>
+        When globally registered, FormField and Input can
+        be used without importing them into individual pages.
+      </p>
+    </div>
+
+    <pre class="docs-install-code"><code>{{ formFieldCode }}</code></pre>
+
+    <div class="docs-install-note">
+      <strong>Important:</strong>
+      The form uses novalidate so application-controlled validation
+      can display MizuUI's red border and error message rather
+      than the browser's native validation popup.
+      Native required behaviour remains available when needed.
+    </div>
   </section>
 
   <!-- Defaults -->
@@ -419,7 +587,7 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 
       <p>
         This allows an application to maintain a consistent
-        appearance while still supporting special actions,
+        appearance while supporting special actions,
         warnings and individual styling requirements.
       </p>
     </div>
@@ -433,8 +601,8 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       <h3>Live Examples</h3>
 
       <p>
-        The following examples demonstrate the same components
-        used in a typical application form.
+        The following example demonstrates MizuUI components
+        working together in a typical application form.
       </p>
 
       <p>
@@ -442,47 +610,106 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
         standard MizuUI imports rather than the optional
         application-default plugin shown above.
       </p>
+
+      <p>
+        Click Save without completing the form to see
+        MizuUI's validation styling.
+      </p>
     </div>
 
     <div class="docs-preview">
-      <div class="docs-install-example">
-        <label for="install-customer">Customer Name</label>
+      <form
+        class="docs-install-example"
+        novalidate
+        @submit.prevent="saveCustomer"
+      >
+        <!-- Customer Name -->
+        <FormField
+          label="Customer Name"
+          variant="floating"
+          :model-value="customerName"
+          required
+          :error="customerError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <Input
+              :id="id"
+              v-model="customerName"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
 
-        <Input
-          id="install-customer"
-          v-model="customerName"
-          placeholder="Enter customer name"
-        />
+        <!-- Customer Type -->
+        <FormField
+          label="Customer Type"
+          variant="floating"
+          :model-value="selectedType"
+          required
+          :error="typeError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <Select
+              :id="id"
+              v-model="selectedType"
+              :options="customerTypes"
+              option-label="name"
+              option-value="id"
+              placeholder="Select customer type"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
 
-        <label for="install-type">Customer Type</label>
+        <!-- Terms -->
+        <FormField :error="acceptedError">
+          <template
+            #default="{ id, invalid, describedby }"
+          >
+            <Checkbox
+              :id="id"
+              v-model="accepted"
+              label="Accept terms"
+              :invalid="invalid"
+              :aria-describedby="describedby"
+              required
+            />
+          </template>
+        </FormField>
 
-        <Select
-          id="install-type"
-          v-model="selectedType"
-          :options="customerTypes"
-          option-label="name"
-          option-value="id"
-          placeholder="Select customer type"
-        />
-
-        <Checkbox
-          v-model="accepted"
-          label="Accept terms"
-        />
-
+        <!-- Actions -->
         <div class="docs-install-actions">
           <Button
             label="Save"
             icon="mi mi-save"
             color="mizu"
             variant="solid"
+            type="submit"
           />
 
           <Button
-            label="Cancel"
+            label="Reset"
+            type="button"
+            @click="resetCustomer"
           />
         </div>
-      </div>
+
+        <span
+          v-if="formResult"
+          class="docs-install-success"
+          role="status"
+        >
+          {{ formResult }}
+        </span>
+      </form>
     </div>
   </section>
 
@@ -531,6 +758,13 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       When new components are published, remember to add them
       to your application's global registration plugin
       if you want them available without individual imports.
+    </div>
+
+    <div class="docs-install-note">
+      Before updating an application, verify that the published
+      package exports the components you intend to use.
+      Source changes are not available to consuming applications
+      until they have been built and published.
     </div>
   </section>
 
@@ -588,6 +822,31 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
           </tr>
 
           <tr>
+            <td>FormField</td>
+            <td>
+              Use FormField for consistent labels,
+              help text and validation messages.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Form validation</td>
+            <td>
+              Keep validation rules in application code.
+              Use the invalid property for visual feedback
+              and FormField for error messages.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Accessibility</td>
+            <td>
+              Connect controls to their labels and error messages
+              using the provided slot properties and ARIA attributes.
+            </td>
+          </tr>
+
+          <tr>
             <td>AI-generated pages</td>
             <td>
               Prefer existing MizuUI components rather than
@@ -626,7 +885,12 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
   background: var(--mizu-glass-bg);
   color: var(--mizu-text);
 
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+
   font-size: 0.8rem;
   line-height: 1.65;
 
@@ -637,6 +901,10 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 .docs-install-code code {
   font: inherit;
 }
+
+/* ==========================================
+   Notes
+   ========================================== */
 
 .docs-install-note {
   width: 100%;
@@ -657,10 +925,14 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
   color: var(--mizu-text);
 }
 
+/* ==========================================
+   Live Examples
+   ========================================== */
+
 .docs-install-example {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 
   width: 100%;
   max-width: 360px;
@@ -672,11 +944,25 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
   color: var(--mizu-text);
 }
 
+/* ==========================================
+   Actions
+   ========================================== */
+
 .docs-install-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 
   margin-top: 8px;
+}
+
+/* ==========================================
+   Success
+   ========================================== */
+
+.docs-install-success {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mizu-green);
 }
 </style>

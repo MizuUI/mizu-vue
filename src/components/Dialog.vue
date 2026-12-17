@@ -246,9 +246,6 @@ onBeforeUnmount(() => {
    ========================================== */
 
 .mizu-dialog {
-  display: flex;
-  flex-direction: column;
-
   width: min(
     var(--mizu-dialog-width),
     calc(100vw - 2rem)
@@ -263,6 +260,15 @@ onBeforeUnmount(() => {
   color: var(--mizu-text);
 
   overflow: hidden;
+}
+
+/* ==========================================
+   Open Dialog Layout
+   ========================================== */
+
+.mizu-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 /* ==========================================

@@ -9,8 +9,8 @@ import {
 
 import AppSidebar from '../layout/AppSidebar.vue'
 
+import HomeDocs from './Home.vue'
 import InstallationDocs from './getting-started/Installation.vue'
-import ToastDocs from './components/Toast.vue'
 import ButtonDocs from './components/Button.vue'
 import CardDocs from './components/Card.vue'
 import DialogDocs from './components/Dialog.vue'
@@ -29,14 +29,15 @@ import SplitButtonDocs from './components/SplitButton.vue'
 import TooltipDocs from './components/Tooltip.vue'
 import FormFieldDocs from './components/FormField.vue'
 import TagDocs from './components/Tag.vue'
+import ToastDocs from './components/Toast.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
    ========================================== */
 
 const navigation = [
+  { label: 'Home', component: HomeDocs },
   { label: 'Installation', component: InstallationDocs },
-  { label: 'Toast', component: ToastDocs },
   { label: 'Button', component: ButtonDocs },
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },
@@ -55,13 +56,14 @@ const navigation = [
   { label: 'ToolTip', component: TooltipDocs },
   { label: 'FormField', component: FormFieldDocs },
   { label: 'Tag', component: TagDocs },
+  { label: 'Toast', component: ToastDocs },
 ]
 
 /* ==========================================
    Selected Documentation Page
    ========================================== */
 
-const selectedPage = shallowRef(ButtonDocs)
+const selectedPage = shallowRef(HomeDocs)
 
 /* ==========================================
    Mobile Navigation
@@ -75,6 +77,14 @@ function toggleSidebar() {
 
 function closeSidebar() {
   isSidebarOpen.value = false
+}
+
+function navigateTo(label) {
+  const item = navigation.find((entry) => entry.label === label)
+
+  if (item) {
+    selectPage(item.component)
+  }
 }
 
 function selectPage(component) {
@@ -149,7 +159,10 @@ defineExpose({
 
     <!-- Documentation Content -->
     <main class="docs-content">
-      <component :is="selectedPage" />
+      <component
+        :is="selectedPage"
+        @navigate="navigateTo"
+      />
     </main>
   </div>
 </template>

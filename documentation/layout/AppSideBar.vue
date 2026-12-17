@@ -20,11 +20,15 @@ function selectPage(component) {
 
 <template>
   <aside class="docs-sidebar">
-    <h2>Components</h2>
 
-    <nav aria-label="Component navigation">
+    <!-- Getting Started -->
+    <h2>Getting Started</h2>
+
+    <nav aria-label="Getting started navigation">
       <button
-        v-for="item in navigation"
+        v-for="item in navigation.filter(
+          (item) => ['Home', 'Installation'].includes(item.label)
+        )"
         :key="item.label"
         type="button"
         class="docs-nav-item"
@@ -37,6 +41,30 @@ function selectPage(component) {
         {{ item.label }}
       </button>
     </nav>
+
+    <!-- Components -->
+    <h2 class="docs-sidebar-section">
+      Components
+    </h2>
+
+    <nav aria-label="Component navigation">
+      <button
+        v-for="item in navigation.filter(
+          (item) => !['Home', 'Installation'].includes(item.label)
+        )"
+        :key="item.label"
+        type="button"
+        class="docs-nav-item"
+        :class="{ active: selectedPage === item.component }"
+        :aria-current="
+          selectedPage === item.component ? 'page' : undefined
+        "
+        @click="selectPage(item.component)"
+      >
+        {{ item.label }}
+      </button>
+    </nav>
+
   </aside>
 </template>
 

@@ -5,8 +5,15 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  useAttrs,
   useId,
 } from 'vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -60,6 +67,10 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -77,8 +88,14 @@ const emit = defineEmits(['update:modelValue', 'change'])
    ========================================== */
 
 const generatedId = useId()
-const triggerId = computed(() => props.id || `${generatedId}-select`)
-const listboxId = computed(() => `${triggerId.value}-listbox`)
+
+const triggerId = computed(() =>
+  props.id || `${generatedId}-select`
+)
+
+const listboxId = computed(() =>
+  `${triggerId.value}-listbox`
+)
 
 function optionId(index) {
   return `${triggerId.value}-option-${index}`
@@ -123,17 +140,23 @@ const selectedIndex = computed(() =>
 )
 
 const selectedOption = computed(() =>
-  selectedIndex.value >= 0 ? props.options[selectedIndex.value] : null
+  selectedIndex.value >= 0
+    ? props.options[selectedIndex.value]
+    : null
 )
 
-const hasValue = computed(() => selectedIndex.value >= 0)
+const hasValue = computed(() =>
+  selectedIndex.value >= 0
+)
 
 const nativeValue = computed(() => {
   if (!hasValue.value) return ''
 
   const value = getValue(selectedOption.value)
 
-  return isObject(value) ? JSON.stringify(value) : String(value)
+  return isObject(value)
+    ? JSON.stringify(value)
+    : String(value)
 })
 
 /* ==========================================
@@ -157,6 +180,7 @@ const classes = computed(() => [
   {
     'mizu-select--open': isOpen.value,
     'mizu-select--disabled': props.disabled,
+    'mizu-select--invalid': props.invalid,
   },
 ])
 
@@ -325,6 +349,18 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener('pointerdown', handlePointerDown)
 })
+
+/* ==========================================
+   Public Methods
+   ========================================== */
+
+function focus() {
+  trigger.value?.focus()
+}
+
+defineExpose({
+  focus,
+})
 </script>
 
 <template>
@@ -335,6 +371,7 @@ onBeforeUnmount(() => {
   >
     <!-- Trigger -->
     <button
+      v-bind="attrs"
       :id="triggerId"
       ref="trigger"
       type="button"
@@ -343,10 +380,13 @@ onBeforeUnmount(() => {
       :disabled="disabled"
       aria-haspopup="listbox"
       :aria-expanded="isOpen"
-      :aria-controls="listboxId"
+      :aria-controls="isOpen ? listboxId : undefined"
       :aria-required="required || undefined"
+      :aria-invalid="
+        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+      "
       :aria-activedescendant="
-        isOpen && activeIndex >= 0
+        isOpen && activeIndex >= 0 && options.length
           ? optionId(activeIndex)
           : undefined
       "
@@ -376,16 +416,13 @@ onBeforeUnmount(() => {
       </svg>
     </button>
 
-    <!-- Native form participation -->
+    <!-- Native Form Participation -->
     <input
-      v-if="name || required"
+      v-if="name"
       class="mizu-select__native"
-      type="text"
-      tabindex="-1"
-      aria-hidden="true"
+      type="hidden"
       :name="name"
       :value="nativeValue"
-      :required="required"
       :disabled="disabled"
     />
 
@@ -501,8 +538,6 @@ onBeforeUnmount(() => {
 
 /* ==========================================
    Coloured Glass
-
-   Matches Button, DatePicker and TimePicker.
    ========================================== */
 
 .mizu-select:not(.mizu-select--glass) {
@@ -519,7 +554,10 @@ onBeforeUnmount(() => {
   );
 }
 
-/* Mizu brand gradient */
+/* ==========================================
+   Mizu Brand Gradient
+   ========================================== */
+
 .mizu-select--mizu {
   --mizu-glass-bg: linear-gradient(
     273deg,
@@ -568,6 +606,23 @@ onBeforeUnmount(() => {
 }
 
 /* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-select--invalid .mizu-select__trigger,
+.mizu-select--invalid .mizu-select__trigger:hover,
+.mizu-select--invalid .mizu-select__trigger:focus {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
+}
+
+/* ==========================================
    Value
    ========================================== */
 
@@ -582,6 +637,12 @@ onBeforeUnmount(() => {
 .mizu-select__value--placeholder {
   color: var(--mizu-text-muted);
 }
+
+/* ==========================================
+   Floating Label Integration
+   ========================================== */
+
+/* Placeholder visibility will be managed by FormField. */
 
 /* ==========================================
    Chevron
@@ -602,22 +663,17 @@ onBeforeUnmount(() => {
 }
 
 /* ==========================================
-   Native Input
+   Native Form Input
    ========================================== */
 
-.mizu-select__native {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+/*
+   The hidden input participates in form
+   submission when name is supplied.
 
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-
-  opacity: 0;
-  pointer-events: none;
-}
+   Required validation is handled by the
+   application/FormField rather than an
+   invisible native input.
+*/
 
 /* ==========================================
    Panel

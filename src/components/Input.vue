@@ -1,6 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
 import Icon from './Icon.vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -44,6 +50,10 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -72,16 +82,28 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
+/* ==========================================
+   Input State
+   ========================================== */
+
 const inputRef = ref(null)
 
 const inputValue = computed(() =>
   props.modelValue ?? ''
 )
 
+/* ==========================================
+   Icons
+   ========================================== */
+
 // Accepts "mi mi-search", "mi-search" or "search"
 const iconName = computed(() =>
   props.icon.trim().replace(/^(mi\s+)?mi-/, '')
 )
+
+/* ==========================================
+   Styling
+   ========================================== */
 
 const classes = computed(() => [
   'mizu-input-wrapper',
@@ -91,6 +113,16 @@ const classes = computed(() => [
       props.icon && props.iconPos === 'left',
     'mizu-input-wrapper--icon-right':
       props.icon && props.iconPos === 'right',
+    'mizu-input-wrapper--invalid': props.invalid,
+  },
+])
+
+const inputClasses = computed(() => [
+  'mizu-component',
+  'mizu-glass',
+  'mizu-input',
+  {
+    'mizu-invalid': props.invalid,
   },
 ])
 
@@ -100,6 +132,10 @@ const inputStyle = computed(() => ({
       ? 'var(--mizu-text)'
       : `var(--mizu-${props.color})`,
 }))
+
+/* ==========================================
+   Input Handling
+   ========================================== */
 
 function handleInput(event) {
   const value = event.target.value
@@ -114,11 +150,17 @@ function handleInput(event) {
   }
 }
 
+/* ==========================================
+   Public Methods
+   ========================================== */
+
 function focus() {
   inputRef.value?.focus()
 }
 
-defineExpose({ focus })
+defineExpose({
+  focus,
+})
 </script>
 
 <template>
@@ -127,6 +169,7 @@ defineExpose({ focus })
     :style="inputStyle"
   >
     <input
+      v-bind="attrs"
       ref="inputRef"
       :type="type"
       :value="inputValue"
@@ -134,10 +177,11 @@ defineExpose({ focus })
       :disabled="disabled"
       :readonly="readonly"
       :required="required"
+      :aria-invalid="invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)"
       :min="type === 'number' ? min : undefined"
       :max="type === 'number' ? max : undefined"
       :step="type === 'number' ? step : undefined"
-      class="mizu-component mizu-glass mizu-input"
+      :class="inputClasses"
       @input="handleInput"
     />
 
@@ -145,6 +189,7 @@ defineExpose({ focus })
       v-if="icon"
       :name="iconName"
       class="mizu-input__icon"
+      aria-hidden="true"
     />
   </span>
 </template>
@@ -189,8 +234,6 @@ defineExpose({ focus })
 
 /* ==========================================
    Coloured Glass
-
-   Matches Button, Select and DatePicker.
    ========================================== */
 
 .mizu-input-wrapper:not(.mizu-input-wrapper--glass) {
@@ -207,7 +250,10 @@ defineExpose({ focus })
   );
 }
 
-/* Mizu brand gradient */
+/* ==========================================
+   Mizu Brand Gradient
+   ========================================== */
+
 .mizu-input-wrapper--mizu {
   --mizu-glass-bg: linear-gradient(
     273deg,
@@ -250,6 +296,23 @@ defineExpose({ focus })
 }
 
 /* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-input.mizu-invalid,
+.mizu-input.mizu-invalid:focus,
+.mizu-input.mizu-invalid:hover {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
+}
+
+/* ==========================================
    Icons
    ========================================== */
 
@@ -279,6 +342,11 @@ defineExpose({ focus })
 /* Focused icon */
 .mizu-input-wrapper:focus-within .mizu-input__icon {
   color: var(--mizu-text);
+}
+
+/* Invalid icon */
+.mizu-input-wrapper--invalid .mizu-input__icon {
+  color: var(--mizu-red);
 }
 
 /* Disabled icon */

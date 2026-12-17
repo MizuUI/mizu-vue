@@ -5,9 +5,16 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  useAttrs,
   useId,
 } from 'vue'
 import Button from './Button.vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -58,6 +65,10 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -71,10 +82,10 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'change'])
 
 /* ==========================================
-   Time helpers
+   Time Helpers
 
-   Times are always 'HH:mm' (24-hour) strings,
-   a wall-clock value with no time zone.
+   Times are HH:mm strings in 24-hour format.
+   No date or time zone conversion is involved.
    ========================================== */
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/
@@ -91,32 +102,36 @@ function parseTime(value) {
   if (typeof value !== 'string') return null
 
   const match = value.match(TIME_PATTERN)
-
   if (!match) return null
 
-  return { hour: Number(match[1]), minute: Number(match[2]) }
+  return {
+    hour: Number(match[1]),
+    minute: Number(match[2]),
+  }
 }
 
 function isTimeDisabled(time) {
   return Boolean(
-    (props.min && time < props.min) || (props.max && time > props.max)
+    (props.min && time < props.min) ||
+    (props.max && time > props.max)
   )
-}
-
-function clampToRange(time) {
-  if (props.min && time < props.min) return props.min
-  if (props.max && time > props.max) return props.max
-  return time
 }
 
 /* ==========================================
    Options
    ========================================== */
 
-const hours = Array.from({ length: 24 }, (_, index) => index)
+const hours = Array.from(
+  { length: 24 },
+  (_, index) => index
+)
 
 const minutes = computed(() => {
-  const step = Math.min(Math.max(Math.round(props.step), 1), 60)
+  const step = Math.min(
+    Math.max(Math.round(props.step), 1),
+    60
+  )
+
   const list = []
 
   for (let minute = 0; minute < 60; minute += step) {
@@ -134,7 +149,8 @@ function isHourDisabled(hour) {
 
 function firstEnabledMinute(hour) {
   return minutes.value.find(
-    (minute) => !isTimeDisabled(toTime(hour, minute))
+    (minute) =>
+      !isTimeDisabled(toTime(hour, minute))
   )
 }
 
@@ -142,13 +158,31 @@ const firstEnabledHour = computed(() =>
   hours.find((hour) => !isHourDisabled(hour))
 )
 
+const availableTimes = computed(() =>
+  hours.flatMap((hour) =>
+    minutes.value
+      .map((minute) => toTime(hour, minute))
+      .filter((time) => !isTimeDisabled(time))
+  )
+)
+
 /* ==========================================
-   State
+   Identifiers
    ========================================== */
 
 const generatedId = useId()
-const triggerId = computed(() => props.id || `${generatedId}-time`)
-const panelId = computed(() => `${triggerId.value}-panel`)
+
+const triggerId = computed(() =>
+  props.id || `${generatedId}-time`
+)
+
+const panelId = computed(() =>
+  `${triggerId.value}-panel`
+)
+
+/* ==========================================
+   State
+   ========================================== */
 
 const root = ref(null)
 const trigger = ref(null)
@@ -156,14 +190,25 @@ const panel = ref(null)
 
 const isOpen = ref(false)
 
-const selected = computed(() => parseTime(props.modelValue))
+const selected = computed(() =>
+  parseTime(props.modelValue)
+)
 
-const activeHour = computed(() => selected.value?.hour ?? null)
-const activeMinute = computed(() => selected.value?.minute ?? null)
+const activeHour = computed(() =>
+  selected.value?.hour ?? null
+)
 
-const baseHour = computed(() => activeHour.value ?? firstEnabledHour.value)
+const activeMinute = computed(() =>
+  selected.value?.minute ?? null
+)
 
-const focusHour = computed(() => baseHour.value)
+const baseHour = computed(() =>
+  activeHour.value ?? firstEnabledHour.value
+)
+
+const focusHour = computed(() =>
+  baseHour.value
+)
 
 const focusMinute = computed(() =>
   minutes.value.includes(activeMinute.value)
@@ -173,13 +218,25 @@ const focusMinute = computed(() =>
 
 function isMinuteDisabled(minute) {
   if (baseHour.value === undefined) return true
-  return isTimeDisabled(toTime(baseHour.value, minute))
+
+  return isTimeDisabled(
+    toTime(baseHour.value, minute)
+  )
 }
+
+/* ==========================================
+   Styling
+   ========================================== */
 
 const classes = computed(() => [
   'mizu-time-picker',
   `mizu-time-picker--${props.color}`,
-  { 'mizu-time-picker--open': isOpen.value },
+  {
+    'mizu-time-picker--open': isOpen.value,
+    'mizu-time-picker--invalid': props.invalid,
+    'mizu-time-picker--disabled': props.disabled,
+    'mizu-time-picker--has-value': Boolean(selected.value),
+  },
 ])
 
 const pickerStyle = computed(() => ({
@@ -190,7 +247,7 @@ const pickerStyle = computed(() => ({
 }))
 
 const buttonColor = computed(() =>
-  props.color === 'glass' ? 'neutral' : props.color
+  props.color === 'glass' ? 'gray' : props.color
 )
 
 /* ==========================================
@@ -206,11 +263,14 @@ function pickHour(hour) {
   if (isHourDisabled(hour)) return
 
   const current = activeMinute.value
+
   const minute =
     minutes.value.includes(current) &&
     !isTimeDisabled(toTime(hour, current))
       ? current
       : firstEnabledMinute(hour)
+
+  if (minute === undefined) return
 
   setValue(toTime(hour, minute))
 }
@@ -229,11 +289,23 @@ function pickMinute(minute) {
 }
 
 function setNow() {
-  const now = new Date()
-  const minute =
-    minutes.value.filter((value) => value <= now.getMinutes()).at(-1) ?? 0
+  if (!availableTimes.value.length) return
 
-  setValue(clampToRange(toTime(now.getHours(), minute)))
+  const now = new Date()
+
+  const currentTime = toTime(
+    now.getHours(),
+    now.getMinutes()
+  )
+
+  const times = availableTimes.value
+
+  const selectedTime =
+    [...times].reverse().find(
+      (time) => time <= currentTime
+    ) ?? times[0]
+
+  setValue(selectedTime)
   close(true)
 }
 
@@ -250,11 +322,14 @@ function scrollColumn(column) {
   const item = panel.value?.querySelector(
     `[data-col="${column}"][tabindex="0"]`
   )
+
   const container = item?.parentElement
 
   if (item && container) {
     container.scrollTop =
-      item.offsetTop - container.clientHeight / 2 + item.offsetHeight / 2
+      item.offsetTop -
+      container.clientHeight / 2 +
+      item.offsetHeight / 2
   }
 
   return item
@@ -268,6 +343,7 @@ function open() {
   nextTick(() => {
     const hourItem = scrollColumn('hour')
     scrollColumn('minute')
+
     hourItem?.focus({ preventScroll: true })
   })
 }
@@ -313,8 +389,11 @@ function handlePanelKeydown(event) {
       `[data-col="${column}"]:not(:disabled)`
     ),
   ]
+
   const index = items.indexOf(event.target)
-  const otherColumn = column === 'hour' ? 'minute' : 'hour'
+
+  const otherColumn =
+    column === 'hour' ? 'minute' : 'hour'
 
   let target = null
 
@@ -363,7 +442,11 @@ function handlePanelKeydown(event) {
    ========================================== */
 
 function handlePointerDown(event) {
-  if (isOpen.value && root.value && !root.value.contains(event.target)) {
+  if (
+    isOpen.value &&
+    root.value &&
+    !root.value.contains(event.target)
+  ) {
     close()
   }
 }
@@ -371,17 +454,36 @@ function handlePointerDown(event) {
 function handleFocusOut(event) {
   const next = event.relatedTarget
 
-  if (isOpen.value && next && root.value && !root.value.contains(next)) {
+  if (
+    isOpen.value &&
+    next &&
+    root.value &&
+    !root.value.contains(next)
+  ) {
     close()
   }
 }
 
+function focus() {
+  trigger.value?.focus()
+}
+
+defineExpose({
+  focus,
+})
+
 onMounted(() => {
-  document.addEventListener('pointerdown', handlePointerDown)
+  document.addEventListener(
+    'pointerdown',
+    handlePointerDown
+  )
 })
 
 onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', handlePointerDown)
+  document.removeEventListener(
+    'pointerdown',
+    handlePointerDown
+  )
 })
 </script>
 
@@ -394,6 +496,7 @@ onBeforeUnmount(() => {
   >
     <!-- Trigger -->
     <button
+      v-bind="attrs"
       :id="triggerId"
       ref="trigger"
       type="button"
@@ -401,14 +504,19 @@ onBeforeUnmount(() => {
       :disabled="disabled"
       aria-haspopup="dialog"
       :aria-expanded="isOpen"
-      :aria-controls="panelId"
+      :aria-controls="isOpen ? panelId : undefined"
       :aria-required="required || undefined"
+      :aria-invalid="
+        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+      "
       @click="toggle"
       @keydown="handleTriggerKeydown"
     >
       <span
         class="mizu-time-picker__value"
-        :class="{ 'mizu-time-picker__value--placeholder': !selected }"
+        :class="{
+          'mizu-time-picker__value--placeholder': !selected,
+        }"
       >
         {{ selected ? modelValue : placeholder }}
       </span>
@@ -428,16 +536,12 @@ onBeforeUnmount(() => {
       </svg>
     </button>
 
-    <!-- Native form participation -->
+    <!-- Native Form Participation -->
     <input
-      v-if="name || required"
-      class="mizu-time-picker__native"
-      type="text"
-      tabindex="-1"
-      aria-hidden="true"
+      v-if="name"
+      type="hidden"
       :name="name"
       :value="selected ? modelValue : ''"
-      :required="required"
       :disabled="disabled"
     />
 
@@ -451,12 +555,16 @@ onBeforeUnmount(() => {
       class="mizu-time-picker__panel"
       @keydown="handlePanelKeydown"
     >
-      <div class="mizu-time-picker__labels" aria-hidden="true">
+      <div
+        class="mizu-time-picker__labels"
+        aria-hidden="true"
+      >
         <span>Hour</span>
         <span>Min</span>
       </div>
 
       <div class="mizu-time-picker__columns">
+        <!-- Hours -->
         <div
           class="mizu-time-picker__column"
           role="group"
@@ -468,7 +576,8 @@ onBeforeUnmount(() => {
             type="button"
             class="mizu-time-picker__option"
             :class="{
-              'mizu-time-picker__option--selected': hour === activeHour,
+              'mizu-time-picker__option--selected':
+                hour === activeHour,
             }"
             data-col="hour"
             :tabindex="hour === focusHour ? 0 : -1"
@@ -481,6 +590,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
+        <!-- Minutes -->
         <div
           class="mizu-time-picker__column"
           role="group"
@@ -492,7 +602,8 @@ onBeforeUnmount(() => {
             type="button"
             class="mizu-time-picker__option"
             :class="{
-              'mizu-time-picker__option--selected': minute === activeMinute,
+              'mizu-time-picker__option--selected':
+                minute === activeMinute,
             }"
             data-col="minute"
             :tabindex="minute === focusMinute ? 0 : -1"
@@ -512,6 +623,7 @@ onBeforeUnmount(() => {
           size="sm"
           variant="text"
           :color="buttonColor"
+          :disabled="!availableTimes.length"
           @click="setNow"
         />
 
@@ -575,8 +687,6 @@ onBeforeUnmount(() => {
 
 /* ==========================================
    Coloured Glass
-
-   Matches Button and DatePicker.
    ========================================== */
 
 .mizu-time-picker:not(.mizu-time-picker--glass) {
@@ -610,7 +720,19 @@ onBeforeUnmount(() => {
   );
 }
 
-/* Stronger tint when open */
+/* Coloured appearance at rest */
+.mizu-time-picker:not(.mizu-time-picker--glass)
+.mizu-time-picker__trigger {
+  background: var(--mizu-glass-bg);
+}
+
+/* Hover */
+.mizu-time-picker:not(.mizu-time-picker--glass)
+.mizu-time-picker__trigger:hover:not(:disabled) {
+  background: var(--mizu-glass-bg-hover);
+}
+
+/* Open */
 .mizu-time-picker--open .mizu-time-picker__trigger {
   background: var(--mizu-glass-bg-hover);
 
@@ -628,8 +750,32 @@ onBeforeUnmount(() => {
 }
 
 /* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-time-picker--invalid .mizu-time-picker__trigger,
+.mizu-time-picker--invalid .mizu-time-picker__trigger:hover,
+.mizu-time-picker--invalid .mizu-time-picker__trigger:focus {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
+}
+
+/* ==========================================
    Value
    ========================================== */
+
+.mizu-time-picker__value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
 .mizu-time-picker__value--placeholder {
   color: var(--mizu-text-muted);
@@ -645,24 +791,6 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 
   color: var(--mizu-text-muted);
-}
-
-/* ==========================================
-   Native Input
-   ========================================== */
-
-.mizu-time-picker__native {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* ==========================================
@@ -833,6 +961,24 @@ onBeforeUnmount(() => {
   padding-top: 10px;
 
   border-top: 1px solid var(--mizu-glass-border);
+}
+
+/* ==========================================
+   Disabled
+   ========================================== */
+
+.mizu-time-picker__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Focus
+   ========================================== */
+
+.mizu-time-picker__trigger:focus-visible {
+  outline: 2px solid var(--mizu-focus);
+  outline-offset: 2px;
 }
 
 /* ==========================================

@@ -1,6 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { Button, DatePicker, TimePicker } from '@/index.js'
+import { Button, DatePicker, FormField, TimePicker } from '@/index.js'
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -17,31 +21,75 @@ const colors = [
   'pink',
 ]
 
+const colorValues = ref(
+  Object.fromEntries(
+    colors.map((color) => [color, '14:30'])
+  )
+)
+
+/* ==========================================
+   Basic Examples
+   ========================================== */
+
 const time = ref(null)
 const fiveMinute = ref('09:05')
 const halfHour = ref(null)
 const businessTime = ref(null)
+
 const appointmentDate = ref('2026-12-10')
 const appointmentTime = ref('14:30')
+
 const disabledTime = ref('12:00')
+
+/* ==========================================
+   Floating Label
+   ========================================== */
+
+const floatingTime = ref(null)
+
+/* ==========================================
+   Validation
+   ========================================== */
+
 const requiredTime = ref(null)
+const submitted = ref(false)
 const formResult = ref('Not submitted')
 
-const colorValues = ref(
-  Object.fromEntries(colors.map((color) => [color, '14:30']))
+const requiredError = computed(() =>
+  submitted.value && !requiredTime.value
+    ? 'Required'
+    : ''
 )
 
-const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+function handleSubmit() {
+  submitted.value = true
+
+  if (requiredError.value) {
+    formResult.value = 'Please select a start time.'
+    return
+  }
+
+  formResult.value = `Submitted ${requiredTime.value}`
+}
+
+function resetForm() {
+  requiredTime.value = null
+  submitted.value = false
+  formResult.value = 'Not submitted'
+}
+
+/* ==========================================
+   Date and Time
+   ========================================== */
+
+const timeZone =
+  Intl.DateTimeFormat().resolvedOptions().timeZone
 
 const combined = computed(() =>
   appointmentDate.value && appointmentTime.value
     ? `${appointmentDate.value}T${appointmentTime.value}`
     : '(incomplete)'
 )
-
-function handleSubmit() {
-  formResult.value = `Submitted ${requiredTime.value}`
-}
 </script>
 
 <template>
@@ -55,8 +103,14 @@ function handleSubmit() {
 
     <p>
       A frosted-glass time dropdown with hour and minute columns.
-      Its value is a 24-hour 'HH:mm' string, the same format as a
+      Its value is a 24-hour HH:mm string, the same format as a
       native time input, with no time zone attached.
+    </p>
+
+    <p>
+      TimePicker can be used independently or combined with
+      FormField for floating labels, required indicators
+      and validation feedback.
     </p>
   </section>
 
@@ -67,7 +121,8 @@ function handleSubmit() {
 
       <p>
         Choosing an hour keeps the panel open; choosing a minute
-        completes the selection. Minutes use 15-minute steps by default.
+        completes the selection. Minutes use 15-minute steps
+        by default.
       </p>
     </div>
 
@@ -75,7 +130,10 @@ function handleSubmit() {
       <div class="docs-picker-example">
         <label for="time-default">Time</label>
 
-        <TimePicker id="time-default" v-model="time" />
+        <TimePicker
+          id="time-default"
+          v-model="time"
+        />
 
         <span class="docs-picker-value">
           Value: {{ time ?? '(none)' }}
@@ -98,7 +156,11 @@ function handleSubmit() {
       <div class="docs-picker-example">
         <label for="time-five">5-minute steps</label>
 
-        <TimePicker id="time-five" v-model="fiveMinute" :step="5" />
+        <TimePicker
+          id="time-five"
+          v-model="fiveMinute"
+          :step="5"
+        />
 
         <span class="docs-picker-value">
           Value: {{ fiveMinute ?? '(none)' }}
@@ -108,7 +170,11 @@ function handleSubmit() {
       <div class="docs-picker-example">
         <label for="time-half">30-minute steps</label>
 
-        <TimePicker id="time-half" v-model="halfHour" :step="30" />
+        <TimePicker
+          id="time-half"
+          v-model="halfHour"
+          :step="30"
+        />
 
         <span class="docs-picker-value">
           Value: {{ halfHour ?? '(none)' }}
@@ -117,7 +183,7 @@ function handleSubmit() {
     </div>
   </section>
 
-  <!-- Min and max -->
+  <!-- Min and Max -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Minimum and Maximum</h3>
@@ -147,21 +213,23 @@ function handleSubmit() {
     </div>
   </section>
 
-  <!-- Date and time -->
+  <!-- Date and Time -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Date and Time Together</h3>
 
       <p>
         Combine the two strings into a local date-time.
-        If the server needs an exact moment in time, send the
-        user's time zone alongside it.
+        If the server needs an exact moment in time,
+        send the user's time zone alongside it.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-picker-example">
-        <label for="appointment-date">Appointment date</label>
+        <label for="appointment-date">
+          Appointment date
+        </label>
 
         <DatePicker
           id="appointment-date"
@@ -171,7 +239,9 @@ function handleSubmit() {
       </div>
 
       <div class="docs-picker-example">
-        <label for="appointment-time">Appointment time</label>
+        <label for="appointment-time">
+          Appointment time
+        </label>
 
         <TimePicker
           id="appointment-time"
@@ -182,7 +252,8 @@ function handleSubmit() {
 
       <div class="docs-picker-example">
         <span class="docs-picker-value">
-          Local date-time: <strong>{{ combined }}</strong>
+          Local date-time:
+          <strong>{{ combined }}</strong>
         </span>
 
         <span class="docs-picker-value">
@@ -198,8 +269,10 @@ function handleSubmit() {
       <h3>Colours</h3>
 
       <p>
-        Colour affects the selected hour and minute.
-        Glass is the default.
+        Glass is the default appearance.
+        Optional colours tint the control and affect
+        the selected hour and minute.
+        Mizu uses the signature brand gradient.
       </p>
     </div>
 
@@ -210,7 +283,9 @@ function handleSubmit() {
           :key="color"
           class="docs-picker-example"
         >
-          <label :for="`time-${color}`">{{ color }}</label>
+          <label :for="`time-${color}`">
+            {{ color }}
+          </label>
 
           <TimePicker
             :id="`time-${color}`"
@@ -222,13 +297,136 @@ function handleSubmit() {
     </div>
   </section>
 
+  <!-- Floating Label -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Floating Label</h3>
+
+      <p>
+        Combine TimePicker with FormField to display
+        a floating label.
+      </p>
+
+      <p>
+        The empty TimePicker displays its normal placeholder.
+        When focused, the label moves across the top border.
+        Once a time is selected, the label remains raised.
+      </p>
+
+      <p>
+        The floating label uses MizuUI's neutral glass
+        appearance regardless of the TimePicker colour.
+        See the FormField documentation for additional
+        label and validation examples.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-picker-example">
+        <FormField
+          label="Start Time"
+          variant="floating"
+          :model-value="floatingTime"
+        >
+          <template #default="{ id }">
+            <TimePicker
+              :id="id"
+              v-model="floatingTime"
+            />
+          </template>
+        </FormField>
+
+        <span class="docs-picker-value">
+          Value: {{ floatingTime ?? '(none)' }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Required and Validation -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Required and Validation</h3>
+
+      <p>
+        TimePicker supports required and invalid properties.
+        Required communicates the field's requirement to
+        assistive technology, while invalid displays a red
+        border and subtle glow.
+      </p>
+
+      <p>
+        FormField displays the validation message beneath
+        the control. The application determines when
+        validation occurs.
+      </p>
+
+      <p>
+        Try submitting without selecting a start time.
+        The field will display a Required message.
+        Selecting a time clears the error automatically.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <form
+        class="docs-picker-validation"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField
+          label="Start Time"
+          variant="floating"
+          :model-value="requiredTime"
+          required
+          :error="requiredError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <TimePicker
+              :id="id"
+              v-model="requiredTime"
+              name="startTime"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
+
+        <div class="docs-picker-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-picker-value"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formResult }}
+        </span>
+      </form>
+    </div>
+  </section>
+
   <!-- States -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>States</h3>
 
       <p>
-        Disabled TimePickers cannot be opened.
+        Disabled TimePickers cannot be opened or changed.
       </p>
     </div>
 
@@ -242,37 +440,6 @@ function handleSubmit() {
           disabled
         />
       </div>
-    </div>
-  </section>
-
-  <!-- Required -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Required</h3>
-
-      <p>
-        Uses native form validation and submits the 'HH:mm' value.
-        The Clear button is hidden for required fields.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <form class="docs-picker-example" @submit.prevent="handleSubmit">
-        <label for="time-required">Start time</label>
-
-        <TimePicker
-          id="time-required"
-          v-model="requiredTime"
-          name="startTime"
-          required
-        />
-
-        <Button label="Submit" type="submit" color="blue" />
-
-        <span class="docs-picker-value" aria-live="polite">
-          {{ formResult }}
-        </span>
-      </form>
     </div>
   </section>
 
@@ -351,7 +518,7 @@ function handleSubmit() {
             <td>modelValue</td>
             <td>String</td>
             <td>null</td>
-            <td>Selected time as 'HH:mm', 24-hour</td>
+            <td>Selected time as HH:mm, 24-hour</td>
           </tr>
 
           <tr>
@@ -372,14 +539,14 @@ function handleSubmit() {
             <td>min</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Earliest selectable time, 'HH:mm'</td>
+            <td>Earliest selectable time, HH:mm</td>
           </tr>
 
           <tr>
             <td>max</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Latest selectable time, 'HH:mm'</td>
+            <td>Latest selectable time, HH:mm</td>
           </tr>
 
           <tr>
@@ -396,14 +563,29 @@ function handleSubmit() {
             <td>id</td>
             <td>String</td>
             <td>generated</td>
-            <td>Id of the trigger, for use with label for</td>
+            <td>
+              ID of the trigger,
+              for use with label for
+            </td>
           </tr>
 
           <tr>
             <td>name</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Form field name for native form submission</td>
+            <td>
+              Form field name for native form submission
+            </td>
+          </tr>
+
+          <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets
+              aria-invalid when true
+            </td>
           </tr>
 
           <tr>
@@ -417,7 +599,11 @@ function handleSubmit() {
             <td>required</td>
             <td>Boolean</td>
             <td>false</td>
-            <td>Enables native required validation</td>
+            <td>
+              Marks the TimePicker as required
+              for accessibility.
+              Application validation is required.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -426,11 +612,16 @@ function handleSubmit() {
 </template>
 
 <style scoped>
+/* ==========================================
+   TimePicker Documentation
+   ========================================== */
+
 .docs-picker-example {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+
   width: 100%;
   max-width: 320px;
 }
@@ -448,10 +639,37 @@ function handleSubmit() {
   overflow-wrap: anywhere;
 }
 
+/* ==========================================
+   Colours
+   ========================================== */
+
 .docs-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(220px, 1fr)
+  );
+
   gap: 20px;
   width: 100%;
+}
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+.docs-picker-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 320px;
+}
+
+.docs-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 </style>

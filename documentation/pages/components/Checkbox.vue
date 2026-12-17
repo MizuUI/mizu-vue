@@ -1,8 +1,16 @@
 <script setup>
-import { ref } from 'vue'
-import { Checkbox } from '@/index.js'
+import { computed, ref } from 'vue'
+import { Button, Checkbox, FormField } from '@/index.js'
+
+/* ==========================================
+   Default
+   ========================================== */
 
 const accepted = ref(false)
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -20,16 +28,54 @@ const colors = [
 ]
 
 const colorValues = ref(
-  Object.fromEntries(colors.map((color) => [color, true]))
+  Object.fromEntries(
+    colors.map((color) => [color, true])
+  )
 )
 
 const uncheckedValues = ref(
-  Object.fromEntries(colors.map((color) => [color, false]))
+  Object.fromEntries(
+    colors.map((color) => [color, false])
+  )
 )
+
+/* ==========================================
+   States
+   ========================================== */
 
 const disabledChecked = ref(true)
 const disabledUnchecked = ref(false)
+
+/* ==========================================
+   Validation
+   ========================================== */
+
 const requiredValue = ref(false)
+const submitted = ref(false)
+const formResult = ref('Not submitted')
+
+const requiredError = computed(() =>
+  submitted.value && !requiredValue.value
+    ? 'Required'
+    : ''
+)
+
+function handleSubmit() {
+  submitted.value = true
+
+  if (requiredError.value) {
+    formResult.value = 'Please accept the terms and conditions.'
+    return
+  }
+
+  formResult.value = 'Terms accepted successfully.'
+}
+
+function resetForm() {
+  requiredValue.value = false
+  submitted.value = false
+  formResult.value = 'Not submitted'
+}
 </script>
 
 <template>
@@ -45,6 +91,11 @@ const requiredValue = ref(false)
       A native HTML checkbox with MizuUI's signature frosted-glass
       appearance, eleven optional colours and simple Boolean
       v-model support.
+    </p>
+
+    <p>
+      Checkbox supports native required validation and integrates
+      with FormField for consistent validation messages.
     </p>
   </section>
 
@@ -66,7 +117,10 @@ const requiredValue = ref(false)
         label="I agree"
       />
 
-      <span class="docs-interaction" aria-live="polite">
+      <span
+        class="docs-interaction"
+        aria-live="polite"
+      >
         Checked: {{ accepted }}
       </span>
     </div>
@@ -101,9 +155,10 @@ const requiredValue = ref(false)
       <h3>Unchecked</h3>
 
       <p>
-        All checkboxes share the same neutral glass appearance when
-        unchecked, regardless of their selected colour.
-        Select a checkbox to see its colour.
+        Glass is the default appearance.
+        Optional colours apply a translucent tint even when
+        unchecked, becoming slightly stronger on hover.
+        Select a checkbox to see its checked appearance.
       </p>
     </div>
 
@@ -144,27 +199,70 @@ const requiredValue = ref(false)
     </div>
   </section>
 
-  <!-- Required -->
+  <!-- Required and Validation -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Required</h3>
+      <h3>Required and Validation</h3>
 
       <p>
-        Uses native HTML required validation.
-        The checkbox must be selected before a containing form can submit.
+        Checkbox supports native HTML required validation.
+        When combined with FormField, the application can
+        display consistent MizuUI validation feedback.
+      </p>
+
+      <p>
+        Try clicking Submit without selecting the checkbox.
+        The checkbox will display a red border and a Required
+        message. Selecting it clears the error automatically.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Checkbox
-        v-model="requiredValue"
-        label="Accept terms and conditions"
-        required
-      />
+      <form
+        class="docs-checkbox-validation"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField
+          :error="requiredError"
+          required
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <Checkbox
+              :id="id"
+              v-model="requiredValue"
+              label="Accept terms and conditions"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
 
-      <span class="docs-interaction" aria-live="polite">
-        Accepted: {{ requiredValue }}
-      </span>
+        <div class="docs-checkbox-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-interaction"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formResult }}
+        </span>
+      </form>
     </div>
   </section>
 
@@ -215,6 +313,16 @@ const requiredValue = ref(false)
           </tr>
 
           <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets aria-invalid
+              when true
+            </td>
+          </tr>
+
+          <tr>
             <td>disabled</td>
             <td>Boolean</td>
             <td>false</td>
@@ -232,3 +340,24 @@ const requiredValue = ref(false)
     </div>
   </section>
 </template>
+
+<style scoped>
+/* ==========================================
+   Checkbox Documentation
+   ========================================== */
+
+.docs-checkbox-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 420px;
+}
+
+.docs-checkbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+</style>

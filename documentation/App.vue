@@ -18,6 +18,7 @@ import DividerDocs from './pages/components/Divider.vue'
 import IconDocs from './pages/components/Icon.vue'
 import SplitButtonDocs from './pages/components/SplitButton.vue'
 import TooltipDocs from './pages/components/Tooltip.vue'
+import FormFieldDocs from './pages/components/FormField.vue'
 
 
 // Base path: '/' in dev, '/mizu-vue/' on GitHub Pages
@@ -42,6 +43,7 @@ const navigation = [
   { label: 'Icon', component: IconDocs },
   { label: 'SplitButton', component: SplitButtonDocs },
   { label: 'ToolTip', component: TooltipDocs },
+  { label: 'FormField', component: FormFieldDocs },
 ]
 
 // Currently selected documentation page

@@ -1,5 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -29,6 +35,10 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -41,9 +51,22 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
+/* ==========================================
+   State
+   ========================================== */
+
+const inputRef = ref(null)
+
+/* ==========================================
+   Styling
+   ========================================== */
+
 const classes = computed(() => [
   'mizu-checkbox',
   `mizu-checkbox--${props.color}`,
+  {
+    'mizu-checkbox--invalid': props.invalid,
+  },
 ])
 
 const checkboxStyle = computed(() => ({
@@ -53,12 +76,28 @@ const checkboxStyle = computed(() => ({
       : `var(--mizu-${props.color})`,
 }))
 
+/* ==========================================
+   Change Handling
+   ========================================== */
+
 function handleChange(event) {
   const checked = event.target.checked
 
   emit('update:modelValue', checked)
   emit('change', checked)
 }
+
+/* ==========================================
+   Public Methods
+   ========================================== */
+
+function focus() {
+  inputRef.value?.focus()
+}
+
+defineExpose({
+  focus,
+})
 </script>
 
 <template>
@@ -67,15 +106,23 @@ function handleChange(event) {
     :style="checkboxStyle"
   >
     <input
+      v-bind="attrs"
+      ref="inputRef"
       type="checkbox"
       class="mizu-checkbox__input"
       :checked="modelValue"
       :disabled="disabled"
       :required="required"
+      :aria-invalid="
+        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+      "
       @change="handleChange"
     />
 
-    <span class="mizu-checkbox__box" aria-hidden="true">
+    <span
+      class="mizu-checkbox__box"
+      aria-hidden="true"
+    >
       <svg
         class="mizu-checkbox__check"
         viewBox="0 0 24 24"
@@ -89,7 +136,10 @@ function handleChange(event) {
       </svg>
     </span>
 
-    <span v-if="label" class="mizu-checkbox__label">
+    <span
+      v-if="label"
+      class="mizu-checkbox__label"
+    >
       {{ label }}
     </span>
   </label>
@@ -167,8 +217,6 @@ function handleChange(event) {
 
 /* ==========================================
    Coloured Glass - Unchecked
-
-   Matches Button, Select and DatePicker.
    ========================================== */
 
 .mizu-checkbox:not(.mizu-checkbox--glass)
@@ -208,7 +256,8 @@ function handleChange(event) {
    Checked - Coloured
    ========================================== */
 
-.mizu-checkbox__input:checked + .mizu-checkbox__box {
+.mizu-checkbox__input:checked
++ .mizu-checkbox__box {
   background: var(--mizu-checkbox-color);
   border-color: transparent;
 
@@ -222,7 +271,8 @@ function handleChange(event) {
    ========================================== */
 
 .mizu-checkbox--mizu
-.mizu-checkbox__input:checked + .mizu-checkbox__box {
+.mizu-checkbox__input:checked
++ .mizu-checkbox__box {
   background: var(--mizu-gradient);
 }
 
@@ -231,7 +281,8 @@ function handleChange(event) {
    ========================================== */
 
 .mizu-checkbox--glass
-.mizu-checkbox__input:checked + .mizu-checkbox__box {
+.mizu-checkbox__input:checked
++ .mizu-checkbox__box {
   background:
     linear-gradient(
       135deg,
@@ -325,6 +376,26 @@ function handleChange(event) {
 + .mizu-checkbox__box {
   border-color: var(--mizu-glass-border);
   background: var(--mizu-glass-bg-hover);
+}
+
+/* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-checkbox--invalid
+.mizu-checkbox__input
++ .mizu-checkbox__box,
+.mizu-checkbox--invalid:hover
+.mizu-checkbox__input
++ .mizu-checkbox__box {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
 }
 
 /* ==========================================

@@ -5,9 +5,16 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  useAttrs,
   useId,
 } from 'vue'
 import Button from './Button.vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -62,6 +69,10 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -75,12 +86,7 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'change'])
 
 /* ==========================================
-   Timezone-safe date helpers
-
-   Dates are always YYYY-MM-DD strings.
-   Never parse them with new Date(string).
-   Internal Date objects use local midday
-   to avoid DST-related day shifts.
+   Timezone-safe Date Helpers
    ========================================== */
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
@@ -94,14 +100,25 @@ function toKey(year, month, day) {
 }
 
 function fromDate(date) {
-  return toKey(date.getFullYear(), date.getMonth() + 1, date.getDate())
+  return toKey(
+    date.getFullYear(),
+    date.getMonth() + 1,
+    date.getDate()
+  )
 }
 
 function parseKey(key) {
-  if (typeof key !== 'string' || !DATE_PATTERN.test(key)) return null
+  if (
+    typeof key !== 'string' ||
+    !DATE_PATTERN.test(key)
+  ) {
+    return null
+  }
 
   const [year, month, day] = key.split('-').map(Number)
-  const date = new Date(year, month - 1, day, 12)
+  const date = new Date(0)
+  date.setFullYear(year, month - 1, day)
+  date.setHours(12, 0, 0, 0)
 
   if (
     date.getFullYear() !== year ||
@@ -114,30 +131,44 @@ function parseKey(key) {
   return { year, month, day }
 }
 
+function localDate(year, month, day) {
+  const date = new Date(0)
+  date.setFullYear(year, month - 1, day)
+  date.setHours(12, 0, 0, 0)
+  return date
+}
+
 function toLocalDate(key) {
-  const { year, month, day } = parseKey(key)
-  return new Date(year, month - 1, day, 12)
+  const parts = parseKey(key)
+  if (!parts) return null
+
+  return localDate(parts.year, parts.month, parts.day)
 }
 
 function addDays(key, amount) {
-  const { year, month, day } = parseKey(key)
-  return fromDate(new Date(year, month - 1, day + amount, 12))
+  const date = toLocalDate(key)
+  if (!date) return todayKey()
+
+  date.setDate(date.getDate() + amount)
+  return fromDate(date)
 }
 
 function addMonths(key, amount) {
-  const { year, month, day } = parseKey(key)
-  const target = new Date(year, month - 1 + amount, 1, 12)
-  const daysInMonth = new Date(
+  const parts = parseKey(key)
+  if (!parts) return todayKey()
+
+  const target = localDate(parts.year, parts.month - 1 + amount, 1)
+
+  const daysInMonth = localDate(
     target.getFullYear(),
     target.getMonth() + 1,
-    0,
-    12
+    0
   ).getDate()
 
   return toKey(
     target.getFullYear(),
     target.getMonth() + 1,
-    Math.min(day, daysInMonth)
+    Math.min(parts.day, daysInMonth)
   )
 }
 
@@ -146,14 +177,19 @@ function todayKey() {
 }
 
 function format(key, options) {
-  return new Intl.DateTimeFormat(props.locale, options).format(
-    toLocalDate(key)
-  )
+  const date = toLocalDate(key)
+  if (!date) return ''
+
+  return new Intl.DateTimeFormat(
+    props.locale,
+    options
+  ).format(date)
 }
 
 function isOutOfRange(key) {
   return Boolean(
-    (props.min && key < props.min) || (props.max && key > props.max)
+    (props.min && key < props.min) ||
+    (props.max && key > props.max)
   )
 }
 
@@ -164,12 +200,22 @@ function clampToRange(key) {
 }
 
 /* ==========================================
-   State
+   Identifiers
    ========================================== */
 
 const generatedId = useId()
-const triggerId = computed(() => props.id || `${generatedId}-date`)
-const panelId = computed(() => `${triggerId.value}-panel`)
+
+const triggerId = computed(() =>
+  props.id || `${generatedId}-date`
+)
+
+const panelId = computed(() =>
+  `${triggerId.value}-panel`
+)
+
+/* ==========================================
+   State
+   ========================================== */
 
 const root = ref(null)
 const trigger = ref(null)
@@ -179,7 +225,13 @@ const isOpen = ref(false)
 const focusedKey = ref(todayKey())
 
 const selectedKey = computed(() =>
-  parseKey(props.modelValue) ? props.modelValue : null
+  parseKey(props.modelValue)
+    ? props.modelValue
+    : null
+)
+
+const hasValue = computed(() =>
+  Boolean(selectedKey.value)
 )
 
 const displayValue = computed(() =>
@@ -192,21 +244,24 @@ const displayValue = computed(() =>
     : ''
 )
 
-const view = computed(() => parseKey(focusedKey.value))
+const view = computed(() =>
+  parseKey(focusedKey.value)
+)
 
 const monthLabel = computed(() =>
   new Intl.DateTimeFormat(props.locale, {
     month: 'long',
     year: 'numeric',
-  }).format(new Date(view.value.year, view.value.month - 1, 1, 12))
+  }).format(
+    localDate(view.value.year, view.value.month - 1, 1)
+  )
 )
 
 const weekdays = computed(() =>
   Array.from({ length: 7 }, (_, index) => {
     const dayOfWeek = (props.weekStart + index) % 7
 
-    // 7 January 2024 was a Sunday
-    const date = new Date(2024, 0, 7 + dayOfWeek, 12)
+    const date = localDate(2024, 0, 7 + dayOfWeek)
 
     return new Intl.DateTimeFormat(props.locale, {
       weekday: 'short',
@@ -216,9 +271,18 @@ const weekdays = computed(() =>
 
 const cells = computed(() => {
   const { year, month } = view.value
+
   const firstKey = toKey(year, month, 1)
-  const firstDayOfWeek = new Date(year, month - 1, 1, 12).getDay()
-  const offset = (firstDayOfWeek - props.weekStart + 7) % 7
+
+  const firstDayOfWeek = localDate(
+    year,
+    month - 1,
+    1
+  ).getDay()
+
+  const offset =
+    (firstDayOfWeek - props.weekStart + 7) % 7
+
   const startKey = addDays(firstKey, -offset)
   const today = todayKey()
 
@@ -238,10 +302,19 @@ const cells = computed(() => {
   })
 })
 
+/* ==========================================
+   Styling
+   ========================================== */
+
 const classes = computed(() => [
   'mizu-date-picker',
   `mizu-date-picker--${props.color}`,
-  { 'mizu-date-picker--open': isOpen.value },
+  {
+    'mizu-date-picker--open': isOpen.value,
+    'mizu-date-picker--invalid': props.invalid,
+    'mizu-date-picker--disabled': props.disabled,
+    'mizu-date-picker--has-value': hasValue.value,
+  },
 ])
 
 const pickerStyle = computed(() => ({
@@ -252,12 +325,16 @@ const pickerStyle = computed(() => ({
 }))
 
 const buttonColor = computed(() =>
-  props.color === 'glass' ? 'neutral' : props.color
+  props.color === 'glass' ? 'gray' : props.color
 )
 
 /* ==========================================
-   Open / Close / Select
+   Focus
    ========================================== */
+
+function focus() {
+  trigger.value?.focus()
+}
 
 function focusCell() {
   nextTick(() => {
@@ -267,10 +344,21 @@ function focusCell() {
   })
 }
 
+defineExpose({
+  focus,
+})
+
+/* ==========================================
+   Open / Close / Select
+   ========================================== */
+
 function open() {
   if (props.disabled || isOpen.value) return
 
-  focusedKey.value = clampToRange(selectedKey.value || todayKey())
+  focusedKey.value = clampToRange(
+    selectedKey.value || todayKey()
+  )
+
   isOpen.value = true
   focusCell()
 }
@@ -307,7 +395,10 @@ function clear() {
 }
 
 function moveMonth(amount) {
-  focusedKey.value = addMonths(focusedKey.value, amount)
+  focusedKey.value = addMonths(
+    focusedKey.value,
+    amount
+  )
 }
 
 function moveFocus(key) {
@@ -335,8 +426,11 @@ function handlePanelKeydown(event) {
 
 function handleGridKeydown(event) {
   const key = focusedKey.value
+
   const dayOfWeek = toLocalDate(key).getDay()
-  const fromWeekStart = (dayOfWeek - props.weekStart + 7) % 7
+
+  const fromWeekStart =
+    (dayOfWeek - props.weekStart + 7) % 7
 
   const moves = {
     ArrowLeft: () => addDays(key, -1),
@@ -345,8 +439,10 @@ function handleGridKeydown(event) {
     ArrowDown: () => addDays(key, 7),
     Home: () => addDays(key, -fromWeekStart),
     End: () => addDays(key, 6 - fromWeekStart),
-    PageUp: () => addMonths(key, event.shiftKey ? -12 : -1),
-    PageDown: () => addMonths(key, event.shiftKey ? 12 : 1),
+    PageUp: () =>
+      addMonths(key, event.shiftKey ? -12 : -1),
+    PageDown: () =>
+      addMonths(key, event.shiftKey ? 12 : 1),
   }
 
   if (moves[event.key]) {
@@ -366,7 +462,11 @@ function handleGridKeydown(event) {
    ========================================== */
 
 function handlePointerDown(event) {
-  if (isOpen.value && root.value && !root.value.contains(event.target)) {
+  if (
+    isOpen.value &&
+    root.value &&
+    !root.value.contains(event.target)
+  ) {
     close()
   }
 }
@@ -374,17 +474,28 @@ function handlePointerDown(event) {
 function handleFocusOut(event) {
   const next = event.relatedTarget
 
-  if (isOpen.value && next && root.value && !root.value.contains(next)) {
+  if (
+    isOpen.value &&
+    next &&
+    root.value &&
+    !root.value.contains(next)
+  ) {
     close()
   }
 }
 
 onMounted(() => {
-  document.addEventListener('pointerdown', handlePointerDown)
+  document.addEventListener(
+    'pointerdown',
+    handlePointerDown
+  )
 })
 
 onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', handlePointerDown)
+  document.removeEventListener(
+    'pointerdown',
+    handlePointerDown
+  )
 })
 </script>
 
@@ -397,6 +508,7 @@ onBeforeUnmount(() => {
   >
     <!-- Trigger -->
     <button
+      v-bind="attrs"
       :id="triggerId"
       ref="trigger"
       type="button"
@@ -404,14 +516,19 @@ onBeforeUnmount(() => {
       :disabled="disabled"
       aria-haspopup="dialog"
       :aria-expanded="isOpen"
-      :aria-controls="panelId"
+      :aria-controls="isOpen ? panelId : undefined"
       :aria-required="required || undefined"
+      :aria-invalid="
+        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+      "
       @click="toggle"
       @keydown="handleTriggerKeydown"
     >
       <span
         class="mizu-date-picker__value"
-        :class="{ 'mizu-date-picker__value--placeholder': !selectedKey }"
+        :class="{
+          'mizu-date-picker__value--placeholder': !selectedKey,
+        }"
       >
         {{ selectedKey ? displayValue : placeholder }}
       </span>
@@ -431,16 +548,12 @@ onBeforeUnmount(() => {
       </svg>
     </button>
 
-    <!-- Native form participation -->
+    <!-- Native Form Participation -->
     <input
-      v-if="name || required"
-      class="mizu-date-picker__native"
-      type="text"
-      tabindex="-1"
-      aria-hidden="true"
+      v-if="name"
+      type="hidden"
       :name="name"
       :value="selectedKey || ''"
-      :required="required"
       :disabled="disabled"
     />
 
@@ -474,7 +587,10 @@ onBeforeUnmount(() => {
           </svg>
         </button>
 
-        <span class="mizu-date-picker__title" aria-live="polite">
+        <span
+          class="mizu-date-picker__title"
+          aria-live="polite"
+        >
           {{ monthLabel }}
         </span>
 
@@ -498,13 +614,22 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <div class="mizu-date-picker__weekdays" aria-hidden="true">
-        <span v-for="weekday in weekdays" :key="weekday">
+      <div
+        class="mizu-date-picker__weekdays"
+        aria-hidden="true"
+      >
+        <span
+          v-for="(weekday, index) in weekdays"
+          :key="index"
+        >
           {{ weekday }}
         </span>
       </div>
 
-      <div class="mizu-date-picker__grid" @keydown="handleGridKeydown">
+      <div
+        class="mizu-date-picker__grid"
+        @keydown="handleGridKeydown"
+      >
         <button
           v-for="cell in cells"
           :key="cell.key"
@@ -596,8 +721,6 @@ onBeforeUnmount(() => {
 
 /* ==========================================
    Coloured Glass
-
-   Matches Button's glass colour tint.
    ========================================== */
 
 .mizu-date-picker:not(.mizu-date-picker--glass) {
@@ -631,7 +754,19 @@ onBeforeUnmount(() => {
   );
 }
 
-/* Slightly stronger tint when open */
+/* Coloured appearance at rest */
+.mizu-date-picker:not(.mizu-date-picker--glass)
+.mizu-date-picker__trigger {
+  background: var(--mizu-glass-bg);
+}
+
+/* Hover */
+.mizu-date-picker:not(.mizu-date-picker--glass)
+.mizu-date-picker__trigger:hover:not(:disabled) {
+  background: var(--mizu-glass-bg-hover);
+}
+
+/* Open */
 .mizu-date-picker--open .mizu-date-picker__trigger {
   background: var(--mizu-glass-bg-hover);
 
@@ -649,10 +784,28 @@ onBeforeUnmount(() => {
 }
 
 /* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-date-picker--invalid .mizu-date-picker__trigger,
+.mizu-date-picker--invalid .mizu-date-picker__trigger:hover,
+.mizu-date-picker--invalid .mizu-date-picker__trigger:focus {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
+}
+
+/* ==========================================
    Value
    ========================================== */
 
 .mizu-date-picker__value {
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -672,24 +825,6 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 
   color: var(--mizu-text-muted);
-}
-
-/* ==========================================
-   Native Input
-   ========================================== */
-
-.mizu-date-picker__native {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* ==========================================
@@ -920,6 +1055,24 @@ onBeforeUnmount(() => {
   padding-top: 10px;
 
   border-top: 1px solid var(--mizu-glass-border);
+}
+
+/* ==========================================
+   Disabled
+   ========================================== */
+
+.mizu-date-picker__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Focus
+   ========================================== */
+
+.mizu-date-picker__trigger:focus-visible {
+  outline: 2px solid var(--mizu-focus);
+  outline-offset: 2px;
 }
 
 /* ==========================================

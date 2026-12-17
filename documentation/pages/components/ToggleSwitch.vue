@@ -1,6 +1,10 @@
 <script setup>
-import { ref } from 'vue'
-import { Button, ToggleSwitch } from '@/index.js'
+import { computed, ref } from 'vue'
+import { Button, FormField, ToggleSwitch } from '@/index.js'
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -17,18 +21,54 @@ const colors = [
   'pink',
 ]
 
+const colorValues = ref(
+  Object.fromEntries(
+    colors.map((color) => [color, true])
+  )
+)
+
+/* ==========================================
+   Basic Examples
+   ========================================== */
+
 const notifications = ref(false)
+
+/* ==========================================
+   States
+   ========================================== */
+
 const disabledOn = ref(true)
 const disabledOff = ref(false)
+
+/* ==========================================
+   Validation
+   ========================================== */
+
 const accepted = ref(false)
+const submitted = ref(false)
 const formResult = ref('Not submitted')
 
-const colorValues = ref(
-  Object.fromEntries(colors.map((color) => [color, true]))
+const requiredError = computed(() =>
+  submitted.value && !accepted.value
+    ? 'Required'
+    : ''
 )
 
 function handleSubmit() {
-  formResult.value = 'Submitted'
+  submitted.value = true
+
+  if (requiredError.value) {
+    formResult.value = 'Please accept the terms.'
+    return
+  }
+
+  formResult.value = 'Terms accepted successfully.'
+}
+
+function resetForm() {
+  accepted.value = false
+  submitted.value = false
+  formResult.value = 'Not submitted'
 }
 </script>
 
@@ -42,8 +82,14 @@ function handleSubmit() {
     <h2>ToggleSwitch</h2>
 
     <p>
-      An on/off switch built on a native checkbox with role="switch",
-      featuring MizuUI's frosted-glass track and optional colours.
+      An on/off switch built on a native checkbox with
+      role="switch", featuring MizuUI's frosted-glass
+      track and optional colours.
+    </p>
+
+    <p>
+      ToggleSwitch supports native required validation and
+      integrates with FormField for consistent validation feedback.
     </p>
   </section>
 
@@ -54,6 +100,7 @@ function handleSubmit() {
 
       <p>
         Switches use neutral frosted glass by default.
+        Use v-model to bind the on/off state.
       </p>
     </div>
 
@@ -63,7 +110,10 @@ function handleSubmit() {
         label="Notifications"
       />
 
-      <span class="docs-interaction" aria-live="polite">
+      <span
+        class="docs-interaction"
+        aria-live="polite"
+      >
         On: {{ notifications }}
       </span>
     </div>
@@ -75,7 +125,10 @@ function handleSubmit() {
       <h3>Colours</h3>
 
       <p>
-        Colour is applied to the track when the switch is on.
+        Glass is the default appearance.
+        Optional colours apply a subtle translucent tint
+        when off and a stronger colour when on.
+        Mizu uses the signature brand gradient.
       </p>
     </div>
 
@@ -97,39 +150,91 @@ function handleSubmit() {
 
       <p>
         Disabled switches cannot be changed.
+        Both on and off disabled states are supported.
       </p>
     </div>
 
     <div class="docs-preview">
-      <ToggleSwitch v-model="disabledOn" label="Disabled on" disabled />
-      <ToggleSwitch v-model="disabledOff" label="Disabled off" disabled />
+      <ToggleSwitch
+        v-model="disabledOn"
+        label="Disabled on"
+        disabled
+      />
+
+      <ToggleSwitch
+        v-model="disabledOff"
+        label="Disabled off"
+        disabled
+      />
     </div>
   </section>
 
-  <!-- Required -->
+  <!-- Required and Validation -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Required</h3>
+      <h3>Required and Validation</h3>
 
       <p>
-        Uses native required validation. The switch must be on
-        before a containing form can submit.
+        ToggleSwitch supports native HTML required validation.
+        When combined with FormField, the application can
+        display consistent MizuUI validation feedback.
+      </p>
+
+      <p>
+        Try clicking Submit while the switch is off.
+        The track will display a red border and a Required
+        message. Turning the switch on clears the error.
+      </p>
+
+      <p>
+        Required should only be used when the switch must
+        be on before submission. For ordinary on/off settings,
+        both states are valid.
       </p>
     </div>
 
     <div class="docs-preview">
-      <form class="docs-toggle-form" @submit.prevent="handleSubmit">
-        <ToggleSwitch
-          v-model="accepted"
-          name="terms"
-          label="I accept the terms"
-          color="mizu"
-          required
-        />
+      <form
+        class="docs-toggle-form"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField :error="requiredError">
+          <template
+            #default="{ id, invalid, describedby }"
+          >
+            <ToggleSwitch
+              :id="id"
+              v-model="accepted"
+              name="terms"
+              label="I accept the terms"
+              color="mizu"
+              required
+              :invalid="invalid"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
 
-        <Button label="Submit" type="submit" color="blue" />
+        <div class="docs-toggle-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
 
-        <span class="docs-interaction" aria-live="polite">
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-interaction"
+          role="status"
+          aria-live="polite"
+        >
           {{ formResult }}
         </span>
       </form>
@@ -169,7 +274,7 @@ function handleSubmit() {
             <td>label</td>
             <td>String</td>
             <td>''</td>
-            <td>Optional label</td>
+            <td>Optional switch label</td>
           </tr>
 
           <tr>
@@ -186,7 +291,19 @@ function handleSubmit() {
             <td>name</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Form field name for native form submission</td>
+            <td>
+              Form field name for native form submission
+            </td>
+          </tr>
+
+          <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets aria-invalid
+              when true
+            </td>
           </tr>
 
           <tr>
@@ -209,10 +326,23 @@ function handleSubmit() {
 </template>
 
 <style scoped>
+/* ==========================================
+   ToggleSwitch Documentation
+   ========================================== */
+
 .docs-toggle-form {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 16px;
+
+  width: 100%;
+  max-width: 420px;
+}
+
+.docs-toggle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 </style>

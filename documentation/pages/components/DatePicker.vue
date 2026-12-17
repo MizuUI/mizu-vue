@@ -1,6 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { Button, DatePicker } from '@/index.js'
+import { Button, DatePicker, FormField } from '@/index.js'
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -17,32 +21,79 @@ const colors = [
   'pink',
 ]
 
+const colorValues = ref(
+  Object.fromEntries(
+    colors.map((color) => [color, '2026-12-10'])
+  )
+)
+
+/* ==========================================
+   Basic Examples
+   ========================================== */
+
 const date = ref(null)
 const safeDate = ref('2026-06-15')
 const rangedDate = ref(null)
 const usDate = ref(null)
 const disabledDate = ref('2026-12-25')
+
+/* ==========================================
+   Floating Label
+   ========================================== */
+
+const floatingDate = ref(null)
+
+/* ==========================================
+   Validation
+   ========================================== */
+
 const requiredDate = ref(null)
+const submitted = ref(false)
 const formResult = ref('Not submitted')
 
-const colorValues = ref(
-  Object.fromEntries(colors.map((color) => [color, '2026-12-10']))
+const requiredError = computed(() =>
+  submitted.value && !requiredDate.value
+    ? 'Required'
+    : ''
 )
 
-const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+function handleSubmit() {
+  submitted.value = true
 
-// Demonstrates what a Date-object picker would send to an API
+  if (requiredError.value) {
+    formResult.value = 'Please select a start date.'
+    return
+  }
+
+  formResult.value = `Submitted ${requiredDate.value}`
+}
+
+function resetForm() {
+  requiredDate.value = null
+  submitted.value = false
+  formResult.value = 'Not submitted'
+}
+
+/* ==========================================
+   Time Zone Safety
+   ========================================== */
+
+const timeZone =
+  Intl.DateTimeFormat().resolvedOptions().timeZone
+
+// Demonstrates what a Date-object picker might send to an API
 const dateObjectResult = computed(() => {
   if (!safeDate.value) return '(none)'
 
-  const [year, month, day] = safeDate.value.split('-').map(Number)
+  const [year, month, day] =
+    safeDate.value.split('-').map(Number)
 
-  return new Date(year, month - 1, day).toISOString()
+  return new Date(
+    year,
+    month - 1,
+    day
+  ).toISOString()
 })
-
-function handleSubmit() {
-  formResult.value = `Submitted ${requiredDate.value}`
-}
 </script>
 
 <template>
@@ -55,9 +106,17 @@ function handleSubmit() {
     <h2>DatePicker</h2>
 
     <p>
-      A frosted-glass calendar dropdown. Its value is a time-zone-free
-      'YYYY-MM-DD' string, the same format as a native date input,
-      so the selected day can never shift.
+      A frosted-glass calendar dropdown.
+      Its value is a time-zone-free YYYY-MM-DD string,
+      the same format as a native date input.
+      This avoids unwanted date shifts caused by
+      converting local dates into UTC timestamps.
+    </p>
+
+    <p>
+      DatePicker can be used independently or combined
+      with FormField for floating labels, required indicators
+      and validation feedback.
     </p>
   </section>
 
@@ -67,8 +126,8 @@ function handleSubmit() {
       <h3>Default Glass</h3>
 
       <p>
-        Weeks start on Monday and dates are displayed using the
-        browser's locale.
+        Weeks start on Monday and dates are displayed
+        using the browser's locale.
       </p>
     </div>
 
@@ -76,7 +135,10 @@ function handleSubmit() {
       <div class="docs-picker-example">
         <label for="date-default">Date</label>
 
-        <DatePicker id="date-default" v-model="date" />
+        <DatePicker
+          id="date-default"
+          v-model="date"
+        />
 
         <span class="docs-picker-value">
           Value: {{ date ?? '(none)' }}
@@ -85,15 +147,16 @@ function handleSubmit() {
     </div>
   </section>
 
-  <!-- Time zone safety -->
+  <!-- Time Zone Safety -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Time Zone Safety</h3>
 
       <p>
-        Pick a summer date. A picker built on Date objects converts local
-        midnight to UTC, which in British Summer Time becomes 23:00 on the
-        previous day. MizuUI's string value is exactly what you selected.
+        Pick a summer date. A picker built on Date objects
+        may convert local midnight to UTC, which in British
+        Summer Time becomes 23:00 on the previous day.
+        MizuUI's string value remains exactly what you selected.
       </p>
     </div>
 
@@ -101,24 +164,30 @@ function handleSubmit() {
       <div class="docs-picker-example">
         <label for="date-safe">Date</label>
 
-        <DatePicker id="date-safe" v-model="safeDate" color="mizu" />
+        <DatePicker
+          id="date-safe"
+          v-model="safeDate"
+          color="mizu"
+        />
 
         <span class="docs-picker-value">
           Your time zone: {{ timeZone }}
         </span>
 
         <span class="docs-picker-value">
-          MizuUI value: <strong>{{ safeDate ?? '(none)' }}</strong>
+          MizuUI value:
+          <strong>{{ safeDate ?? '(none)' }}</strong>
         </span>
 
         <span class="docs-picker-value">
-          Date-object approach would send: {{ dateObjectResult }}
+          Date-object approach would send:
+          {{ dateObjectResult }}
         </span>
       </div>
     </div>
   </section>
 
-  <!-- Min and max -->
+  <!-- Min and Max -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Minimum and Maximum</h3>
@@ -154,8 +223,9 @@ function handleSubmit() {
       <h3>Locale and Week Start</h3>
 
       <p>
-        Locale changes only how dates are displayed. The value is always
-        'YYYY-MM-DD'. This example uses US English with Sunday first.
+        Locale changes only how dates are displayed.
+        The value is always YYYY-MM-DD.
+        This example uses US English with Sunday first.
       </p>
     </div>
 
@@ -183,8 +253,10 @@ function handleSubmit() {
       <h3>Colours</h3>
 
       <p>
-        Colour affects the selected day, today marker and highlights.
-        Glass is the default.
+        Glass is the default appearance.
+        Optional colours affect the selected day,
+        today marker, highlights and control tint.
+        Mizu uses the signature brand gradient.
       </p>
     </div>
 
@@ -195,7 +267,9 @@ function handleSubmit() {
           :key="color"
           class="docs-picker-example"
         >
-          <label :for="`date-${color}`">{{ color }}</label>
+          <label :for="`date-${color}`">
+            {{ color }}
+          </label>
 
           <DatePicker
             :id="`date-${color}`"
@@ -207,13 +281,136 @@ function handleSubmit() {
     </div>
   </section>
 
+  <!-- Floating Label -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Floating Label</h3>
+
+      <p>
+        Combine DatePicker with FormField to display
+        a floating label.
+      </p>
+
+      <p>
+        The empty DatePicker displays its normal placeholder.
+        When focused, the label moves across the top border.
+        Once a date is selected, the label remains raised.
+      </p>
+
+      <p>
+        The floating label uses MizuUI's neutral glass
+        appearance regardless of the DatePicker colour.
+        See the FormField documentation for additional
+        label and validation examples.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-picker-example">
+        <FormField
+          label="Delivery Date"
+          variant="floating"
+          :model-value="floatingDate"
+        >
+          <template #default="{ id }">
+            <DatePicker
+              :id="id"
+              v-model="floatingDate"
+            />
+          </template>
+        </FormField>
+
+        <span class="docs-picker-value">
+          Value: {{ floatingDate ?? '(none)' }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Required and Validation -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Required and Validation</h3>
+
+      <p>
+        DatePicker supports required and invalid properties.
+        Required communicates the field's requirement to
+        assistive technology, while invalid displays a red
+        border and subtle glow.
+      </p>
+
+      <p>
+        FormField displays the validation message beneath
+        the control. The application determines when
+        validation occurs.
+      </p>
+
+      <p>
+        Try submitting without selecting a start date.
+        The field will display a Required message.
+        Selecting a date clears the error automatically.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <form
+        class="docs-picker-validation"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField
+          label="Start Date"
+          variant="floating"
+          :model-value="requiredDate"
+          required
+          :error="requiredError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <DatePicker
+              :id="id"
+              v-model="requiredDate"
+              name="startDate"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
+
+        <div class="docs-picker-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-picker-value"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formResult }}
+        </span>
+      </form>
+    </div>
+  </section>
+
   <!-- States -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>States</h3>
 
       <p>
-        Disabled DatePickers cannot be opened.
+        Disabled DatePickers cannot be opened or changed.
       </p>
     </div>
 
@@ -227,37 +424,6 @@ function handleSubmit() {
           disabled
         />
       </div>
-    </div>
-  </section>
-
-  <!-- Required -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Required</h3>
-
-      <p>
-        Uses native form validation and submits the 'YYYY-MM-DD' value.
-        The Clear button is hidden for required fields.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <form class="docs-picker-example" @submit.prevent="handleSubmit">
-        <label for="date-required">Start date</label>
-
-        <DatePicker
-          id="date-required"
-          v-model="requiredDate"
-          name="startDate"
-          required
-        />
-
-        <Button label="Submit" type="submit" color="blue" />
-
-        <span class="docs-picker-value" aria-live="polite">
-          {{ formResult }}
-        </span>
-      </form>
     </div>
   </section>
 
@@ -341,7 +507,7 @@ function handleSubmit() {
             <td>modelValue</td>
             <td>String</td>
             <td>null</td>
-            <td>Selected date as 'YYYY-MM-DD'</td>
+            <td>Selected date as YYYY-MM-DD</td>
           </tr>
 
           <tr>
@@ -355,28 +521,34 @@ function handleSubmit() {
             <td>min</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Earliest selectable date, 'YYYY-MM-DD'</td>
+            <td>Earliest selectable date, YYYY-MM-DD</td>
           </tr>
 
           <tr>
             <td>max</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Latest selectable date, 'YYYY-MM-DD'</td>
+            <td>Latest selectable date, YYYY-MM-DD</td>
           </tr>
 
           <tr>
             <td>weekStart</td>
             <td>Number</td>
             <td>1</td>
-            <td>First day of the week, 0 = Sunday, 1 = Monday</td>
+            <td>
+              First day of the week,
+              0 = Sunday, 1 = Monday
+            </td>
           </tr>
 
           <tr>
             <td>locale</td>
             <td>String</td>
             <td>browser</td>
-            <td>Display locale only; never affects the value</td>
+            <td>
+              Display locale only;
+              never affects the value
+            </td>
           </tr>
 
           <tr>
@@ -393,14 +565,29 @@ function handleSubmit() {
             <td>id</td>
             <td>String</td>
             <td>generated</td>
-            <td>Id of the trigger, for use with label for</td>
+            <td>
+              ID of the trigger,
+              for use with label for
+            </td>
           </tr>
 
           <tr>
             <td>name</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Form field name for native form submission</td>
+            <td>
+              Form field name for native form submission
+            </td>
+          </tr>
+
+          <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets
+              aria-invalid when true
+            </td>
           </tr>
 
           <tr>
@@ -414,7 +601,11 @@ function handleSubmit() {
             <td>required</td>
             <td>Boolean</td>
             <td>false</td>
-            <td>Enables native required validation</td>
+            <td>
+              Marks the DatePicker as required
+              for accessibility.
+              Application validation is required.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -423,11 +614,16 @@ function handleSubmit() {
 </template>
 
 <style scoped>
+/* ==========================================
+   DatePicker Documentation
+   ========================================== */
+
 .docs-picker-example {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+
   width: 100%;
   max-width: 320px;
 }
@@ -445,10 +641,37 @@ function handleSubmit() {
   overflow-wrap: anywhere;
 }
 
+/* ==========================================
+   Colours
+   ========================================== */
+
 .docs-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(220px, 1fr)
+  );
+
   gap: 20px;
   width: 100%;
+}
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+.docs-picker-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 320px;
+}
+
+.docs-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 </style>

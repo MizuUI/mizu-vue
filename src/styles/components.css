@@ -19,3 +19,15 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Invalid state */
+.mizu-invalid {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
+}

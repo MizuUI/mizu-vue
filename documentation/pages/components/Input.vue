@@ -1,6 +1,10 @@
 <script setup>
-import { ref } from 'vue'
-import { Input } from '@/index.js'
+import { computed, ref } from 'vue'
+import { Input, FormField, Button } from '@/index.js'
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -17,25 +21,103 @@ const colors = [
   'pink',
 ]
 
-const customerName = ref('')
-const quantity = ref(1)
-const price = ref(19.99)
-const requiredValue = ref('')
-const disabledValue = ref('Cannot edit this value')
-const readonlyValue = ref('Read-only information')
-
-// Icon examples
-const searchValue = ref('')
-const emailValue = ref('')
-const referenceValue = ref('')
-const iconQuantity = ref(10)
-
-// Independent values for each colour
 const colorValues = ref(
   Object.fromEntries(
     colors.map((color) => [color, ''])
   )
 )
+
+/* ==========================================
+   Basic Inputs
+   ========================================== */
+
+const customerName = ref('')
+const quantity = ref(1)
+const price = ref(19.99)
+
+/* ==========================================
+   Icons
+   ========================================== */
+
+const searchValue = ref('')
+const emailValue = ref('')
+const referenceValue = ref('')
+const iconQuantity = ref(10)
+
+/* ==========================================
+   States
+   ========================================== */
+
+const disabledValue = ref('Cannot edit this value')
+const readonlyValue = ref('Read-only information')
+
+/* ==========================================
+   Floating Label
+   ========================================== */
+
+const floatingName = ref('')
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+const validationName = ref('')
+const submitted = ref(false)
+const saved = ref(false)
+
+const nameError = computed(() =>
+  submitted.value && !validationName.value.trim()
+    ? 'Required'
+    : ''
+)
+
+function saveCustomer() {
+  submitted.value = true
+  saved.value = false
+
+  if (!validationName.value.trim()) {
+    return
+  }
+
+  saved.value = true
+}
+
+function resetValidation() {
+  validationName.value = ''
+  submitted.value = false
+  saved.value = false
+}
+
+/* ==========================================
+   Required
+   ========================================== */
+
+const requiredValue = ref('')
+const requiredSubmitted = ref(false)
+const requiredResult = ref('Not submitted')
+
+const requiredError = computed(() =>
+  requiredSubmitted.value && !requiredValue.value.trim()
+    ? 'Required'
+    : ''
+)
+
+function submitRequired() {
+  requiredSubmitted.value = true
+
+  if (requiredError.value) {
+    requiredResult.value = 'Please complete the required field.'
+    return
+  }
+
+  requiredResult.value = `Submitted: ${requiredValue.value}`
+}
+
+function resetRequired() {
+  requiredValue.value = ''
+  requiredSubmitted.value = false
+  requiredResult.value = 'Not submitted'
+}
 </script>
 
 <template>
@@ -52,6 +134,12 @@ const colorValues = ref(
       and number inputs, with MizuUI's signature frosted-glass
       appearance, optional colours and SVG icons.
     </p>
+
+    <p>
+      Input can be used independently or combined with FormField
+      for labels, floating labels, help text and validation feedback.
+      See the FormField documentation for the complete examples.
+    </p>
   </section>
 
   <!-- Text -->
@@ -60,14 +148,17 @@ const colorValues = ref(
       <h3>Text</h3>
 
       <p>
-        Text is the default input type. Use v-model to bind its value.
+        Text is the default input type.
+        Use v-model to bind its value.
         Inputs use neutral frosted glass unless a colour is specified.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-input-example">
-        <label for="customer-name">Customer Name</label>
+        <label for="customer-name">
+          Customer Name
+        </label>
 
         <Input
           id="customer-name"
@@ -131,7 +222,9 @@ const colorValues = ref(
     <div class="docs-preview">
       <!-- Search -->
       <div class="docs-input-example">
-        <label for="search-input">Search</label>
+        <label for="search-input">
+          Search
+        </label>
 
         <Input
           id="search-input"
@@ -147,7 +240,9 @@ const colorValues = ref(
 
       <!-- Email -->
       <div class="docs-input-example">
-        <label for="email-input">Email</label>
+        <label for="email-input">
+          Email
+        </label>
 
         <Input
           id="email-input"
@@ -164,7 +259,9 @@ const colorValues = ref(
 
       <!-- Reference -->
       <div class="docs-input-example">
-        <label for="reference-input">Reference</label>
+        <label for="reference-input">
+          Reference
+        </label>
 
         <Input
           id="reference-input"
@@ -180,7 +277,9 @@ const colorValues = ref(
 
       <!-- Number -->
       <div class="docs-input-example">
-        <label for="icon-quantity">Quantity</label>
+        <label for="icon-quantity">
+          Quantity
+        </label>
 
         <Input
           id="icon-quantity"
@@ -212,7 +311,9 @@ const colorValues = ref(
 
     <div class="docs-preview">
       <div class="docs-input-example">
-        <label for="quantity">Quantity</label>
+        <label for="quantity">
+          Quantity
+        </label>
 
         <Input
           id="quantity"
@@ -230,7 +331,9 @@ const colorValues = ref(
       </div>
 
       <div class="docs-input-example">
-        <label for="price">Price</label>
+        <label for="price">
+          Price
+        </label>
 
         <Input
           id="price"
@@ -248,33 +351,190 @@ const colorValues = ref(
     </div>
   </section>
 
+  <!-- Floating Label -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Floating Label</h3>
+
+      <p>
+        Combine Input with FormField to display a floating label.
+        The label begins inside the control and moves across
+        the top border when focused.
+      </p>
+
+      <p>
+        Once a value is entered, the label remains raised.
+        Clearing the value and leaving the field returns
+        the label to its original position.
+      </p>
+
+      <p>
+        FormField also supports standard and inline labels,
+        required indicators and help text.
+        See the FormField documentation for details.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-input-example">
+        <FormField
+          label="Customer Name"
+          variant="floating"
+          :model-value="floatingName"
+        >
+          <template #default="{ id }">
+            <Input
+              :id="id"
+              v-model="floatingName"
+            />
+          </template>
+        </FormField>
+
+        <span class="docs-input-value">
+          Value: {{ floatingName || '(empty)' }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Validation -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Validation</h3>
+
+      <p>
+        Input supports an invalid property that displays
+        a red border and subtle glow while preserving
+        its glass appearance.
+      </p>
+
+      <p>
+        FormField displays the associated validation message.
+        The application determines when validation occurs.
+      </p>
+
+      <p>
+        Try clicking Save without entering a customer name.
+        The field will display a Required message.
+        Entering a name clears the error automatically.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <form
+        class="docs-input-validation"
+        novalidate
+        @submit.prevent="saveCustomer"
+      >
+        <FormField
+          label="Customer Name"
+          variant="floating"
+          :model-value="validationName"
+          required
+          :error="nameError"
+        >
+          <template #default="{ id, invalid, describedby }">
+            <Input
+              :id="id"
+              v-model="validationName"
+              :invalid="invalid"
+              :aria-describedby="describedby"
+              required
+            />
+          </template>
+        </FormField>
+
+        <div class="docs-input-actions">
+          <Button
+            label="Save"
+            icon="mi mi-save"
+            color="mizu"
+            variant="solid"
+            type="submit"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetValidation"
+          />
+        </div>
+
+        <span
+          v-if="saved"
+          class="docs-input-success"
+          role="status"
+        >
+          Customer name accepted.
+        </span>
+      </form>
+    </div>
+  </section>
+
   <!-- Required -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Required</h3>
 
       <p>
-        Uses native HTML required validation.
+        Required fields use MizuUI's validation styling.
+        When a required field is empty, FormField displays
+        a red border and a Required message.
+      </p>
+
+      <p>
+        Try clicking Submit without entering a value.
+        The error clears automatically when text is entered.
       </p>
     </div>
 
     <div class="docs-preview">
-      <div class="docs-input-example">
-        <label for="required-field">
-          Required Field
-        </label>
-
-        <Input
-          id="required-field"
-          v-model="requiredValue"
-          placeholder="This field is required"
+      <form
+        class="docs-input-validation"
+        novalidate
+        @submit.prevent="submitRequired"
+      >
+        <FormField
+          label="Required Field"
+          :model-value="requiredValue"
           required
-        />
+          :error="requiredError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <Input
+              :id="id"
+              v-model="requiredValue"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
 
-        <span class="docs-input-value">
-          Value: {{ requiredValue || '(empty)' }}
+        <div class="docs-input-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetRequired"
+          />
+        </div>
+
+        <span
+          class="docs-input-value"
+          role="status"
+          aria-live="polite"
+        >
+          {{ requiredResult }}
         </span>
-      </div>
+      </form>
     </div>
   </section>
 
@@ -291,7 +551,9 @@ const colorValues = ref(
 
     <div class="docs-preview">
       <div class="docs-input-example">
-        <label for="disabled-field">Disabled</label>
+        <label for="disabled-field">
+          Disabled
+        </label>
 
         <Input
           id="disabled-field"
@@ -301,7 +563,9 @@ const colorValues = ref(
       </div>
 
       <div class="docs-input-example">
-        <label for="readonly-field">Readonly</label>
+        <label for="readonly-field">
+          Readonly
+        </label>
 
         <Input
           id="readonly-field"
@@ -383,6 +647,16 @@ const colorValues = ref(
           </tr>
 
           <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays the invalid border and glow,
+              and sets aria-invalid when true
+            </td>
+          </tr>
+
+          <tr>
             <td>disabled</td>
             <td>Boolean</td>
             <td>false</td>
@@ -453,5 +727,30 @@ const colorValues = ref(
   font-size: 12px;
   color: var(--mizu-text-muted);
   overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   Validation Example
+   ========================================== */
+
+.docs-input-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 320px;
+}
+
+.docs-input-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.docs-input-success {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mizu-green);
 }
 </style>

@@ -1,6 +1,10 @@
 <script setup>
-import { ref } from 'vue'
-import { Radio } from '@/index.js'
+import { computed, ref } from 'vue'
+import { Button, FormField, Radio } from '@/index.js'
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -17,11 +21,51 @@ const colors = [
   'pink',
 ]
 
-const size = ref('md')
+/* ==========================================
+   Basic Examples
+   ========================================== */
+
+const choice = ref('option1')
 const selectedColor = ref('glass')
-const disabledValue = ref('a')
-const requiredValue = ref(null)
 const numberValue = ref(1)
+
+/* ==========================================
+   States
+   ========================================== */
+
+const disabledValue = ref('a')
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+const requiredValue = ref(null)
+const submitted = ref(false)
+const formResult = ref('Not submitted')
+
+const requiredError = computed(() =>
+  submitted.value && requiredValue.value === null
+    ? 'Required'
+    : ''
+)
+
+function handleSubmit() {
+  submitted.value = true
+
+  if (requiredError.value) {
+    formResult.value = 'Please select a contact method.'
+    return
+  }
+
+  formResult.value =
+    `Contact method selected: ${requiredValue.value}`
+}
+
+function resetForm() {
+  requiredValue.value = null
+  submitted.value = false
+  formResult.value = 'Not submitted'
+}
 </script>
 
 <template>
@@ -34,9 +78,14 @@ const numberValue = ref(1)
     <h2>Radio</h2>
 
     <p>
-      A native HTML radio button with MizuUI's signature frosted-glass
-      appearance and optional colours. Radios that share a name and
-      v-model form a group.
+      A native HTML radio button with MizuUI's signature
+      frosted-glass appearance and optional colours.
+      Radios that share a name and v-model form a group.
+    </p>
+
+    <p>
+      Radio supports native required validation and integrates
+      with FormField for consistent validation feedback.
     </p>
   </section>
 
@@ -47,17 +96,38 @@ const numberValue = ref(1)
 
       <p>
         Radios use neutral frosted glass by default.
-        Bind each option to the same v-model and give them the same name.
+        Bind each option to the same v-model and give them
+        the same name.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Radio v-model="choice" name="choice" value="option1" label="Option 1" />
-      <Radio v-model="choice" name="choice" value="option2" label="Option 2" />
-      <Radio v-model="choice" name="choice" value="option3" label="Option 3" />
+      <Radio
+        v-model="choice"
+        name="choice"
+        value="option1"
+        label="Option 1"
+      />
 
-      <span class="docs-interaction" aria-live="polite">
-        Selected: {{ size }}
+      <Radio
+        v-model="choice"
+        name="choice"
+        value="option2"
+        label="Option 2"
+      />
+
+      <Radio
+        v-model="choice"
+        name="choice"
+        value="option3"
+        label="Option 3"
+      />
+
+      <span
+        class="docs-interaction"
+        aria-live="polite"
+      >
+        Selected: {{ choice }}
       </span>
     </div>
   </section>
@@ -68,8 +138,9 @@ const numberValue = ref(1)
       <h3>Colours</h3>
 
       <p>
-        Twelve colour options are available, including glass and
-        MizuUI's signature gradient. Select an option to see its colour.
+        Twelve colour options are available, including glass
+        and MizuUI's signature gradient.
+        Select an option to see its colour.
       </p>
     </div>
 
@@ -86,7 +157,7 @@ const numberValue = ref(1)
     </div>
   </section>
 
-  <!-- Values -->
+  <!-- Value Types -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Value Types</h3>
@@ -98,11 +169,34 @@ const numberValue = ref(1)
     </div>
 
     <div class="docs-preview">
-      <Radio v-model="numberValue" name="priority" :value="1" label="Low" color="green" />
-      <Radio v-model="numberValue" name="priority" :value="2" label="Medium" color="amber" />
-      <Radio v-model="numberValue" name="priority" :value="3" label="High" color="red" />
+      <Radio
+        v-model="numberValue"
+        name="priority"
+        :value="1"
+        label="Low"
+        color="green"
+      />
 
-      <span class="docs-interaction" aria-live="polite">
+      <Radio
+        v-model="numberValue"
+        name="priority"
+        :value="2"
+        label="Medium"
+        color="amber"
+      />
+
+      <Radio
+        v-model="numberValue"
+        name="priority"
+        :value="3"
+        label="High"
+        color="red"
+      />
+
+      <span
+        class="docs-interaction"
+        aria-live="polite"
+      >
         Value: {{ numberValue }} ({{ typeof numberValue }})
       </span>
     </div>
@@ -120,30 +214,111 @@ const numberValue = ref(1)
     </div>
 
     <div class="docs-preview">
-      <Radio v-model="disabledValue" name="disabled" value="a" label="Disabled selected" disabled />
-      <Radio v-model="disabledValue" name="disabled" value="b" label="Disabled unselected" disabled />
+      <Radio
+        v-model="disabledValue"
+        name="disabled"
+        value="a"
+        label="Disabled selected"
+        disabled
+      />
+
+      <Radio
+        v-model="disabledValue"
+        name="disabled"
+        value="b"
+        label="Disabled unselected"
+        disabled
+      />
     </div>
   </section>
 
-  <!-- Required -->
+  <!-- Required and Validation -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Required</h3>
+      <h3>Required and Validation</h3>
 
       <p>
-        Uses native HTML required validation.
-        One option in the group must be selected before a containing
-        form can submit.
+        Radio supports native HTML required validation.
+        When combined with FormField, the application can
+        display consistent MizuUI validation feedback.
+      </p>
+
+      <p>
+        Try clicking Submit without selecting a contact method.
+        Both options will display a red border and a Required
+        message. Selecting an option clears the error automatically.
       </p>
     </div>
 
     <div class="docs-preview">
-      <Radio v-model="requiredValue" name="contact" value="email" label="Email" required />
-      <Radio v-model="requiredValue" name="contact" value="phone" label="Phone" required />
+      <form
+        class="docs-radio-validation"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField :error="requiredError">
+          <template #default="{ invalid, describedby }">
+            <fieldset
+              class="docs-radio-fieldset"
+              :aria-describedby="describedby"
+            >
+              <legend class="docs-radio-legend">
+                Preferred contact method
+                <span
+                  class="docs-radio-required"
+                  aria-hidden="true"
+                >
+                  *
+                </span>
+              </legend>
 
-      <span class="docs-interaction" aria-live="polite">
-        Selected: {{ requiredValue ?? '(none)' }}
-      </span>
+              <div class="docs-radio-options">
+                <Radio
+                  v-model="requiredValue"
+                  name="contact"
+                  value="email"
+                  label="Email"
+                  required
+                  :invalid="invalid"
+                  :aria-describedby="describedby"
+                />
+
+                <Radio
+                  v-model="requiredValue"
+                  name="contact"
+                  value="phone"
+                  label="Phone"
+                  required
+                  :invalid="invalid"
+                  :aria-describedby="describedby"
+                />
+              </div>
+            </fieldset>
+          </template>
+        </FormField>
+
+        <div class="docs-radio-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-interaction"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formResult }}
+        </span>
+      </form>
     </div>
   </section>
 
@@ -187,7 +362,10 @@ const numberValue = ref(1)
             <td>name</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Native group name; use the same name for every option</td>
+            <td>
+              Native group name;
+              use the same name for every option
+            </td>
           </tr>
 
           <tr>
@@ -204,6 +382,16 @@ const numberValue = ref(1)
             <td>
               glass, mizu, blue, green, red, amber, cyan,
               purple, gray, black, white or pink
+            </td>
+          </tr>
+
+          <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets aria-invalid
+              when true
             </td>
           </tr>
 
@@ -225,3 +413,50 @@ const numberValue = ref(1)
     </div>
   </section>
 </template>
+
+<style scoped>
+/* ==========================================
+   Radio Documentation
+   ========================================== */
+
+.docs-radio-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 420px;
+}
+
+.docs-radio-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.docs-radio-legend {
+  margin-bottom: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mizu-text);
+}
+
+.docs-radio-required {
+  color: var(--mizu-red);
+  margin-left: 2px;
+}
+
+.docs-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.docs-radio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+</style>

@@ -1,5 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -37,6 +43,10 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -49,11 +59,26 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
-const isChecked = computed(() => props.modelValue === props.value)
+/* ==========================================
+   State
+   ========================================== */
+
+const inputRef = ref(null)
+
+const isChecked = computed(() =>
+  props.modelValue === props.value
+)
+
+/* ==========================================
+   Styling
+   ========================================== */
 
 const classes = computed(() => [
   'mizu-radio',
   `mizu-radio--${props.color}`,
+  {
+    'mizu-radio--invalid': props.invalid,
+  },
 ])
 
 const radioStyle = computed(() => ({
@@ -63,10 +88,26 @@ const radioStyle = computed(() => ({
       : `var(--mizu-${props.color})`,
 }))
 
+/* ==========================================
+   Change Handling
+   ========================================== */
+
 function handleChange() {
   emit('update:modelValue', props.value)
   emit('change', props.value)
 }
+
+/* ==========================================
+   Public Methods
+   ========================================== */
+
+function focus() {
+  inputRef.value?.focus()
+}
+
+defineExpose({
+  focus,
+})
 </script>
 
 <template>
@@ -75,6 +116,8 @@ function handleChange() {
     :style="radioStyle"
   >
     <input
+      v-bind="attrs"
+      ref="inputRef"
       type="radio"
       class="mizu-radio__input"
       :name="name"
@@ -82,14 +125,23 @@ function handleChange() {
       :checked="isChecked"
       :disabled="disabled"
       :required="required"
+      :aria-invalid="
+        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+      "
       @change="handleChange"
     />
 
-    <span class="mizu-radio__circle" aria-hidden="true">
+    <span
+      class="mizu-radio__circle"
+      aria-hidden="true"
+    >
       <span class="mizu-radio__dot" />
     </span>
 
-    <span v-if="label" class="mizu-radio__label">
+    <span
+      v-if="label"
+      class="mizu-radio__label"
+    >
       {{ label }}
     </span>
   </label>
@@ -206,7 +258,8 @@ function handleChange() {
    Checked - Coloured
    ========================================== */
 
-.mizu-radio__input:checked + .mizu-radio__circle {
+.mizu-radio__input:checked
++ .mizu-radio__circle {
   background: var(--mizu-radio-color);
   border-color: transparent;
 
@@ -220,7 +273,8 @@ function handleChange() {
    ========================================== */
 
 .mizu-radio--mizu
-.mizu-radio__input:checked + .mizu-radio__circle {
+.mizu-radio__input:checked
++ .mizu-radio__circle {
   background: var(--mizu-gradient);
 }
 
@@ -229,7 +283,8 @@ function handleChange() {
    ========================================== */
 
 .mizu-radio--glass
-.mizu-radio__input:checked + .mizu-radio__circle {
+.mizu-radio__input:checked
++ .mizu-radio__circle {
   background:
     linear-gradient(
       135deg,
@@ -324,6 +379,26 @@ function handleChange() {
 + .mizu-radio__circle {
   border-color: var(--mizu-glass-border);
   background: var(--mizu-glass-bg-hover);
+}
+
+/* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-radio--invalid
+.mizu-radio__input
++ .mizu-radio__circle,
+.mizu-radio--invalid:hover
+.mizu-radio__input
++ .mizu-radio__circle {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
 }
 
 /* ==========================================

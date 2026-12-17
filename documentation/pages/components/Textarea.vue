@@ -1,6 +1,10 @@
 <script setup>
-import { ref } from 'vue'
-import { Textarea } from '@/index.js'
+import { computed, ref } from 'vue'
+import { Button, FormField, Textarea } from '@/index.js'
+
+/* ==========================================
+   Colours
+   ========================================== */
 
 const colors = [
   'glass',
@@ -17,18 +21,62 @@ const colors = [
   'pink',
 ]
 
-const description = ref('')
-const notes = ref('')
-const requiredText = ref('')
-const disabledText = ref('This textarea is disabled.')
-const readonlyText = ref('This information cannot be edited.')
-
-// Independent values for each colour
 const colorValues = ref(
   Object.fromEntries(
     colors.map((color) => [color, ''])
   )
 )
+
+/* ==========================================
+   Basic Examples
+   ========================================== */
+
+const description = ref('')
+const notes = ref('')
+
+/* ==========================================
+   Floating Label
+   ========================================== */
+
+const floatingNotes = ref('')
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+const requiredText = ref('')
+const submitted = ref(false)
+const formResult = ref('Not submitted')
+
+const requiredError = computed(() =>
+  submitted.value && !requiredText.value.trim()
+    ? 'Required'
+    : ''
+)
+
+function handleSubmit() {
+  submitted.value = true
+
+  if (requiredError.value) {
+    formResult.value = 'Please enter some notes.'
+    return
+  }
+
+  formResult.value = 'Notes submitted successfully.'
+}
+
+function resetForm() {
+  requiredText.value = ''
+  submitted.value = false
+  formResult.value = 'Not submitted'
+}
+
+/* ==========================================
+   States
+   ========================================== */
+
+const disabledText = ref('This textarea is disabled.')
+const readonlyText = ref('This information cannot be edited.')
 </script>
 
 <template>
@@ -44,6 +92,11 @@ const colorValues = ref(
       A multiline text input with MizuUI's signature frosted-glass
       appearance and optional colours. Resizing is disabled by default,
       with support for vertical resizing when needed.
+    </p>
+
+    <p>
+      Textarea can be used independently or combined with FormField
+      for floating labels, required indicators and validation feedback.
     </p>
   </section>
 
@@ -135,28 +188,121 @@ const colorValues = ref(
     </div>
   </section>
 
-  <!-- Required -->
+  <!-- Floating Label -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Required</h3>
+      <h3>Floating Label</h3>
 
       <p>
-        Uses native HTML required validation.
-        The textarea must contain a value before its form can submit.
+        Combine Textarea with FormField to display a floating label.
+        The label begins near the top-left corner of the Textarea,
+        aligned with the first line of text.
+      </p>
+
+      <p>
+        When focused, the label moves across the top border.
+        Once text has been entered, the label remains raised.
+        Clearing the text and leaving the field returns the label
+        to its original position.
+      </p>
+
+      <p>
+        FormField also supports standard and inline labels,
+        help text and validation messages.
+        See the FormField documentation for more examples.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-textarea-example">
-        <label for="required-text">Required Notes</label>
+        <FormField
+          label="Notes"
+          variant="floating"
+          :model-value="floatingNotes"
+        >
+          <template #default="{ id }">
+            <Textarea
+              :id="id"
+              v-model="floatingNotes"
+              :rows="4"
+            />
+          </template>
+        </FormField>
 
-        <Textarea
-          id="required-text"
-          v-model="requiredText"
-          required
-          placeholder="This field is required..."
-        />
+        <span class="docs-textarea-value">
+          {{ floatingNotes || '(empty)' }}
+        </span>
       </div>
+    </div>
+  </section>
+
+  <!-- Required and Validation -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Required and Validation</h3>
+
+      <p>
+        Textarea supports native HTML required validation.
+        When combined with FormField, the application can
+        display consistent MizuUI validation feedback.
+      </p>
+
+      <p>
+        Try clicking Submit without entering any notes.
+        The field will display a red border and a Required message.
+        Entering text clears the error automatically.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <form
+        class="docs-textarea-validation"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField
+          label="Required Notes"
+          variant="floating"
+          :model-value="requiredText"
+          required
+          :error="requiredError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <Textarea
+              :id="id"
+              v-model="requiredText"
+              :rows="4"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
+
+        <div class="docs-textarea-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-textarea-value"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formResult }}
+        </span>
+      </form>
     </div>
   </section>
 
@@ -255,6 +401,16 @@ const colorValues = ref(
           </tr>
 
           <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets aria-invalid
+              when true
+            </td>
+          </tr>
+
+          <tr>
             <td>disabled</td>
             <td>Boolean</td>
             <td>false</td>
@@ -304,5 +460,24 @@ const colorValues = ref(
   font-size: 12px;
   color: var(--mizu-text-muted);
   overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+.docs-textarea-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 420px;
+}
+
+.docs-textarea-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 </style>

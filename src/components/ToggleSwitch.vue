@@ -1,5 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -33,6 +39,10 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -45,9 +55,22 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
+/* ==========================================
+   State
+   ========================================== */
+
+const inputRef = ref(null)
+
+/* ==========================================
+   Styling
+   ========================================== */
+
 const classes = computed(() => [
   'mizu-switch',
   `mizu-switch--${props.color}`,
+  {
+    'mizu-switch--invalid': props.invalid,
+  },
 ])
 
 const switchStyle = computed(() => ({
@@ -57,12 +80,28 @@ const switchStyle = computed(() => ({
       : `var(--mizu-${props.color})`,
 }))
 
+/* ==========================================
+   Change Handling
+   ========================================== */
+
 function handleChange(event) {
   const checked = event.target.checked
 
   emit('update:modelValue', checked)
   emit('change', checked)
 }
+
+/* ==========================================
+   Public Methods
+   ========================================== */
+
+function focus() {
+  inputRef.value?.focus()
+}
+
+defineExpose({
+  focus,
+})
 </script>
 
 <template>
@@ -71,6 +110,8 @@ function handleChange(event) {
     :style="switchStyle"
   >
     <input
+      v-bind="attrs"
+      ref="inputRef"
       type="checkbox"
       role="switch"
       class="mizu-switch__input"
@@ -78,14 +119,23 @@ function handleChange(event) {
       :checked="modelValue"
       :disabled="disabled"
       :required="required"
+      :aria-invalid="
+        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+      "
       @change="handleChange"
     />
 
-    <span class="mizu-switch__track" aria-hidden="true">
+    <span
+      class="mizu-switch__track"
+      aria-hidden="true"
+    >
       <span class="mizu-switch__thumb" />
     </span>
 
-    <span v-if="label" class="mizu-switch__label">
+    <span
+      v-if="label"
+      class="mizu-switch__label"
+    >
       {{ label }}
     </span>
   </label>
@@ -152,7 +202,8 @@ function handleChange(event) {
 
   transition:
     background 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 /* ==========================================
@@ -187,9 +238,6 @@ function handleChange(event) {
 
 /* ==========================================
    Coloured Glass - Off
-
-   More subtle than Checkbox and Radio to
-   keep the off state clearly distinguishable.
    ========================================== */
 
 .mizu-switch:not(.mizu-switch--glass)
@@ -229,7 +277,8 @@ function handleChange(event) {
    On - Coloured
    ========================================== */
 
-.mizu-switch__input:checked + .mizu-switch__track {
+.mizu-switch__input:checked
++ .mizu-switch__track {
   background: var(--mizu-switch-color);
   border-color: transparent;
 }
@@ -239,7 +288,8 @@ function handleChange(event) {
    ========================================== */
 
 .mizu-switch--mizu
-.mizu-switch__input:checked + .mizu-switch__track {
+.mizu-switch__input:checked
++ .mizu-switch__track {
   background: var(--mizu-gradient);
 }
 
@@ -248,7 +298,8 @@ function handleChange(event) {
    ========================================== */
 
 .mizu-switch--glass
-.mizu-switch__input:checked + .mizu-switch__track {
+.mizu-switch__input:checked
++ .mizu-switch__track {
   background:
     linear-gradient(
       135deg,
@@ -319,6 +370,26 @@ function handleChange(event) {
 .mizu-switch__input:not(:disabled):not(:checked)
 + .mizu-switch__track {
   background: var(--mizu-glass-bg-hover);
+}
+
+/* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-switch--invalid
+.mizu-switch__input
++ .mizu-switch__track,
+.mizu-switch--invalid:hover
+.mizu-switch__input
++ .mizu-switch__track {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
 }
 
 /* ==========================================

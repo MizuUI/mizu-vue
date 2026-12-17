@@ -1,6 +1,10 @@
 <script setup>
-import { ref } from 'vue'
-import { Button, Select } from '@/index.js'
+import { computed, ref } from 'vue'
+import { Button, FormField, Select } from '@/index.js'
+
+/* ==========================================
+   Options
+   ========================================== */
 
 const dataTypes = [
   { id: 1, name: 'String', description: 'Stores text values' },
@@ -9,7 +13,13 @@ const dataTypes = [
   { id: 4, name: 'Date', description: 'Stores calendar dates' },
 ]
 
-const countries = ['United Kingdom', 'Ireland', 'France', 'Germany', 'Spain']
+const countries = [
+  'United Kingdom',
+  'Ireland',
+  'France',
+  'Germany',
+  'Spain',
+]
 
 const colors = [
   'glass',
@@ -26,20 +36,58 @@ const colors = [
   'pink',
 ]
 
+/* ==========================================
+   Basic Examples
+   ========================================== */
+
 const selectedType = ref(null)
 const selectedTypeNoDescription = ref(2)
 const selectedCountry = ref(null)
 const selectedObject = ref(null)
 const disabledValue = ref(3)
-const requiredValue = ref(null)
-const formResult = ref('Not submitted')
 
 const colorValues = ref(
-  Object.fromEntries(colors.map((color) => [color, 1]))
+  Object.fromEntries(
+    colors.map((color) => [color, 1])
+  )
+)
+
+/* ==========================================
+   Floating Label
+   ========================================== */
+
+const floatingCountry = ref(null)
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+const requiredValue = ref(null)
+const submitted = ref(false)
+const formResult = ref('Not submitted')
+
+const requiredError = computed(() =>
+  submitted.value && requiredValue.value === null
+    ? 'Required'
+    : ''
 )
 
 function handleSubmit() {
-  formResult.value = `Submitted with data type ${requiredValue.value}`
+  submitted.value = true
+
+  if (requiredError.value) {
+    formResult.value = 'Please select a data type.'
+    return
+  }
+
+  formResult.value =
+    `Submitted with data type ${requiredValue.value}`
+}
+
+function resetForm() {
+  requiredValue.value = null
+  submitted.value = false
+  formResult.value = 'Not submitted'
 }
 </script>
 
@@ -55,7 +103,13 @@ function handleSubmit() {
     <p>
       A frosted-glass dropdown that reads its options from an array.
       Choose which properties provide the label, value and optional
-      description. The closed Select always shows the option label.
+      description. The closed Select always shows the selected
+      option's label.
+    </p>
+
+    <p>
+      Select can be used independently or combined with FormField
+      for floating labels, required indicators and validation feedback.
     </p>
   </section>
 
@@ -92,7 +146,7 @@ function handleSubmit() {
     </div>
   </section>
 
-  <!-- Without description -->
+  <!-- Without Description -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Without Description</h3>
@@ -122,14 +176,14 @@ function handleSubmit() {
     </div>
   </section>
 
-  <!-- Simple array -->
+  <!-- Simple Array -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Simple Array</h3>
 
       <p>
-        For an array of strings or numbers, no option properties are needed.
-        Each item is both the label and the value.
+        For an array of strings or numbers, no option properties
+        are needed. Each item is both the label and the value.
       </p>
     </div>
 
@@ -151,7 +205,7 @@ function handleSubmit() {
     </div>
   </section>
 
-  <!-- Whole object -->
+  <!-- Whole Object -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Whole Object</h3>
@@ -175,7 +229,8 @@ function handleSubmit() {
         />
 
         <span class="docs-select-value">
-          Value: {{ selectedObject ? JSON.stringify(selectedObject) : '(none)' }}
+          Value:
+          {{ selectedObject ? JSON.stringify(selectedObject) : '(none)' }}
         </span>
       </div>
     </div>
@@ -187,8 +242,10 @@ function handleSubmit() {
       <h3>Colours</h3>
 
       <p>
-        Colour affects the highlighted option, selected tick and
-        open border. Glass is the default.
+        Glass is the default appearance.
+        Optional colours tint the control, highlighted option,
+        selected tick and open border.
+        Mizu uses the signature brand gradient.
       </p>
     </div>
 
@@ -199,7 +256,9 @@ function handleSubmit() {
           :key="color"
           class="docs-select-example"
         >
-          <label :for="`select-${color}`">{{ color }}</label>
+          <label :for="`select-${color}`">
+            {{ color }}
+          </label>
 
           <Select
             :id="`select-${color}`"
@@ -215,13 +274,142 @@ function handleSubmit() {
     </div>
   </section>
 
+  <!-- Floating Label -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Floating Label</h3>
+
+      <p>
+        Combine Select with FormField to display a floating label.
+        The label begins inside the control and moves across
+        the top border when focused.
+      </p>
+
+      <p>
+        After selecting an option, the label remains raised.
+        The label uses MizuUI's neutral glass appearance,
+        regardless of the Select colour.
+      </p>
+
+      <p>
+        FormField also supports standard and inline labels,
+        help text and required indicators.
+        See the FormField documentation for more examples.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-select-example">
+        <FormField
+          label="Country"
+          variant="floating"
+          :model-value="floatingCountry"
+        >
+          <template #default="{ id }">
+            <Select
+              :id="id"
+              v-model="floatingCountry"
+              :options="countries"
+              placeholder="Select a country"
+            />
+          </template>
+        </FormField>
+
+        <span class="docs-select-value">
+          Value: {{ floatingCountry ?? '(none)' }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Validation -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Required and Validation</h3>
+
+      <p>
+        Select supports required and invalid properties.
+        Required communicates the field's requirement to
+        assistive technology, while invalid displays a red
+        border and subtle glow.
+      </p>
+
+      <p>
+        FormField displays the validation message beneath
+        the control. The application determines when validation
+        occurs.
+      </p>
+
+      <p>
+        Try submitting without selecting a data type.
+        The field will display a Required message.
+        Selecting an option clears the error automatically.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <form
+        class="docs-select-validation"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
+        <FormField
+          label="Data Type"
+          variant="floating"
+          :model-value="requiredValue"
+          required
+          :error="requiredError"
+        >
+          <template
+            #default="{ id, invalid, required, describedby }"
+          >
+            <Select
+              :id="id"
+              v-model="requiredValue"
+              :options="dataTypes"
+              option-label="name"
+              option-value="id"
+              name="dataType"
+              placeholder="Select a data type"
+              :invalid="invalid"
+              :required="required"
+              :aria-describedby="describedby"
+            />
+          </template>
+        </FormField>
+
+        <div class="docs-select-actions">
+          <Button
+            label="Submit"
+            type="submit"
+            color="blue"
+          />
+
+          <Button
+            label="Reset"
+            type="button"
+            @click="resetForm"
+          />
+        </div>
+
+        <span
+          class="docs-select-value"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formResult }}
+        </span>
+      </form>
+    </div>
+  </section>
+
   <!-- States -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>States</h3>
 
       <p>
-        Disabled Selects cannot be opened.
+        Disabled Selects cannot be opened or changed.
       </p>
     </div>
 
@@ -238,45 +426,6 @@ function handleSubmit() {
           disabled
         />
       </div>
-    </div>
-  </section>
-
-  <!-- Required -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Required</h3>
-
-      <p>
-        Uses native form validation through a hidden input.
-        Try submitting without selecting a value.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <form class="docs-select-example" @submit.prevent="handleSubmit">
-        <label for="required-select">Data Type</label>
-
-        <Select
-          id="required-select"
-          v-model="requiredValue"
-          :options="dataTypes"
-          option-label="name"
-          option-value="id"
-          name="dataType"
-          placeholder="Select a data type"
-          required
-        />
-
-        <Button
-          label="Submit"
-          type="submit"
-          color="blue"
-        />
-
-        <span class="docs-select-value" aria-live="polite">
-          {{ formResult }}
-        </span>
-      </form>
     </div>
   </section>
 
@@ -353,7 +502,7 @@ function handleSubmit() {
         <tbody>
           <tr>
             <td>modelValue</td>
-            <td>Any</td>
+            <td>String | Number | Boolean | Object</td>
             <td>null</td>
             <td>Selected value used by v-model</td>
           </tr>
@@ -376,7 +525,10 @@ function handleSubmit() {
             <td>optionValue</td>
             <td>String</td>
             <td>undefined</td>
-            <td>Property returned through v-model; omit to return the whole option</td>
+            <td>
+              Property returned through v-model;
+              omit to return the whole option
+            </td>
           </tr>
 
           <tr>
@@ -418,6 +570,16 @@ function handleSubmit() {
           </tr>
 
           <tr>
+            <td>invalid</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>
+              Displays invalid styling and sets aria-invalid
+              when true
+            </td>
+          </tr>
+
+          <tr>
             <td>disabled</td>
             <td>Boolean</td>
             <td>false</td>
@@ -428,7 +590,10 @@ function handleSubmit() {
             <td>required</td>
             <td>Boolean</td>
             <td>false</td>
-            <td>Enables native required validation</td>
+            <td>
+              Marks the Select as required for accessibility.
+              Application validation is required.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -437,11 +602,16 @@ function handleSubmit() {
 </template>
 
 <style scoped>
+/* ==========================================
+   Select Documentation
+   ========================================== */
+
 .docs-select-example {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+
   width: 100%;
   max-width: 320px;
 }
@@ -459,10 +629,37 @@ function handleSubmit() {
   overflow-wrap: anywhere;
 }
 
+/* ==========================================
+   Colours
+   ========================================== */
+
 .docs-select-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(220px, 1fr)
+  );
+
   gap: 20px;
   width: 100%;
+}
+
+/* ==========================================
+   Validation
+   ========================================== */
+
+.docs-select-validation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 320px;
+}
+
+.docs-select-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 </style>

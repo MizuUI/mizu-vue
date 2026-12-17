@@ -1,5 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const attrs = useAttrs()
 
 const props = defineProps({
   modelValue: {
@@ -37,6 +43,10 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -53,11 +63,22 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
+/* ==========================================
+   State
+   ========================================== */
+
+const textareaRef = ref(null)
+
+/* ==========================================
+   Styling
+   ========================================== */
+
 const classes = computed(() => [
   'mizu-textarea',
   `mizu-textarea--${props.color}`,
   {
     'mizu-textarea--resizable': props.resizable,
+    'mizu-invalid': props.invalid,
   },
 ])
 
@@ -68,19 +89,40 @@ const textareaStyle = computed(() => ({
       : `var(--mizu-${props.color})`,
 }))
 
+/* ==========================================
+   Input Handling
+   ========================================== */
+
 function handleInput(event) {
   emit('update:modelValue', event.target.value)
 }
+
+/* ==========================================
+   Public Methods
+   ========================================== */
+
+function focus() {
+  textareaRef.value?.focus()
+}
+
+defineExpose({
+  focus,
+})
 </script>
 
 <template>
   <textarea
+    v-bind="attrs"
+    ref="textareaRef"
     :value="modelValue"
     :placeholder="placeholder"
     :rows="rows"
     :disabled="disabled"
     :readonly="readonly"
     :required="required"
+    :aria-invalid="
+      invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+    "
     class="mizu-component mizu-glass"
     :class="classes"
     :style="textareaStyle"
@@ -119,8 +161,6 @@ function handleInput(event) {
 
 /* ==========================================
    Coloured Glass
-
-   Matches Input, Select and DatePicker.
    ========================================== */
 
 .mizu-textarea:not(.mizu-textarea--glass) {
@@ -154,6 +194,11 @@ function handleInput(event) {
   );
 }
 
+/* Coloured appearance at rest */
+.mizu-textarea:not(.mizu-textarea--glass) {
+  background: var(--mizu-glass-bg);
+}
+
 /* ==========================================
    Hover / Focus
    ========================================== */
@@ -169,6 +214,23 @@ function handleInput(event) {
     var(--mizu-textarea-color) 55%,
     var(--mizu-glass-border)
   );
+}
+
+/* ==========================================
+   Invalid State
+   ========================================== */
+
+.mizu-textarea.mizu-invalid,
+.mizu-textarea.mizu-invalid:hover,
+.mizu-textarea.mizu-invalid:focus {
+  border-color: var(--mizu-red) !important;
+
+  box-shadow:
+    0 0 0 1px color-mix(
+      in srgb,
+      var(--mizu-red) 35%,
+      transparent
+    ) !important;
 }
 
 /* ==========================================

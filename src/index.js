@@ -21,6 +21,8 @@ export { default as Divider } from './components/Divider.vue'
 export { default as Icon } from './components/Icon.vue'
 export { default as Menu } from './components/Menu.vue'
 export { default as SplitButton } from './components/SplitButton.vue'
+export { default as Label } from './components/Label.vue'
+export { default as FormField } from './components/FormField.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

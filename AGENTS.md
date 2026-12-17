@@ -1,101 +1,98 @@
 # MizuUI Development Instructions
 
-These instructions guide AI coding agents **working on the MizuUI library repository itself**. They are not instructions for applications that consume MizuUI.
+These instructions are for AI coding assistants **developing MizuUI itself**, not agents building applications that consume it.
 
-## Purpose
+## Purpose and scope
 
-MizuUI is a lightweight, AI-first Vue 3 component library, initially developed for business applications built with Karu and potentially Sora. Its purpose is to provide familiar, consistent controls that AI coding assistants can use easily and human developers can maintain.
+MizuUI is a lightweight, AI-first Vue 3 component library for everyday business applications, initially Karu and potentially Sora. It provides familiar controls, consistent visual behaviour, and maintainable APIs.
 
 **Guiding principle: As simple as possible, but no simpler.**
 
-Do not attempt to recreate PrimeVue, Vuetify, or another comprehensive UI framework. Add components and features only when they solve a demonstrated everyday need.
+Before proposing a new component or feature, challenge its necessity. Prefer finishing, testing, and reusing existing controls over expanding the library. Do not recreate PrimeVue or Vuetify.
 
-## Architecture
+## Architecture and repository
 
-- Vue 3 Single-File Components using JavaScript and `<script setup>`.
-- Vite library mode, with Vue declared as a peer dependency and external to the bundle.
-- Plain CSS and CSS custom properties. No SCSS or Tailwind requirement inside the library.
-- No PrimeVue, Vue Router, Pinia, or other UI framework dependencies.
-- Prefer native HTML elements and behaviours wherever practical.
-- Keep component APIs small, predictable, and close to HTML conventions.
-- Use familiar public component names such as `Button`, `Input`, `Textarea`, `Checkbox`, and `Dialog`.
-
-## Repository boundaries
-
-- `src/components/`: published Vue components.
-- `src/styles/tokens.css`: colours, theme tokens, and design values.
-- `src/styles/glass.css`: shared frosted-glass surface treatment.
-- `src/styles/components.css`: genuinely shared component rules.
-- `src/index.js`: public exports and stylesheet imports.
-- `documentation/`: local demonstration and documentation app; must not be included in the published package.
+- Vue 3 Single-File Components with JavaScript and `<script setup>`; Vite library mode.
+- Vue is a peer dependency and external to the bundle.
+- Plain CSS and custom properties; no SCSS, Tailwind, PrimeVue, Vue Router, or Pinia dependency in the library.
+- `src/components/`: published components.
+- `src/styles/tokens.css`: theme values and colours.
+- `src/styles/glass.css`: shared glass treatment.
+- `src/styles/components.css`: genuinely shared component styles, including common invalid styling where appropriate.
+- `src/index.js`: public component exports and stylesheet entry points.
+- `documentation/pages/components/`: component documentation and interactive test examples.
+- `documentation/`: local Vue/Vite documentation app, excluded from the published package.
 - `vite.config.js`: library build configuration.
 
-Keep the published library independent of the documentation app and of Karu/Sora. Never import documentation files into `src/`.
+Keep the library independent of the documentation app, Karu, and Sora. Do not import documentation files into `src/`.
 
-## Visual design
+## Visual conventions
 
-- **Neutral frosted glass is the default visual language.** Components should look coherent without requiring styling props.
-- Preserve MizuUI's translucent surfaces, backdrop blur, subtle sheen, illuminated edges, and layered shadows.
-- Support light and dark modes using `prefers-color-scheme` and existing tokens; do not introduce a theme service without a demonstrated need.
-- Reuse existing colour tokens. Do not expand the palette casually.
-- Maintain the existing Mizu brand gradient.
-- Do not hardcode application-specific colours, headers, backgrounds, or navigation into components.
-- Keep focus, disabled, hover, and pressed states visible and accessible.
-- Respect `prefers-reduced-motion` for optional effects.
+- **Neutral frosted glass is the default.** Optional colours remain visible at rest; reuse existing tokens and the Mizu gradient.
+- Preserve translucent surfaces, blur, subtle borders, sheen, shadows, and consistent focus/hover/disabled states.
+- Support light and dark modes through existing tokens and `prefers-color-scheme`.
+- Respect `prefers-reduced-motion`.
+- Avoid hardcoded application-specific layouts, backgrounds, and new palette entries.
+- Check CSS specificity, scoped `:deep()` rules, pseudo-elements, and `color-mix()` inputs: gradient variables cannot be treated as plain colours.
 
 ## Component API conventions
 
-- Prefer `v-model` with `modelValue` and `update:modelValue` for value controls.
-- Use native element types and attributes when appropriate, e.g. `Input type="text"` or `type="number"`.
-- Keep `Textarea` separate from `Input`, reflecting native HTML semantics.
-- Avoid unnecessary variants, props, wrappers, and abstractions.
-- Keep `glass` as the default appearance, but follow each component's established API rather than imposing Button's API everywhere.
-- Preserve existing public props and events unless a breaking change is explicitly approved.
-- Avoid introducing new dependencies when a native browser or Vue feature suffices.
+- Prefer native HTML semantics, predictable props, and familiar names (`Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, etc.).
+- Value controls use `modelValue` / `update:modelValue` for `v-model`; preserve existing `change` events where supported.
+- Keep `Textarea` separate from `Input`; do not impose Button's variants on every control.
+- Preserve public props, events, and behaviour unless a breaking change is explicitly agreed.
+- Prefer a small targeted fix to a new abstraction or dependency.
+- When a component has a wrapper, ensure `id`, `aria-describedby`, and other relevant native attributes reach the **actual interactive element**, not the decorative wrapper. Use `inheritAttrs: false` and `useAttrs()` where needed.
+- Expose `focus()` on interactive controls where consistent with the existing API.
+
+## Forms, labels, and validation
+
+- `FormField` coordinates field layout, label, focus/value state, help text, and error messages. It does **not** validate business rules. The consuming application supplies `error`.
+- `Label` owns label appearance and floating animation. Avoid competing positioning rules in FormField and Label.
+- Supported FormField variants: `standard`, `inline`, and `floating`. Floating labels rest across the top border, with a subtle **neutral glass** treatment, not a solid dark badge.
+- Native text inputs can use a resting label inside the control. Multiline Textarea resting labels align with the first line, not the vertical centre.
+- Select, DatePicker, and TimePicker already display placeholders: do not overlay a second resting label. Show the floating label on focus or when populated, while retaining the control's own placeholder when empty. Do not hide the entire control with an overbroad CSS selector.
+- Checkbox, Radio, and ToggleSwitch use their own adjacent labels; **do not add floating labels**. Radio groups should use a `fieldset` and `legend` where appropriate.
+- Interactive controls support an `invalid` state where applicable, with consistent red border/glow and `aria-invalid`. Connect error/help text using `aria-describedby`.
+- Preserve native `required` semantics for native inputs. Custom button-based pickers/selects use application-controlled validation; hidden inputs can participate in form submission but must not be relied on for browser constraint validation.
+- Documentation validation demos should use `novalidate`, a Submit button, Reset button, a visible `Required` message, and a success state. Avoid accidentally demonstrating browser validation bubbles as MizuUI's custom validation.
+- Check empty, populated, focus, blur, invalid, disabled, and cleared states. Never assume that a visually attractive example is functionally correct.
 
 ## Accessibility and correctness
 
-- Use semantic native controls and preserve keyboard interaction.
-- Ensure focus indicators, disabled semantics, accessible labels, and suitable contrast.
-- Do not hide native inputs in ways that break form submission, validation, or keyboard access.
-- Test checked/unchecked, empty, disabled, readonly, focus, and invalid states where applicable.
-- Check both light and dark modes and reduced-motion behaviour.
-- Be cautious with CSS pseudo-elements and scoped/global style interactions.
+- Preserve keyboard navigation, focus indicators, disabled and readonly semantics, labels, and adequate contrast.
+- Keep native inputs accessible; do not hide them in a way that breaks keyboard use or native form behaviour.
+- For date-only values, preserve `YYYY-MM-DD` without unintended UTC shifts. Time-only values use `HH:mm` without implicit time-zone conversion.
+- Test native form participation and application validation separately.
+- Test both light and dark modes and reduced motion.
 
 ## Development workflow
 
-1. Inspect the existing component, shared CSS, public exports, and its documentation example before changing code.
-2. Explain trade-offs when a requested feature adds complexity or duplicates existing behaviour.
-3. Make the smallest targeted change that preserves established APIs and visual identity.
-4. Keep shared visual treatments in shared stylesheets when genuinely reusable; keep component-specific behaviour local.
-5. Update `src/index.js` for new public components.
-6. Update or add a matching `documentation/pages/` example, including props and interaction states.
-7. Run `npm run build` and verify the documentation app with `npm run dev`.
-8. Review output for regressions before considering the change complete.
+1. **Inspect first:** read the existing component, related shared CSS, `src/index.js`, and documentation page. Do not invent repository details or assume an earlier change was applied.
+2. **Discuss scope:** challenge unnecessary features, complexity, or duplicated functionality. Honour requests to plan before coding.
+3. **Change one file at a time** when working interactively. When asked for a full replacement, provide the **complete ready-to-paste file**, preserving existing features and conventions.
+4. Prefer the smallest correct implementation. Avoid speculative refactoring.
+5. Update exports for new public components; update the matching documentation page and properties table.
+6. Use the documentation app as an interactive visual test harness. Verify real component behaviour, not approximations.
+7. Run `npm run build` and check the documentation app. Inspect console errors and actual rendered states before claiming success.
+8. Before release, verify the package exports, compiled CSS, package name, version, and consumer installation in Karu.
 
-## Documentation
+## Documentation and publishing
 
-The documentation app is also the visual test harness. Keep it simple: Vue and Vite, with a small navigation shell and individual component pages. Do not add Storybook, VitePress, a router, search, or another documentation framework unless there is a clear need.
-
-Examples must demonstrate the actual exported components, not visual approximations. Document real defaults and supported props, and keep examples synchronised with implementations.
-
-## Publishing and compatibility
-
-- Keep Vue external to the library bundle.
-- Ship compiled CSS with the package.
-- Keep documentation and local-only assets out of the published package.
-- Verify package exports, installation examples, and package naming before release.
-- Do not copy third-party component source without reviewing its licence and retaining required notices.
-- Treat breaking API changes deliberately; document them before release.
+- Keep the docs as a simple Vue/Vite app with component pages. Do not add Storybook, VitePress, a router, or search without a demonstrated need.
+- Avoid duplicating extensive FormField guidance on each control page: show one relevant integration example and refer to FormField for the full pattern.
+- Publish only from the intended release branch/workflow; **do not assume publishing automation has been tested**. Verify npm and GitHub Actions configuration before changing it.
+- Keep documentation and local assets out of the published package. Respect third-party licences.
+- Treat breaking API changes deliberately and document them.
 
 ## Non-goals
 
 - Full parity with PrimeVue or Vuetify.
-- A complete design-system or effects-engine configuration API.
+- A heavyweight form-validation framework or theme service.
 - Application-specific authentication, routing, data access, or layouts.
 - Framework-independent abstractions for hypothetical React support.
-- Building a sophisticated data grid merely to eliminate a dependency.
+- A sophisticated data grid merely to eliminate a dependency.
 
 ## Final check
 
-Before implementing a feature, ask: **Does this make everyday AI-generated applications more consistent and easier for humans to maintain, without unnecessary complexity?** If not, challenge the requirement and propose a simpler alternative.
+Before implementing anything, ask: **Does this make everyday AI-generated applications more consistent and easier for humans to maintain, without unnecessary complexity?** If not, challenge the requirement and propose a simpler alternative.

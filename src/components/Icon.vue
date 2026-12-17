@@ -27,7 +27,11 @@ const icons = import.meta.glob('../icons/*.svg', {
 })
 
 const svg = computed(() => {
-  const source = icons[`../icons/${props.name}.svg`]
+  const iconName = props.name
+    .trim()
+    .replace(/^(mi\s+)?mi-/, '')
+
+  const source = icons[`../icons/${iconName}.svg`]
 
   if (!source) {
     console.warn(`[MizuUI] Icon "${props.name}" not found`)

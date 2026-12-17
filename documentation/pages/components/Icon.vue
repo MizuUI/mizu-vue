@@ -5,7 +5,7 @@ import { Icon } from '@/index.js'
 const search = ref('')
 const copiedIcon = ref('')
 
-const iconFiles = import.meta.glob('../../src/icons/*.svg')
+const iconFiles = import.meta.glob('@/icons/*.svg')
 
 const icons = Object.keys(iconFiles)
   .map(path => path.split('/').pop().replace('.svg', ''))

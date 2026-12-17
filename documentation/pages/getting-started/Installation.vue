@@ -6,11 +6,15 @@ import {
   Checkbox,
   Select,
   FormField,
+  Toast,
+  useToast,
 } from '@/index.js'
 
 /* ==========================================
    Live Examples
    ========================================== */
+
+const toast = useToast()
 
 const customerName = ref('')
 const accepted = ref(false)
@@ -51,10 +55,26 @@ function saveCustomer() {
     typeError.value ||
     acceptedError.value
   ) {
+    toast.add({
+      severity: 'error',
+      summary: 'Validation failed',
+      detail: 'Please complete the required fields.',
+      life: 4000,
+    })
+
     return
   }
 
   formResult.value = 'Customer details validated successfully.'
+
+  toast.add({
+    severity: 'success',
+    summary: 'Customer saved',
+    detail: 'Customer details validated successfully.',
+    color: 'mizu',
+    icon: 'mi mi-save',
+    life: 3000,
+  })
 }
 
 function resetCustomer() {
@@ -105,6 +125,10 @@ app.use(MizuVue)
 
 app.mount('#app')`
 
+/* ==========================================
+   Global Registration Plugin
+   ========================================== */
+
 const pluginCode = `import { defineComponent, h } from 'vue'
 
 import {
@@ -126,6 +150,7 @@ import {
   SplitButton,
   Label,
   FormField,
+  Toast,
 } from '@mizuui/mizu-vue'
 
 /* ==========================================
@@ -232,6 +257,7 @@ export default {
       Icon,
       Label,
       FormField,
+      Toast,
     }
 
     Object.entries(components).forEach(([name, component]) => {
@@ -242,6 +268,10 @@ export default {
     app.directive('tooltip', Tooltip)
   },
 }`
+
+/* ==========================================
+   Global Usage
+   ========================================== */
 
 const usageCode = `<script setup>
 import { ref } from 'vue'
@@ -313,6 +343,70 @@ const nameError = computed(() =>
   </form>
 </template>`
 
+/* ==========================================
+   Toast Examples
+   ========================================== */
+
+const toastSetupCode = `<template>
+  <main>
+    <!-- Application content -->
+    <RouterView />
+
+    <!-- Mount once for the application -->
+    <Toast />
+  </main>
+</template>`
+
+const toastUsageCode = `<script setup>
+import { useToast } from '@mizuui/mizu-vue'
+
+const toast = useToast()
+
+function save() {
+  // Perform application save logic first.
+
+  toast.add({
+    severity: 'success',
+    summary: 'Customer saved',
+    detail: 'Changes saved successfully.',
+    color: 'mizu',
+    icon: 'mi mi-save',
+    life: 3000,
+  })
+}
+<\/script>
+
+<template>
+  <Button
+    label="Save"
+    @click="save"
+  />
+</template>`
+
+const toastOptionsCode = `toast.add({
+  severity: 'success',
+  summary: 'Saved',
+  detail: 'Customer updated successfully.',
+  color: 'mizu',
+  icon: 'mi mi-save',
+  life: 3000,
+})
+
+// Persistent notification
+toast.add({
+  severity: 'warn',
+  summary: 'Attention required',
+  detail: 'Please review the information.',
+  life: 0,
+})
+
+// Remove all notifications
+toast.clear()`
+
+/* ==========================================
+   Overrides
+   ========================================== */
+
 const overrideCode = `<template>
   <!-- Uses application defaults -->
   <Button label="Save" />
@@ -332,6 +426,10 @@ const overrideCode = `<template>
   />
 </template>`
 
+/* ==========================================
+   Tooltip
+   ========================================== */
+
 const tooltipCode = `<template>
   <Button
     icon="mi mi-save"
@@ -344,6 +442,9 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 </script>
 
 <template>
+  <!-- Toast Host for Documentation -->
+  <Toast />
+
   <!-- Introduction -->
   <section class="docs-intro">
     <div class="docs-breadcrumb">
@@ -412,8 +513,8 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 
       <p>
         Once registered, components such as Button, Input,
-        Select and FormField can be used directly without
-        importing them into every page.
+        Select, FormField and Toast can be used directly
+        without importing them into every page.
       </p>
     </div>
 
@@ -443,8 +544,8 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
       </p>
 
       <p>
-        Label and FormField are registered without colour defaults.
-        They retain MizuUI's neutral label and validation styling.
+        Label, FormField and Toast are registered without colour
+        defaults. They retain MizuUI's neutral styling.
       </p>
 
       <p>
@@ -538,6 +639,75 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
     </div>
   </section>
 
+  <!-- Toast -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Toast Notifications</h3>
+
+      <p>
+        Toast provides lightweight notifications using
+        MizuUI's neutral frosted-glass appearance.
+      </p>
+
+      <p>
+        Notifications support success, info, warning and error
+        severities, optional MizuUI colours and icons,
+        automatic dismissal and manual closing.
+      </p>
+
+      <p>
+        The Toast component acts as a notification host.
+        Mount it once in your application's root component.
+      </p>
+    </div>
+
+    <pre class="docs-install-code"><code>{{ toastSetupCode }}</code></pre>
+
+    <div class="docs-install-note">
+      <strong>Important:</strong>
+      Registering Toast globally makes the component available,
+      but does not automatically mount it.
+      Include one Toast component in your application shell.
+    </div>
+  </section>
+
+  <!-- Toast Usage -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Displaying Notifications</h3>
+
+      <p>
+        Import useToast wherever application actions need
+        to display notifications.
+      </p>
+
+      <p>
+        The composable exposes add(), remove() and clear().
+        It does not require a separate Vue plugin.
+      </p>
+
+      <p>
+        Custom colours affect the notification accent and icon,
+        while the main surface remains neutral glass.
+      </p>
+    </div>
+
+    <pre class="docs-install-code"><code>{{ toastUsageCode }}</code></pre>
+
+    <div class="docs-section-heading">
+      <p>
+        Additional notification options:
+      </p>
+    </div>
+
+    <pre class="docs-install-code"><code>{{ toastOptionsCode }}</code></pre>
+
+    <div class="docs-install-note">
+      Toast notifications disappear after 3,000 milliseconds
+      by default. Set life to 0 for persistent notifications.
+    </div>
+  </section>
+
   <!-- Defaults -->
   <section class="docs-section">
     <div class="docs-section-heading">
@@ -613,7 +783,8 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 
       <p>
         Click Save without completing the form to see
-        MizuUI's validation styling.
+        MizuUI's validation styling and an error Toast.
+        Complete the form to display a success Toast.
       </p>
     </div>
 
@@ -835,6 +1006,15 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
               Keep validation rules in application code.
               Use the invalid property for visual feedback
               and FormField for error messages.
+            </td>
+          </tr>
+
+          <tr>
+            <td>Toast notifications</td>
+            <td>
+              Mount Toast once in the application shell.
+              Use useToast to display notifications
+              after application actions.
             </td>
           </tr>
 

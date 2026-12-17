@@ -117,4 +117,12 @@ function selectPage(component) {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 2px;
 }
+
+/* ==========================================
+   Sidebar Section Spacing
+   ========================================== */
+
+.docs-sidebar h2.docs-sidebar-section {
+  margin-top: 32px;
+}
 </style>

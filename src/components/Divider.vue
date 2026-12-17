@@ -103,21 +103,21 @@ const dividerStyle = computed(() => ({
   --mizu-divider-highlight: transparent;
 }
 
-/* Glass: subtle etched line with a light highlight */
+/* Glass: etched groove - shadow line with a light-catching edge,
+   matching the illuminated edge in glass.css */
 .mizu-divider--glass {
-  --mizu-divider-line: color-mix(
-    in srgb,
-    var(--mizu-text) 22%,
-    transparent
-  );
+  --mizu-divider-line: rgba(15, 23, 42, 0.14);
+  --mizu-divider-highlight: rgba(255, 255, 255, 0.85);
+  --mizu-divider-glow: rgba(255, 255, 255, 0.35);
+}
 
-  --mizu-divider-glow: color-mix(
-    in srgb,
-    var(--mizu-text) 10%,
-    transparent
-  );
-
-  --mizu-divider-highlight: rgba(255, 255, 255, 0.45);
+@media (prefers-color-scheme: dark) {
+  .mizu-divider--glass {
+    /* On dark, light catches the top edge and the shadow sits beneath */
+    --mizu-divider-line: rgba(255, 255, 255, 0.22);
+    --mizu-divider-highlight: rgba(0, 0, 0, 0.45);
+    --mizu-divider-glow: rgba(255, 255, 255, 0.06);
+  }
 }
 
 @media (prefers-color-scheme: dark) {

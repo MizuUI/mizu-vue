@@ -1,5 +1,8 @@
 /* ==========================================
    MizuUI - Glass Surface
+
+   All values come from tokens.css, so every
+   glass component shares one material.
    ========================================== */
 
 .mizu-glass {
@@ -9,16 +12,13 @@
   --mizu-glass-fill: var(--mizu-glass-bg);
   --mizu-glass-fill-hover: var(--mizu-glass-bg-hover);
   --mizu-glass-edge-color: 255, 255, 255;
-  --mizu-glass-glow: rgba(15, 23, 42, 0.08);
+  --mizu-glass-glow: var(--mizu-glass-shadow-color);
 
   border: 1px solid transparent;
 
+  /* Highlight layers sit above the frosted fill */
   background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.10),
-      transparent 55%
-    ),
+    var(--mizu-glass-highlight),
     var(--mizu-glass-fill);
 
   -webkit-backdrop-filter:
@@ -30,12 +30,12 @@
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.06),
-    0 5px 14px var(--mizu-glass-glow);
+    var(--mizu-glass-shadow),
+    0 6px 18px var(--mizu-glass-glow);
 
   transition:
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 /* ==========================================
@@ -60,13 +60,15 @@
   --mizu-glass-glow:
     color-mix(
       in srgb,
-      var(--mizu-button-color) 20%,
+      var(--mizu-button-color) 22%,
       transparent
     );
 }
 
 /* ==========================================
    Illuminated Glass Edge
+   Single edge: bright top, fading sides,
+   slight light catch at the bottom
    ========================================== */
 
 .mizu-glass::after {
@@ -80,11 +82,11 @@
   border-radius: inherit;
 
   background: linear-gradient(
-    155deg,
-    rgba(var(--mizu-glass-edge-color), 0.35) 0%,
-    rgba(var(--mizu-glass-edge-color), 0.18) 25%,
-    rgba(var(--mizu-glass-edge-color), 0.07) 55%,
-    rgba(var(--mizu-glass-edge-color), 0.02) 100%
+    180deg,
+    rgba(var(--mizu-glass-edge-color), 0.42) 0%,
+    rgba(var(--mizu-glass-edge-color), 0.1) 35%,
+    rgba(var(--mizu-glass-edge-color), 0.05) 65%,
+    rgba(var(--mizu-glass-edge-color), 0.16) 100%
   );
 
   -webkit-mask:
@@ -101,69 +103,24 @@
    Hover
    ========================================== */
 
-.mizu-glass.mizu-glass--interactive:hover:not(:disabled) {
+.mizu-glass:hover:not(:disabled) {
   background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.14),
-      transparent 55%
-    ),
+    var(--mizu-glass-highlight-hover),
     var(--mizu-glass-fill-hover);
 
   box-shadow:
-    0 3px 8px rgba(15, 23, 42, 0.08),
-    0 7px 18px var(--mizu-glass-glow);
+    var(--mizu-glass-shadow),
+    0 8px 22px var(--mizu-glass-glow);
 }
 
 .mizu-glass:hover:not(:disabled)::after {
   background: linear-gradient(
-    155deg,
-    rgba(var(--mizu-glass-edge-color), 0.45) 0%,
-    rgba(var(--mizu-glass-edge-color), 0.22) 30%,
-    rgba(var(--mizu-glass-edge-color), 0.08) 65%,
-    transparent 100%
+    180deg,
+    rgba(var(--mizu-glass-edge-color), 0.55) 0%,
+    rgba(var(--mizu-glass-edge-color), 0.14) 35%,
+    rgba(var(--mizu-glass-edge-color), 0.07) 65%,
+    rgba(var(--mizu-glass-edge-color), 0.22) 100%
   );
-}
-
-/* ==========================================
-   Dark Mode
-   ========================================== */
-
-@media (prefers-color-scheme: dark) {
-  .mizu-glass {
-    --mizu-glass-glow: rgba(0, 0, 0, 0.18);
-
-    background:
-      linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.055),
-        transparent 55%
-      ),
-      var(--mizu-glass-fill);
-
-    box-shadow:
-      0 2px 8px rgba(0, 0, 0, 0.15),
-      0 5px 16px var(--mizu-glass-glow);
-  }
-
-  .mizu-glass--tinted {
-    --mizu-glass-glow:
-      color-mix(
-        in srgb,
-        var(--mizu-button-color) 24%,
-        transparent
-      );
-  }
-
-  .mizu-glass:hover:not(:disabled) {
-    background:
-      linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.08),
-        transparent 55%
-      ),
-      var(--mizu-glass-fill-hover);
-  }
 }
 
 /* ==========================================

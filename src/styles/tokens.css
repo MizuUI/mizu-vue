@@ -14,12 +14,53 @@
   --mizu-surface: #ffffff;
   --mizu-border: #dce5f0;
 
-  /* Glass */
-  --mizu-glass-bg: rgba(255, 255, 255, 0.35);
-  --mizu-glass-bg-hover: rgba(255, 255, 255, 0.5);
-  --mizu-glass-border: rgba(255, 255, 255, 0.3);
-  --mizu-glass-blur: 12px;
-  --mizu-glass-saturate: 160%;
+  /* ==========================================
+     Glass - Material
+     ========================================== */
+
+  /* Frosted fill: translucent white, so the background shows through */
+  --mizu-glass-bg: rgba(255, 255, 255, 0.4);
+  --mizu-glass-bg-hover: rgba(255, 255, 255, 0.55);
+
+  /* Edge used by inputs and other bordered controls */
+  --mizu-glass-border: rgba(255, 255, 255, 0.45);
+
+  /* Frosting strength */
+  --mizu-glass-blur: 18px;
+  --mizu-glass-saturate: 180%;
+
+  /* Light from above: soft top sheen + faint lower caustic */
+  --mizu-glass-highlight:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.1) 45%,
+      transparent 65%
+    ),
+    radial-gradient(
+      90% 50% at 50% 115%,
+      rgba(255, 255, 255, 0.22),
+      transparent 70%
+    );
+
+  --mizu-glass-highlight-hover:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.14) 45%,
+      transparent 65%
+    ),
+    radial-gradient(
+      90% 50% at 50% 115%,
+      rgba(255, 255, 255, 0.28),
+      transparent 70%
+    );
+
+  /* Soft volume only: no hard lines (the edge ring handles edges) */
+  --mizu-glass-shadow: inset 0 0 14px rgba(255, 255, 255, 0.2);
+
+  /* Elevation shadow colour */
+  --mizu-glass-shadow-color: rgba(15, 23, 42, 0.1);
 
   /* Shape */
   --mizu-radius: 9999px;
@@ -39,7 +80,7 @@
   --mizu-white: #ffffff;
   --mizu-pink: #ec4899;
 
-    /* Mizu brand */
+  /* Mizu brand */
   --mizu-mizu: #6d5dfc;
   --mizu-gradient: linear-gradient(
     273deg,
@@ -65,9 +106,40 @@
     --mizu-surface: #1b1b20;
     --mizu-border: #34343c;
 
-    --mizu-glass-bg: rgba(40, 40, 48, 0.4);
-    --mizu-glass-bg-hover: rgba(55, 55, 65, 0.55);
-    --mizu-glass-border: rgba(255, 255, 255, 0.12);
+    /* Frosted white over dark: clearly lighter than black */
+    --mizu-glass-bg: rgba(255, 255, 255, 0.1);
+    --mizu-glass-bg-hover: rgba(255, 255, 255, 0.15);
+    --mizu-glass-border: rgba(255, 255, 255, 0.16);
+
+    --mizu-glass-highlight:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.03) 45%,
+        transparent 65%
+      ),
+      radial-gradient(
+        90% 50% at 50% 115%,
+        rgba(255, 255, 255, 0.06),
+        transparent 70%
+      );
+
+    --mizu-glass-highlight-hover:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        transparent 65%
+      ),
+      radial-gradient(
+        90% 50% at 50% 115%,
+        rgba(255, 255, 255, 0.09),
+        transparent 70%
+      );
+
+    --mizu-glass-shadow: inset 0 0 14px rgba(255, 255, 255, 0.03);
+
+    --mizu-glass-shadow-color: rgba(0, 0, 0, 0.28);
 
     --mizu-focus: #8b8cff;
 

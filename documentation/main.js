@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import './styles/documentation.css'
 import { Tooltip } from '../src/index.js'
 
 import '../src/styles/tokens.css'

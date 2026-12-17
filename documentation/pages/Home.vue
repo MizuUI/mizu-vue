@@ -35,14 +35,22 @@ function navigate(page) {
           <Button
             label="Get Started"
             icon="mi mi-arrow-right"
-            color="mizu"
-            variant="solid"
+              color="mizu"
+              variant="solid"
+              :ripple="true"
+              :sheen="true"
+              :lift="true"
+              rounded
             @click="navigate('Installation')"
           />
 
           <Button
             label="Explore Components"
-            color="glass"
+            color="blue"
+            variant="glass"
+            :ripple="true"
+            :lift="true"
+            rounded
             @click="navigate('Button')"
           />
         </div>
@@ -74,13 +82,20 @@ function navigate(page) {
               <Button
                 label="Glass Button"
                 color="blue"
+                variant="glass"
+                :ripple="true"
+                :lift="true"
               />
 
               <Button
                 label="Mizu Gradient"
                 color="mizu"
                 variant="solid"
-              />
+                :ripple="true"
+                :sheen="true"
+                :lift="true"
+                rounded
+                />
             </div>
 
             <div class="home-showcase-tags">

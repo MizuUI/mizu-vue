@@ -2,6 +2,10 @@
 import { ref } from 'vue'
 import { Button } from '@/index.js'
 
+/* ==========================================
+   Button Documentation
+   ========================================== */
+
 const colors = [
   'mizu',
   'blue',
@@ -19,18 +23,81 @@ const colors = [
 const variants = ['glass', 'solid', 'outlined', 'text']
 const sizes = ['sm', 'md', 'lg']
 
+/* ==========================================
+   Effects
+   ========================================== */
+
+const effects = [
+  {
+    label: 'None',
+    ripple: false,
+    sheen: false,
+    lift: false,
+  },
+  {
+    label: 'Ripple',
+    ripple: true,
+    sheen: false,
+    lift: false,
+  },
+  {
+    label: 'Sheen',
+    ripple: false,
+    sheen: true,
+    lift: false,
+  },
+  {
+    label: 'Lift',
+    ripple: false,
+    sheen: false,
+    lift: true,
+  },
+  {
+    label: 'Ripple + Sheen',
+    ripple: true,
+    sheen: true,
+    lift: false,
+  },
+  {
+    label: 'Ripple + Lift',
+    ripple: true,
+    sheen: false,
+    lift: true,
+  },
+  {
+    label: 'Sheen + Lift',
+    ripple: false,
+    sheen: true,
+    lift: true,
+  },
+  {
+    label: 'All Effects',
+    ripple: true,
+    sheen: true,
+    lift: true,
+  },
+]
+
+/* ==========================================
+   Interaction
+   ========================================== */
+
 const lastAction = ref('No button clicked yet')
 
 function handleClick(color, variant) {
   lastAction.value = `${color} / ${variant}`
 }
 
+/* ==========================================
+   Usage Example
+   ========================================== */
+
 const usageCode = `<script setup>
-import { Button } from '@mizuui/mizuvue'
-import '@mizuui/mizuvue/styles.css'
+import { Button } from '@mizuui/mizu-vue'
+import '@mizuui/mizu-vue/styles.css'
 
 function save() {
-  // ...
+  // Perform save logic here.
 }
 <\/script>
 
@@ -72,6 +139,7 @@ function save() {
       </p>
     </div>
 
+    <pre class="docs-button-code"><code>{{ usageCode }}</code></pre>
   </section>
 
   <!-- Default -->
@@ -244,46 +312,28 @@ function save() {
       <h3>Effects</h3>
 
       <p>
-        Ripple, sheen and lift can be enabled independently or combined.
-        All effects are disabled by default and respect reduced-motion
-        accessibility preferences.
+        Ripple, sheen and lift can be enabled independently
+        or combined. All effects are disabled by default
+        and respect reduced-motion accessibility preferences.
+      </p>
+
+      <p>
+        Try each combination to see how the effects
+        change the button's behaviour.
       </p>
     </div>
 
     <div class="docs-preview">
       <Button
-        label="Glass Ripple"
-        ripple
-        @click="handleClick('neutral', 'ripple')"
-      />
-
-      <Button
-        label="Sheen"
-        sheen
-        @click="handleClick('neutral', 'sheen')"
-      />
-
-      <Button
-        label="Lift"
-        lift
-        @click="handleClick('neutral', 'lift')"
-      />
-
-      <Button
-        label="Sheen + Lift"
-        sheen
-        lift
-        @click="handleClick('neutral', 'sheen + lift')"
-      />
-
-      <Button
-        label="All Effects"
-        color="mizu"
+        v-for="effect in effects"
+        :key="effect.label"
+        :label="effect.label"
+        color="blue"
         variant="solid"
-        ripple
-        sheen
-        lift
-        @click="handleClick('mizu', 'all effects')"
+        :ripple="effect.ripple"
+        :sheen="effect.sheen"
+        :lift="effect.lift"
+        @click="handleClick('mizu', effect.label)"
       />
     </div>
   </section>
@@ -451,3 +501,39 @@ function save() {
     </div>
   </section>
 </template>
+
+<style scoped>
+/* ==========================================
+   Button Documentation - Code Example
+   ========================================== */
+
+.docs-button-code {
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.25rem;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.75rem;
+
+  background: var(--mizu-glass-bg);
+  color: var(--mizu-text);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+
+  font-size: 0.8rem;
+  line-height: 1.65;
+
+  white-space: pre;
+  tab-size: 2;
+}
+
+.docs-button-code code {
+  font: inherit;
+}
+</style>

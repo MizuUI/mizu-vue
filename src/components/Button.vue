@@ -87,6 +87,7 @@ const classes = computed(() => [
   `mizu-button--${props.color}`,
   {
     'mizu-glass': props.variant === 'glass',
+    'mizu-glass--interactive': props.variant === 'glass',
     'mizu-button--block': props.block,
     'mizu-button--colored': props.color !== 'neutral',
     'mizu-button--rounded': props.rounded,

@@ -37,23 +37,36 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['update:visible', 'show', 'hide'])
+const emit = defineEmits([
+  'update:visible',
+  'show',
+  'hide',
+])
 
 const slots = useSlots()
 
-// Must match the exit animation duration in the CSS below
+// Must match the exit animation duration in CSS
 const CLOSE_DURATION = 200
 
 const dialogRef = ref(null)
 const isClosing = ref(false)
+
 let closeTimer = null
 
 const titleId = `${useId()}-title`
 
-const hasTitle = computed(() => Boolean(props.title || slots.header))
+const hasTitle = computed(() =>
+  Boolean(props.title || slots.header)
+)
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
 
 function prefersReducedMotion() {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  return window.matchMedia?.(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
 }
 
 /* ==========================================
@@ -73,8 +86,7 @@ async function openDialog() {
 
   dialog.showModal()
 
-  // Focus the dialog itself so the close button
-  // doesn't show a focus ring as soon as it opens
+  // Focus the dialog rather than the close button
   dialog.focus()
 
   emit('show')
@@ -96,20 +108,31 @@ function finishClose() {
 }
 
 function closeDialog() {
-  if (!dialogRef.value?.open || isClosing.value) return
+  if (
+    !dialogRef.value?.open ||
+    isClosing.value
+  ) {
+    return
+  }
 
   if (prefersReducedMotion()) {
     finishClose()
     return
   }
 
-  // Play the exit animation, then close the native dialog
   isClosing.value = true
-  closeTimer = setTimeout(finishClose, CLOSE_DURATION)
+
+  closeTimer = setTimeout(
+    finishClose,
+    CLOSE_DURATION
+  )
 }
 
 function requestClose() {
-  if (props.closable && !isClosing.value) {
+  if (
+    props.closable &&
+    !isClosing.value
+  ) {
     emit('update:visible', false)
   }
 }
@@ -119,8 +142,7 @@ function requestClose() {
    ========================================== */
 
 function handleCancel(event) {
-  // Always stop the browser closing the dialog itself;
-  // closing goes through v-model so the animation plays
+  // Prevent the browser from closing immediately
   event.preventDefault()
 
   if (props.closable) {
@@ -154,6 +176,10 @@ watch(
   { immediate: true }
 )
 
+/* ==========================================
+   Cleanup
+   ========================================== */
+
 onBeforeUnmount(() => {
   clearTimeout(closeTimer)
 
@@ -178,7 +204,10 @@ onBeforeUnmount(() => {
     >
       <!-- Header -->
       <header class="mizu-dialog__header">
-        <div :id="titleId" class="mizu-dialog__title">
+        <div
+          :id="titleId"
+          class="mizu-dialog__title"
+        >
           <slot name="header">
             {{ title }}
           </slot>
@@ -217,7 +246,14 @@ onBeforeUnmount(() => {
    ========================================== */
 
 .mizu-dialog {
-  width: min(var(--mizu-dialog-width), calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+
+  width: min(
+    var(--mizu-dialog-width),
+    calc(100vw - 2rem)
+  );
+
   max-height: calc(100dvh - 2rem);
 
   margin: auto;
@@ -226,15 +262,18 @@ onBeforeUnmount(() => {
   border-radius: 1.25rem;
   color: var(--mizu-text);
 
-  overflow: visible;
+  overflow: hidden;
 }
 
-/* The dialog receives focus on open; no ring needed */
+/* ==========================================
+   Focus
+   ========================================== */
+
 .mizu-dialog:focus {
   outline: none;
 }
 
-/* Ignore clicks while the exit animation plays */
+/* Ignore clicks while closing */
 .mizu-dialog--closing {
   pointer-events: none;
 }
@@ -246,8 +285,13 @@ onBeforeUnmount(() => {
 .mizu-dialog::backdrop {
   background: rgba(235, 240, 250, 0.35);
 
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter:
+    blur(20px)
+    saturate(140%);
+
+  backdrop-filter:
+    blur(20px)
+    saturate(140%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -265,6 +309,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+
+  flex-shrink: 0;
 
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--mizu-border);
@@ -318,15 +364,26 @@ onBeforeUnmount(() => {
 
 /* ==========================================
    Content
+
+   Scrolls when content exceeds available
+   dialog height.
    ========================================== */
 
 .mizu-dialog__content {
+  flex: 1 1 auto;
+  min-height: 0;
+
   padding: 1.5rem;
   line-height: 1.6;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* ==========================================
    Footer
+
+   Remains visible beneath scrollable content.
    ========================================== */
 
 .mizu-dialog__footer {
@@ -334,32 +391,46 @@ onBeforeUnmount(() => {
   justify-content: flex-end;
   gap: 0.75rem;
 
+  flex-shrink: 0;
+
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--mizu-border);
 }
 
 /* ==========================================
    Animation
-
-   Enter uses "backwards" so no transform remains
-   once it finishes; a lingering transform would
-   affect fixed-position content inside the dialog.
    ========================================== */
 
 .mizu-dialog[open] {
-  animation: mizu-dialog-enter 250ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  animation:
+    mizu-dialog-enter
+    250ms
+    cubic-bezier(0.2, 0.9, 0.3, 1)
+    backwards;
 }
 
 .mizu-dialog[open]::backdrop {
-  animation: mizu-backdrop-enter 250ms ease-out backwards;
+  animation:
+    mizu-backdrop-enter
+    250ms
+    ease-out
+    backwards;
 }
 
 .mizu-dialog--closing[open] {
-  animation: mizu-dialog-exit 200ms ease-in forwards;
+  animation:
+    mizu-dialog-exit
+    200ms
+    ease-in
+    forwards;
 }
 
 .mizu-dialog--closing[open]::backdrop {
-  animation: mizu-backdrop-exit 200ms ease-in forwards;
+  animation:
+    mizu-backdrop-exit
+    200ms
+    ease-in
+    forwards;
 }
 
 @keyframes mizu-dialog-enter {

@@ -7,7 +7,7 @@ import {
   onUnmounted,
 } from 'vue'
 
-import AppSidebar from '../layout/AppSidebar.vue'
+import AppSidebar from '../layout/AppSideBarx.vue'
 
 import HomeDocs from './Home.vue'
 import InstallationDocs from './getting-started/Installation.vue'

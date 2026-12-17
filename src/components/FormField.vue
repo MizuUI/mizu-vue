@@ -265,15 +265,23 @@ const classes = computed(() => [
 }
 
 /* ==========================================
-   Floating Input
-
-   Prevent placeholder text overlapping the
-   resting floating label.
+   Input Floating Label
    ========================================== */
 
 .mizu-form-field--floating
 .mizu-form-field__control :deep(.mizu-input::placeholder) {
   color: transparent;
+  opacity: 0;
+}
+
+/* ==========================================
+   Floating Label with Left Icon
+   ========================================== */
+
+.mizu-form-field--floating
+.mizu-form-field__control:has(.mizu-input-wrapper--icon-left)
+:deep(.mizu-label--floating:not(.mizu-label--floating-active)) {
+  left: 2.5rem;
 }
 
 /* ==========================================

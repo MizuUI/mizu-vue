@@ -25,6 +25,8 @@ export { default as Label } from './components/Label.vue'
 export { default as FormField } from './components/FormField.vue'
 export { default as Toast } from './components/Toast.vue'
 export { default as Tag } from './components/Tag.vue'
+export { default as Accordion } from './components/Accordion.vue'
+export { default as AccordionPanel } from './components/AccordionPanel.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

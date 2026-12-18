@@ -1,21 +1,89 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, defineComponent, h, ref } from 'vue'
 import {
+  Accordion,
+  AccordionPanel,
   Button,
-  Input,
   Checkbox,
-  Select,
   FormField,
-  Toast,
+  Input,
+  Select,
   Tag,
+  Toast,
   useToast,
 } from '@/index.js'
 
 /* ==========================================
-   Live Examples
+   MizuUI - Installation Documentation
    ========================================== */
 
 const toast = useToast()
+
+/* ==========================================
+   Copyable Code Block (docs only)
+   ========================================== */
+
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+
+    toast.add({
+      severity: 'success',
+      summary: 'Copied',
+      detail: 'Code copied to the clipboard.',
+      life: 1500,
+    })
+  } catch {
+    toast.add({
+      severity: 'error',
+      summary: 'Copy failed',
+      detail: 'Select the code and copy it manually.',
+      life: 3000,
+    })
+  }
+}
+
+const CodeBlock = defineComponent({
+  name: 'DocsCodeBlock',
+
+  props: {
+    title: {
+      type: String,
+      default: '',
+    },
+
+    code: {
+      type: String,
+      required: true,
+    },
+  },
+
+  setup(props) {
+    return () =>
+      h('div', { class: 'docs-code' }, [
+        h('div', { class: 'docs-code__bar' }, [
+          h('span', { class: 'docs-code__title' }, props.title),
+
+          h(Button, {
+            label: 'Copy',
+            size: 'sm',
+            variant: 'text',
+            onClick: () => copy(props.code),
+          }),
+        ]),
+
+        h('pre', { class: 'docs-code__pre' }, [
+          h('code', props.code),
+        ]),
+      ])
+  },
+})
+
+/* ==========================================
+   Live Example
+   ========================================== */
+
+const openSection = ref('customer')
 
 const customerName = ref('')
 const accepted = ref(false)
@@ -87,12 +155,15 @@ function resetCustomer() {
 }
 
 /* ==========================================
-   Installation Examples
+   Code Examples
    ========================================== */
 
-const installCode = 'npm install @mizuui/mizu-vue'
+const code = {
+  install: 'npm install @mizuui/mizu-vue',
 
-const standardCode = `<script setup>
+  styles: "import '@mizuui/mizu-vue/styles.css'",
+
+  standard: `<script setup>
 import { ref } from 'vue'
 import { Button, Input } from '@mizuui/mizu-vue'
 
@@ -100,65 +171,39 @@ const name = ref('')
 <\/script>
 
 <template>
-  <Input
-    v-model="name"
-    placeholder="Customer name"
-  />
+  <Input v-model="name" placeholder="Customer name" />
+  <Button label="Save" color="blue" />
+</template>`,
 
-  <Button
-    label="Save"
-    color="blue"
-  />
-</template>`
-
-const mainCode = `import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
-import MizuVue from './plugins/mizuvue'
-
-import './assets/karu.css'
-import '@mizuui/mizu-vue/styles.css'
-
-const app = createApp(App)
-
-app.use(router)
-app.use(MizuVue)
-
-app.mount('#app')`
-
-/* ==========================================
-   Global Registration Plugin
-   ========================================== */
-
-const pluginCode = `import { defineComponent, h } from 'vue'
+  plugin: `import { defineComponent, h } from 'vue'
 
 import {
+  Accordion,
+  AccordionPanel,
   Button,
   Card,
-  Dialog,
-  Input,
-  Textarea,
   Checkbox,
+  DatePicker,
+  Dialog,
+  Divider,
+  FormField,
+  Icon,
+  Input,
+  Label,
+  Menu,
   Radio,
   Select,
-  DatePicker,
+  SplitButton,
+  Tag,
+  Textarea,
   TimePicker,
+  Toast,
   ToggleButton,
   ToggleSwitch,
-  Divider,
-  Icon,
   Tooltip,
-  SplitButton,
-  Label,
-  FormField,
-  Toast,
-  Tag,
 } from '@mizuui/mizu-vue'
 
-/* ==========================================
-   Application Defaults
-   ========================================== */
-
+/* Application defaults */
 const defaults = {
   color: 'blue',
 
@@ -171,965 +216,738 @@ const defaults = {
   },
 }
 
-/* ==========================================
-   Component Wrapper
-   ========================================== */
-
-function withDefaults(Component, componentDefaults = {}) {
+/* Applies defaults; explicit props still win */
+function withAppDefaults(Component, componentDefaults = {}) {
   return defineComponent({
     name: 'ConfiguredMizuComponent',
-
     inheritAttrs: false,
 
     setup(_, { attrs, slots }) {
       return () =>
-        h(
-          Component,
-          {
-            ...componentDefaults,
-            ...attrs,
-          },
-          slots
-        )
+        h(Component, { ...componentDefaults, ...attrs }, slots)
     },
   })
 }
 
-/* ==========================================
-   MizuVue Plugin
-   ========================================== */
-
 export default {
   install(app) {
+    const color = { color: defaults.color }
+
     const components = {
-      Button: withDefaults(Button, {
-        color: defaults.color,
+      Button: withAppDefaults(Button, {
+        ...color,
         ...defaults.button,
       }),
 
-      Input: withDefaults(Input, {
-        color: defaults.color,
-      }),
-
-      Textarea: withDefaults(Textarea, {
-        color: defaults.color,
-      }),
-
-      Checkbox: withDefaults(Checkbox, {
-        color: defaults.color,
-      }),
-
-      Radio: withDefaults(Radio, {
-        color: defaults.color,
-      }),
-
-      Select: withDefaults(Select, {
-        color: defaults.color,
-      }),
-
-      DatePicker: withDefaults(DatePicker, {
-        color: defaults.color,
-      }),
-
-      TimePicker: withDefaults(TimePicker, {
-        color: defaults.color,
-      }),
-
-      ToggleButton: withDefaults(ToggleButton, {
-        color: defaults.color,
-      }),
-
-      ToggleSwitch: withDefaults(ToggleSwitch, {
-        color: defaults.color,
-      }),
-
-      Divider: withDefaults(Divider, {
-        color: defaults.color,
-      }),
-
-      SplitButton: withDefaults(SplitButton, {
-        color: defaults.color,
+      SplitButton: withAppDefaults(SplitButton, {
+        ...color,
         variant: defaults.button.variant,
         rounded: defaults.button.rounded,
       }),
 
-      /* Components without colour defaults */
+      Input: withAppDefaults(Input, color),
+      Textarea: withAppDefaults(Textarea, color),
+      Checkbox: withAppDefaults(Checkbox, color),
+      Radio: withAppDefaults(Radio, color),
+      Select: withAppDefaults(Select, color),
+      DatePicker: withAppDefaults(DatePicker, color),
+      TimePicker: withAppDefaults(TimePicker, color),
+      ToggleButton: withAppDefaults(ToggleButton, color),
+      ToggleSwitch: withAppDefaults(ToggleSwitch, color),
+      Divider: withAppDefaults(Divider, color),
+      Accordion: withAppDefaults(Accordion, color),
+
+      /* No defaults: panels inherit from their Accordion */
+      AccordionPanel,
+
+      /* No colour defaults */
       Card,
       Dialog,
+      FormField,
       Icon,
       Label,
-      FormField,
-      Toast,
+      Menu,
       Tag,
+      Toast,
     }
 
     Object.entries(components).forEach(([name, component]) => {
       app.component(name, component)
     })
 
-    /* Directives */
     app.directive('tooltip', Tooltip)
   },
-}`
+}`,
 
-/* ==========================================
-   Global Usage
-   ========================================== */
+  main: `import { createApp } from 'vue'
+import App from './App.vue'
+import MizuVue from './plugins/mizuvue'
 
-const usageCode = `<script setup>
+import '@mizuui/mizu-vue/styles.css'
+
+const app = createApp(App)
+
+app.use(MizuVue)
+app.mount('#app')`,
+
+  usage: `<script setup>
 import { ref } from 'vue'
 
 const customerName = ref('')
-const accepted = ref(false)
 <\/script>
 
 <template>
-  <Input
-    v-model="customerName"
-    placeholder="Customer name"
-  />
-
-  <Checkbox
-    v-model="accepted"
-    label="Accept terms"
-  />
-
+  <!-- No component imports needed -->
+  <Input v-model="customerName" placeholder="Customer name" />
   <Tag label="Active" color="green" />
-
   <Button label="Save" />
-</template>`
+</template>`,
 
-/* ==========================================
-   FormField Example
-   ========================================== */
-
-const formFieldCode = `<script setup>
-import { computed, ref } from 'vue'
-
-const customerName = ref('')
-const submitted = ref(false)
-
-const nameError = computed(() =>
-  submitted.value && !customerName.value.trim()
-    ? 'Required'
-    : ''
-)
-<\/script>
-
-<template>
-  <form
-    novalidate
-    @submit.prevent="submitted = true"
-  >
-    <FormField
-      label="Customer Name"
-      variant="floating"
-      :model-value="customerName"
-      required
-      :error="nameError"
-    >
-      <template
-        #default="{ id, invalid, required, describedby }"
-      >
-        <Input
-          :id="id"
-          v-model="customerName"
-          :invalid="invalid"
-          :required="required"
-          :aria-describedby="describedby"
-        />
-      </template>
-    </FormField>
-
-    <Button
-      label="Save"
-      type="submit"
-    />
-  </form>
-</template>`
-
-/* ==========================================
-   Toast Examples
-   ========================================== */
-
-const toastSetupCode = `<template>
-  <main>
-    <!-- Application content -->
-    <RouterView />
-
-    <!-- Mount once for the application -->
-    <Toast />
-  </main>
-</template>`
-
-const toastUsageCode = `<script setup>
-import { useToast } from '@mizuui/mizu-vue'
-
-const toast = useToast()
-
-function save() {
-  // Perform application save logic first.
-
-  toast.add({
-    severity: 'success',
-    summary: 'Customer saved',
-    detail: 'Changes saved successfully.',
-    color: 'mizu',
-    icon: 'mi mi-save',
-    life: 3000,
-  })
-}
-<\/script>
-
-<template>
-  <Button
-    label="Save"
-    @click="save"
-  />
-</template>`
-
-const toastOptionsCode = `toast.add({
-  severity: 'success',
-  summary: 'Saved',
-  detail: 'Customer updated successfully.',
-  color: 'mizu',
-  icon: 'mi mi-save',
-  life: 3000,
-})
-
-// Persistent notification
-toast.add({
-  severity: 'warn',
-  summary: 'Attention required',
-  detail: 'Please review the information.',
-  life: 0,
-})
-
-// Remove all notifications
-toast.clear()`
-
-/* ==========================================
-   Tag Examples
-   ========================================== */
-
-const tagUsageCode = `<script setup>
-import { Tag } from '@mizuui/mizu-vue'
-<\/script>
-
-<template>
-  <!-- Neutral glass by default -->
-  <Tag label="Draft" />
-
-  <!-- Coloured statuses -->
-  <Tag label="Active" color="green" />
-  <Tag label="Pending" color="amber" />
-  <Tag label="Overdue" color="red" />
-
-  <!-- Mizu gradient -->
-  <Tag label="New" color="mizu" />
-
-  <!-- Slot content -->
-  <Tag color="blue">
-    Approved
-  </Tag>
-</template>`
-
-/* ==========================================
-   Overrides
-   ========================================== */
-
-const overrideCode = `<template>
-  <!-- Uses application defaults -->
-  <Button label="Save" />
-
-  <!-- Overrides application defaults -->
-  <Button
-    label="Delete"
-    color="red"
-    variant="solid"
-    :ripple="false"
-  />
-
-  <!-- Restores neutral glass -->
-  <Input
-    color="glass"
-    placeholder="Customer name"
-  />
-
-  <!-- Tag remains neutral by default -->
-  <Tag label="Draft" />
-
-  <!-- Explicit Tag colour -->
-  <Tag label="Active" color="green" />
-</template>`
-
-/* ==========================================
-   Tooltip
-   ========================================== */
-
-const tooltipCode = `<template>
-  <Button
-    icon="mi mi-save"
-    aria-label="Save"
-    v-tooltip="'Save changes'"
-  />
-</template>`
-
-const updateCode = 'npm install @mizuui/mizu-vue@latest'
-</script>
-
-<template>
-  <!-- Toast Host for Documentation -->
-  <Toast />
-
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Getting Started / Installation
-    </div>
-
-    <h2>Installation & Configuration</h2>
-
-    <p>
-      MizuUI is designed for Vue 3 applications, from small
-      projects to reusable application templates.
-      Import individual components or register them globally
-      with application-specific defaults.
-    </p>
-  </section>
-
-  <!-- Installation -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Installation</h3>
-
-      <p>
-        Install MizuUI from npm using the public
-        @mizuui/mizu-vue package.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ installCode }}</code></pre>
-
-    <div class="docs-install-note">
-      MizuUI requires Vue 3. Import its stylesheet once
-      in your application's entry point.
-    </div>
-
-    <pre class="docs-install-code"><code>import '@mizuui/mizu-vue/styles.css'</code></pre>
-  </section>
-
-  <!-- Standard Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Standard Usage</h3>
-
-      <p>
-        For smaller applications, import only the components
-        needed by each page.
-      </p>
-
-      <p>
-        This keeps dependencies explicit and allows modern
-        build tools to optimise unused components.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ standardCode }}</code></pre>
-  </section>
-
-  <!-- Global Registration -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Global Component Registration</h3>
-
-      <p>
-        For application templates and AI-generated interfaces,
-        globally registering components can simplify development.
-      </p>
-
-      <p>
-        Once registered, components such as Button, Input,
-        Select, FormField, Toast and Tag can be used directly
-        without importing them into every page.
-      </p>
-    </div>
-
-    <div class="docs-install-note">
-      <strong>Recommended for application templates:</strong>
-      Keep component registration in a dedicated Vue plugin
-      rather than placing all imports in main.js.
-    </div>
-  </section>
-
-  <!-- Plugin -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Create the MizuUI Plugin</h3>
-
-      <p>
-        Create a new file in your application:
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>src/plugins/mizuvue.js</code></pre>
-
-    <div class="docs-section-heading">
-      <p>
-        The following example registers the available components
-        globally and applies optional application defaults.
-      </p>
-
-      <p>
-        Label, FormField, Toast and Tag are registered without
-        colour defaults. Tag therefore retains its neutral
-        glass appearance unless a colour is explicitly supplied.
-      </p>
-
-      <p>
-        The plugin uses Vue's native component registration
-        and rendering APIs without additional dependencies.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ pluginCode }}</code></pre>
-  </section>
-
-  <!-- Main.js -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Register the Plugin</h3>
-
-      <p>
-        Import the plugin into your application's main.js
-        and register it using app.use().
-      </p>
-
-      <p>
-        This keeps application startup separate from
-        component configuration.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ mainCode }}</code></pre>
-
-    <div class="docs-install-note">
-      The router and application stylesheet shown above
-      are examples from an application template.
-      Adjust those imports to match your project.
-    </div>
-  </section>
-
-  <!-- Global Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Using Globally Registered Components</h3>
-
-      <p>
-        Once the plugin is installed, components are available
-        throughout the application.
-      </p>
-
-      <p>
-        Individual pages only need to import their own
-        application logic and reactive state.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-  <!-- FormField -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>FormField and Validation</h3>
-
-      <p>
-        FormField provides consistent labels, floating labels,
-        help text and validation messages around MizuUI controls.
-      </p>
-
-      <p>
-        Validation rules belong to the application.
-        FormField displays the error message, while the control
-        uses its invalid property for visual feedback.
-      </p>
-
-      <p>
-        FormField supports standard, inline and floating labels.
-        The floating label uses a neutral glass appearance.
-      </p>
-
-      <p>
-        When globally registered, FormField and Input can
-        be used without importing them into individual pages.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ formFieldCode }}</code></pre>
-
-    <div class="docs-install-note">
-      <strong>Important:</strong>
-      The form uses novalidate so application-controlled validation
-      can display MizuUI's red border and error message rather
-      than the browser's native validation popup.
-      Native required behaviour remains available when needed.
-    </div>
-  </section>
-
-  <!-- Toast -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Toast Notifications</h3>
-
-      <p>
-        Toast provides lightweight notifications using
-        MizuUI's neutral frosted-glass appearance.
-      </p>
-
-      <p>
-        Notifications support success, info, warning and error
-        severities, optional MizuUI colours and icons,
-        automatic dismissal and manual closing.
-      </p>
-
-      <p>
-        The Toast component acts as a notification host.
-        Mount it once in your application's root component.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ toastSetupCode }}</code></pre>
-
-    <div class="docs-install-note">
-      <strong>Important:</strong>
-      Registering Toast globally makes the component available,
-      but does not automatically mount it.
-      Include one Toast component in your application shell.
-    </div>
-  </section>
-
-  <!-- Toast Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Displaying Notifications</h3>
-
-      <p>
-        Import useToast wherever application actions need
-        to display notifications.
-      </p>
-
-      <p>
-        The composable exposes add(), remove() and clear().
-        It does not require a separate Vue plugin.
-      </p>
-
-      <p>
-        Custom colours affect the notification accent and icon,
-        while the main surface remains neutral glass.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ toastUsageCode }}</code></pre>
-
-    <div class="docs-section-heading">
-      <p>
-        Additional notification options:
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ toastOptionsCode }}</code></pre>
-
-    <div class="docs-install-note">
-      Toast notifications disappear after 3,000 milliseconds
-      by default. Set life to 0 for persistent notifications.
-    </div>
-  </section>
-
-  <!-- Tag -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Tag and Status Indicators</h3>
-
-      <p>
-        Tag is a lightweight, display-only component for
-        communicating statuses, categories and short labels.
-      </p>
-
-      <p>
-        Tags use neutral frosted glass by default.
-        Optional colours provide subtle tinted backgrounds
-        with stronger, matching text.
-      </p>
-
-      <p>
-        Tag does not require a composable, notification host
-        or additional configuration.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-install-tags">
-        <Tag label="Draft" />
-        <Tag label="Active" color="green" />
-        <Tag label="Pending" color="amber" />
-        <Tag label="Overdue" color="red" />
-        <Tag label="Approved" color="blue" />
-        <Tag label="New" color="mizu" />
-      </div>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ tagUsageCode }}</code></pre>
-
-    <div class="docs-install-note">
-      <strong>Application defaults:</strong>
-      The example global registration plugin deliberately
-      excludes Tag from colour defaults. This preserves
-      its neutral glass appearance unless the application
-      explicitly selects a colour.
-    </div>
-  </section>
-
-  <!-- Defaults -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Application Defaults</h3>
-
-      <p>
-        MizuUI uses neutral frosted glass by default.
-        Applications can choose their own appearance by
-        applying default properties during global registration.
-      </p>
-
-      <p>
-        For example, an application might use blue glass
-        controls and enable ripple effects on Buttons.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>const defaults = {
+  defaults: `const defaults = {
   color: 'blue',
 
   button: {
     variant: 'glass',
     ripple: true,
-    sheen: false,
-    lift: false,
-    rounded: true,
   },
-}</code></pre>
+}`,
 
-    <div class="docs-install-note">
-      <strong>Important:</strong>
-      Application defaults are implemented by the consuming
-      application's Vue plugin. They are not built-in
-      configuration properties of MizuUI itself.
+  overrides: `<template>
+  <!-- Uses the application defaults -->
+  <Button label="Save" />
+
+  <!-- Explicit props always win -->
+  <Button label="Delete" color="red" variant="solid" />
+
+  <!-- Back to neutral glass -->
+  <Input color="glass" placeholder="Customer name" />
+</template>`,
+
+  toastHost: `<!-- App.vue: mount once -->
+<template>
+  <RouterView />
+  <Toast />
+</template>`,
+
+  toastUsage: `<script setup>
+import { useToast } from '@mizuui/mizu-vue'
+
+const toast = useToast()
+
+function save() {
+  toast.add({
+    severity: 'success',
+    summary: 'Customer saved',
+    detail: 'Changes saved successfully.',
+  })
+}
+<\/script>`,
+
+  accordion: `<script setup>
+import { ref } from 'vue'
+
+const openPanel = ref('details')
+<\/script>
+
+<template>
+  <Accordion v-model="openPanel">
+    <AccordionPanel
+      value="details"
+      title="Customer details"
+      icon="mi mi-user"
+    >
+      Name, account number and contact preferences.
+    </AccordionPanel>
+
+    <AccordionPanel value="orders" title="Orders">
+      Recent orders for this customer.
+    </AccordionPanel>
+  </Accordion>
+</template>`,
+
+  formField: `<FormField
+  label="Customer Name"
+  variant="floating"
+  :model-value="customerName"
+  required
+  :error="nameError"
+>
+  <template #default="{ id, invalid, required, describedby }">
+    <Input
+      :id="id"
+      v-model="customerName"
+      :invalid="invalid"
+      :required="required"
+      :aria-describedby="describedby"
+    />
+  </template>
+</FormField>`,
+
+  tag: `<Tag label="Draft" />
+<Tag label="Active" color="green" />
+<Tag label="Overdue" color="red" />
+<Tag label="New" color="mizu" />`,
+
+  tooltip: `<Button
+  icon="mi mi-save"
+  aria-label="Save"
+  v-tooltip="'Save changes'"
+/>`,
+
+  update: 'npm install @mizuui/mizu-vue@latest',
+}
+</script>
+
+<template>
+  <!-- Toast host for this page -->
+  <Toast />
+
+  <!-- ==========================================
+       Introduction
+       ========================================== -->
+
+  <section class="docs-intro">
+    <div class="docs-breadcrumb">
+      Getting Started / Installation
     </div>
+
+    <h2>Installation</h2>
+
+    <p>
+      Get MizuUI running in a Vue 3 application in three
+      steps, then choose how your application uses it.
+    </p>
   </section>
 
-  <!-- Overrides -->
+  <!-- ==========================================
+       Quick Start
+       ========================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Overriding Defaults</h3>
-
-      <p>
-        Explicit component properties always take precedence
-        over application defaults.
-      </p>
-
-      <p>
-        This allows an application to maintain a consistent
-        appearance while supporting special actions,
-        warnings and individual styling requirements.
-      </p>
+      <h3>Quick Start</h3>
     </div>
 
-    <pre class="docs-install-code"><code>{{ overrideCode }}</code></pre>
-  </section>
+    <div class="docs-install-steps">
+      <div class="docs-install-step">
+        <span class="docs-install-step__number">1</span>
 
-  <!-- Live Examples -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Live Examples</h3>
+        <div class="docs-install-step__body">
+          <h4>Install the package</h4>
 
-      <p>
-        The following example demonstrates MizuUI components
-        working together in a typical application form.
-      </p>
-
-      <p>
-        These examples use the documentation application's
-        standard MizuUI imports rather than the optional
-        application-default plugin shown above.
-      </p>
-
-      <p>
-        Click Save without completing the form to see
-        MizuUI's validation styling and an error Toast.
-        Complete the form to display a success Toast.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <form
-        class="docs-install-example"
-        novalidate
-        @submit.prevent="saveCustomer"
-      >
-        <!-- Customer Name -->
-        <FormField
-          label="Customer Name"
-          variant="floating"
-          :model-value="customerName"
-          required
-          :error="customerError"
-        >
-          <template
-            #default="{ id, invalid, required, describedby }"
-          >
-            <Input
-              :id="id"
-              v-model="customerName"
-              :invalid="invalid"
-              :required="required"
-              :aria-describedby="describedby"
-            />
-          </template>
-        </FormField>
-
-        <!-- Customer Type -->
-        <FormField
-          label="Customer Type"
-          variant="floating"
-          :model-value="selectedType"
-          required
-          :error="typeError"
-        >
-          <template
-            #default="{ id, invalid, required, describedby }"
-          >
-            <Select
-              :id="id"
-              v-model="selectedType"
-              :options="customerTypes"
-              option-label="name"
-              option-value="id"
-              placeholder="Select customer type"
-              :invalid="invalid"
-              :required="required"
-              :aria-describedby="describedby"
-            />
-          </template>
-        </FormField>
-
-        <!-- Terms -->
-        <FormField :error="acceptedError">
-          <template
-            #default="{ id, invalid, describedby }"
-          >
-            <Checkbox
-              :id="id"
-              v-model="accepted"
-              label="Accept terms"
-              :invalid="invalid"
-              :aria-describedby="describedby"
-              required
-            />
-          </template>
-        </FormField>
-
-        <!-- Actions -->
-        <div class="docs-install-actions">
-          <Button
-            label="Save"
-            icon="mi mi-save"
-            color="mizu"
-            variant="solid"
-            type="submit"
-          />
-
-          <Button
-            label="Reset"
-            type="button"
-            @click="resetCustomer"
+          <CodeBlock
+            title="Terminal"
+            :code="code.install"
           />
         </div>
+      </div>
 
-        <span
-          v-if="formResult"
-          class="docs-install-success"
-          role="status"
+      <div class="docs-install-step">
+        <span class="docs-install-step__number">2</span>
+
+        <div class="docs-install-step__body">
+          <h4>Import the stylesheet once</h4>
+
+          <p>Add this to your application's entry point.</p>
+
+          <CodeBlock
+            title="src/main.js"
+            :code="code.styles"
+          />
+        </div>
+      </div>
+
+      <div class="docs-install-step">
+        <span class="docs-install-step__number">3</span>
+
+        <div class="docs-install-step__body">
+          <h4>Use a component</h4>
+
+          <CodeBlock
+            title="Any page"
+            :code="code.standard"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Choose an Approach
+       ========================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Choose an Approach</h3>
+    </div>
+
+    <div class="docs-install-cards">
+      <div class="docs-install-card">
+        <h4>Explicit imports</h4>
+
+        <p>
+          Import components on each page. Best for smaller
+          applications, and keeps dependencies obvious.
+        </p>
+
+        <Tag label="Simple" color="green" />
+      </div>
+
+      <div class="docs-install-card">
+        <h4>Global registration</h4>
+
+        <p>
+          Register everything once with your own defaults.
+          Best for application templates and AI-generated pages.
+        </p>
+
+        <Tag label="Recommended for Karu" color="mizu" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Global Registration
+       ========================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Global Registration</h3>
+
+      <p>
+        Keep registration in a small plugin rather than in
+        main.js. It uses Vue's own APIs and needs no extra
+        dependencies.
+      </p>
+    </div>
+
+    <div class="docs-install-steps">
+      <div class="docs-install-step">
+        <span class="docs-install-step__number">1</span>
+
+        <div class="docs-install-step__body">
+          <h4>Create the plugin</h4>
+
+          <CodeBlock
+            title="src/plugins/mizuvue.js"
+            :code="code.plugin"
+          />
+
+          <div class="docs-install-note">
+            <strong>AccordionPanel has no defaults.</strong>
+            Panels inherit colour and variant from their
+            Accordion, so a panel default would override it.
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-install-step">
+        <span class="docs-install-step__number">2</span>
+
+        <div class="docs-install-step__body">
+          <h4>Register it</h4>
+
+          <CodeBlock
+            title="src/main.js"
+            :code="code.main"
+          />
+        </div>
+      </div>
+
+      <div class="docs-install-step">
+        <span class="docs-install-step__number">3</span>
+
+        <div class="docs-install-step__body">
+          <h4>Use components anywhere</h4>
+
+          <CodeBlock
+            title="Any page"
+            :code="code.usage"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Defaults and Overrides
+       ========================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Defaults and Overrides</h3>
+
+      <p>
+        MizuUI is neutral glass by default. Your plugin can
+        set an application colour and Button behaviour, and
+        explicit props on a component always take precedence.
+      </p>
+    </div>
+
+    <div class="docs-install-stack">
+      <CodeBlock
+        title="Application defaults"
+        :code="code.defaults"
+      />
+
+      <CodeBlock
+        title="Overriding a default"
+        :code="code.overrides"
+      />
+
+      <div class="docs-install-note">
+        <strong>Defaults live in your application.</strong>
+        They are applied by your plugin, not configured
+        inside MizuUI.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Component Setup
+       ========================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Component Setup</h3>
+
+      <p>
+        Most components work as soon as they are imported or
+        registered. These need a little extra setup or have
+        a recommended pattern.
+      </p>
+    </div>
+
+    <div class="docs-install-stack">
+      <!-- Toast -->
+      <div class="docs-install-topic">
+        <h4>Toast</h4>
+
+        <p>
+          Mount one Toast in your application shell, then call
+          useToast() wherever you need a notification.
+          Registering Toast does not mount it.
+        </p>
+
+        <CodeBlock
+          title="App.vue"
+          :code="code.toastHost"
+        />
+
+        <CodeBlock
+          title="Any page"
+          :code="code.toastUsage"
+        />
+      </div>
+
+      <!-- Accordion -->
+      <div class="docs-install-topic">
+        <h4>Accordion</h4>
+
+        <p>
+          Use Accordion as the group and AccordionPanel for each
+          section. Leave v-model off to let it manage itself, or
+          add multiple to allow several open panels.
+        </p>
+
+        <div class="docs-install-preview">
+          <Accordion color="mizu">
+            <AccordionPanel
+              value="details"
+              title="Customer details"
+              icon="mi mi-user"
+            >
+              Name, account number and contact preferences.
+            </AccordionPanel>
+
+            <AccordionPanel
+              value="orders"
+              title="Orders"
+            >
+              Recent orders for this customer.
+            </AccordionPanel>
+          </Accordion>
+        </div>
+
+        <CodeBlock
+          title="Any page"
+          :code="code.accordion"
+        />
+      </div>
+
+      <!-- FormField -->
+      <div class="docs-install-topic">
+        <h4>FormField</h4>
+
+        <p>
+          FormField provides the label, help text and error
+          message. Your application owns the validation rules
+          and passes the error in. Use novalidate on the form
+          so MizuUI's styling replaces browser popups.
+        </p>
+
+        <CodeBlock
+          title="Any form"
+          :code="code.formField"
+        />
+      </div>
+
+      <!-- Tag -->
+      <div class="docs-install-topic">
+        <h4>Tag</h4>
+
+        <p>
+          Display-only statuses. Neutral glass by default;
+          add a colour only when it carries meaning.
+        </p>
+
+        <div class="docs-install-tags">
+          <Tag label="Draft" />
+          <Tag label="Active" color="green" />
+          <Tag label="Overdue" color="red" />
+          <Tag label="New" color="mizu" />
+        </div>
+
+        <CodeBlock
+          title="Any page"
+          :code="code.tag"
+        />
+      </div>
+
+      <!-- Tooltip -->
+      <div class="docs-install-topic">
+        <h4>Tooltip</h4>
+
+        <p>
+          Tooltip is a directive, so it is registered with
+          app.directive('tooltip', Tooltip), as in the plugin
+          above.
+        </p>
+
+        <CodeBlock
+          title="Any page"
+          :code="code.tooltip"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Live Example
+       ========================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Live Example</h3>
+
+      <p>
+        Components working together. Click Save with empty
+        fields to see validation and an error Toast.
+      </p>
+    </div>
+
+    <div class="docs-install-preview">
+      <Accordion v-model="openSection">
+        <AccordionPanel
+          value="customer"
+          title="New customer"
+          icon="mi mi-user"
         >
-          {{ formResult }}
-        </span>
-      </form>
+          <form
+            class="docs-install-form"
+            novalidate
+            @submit.prevent="saveCustomer"
+          >
+            <FormField
+              label="Customer Name"
+              variant="floating"
+              :model-value="customerName"
+              required
+              :error="customerError"
+            >
+              <template
+                #default="{ id, invalid, required, describedby }"
+              >
+                <Input
+                  :id="id"
+                  v-model="customerName"
+                  :invalid="invalid"
+                  :required="required"
+                  :aria-describedby="describedby"
+                />
+              </template>
+            </FormField>
+
+            <FormField
+              label="Customer Type"
+              variant="floating"
+              :model-value="selectedType"
+              required
+              :error="typeError"
+            >
+              <template
+                #default="{ id, invalid, required, describedby }"
+              >
+                <Select
+                  :id="id"
+                  v-model="selectedType"
+                  :options="customerTypes"
+                  option-label="name"
+                  option-value="id"
+                  placeholder="Select customer type"
+                  :invalid="invalid"
+                  :required="required"
+                  :aria-describedby="describedby"
+                />
+              </template>
+            </FormField>
+
+            <FormField :error="acceptedError">
+              <template
+                #default="{ id, invalid, describedby }"
+              >
+                <Checkbox
+                  :id="id"
+                  v-model="accepted"
+                  label="Accept terms"
+                  :invalid="invalid"
+                  :aria-describedby="describedby"
+                  required
+                />
+              </template>
+            </FormField>
+
+            <div class="docs-install-actions">
+              <Button
+                label="Save"
+                icon="mi mi-save"
+                color="mizu"
+                variant="solid"
+                type="submit"
+              />
+
+              <Button
+                label="Reset"
+                type="button"
+                @click="resetCustomer"
+              />
+            </div>
+
+            <span
+              v-if="formResult"
+              class="docs-install-success"
+              role="status"
+            >
+              {{ formResult }}
+            </span>
+          </form>
+        </AccordionPanel>
+
+        <AccordionPanel
+          value="help"
+          title="About this example"
+          icon="mi mi-info-circle"
+        >
+          This page imports components directly rather than
+          using the application-defaults plugin.
+        </AccordionPanel>
+      </Accordion>
     </div>
   </section>
 
-  <!-- Directives -->
+  <!-- ==========================================
+       Updating
+       ========================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Registering Directives</h3>
-
-      <p>
-        Some MizuUI features, such as Tooltip, are Vue directives
-        rather than components.
-      </p>
-
-      <p>
-        Directives must be registered using app.directive()
-        instead of app.component().
-      </p>
+      <h3>Updating</h3>
     </div>
 
-    <pre class="docs-install-code"><code>app.directive('tooltip', Tooltip)</code></pre>
+    <div class="docs-install-stack">
+      <CodeBlock
+        title="Terminal"
+        :code="code.update"
+      />
 
-    <div class="docs-section-heading">
-      <p>
-        Once registered, Tooltip can be used on components
-        and native HTML elements.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ tooltipCode }}</code></pre>
-  </section>
-
-  <!-- Updating -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Updating MizuUI</h3>
-
-      <p>
-        Install the latest published version to receive new
-        components, improvements and fixes.
-      </p>
-    </div>
-
-    <pre class="docs-install-code"><code>{{ updateCode }}</code></pre>
-
-    <div class="docs-install-note">
-      When new components are published, remember to add them
-      to your application's global registration plugin
-      if you want them available without individual imports.
-    </div>
-
-    <div class="docs-install-note">
-      Before updating an application, verify that the published
-      package exports the components you intend to use.
-      Source changes are not available to consuming applications
-      until they have been built and published.
+      <div class="docs-install-note">
+        <strong>New components?</strong>
+        Add them to your plugin if you want them available
+        without imports. Source changes only reach applications
+        once they have been built and published.
+      </div>
     </div>
   </section>
 
-  <!-- Recommendations -->
+  <!-- ==========================================
+       Recommended Practices
+       ========================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Recommended Practices</h3>
-
-      <p>
-        MizuUI is designed to make application development
-        predictable and consistent.
-      </p>
     </div>
 
     <div class="docs-table-wrapper">
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Practice</th>
+            <th>Area</th>
             <th>Recommendation</th>
           </tr>
         </thead>
 
         <tbody>
           <tr>
-            <td>Component imports</td>
+            <td>Imports</td>
             <td>
-              Use explicit imports for smaller applications
-              or global registration for application templates.
+              Explicit imports for small apps; a plugin for
+              templates such as Karu.
             </td>
           </tr>
 
           <tr>
-            <td>Default appearance</td>
+            <td>Appearance</td>
             <td>
-              Use neutral glass unless the application
-              deliberately establishes another default.
+              Neutral glass unless your app sets a default.
+              Use colour where it carries meaning.
             </td>
           </tr>
 
           <tr>
-            <td>Application defaults</td>
+            <td>Validation</td>
             <td>
-              Keep configuration in the consuming application's
-              plugin rather than modifying MizuUI.
+              Rules in application code; FormField shows the
+              message and invalid styles the control.
             </td>
           </tr>
 
           <tr>
-            <td>Explicit overrides</td>
-            <td>
-              Allow individual components to override
-              application defaults.
-            </td>
+            <td>Notifications</td>
+            <td>Mount Toast once; call useToast() from pages.</td>
           </tr>
 
           <tr>
-            <td>FormField</td>
+            <td>Accordion</td>
             <td>
-              Use FormField for consistent labels,
-              help text and validation messages.
-            </td>
-          </tr>
-
-          <tr>
-            <td>Form validation</td>
-            <td>
-              Keep validation rules in application code.
-              Use the invalid property for visual feedback
-              and FormField for error messages.
-            </td>
-          </tr>
-
-          <tr>
-            <td>Toast notifications</td>
-            <td>
-              Mount Toast once in the application shell.
-              Use useToast to display notifications
-              after application actions.
-            </td>
-          </tr>
-
-          <tr>
-            <td>Tag indicators</td>
-            <td>
-              Use Tag for display-only statuses and categories.
-              Keep neutral glass as the default and apply
-              colours explicitly where they convey meaning.
-            </td>
-          </tr>
-
-          <tr>
-            <td>Accessibility</td>
-            <td>
-              Connect controls to their labels and error messages
-              using the provided slot properties and ARIA attributes.
+              Set colour and variant on the Accordion; override
+              on a single panel only when it needs attention.
             </td>
           </tr>
 
           <tr>
             <td>AI-generated pages</td>
             <td>
-              Prefer existing MizuUI components rather than
+              Use existing MizuUI components rather than
               recreating standard controls.
             </td>
           </tr>
 
           <tr>
-            <td>Application layout</td>
+            <td>Layout</td>
             <td>
-              Use application-level CSS for page layout
-              rather than changing component internals.
+              Use application CSS for page layout, not component
+              internals.
             </td>
           </tr>
         </tbody>
@@ -1140,20 +958,266 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
 
 <style scoped>
 /* ==========================================
-   Installation Documentation
+   Installation Documentation - layout
    ========================================== */
 
-.docs-install-code {
-  width: 100%;
-  margin: 0;
-  padding: 1rem 1.25rem;
+.docs-install-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 
-  overflow-x: auto;
+  width: 100%;
+}
+
+/* ==========================================
+   Numbered Steps
+   ========================================== */
+
+.docs-install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  width: 100%;
+}
+
+.docs-install-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.docs-install-step__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 2rem;
+  height: 2rem;
+
+  border-radius: 50%;
+
+  background: var(--mizu-gradient);
+  color: #ffffff;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  box-shadow: 0 4px 14px var(--mizu-glow);
+}
+
+.docs-install-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.docs-install-step__body h4,
+.docs-install-topic h4,
+.docs-install-card h4 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mizu-text);
+}
+
+.docs-install-step__body p,
+.docs-install-topic p,
+.docs-install-card p {
+  margin: 0;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mizu-text-muted);
+}
+
+/* ==========================================
+   Approach Cards
+   ========================================== */
+
+.docs-install-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+
+  width: 100%;
+}
+
+.docs-install-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  padding: 1.25rem;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 1rem;
+
+  background: var(--mizu-glass-bg);
+}
+
+/* ==========================================
+   Component Topics
+   ========================================== */
+
+.docs-install-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  padding: 1.5rem;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 1rem;
+
+  background: var(--mizu-glass-bg);
+}
+
+.docs-install-preview {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.docs-install-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================
+   Notes
+   ========================================== */
+
+.docs-install-note {
+  position: relative;
+
+  padding: 0.85rem 1rem 0.85rem 1.25rem;
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
 
   background: var(--mizu-glass-bg);
+  color: var(--mizu-text-muted);
+
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.docs-install-note::before {
+  content: '';
+
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.5rem;
+
+  width: 3px;
+  border-radius: 9999px;
+
+  background: var(--mizu-gradient);
+}
+
+.docs-install-note strong {
+  color: var(--mizu-text);
+}
+
+/* ==========================================
+   Live Example Form
+   ========================================== */
+
+.docs-install-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  max-width: 360px;
+  padding-top: 0.5rem;
+}
+
+.docs-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  margin-top: 0.25rem;
+}
+
+.docs-install-success {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mizu-green);
+}
+
+/* ==========================================
+   Small Screens
+   ========================================== */
+
+@media (max-width: 600px) {
+  .docs-install-step {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .docs-install-topic {
+    padding: 1rem;
+  }
+}
+</style>
+
+<style>
+/* ==========================================
+   Docs Code Block
+
+   Unscoped: rendered by an h() component, which
+   does not receive this page's scoped attribute.
+   Prefixed docs-code to avoid collisions.
+   ========================================== */
+
+.docs-code {
+  width: 100%;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.75rem;
+
+  background: var(--mizu-glass-bg);
+
+  overflow: hidden;
+}
+
+.docs-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+
+  border-bottom: 1px solid var(--mizu-glass-border);
+}
+
+.docs-code__title {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+
+  font-size: 0.75rem;
+  color: var(--mizu-text-muted);
+}
+
+.docs-code__pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+
+  overflow-x: auto;
+
   color: var(--mizu-text);
 
   font-family:
@@ -1169,84 +1233,7 @@ const updateCode = 'npm install @mizuui/mizu-vue@latest'
   tab-size: 2;
 }
 
-.docs-install-code code {
+.docs-code__pre code {
   font: inherit;
-}
-
-/* ==========================================
-   Notes
-   ========================================== */
-
-.docs-install-note {
-  width: 100%;
-  margin: 0.75rem 0;
-  padding: 0.85rem 1rem;
-
-  border: 1px solid var(--mizu-glass-border);
-  border-radius: 0.5rem;
-
-  background: var(--mizu-glass-bg);
-  color: var(--mizu-text-muted);
-
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.docs-install-note strong {
-  color: var(--mizu-text);
-}
-
-/* ==========================================
-   Live Examples
-   ========================================== */
-
-.docs-install-example {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  width: 100%;
-  max-width: 360px;
-}
-
-.docs-install-example label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mizu-text);
-}
-
-/* ==========================================
-   Tag Examples
-   ========================================== */
-
-.docs-install-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-
-  width: 100%;
-}
-
-/* ==========================================
-   Actions
-   ========================================== */
-
-.docs-install-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-
-  margin-top: 8px;
-}
-
-/* ==========================================
-   Success
-   ========================================== */
-
-.docs-install-success {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--mizu-green);
 }
 </style>

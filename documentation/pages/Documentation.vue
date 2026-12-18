@@ -30,6 +30,7 @@ import TooltipDocs from './components/Tooltip.vue'
 import FormFieldDocs from './components/FormField.vue'
 import TagDocs from './components/Tag.vue'
 import ToastDocs from './components/Toast.vue'
+import AccordianDocs from './components/Accordian.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -57,6 +58,7 @@ const navigation = [
   { label: 'FormField', component: FormFieldDocs },
   { label: 'Tag', component: TagDocs },
   { label: 'Toast', component: ToastDocs },
+  { label: 'Accordian', component: AccordianDocs },
 ]
 
 /* ==========================================

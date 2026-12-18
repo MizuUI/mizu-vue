@@ -206,8 +206,8 @@ function clearAll() {
       <p>
         Four severity levels are supported: success, info,
         warning and error.
-        Each uses a subtle colour accent while preserving
-        the neutral glass appearance.
+        Each tints the frosted glass with its severity colour,
+        together with a matching accent bar and icon.
       </p>
 
       <p>
@@ -255,9 +255,9 @@ function clearAll() {
       </p>
 
       <p>
-        The colour affects the accent border and icon.
-        The notification background remains neutral glass.
-        Mizu uses the signature brand gradient.
+        The colour tints the frosted-glass body, accent bar
+        and icon. Glass remains neutral, and Mizu uses a
+        subtle tint of the signature brand gradient.
       </p>
     </div>
 
@@ -347,11 +347,13 @@ function clearAll() {
     <div class="docs-preview">
       <Button
         label="1 Second"
+        color="blue"
         @click="showShort"
       />
 
       <Button
         label="10 Seconds"
+        color="green"
         @click="showLong"
       />
 
@@ -515,8 +517,8 @@ function clearAll() {
             <td>String | null</td>
             <td>null</td>
             <td>
-              Optional MizuUI accent colour.
-              Defaults to the severity colour.
+            Optional MizuUI colour used to tint the notification.
+            Defaults to the severity colour.
             </td>
           </tr>
 

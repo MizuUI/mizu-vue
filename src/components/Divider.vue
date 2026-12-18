@@ -103,26 +103,21 @@ const dividerStyle = computed(() => ({
   --mizu-divider-highlight: transparent;
 }
 
-/* Glass: etched groove - shadow line with a light-catching edge,
-   matching the illuminated edge in glass.css */
+/* Glass: a sliver of lit glass - a bright translucent
+   line with a soft white bloom, and a faint slate shadow
+   beneath for definition on light backgrounds.
+   Matches the glass accent bar and icon badge in Toast. */
 .mizu-divider--glass {
-  --mizu-divider-line: rgba(15, 23, 42, 0.14);
-  --mizu-divider-highlight: rgba(255, 255, 255, 0.85);
-  --mizu-divider-glow: rgba(255, 255, 255, 0.35);
+  --mizu-divider-line: rgba(255, 255, 255, 0.9);
+  --mizu-divider-highlight: rgba(15, 23, 42, 0.08);
+  --mizu-divider-glow: rgba(255, 255, 255, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
   .mizu-divider--glass {
-    /* On dark, light catches the top edge and the shadow sits beneath */
-    --mizu-divider-line: rgba(255, 255, 255, 0.22);
-    --mizu-divider-highlight: rgba(0, 0, 0, 0.45);
-    --mizu-divider-glow: rgba(255, 255, 255, 0.06);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .mizu-divider--glass {
-    --mizu-divider-highlight: rgba(255, 255, 255, 0.08);
+    --mizu-divider-line: rgba(255, 255, 255, 0.35);
+    --mizu-divider-highlight: rgba(0, 0, 0, 0.35);
+    --mizu-divider-glow: rgba(255, 255, 255, 0.12);
   }
 }
 

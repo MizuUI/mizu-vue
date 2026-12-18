@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { Button } from '@/index.js'
 
 /* ==========================================
-   Button Documentation
+   MizuUI - Button Documentation
    ========================================== */
 
 const colors = [
@@ -142,21 +142,22 @@ function save() {
     <pre class="docs-button-code"><code>{{ usageCode }}</code></pre>
   </section>
 
-  <!-- Default -->
+  <!-- Default Glass -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Default Glass</h3>
 
       <p>
-        Buttons use MizuUI's signature neutral glass appearance
+        Buttons use MizuUI's signature frosted-glass appearance
         when no colour or variant is specified.
+        Both color and variant default to glass.
       </p>
     </div>
 
     <div class="docs-preview">
       <Button
-        label="Glass"
-        @click="handleClick('neutral', 'glass')"
+        label="glass"
+        @click="handleClick('glass', 'glass')"
       />
 
       <Button
@@ -215,7 +216,7 @@ function save() {
         icon="mi mi-arrow-right"
         icon-pos="right"
         label="Next"
-        @click="handleClick('neutral', 'icon right')"
+        @click="handleClick('glass', 'icon right')"
       />
 
       <Button
@@ -251,7 +252,7 @@ function save() {
       <p>
         Eleven optional colours are available, including MizuUI's
         signature cyan-to-violet brand colour.
-        Glass is the default appearance.
+        Glass is the default colour and appearance.
       </p>
     </div>
 
@@ -273,7 +274,14 @@ function save() {
 
       <p>
         Choose between glass, solid, outlined and text appearances.
+        Every variant supports Glass and all eleven colours.
         The Mizu solid variant includes the signature brand gradient.
+      </p>
+
+      <p>
+        Glass is the default colour.
+        For solid, outlined and text variants, it uses the
+        standard MizuUI gray token rather than a coloured tint.
       </p>
     </div>
 
@@ -287,10 +295,10 @@ function save() {
 
         <div class="docs-preview">
           <Button
-            v-if="variant === 'glass'"
-            label="Glass"
+            label="glass"
+            color="glass"
             :variant="variant"
-            @click="handleClick('neutral', variant)"
+            @click="handleClick('glass', variant)"
           />
 
           <Button
@@ -333,7 +341,7 @@ function save() {
         :ripple="effect.ripple"
         :sheen="effect.sheen"
         :lift="effect.lift"
-        @click="handleClick('mizu', effect.label)"
+        @click="handleClick('blue', effect.label)"
       />
     </div>
   </section>
@@ -427,10 +435,10 @@ function save() {
           <tr>
             <td>color</td>
             <td>String</td>
-            <td>neutral</td>
+            <td>glass</td>
             <td>
-              Optional colour: neutral, mizu, blue, green,
-              red, amber, cyan, purple, gray, black, white or pink
+              glass, mizu, blue, green, red, amber,
+              cyan, purple, gray, black, white or pink
             </td>
           </tr>
 

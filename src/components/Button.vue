@@ -2,26 +2,33 @@
 import { computed, ref } from 'vue'
 import Icon from './Icon.vue'
 
+/* ==========================================
+   MizuUI - Button
+   ========================================== */
+
 const props = defineProps({
   label: {
     type: String,
     default: '',
   },
+
   icon: {
     type: String,
     default: '',
   },
+
   iconPos: {
     type: String,
     default: 'left',
     validator: (value) => ['left', 'right'].includes(value),
   },
+
   color: {
     type: String,
-    default: 'neutral',
+    default: 'glass',
     validator: (value) =>
       [
-        'neutral',
+        'glass',
         'mizu',
         'blue',
         'green',
@@ -35,42 +42,51 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+
   variant: {
     type: String,
     default: 'glass',
     validator: (value) =>
       ['glass', 'solid', 'outlined', 'text'].includes(value),
   },
+
   rounded: {
     type: Boolean,
     default: true,
   },
+
   ripple: {
     type: Boolean,
     default: false,
   },
+
   sheen: {
     type: Boolean,
     default: false,
   },
+
   lift: {
     type: Boolean,
     default: false,
   },
+
   size: {
     type: String,
     default: 'md',
     validator: (value) => ['sm', 'md', 'lg'].includes(value),
   },
+
   type: {
     type: String,
     default: 'button',
     validator: (value) => ['button', 'submit', 'reset'].includes(value),
   },
+
   disabled: {
     type: Boolean,
     default: false,
   },
+
   block: {
     type: Boolean,
     default: false,
@@ -79,17 +95,21 @@ const props = defineProps({
 
 const emit = defineEmits(['click'])
 
+/* ==========================================
+   Classes
+   ========================================== */
+
 const classes = computed(() => [
   'mizu-component',
   'mizu-button',
   `mizu-button--${props.variant}`,
   `mizu-button--${props.size}`,
-  `mizu-button--${props.color}`,
+  `mizu-button--color-${props.color}`,
   {
     'mizu-glass': props.variant === 'glass',
     'mizu-glass--interactive': props.variant === 'glass',
     'mizu-button--block': props.block,
-    'mizu-button--colored': props.color !== 'neutral',
+    'mizu-button--colored': props.color !== 'glass',
     'mizu-button--rounded': props.rounded,
     'mizu-button--sheen': props.sheen,
     'mizu-button--lift': props.lift,
@@ -97,9 +117,17 @@ const classes = computed(() => [
   },
 ])
 
+/* ==========================================
+   Colour
+   ========================================== */
+
+// Glass is the default untinted appearance.
+// Other variants retain the existing grey
+// fallback when no colour is selected.
+
 const buttonStyle = computed(() => ({
   '--mizu-button-color':
-    props.color === 'neutral'
+    props.color === 'glass'
       ? 'var(--mizu-gray)'
       : `var(--mizu-${props.color})`,
 }))
@@ -113,8 +141,8 @@ const iconName = computed(() =>
   props.icon.trim().replace(/^(mi\s+)?mi-/, '')
 )
 
-// Mizu outlined/text buttons have transparent text for the gradient,
-// so their icons need a solid colour
+// Mizu outlined/text buttons use gradient text,
+// so their icons need a solid colour.
 const iconColor = computed(() =>
   props.color === 'mizu' &&
   (props.variant === 'outlined' || props.variant === 'text')
@@ -144,8 +172,14 @@ function createRipple(event) {
 }
 
 function removeRipple(id) {
-  ripples.value = ripples.value.filter((ripple) => ripple.id !== id)
+  ripples.value = ripples.value.filter(
+    (ripple) => ripple.id !== id
+  )
 }
+
+/* ==========================================
+   Click
+   ========================================== */
 
 function handleClick(event) {
   if (!props.disabled) {
@@ -314,7 +348,7 @@ function handleClick(event) {
    Mizu Glass - Translucent Brand Gradient
    ========================================== */
 
-.mizu-button--glass.mizu-button--mizu {
+.mizu-button--glass.mizu-button--color-mizu {
   --mizu-glass-bg: linear-gradient(
     90deg,
     rgba(237, 56, 255, 0.35) 0%,
@@ -349,7 +383,7 @@ function handleClick(event) {
 }
 
 /* White solid needs dark text */
-.mizu-button--solid.mizu-button--white {
+.mizu-button--solid.mizu-button--color-white {
   color: #171717;
 }
 
@@ -357,7 +391,7 @@ function handleClick(event) {
    Mizu Solid - Brand Gradient
    ========================================== */
 
-.mizu-button--solid.mizu-button--mizu {
+.mizu-button--solid.mizu-button--color-mizu {
   border: 0;
   background: var(--mizu-gradient);
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
@@ -370,7 +404,7 @@ function handleClick(event) {
 }
 
 /* Darken the gradient on hover */
-.mizu-button--solid.mizu-button--mizu:hover:not(:disabled) {
+.mizu-button--solid.mizu-button--color-mizu:hover:not(:disabled) {
   background: var(--mizu-gradient);
   filter: brightness(0.85);
 
@@ -382,7 +416,7 @@ function handleClick(event) {
 }
 
 /* Darken further while pressed */
-.mizu-button--solid.mizu-button--mizu:active:not(:disabled) {
+.mizu-button--solid.mizu-button--color-mizu:active:not(:disabled) {
   filter: brightness(0.75);
 }
 
@@ -426,8 +460,8 @@ function handleClick(event) {
    Mizu Gradient Text
    ========================================== */
 
-.mizu-button--mizu.mizu-button--text .mizu-button__content,
-.mizu-button--mizu.mizu-button--outlined .mizu-button__content {
+.mizu-button--color-mizu.mizu-button--text .mizu-button__content,
+.mizu-button--color-mizu.mizu-button--outlined .mizu-button__content {
   background: var(--mizu-gradient);
   background-clip: text;
   -webkit-background-clip: text;
@@ -440,12 +474,12 @@ function handleClick(event) {
    Mizu Gradient Outline
    ========================================== */
 
-.mizu-button--mizu.mizu-button--outlined {
+.mizu-button--color-mizu.mizu-button--outlined {
   border: 1px solid transparent;
   background: transparent;
 }
 
-.mizu-button--mizu.mizu-button--outlined::after {
+.mizu-button--color-mizu.mizu-button--outlined::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -466,7 +500,7 @@ function handleClick(event) {
   pointer-events: none;
 }
 
-.mizu-button--mizu.mizu-button--outlined:hover:not(:disabled) {
+.mizu-button--color-mizu.mizu-button--outlined:hover:not(:disabled) {
   background: color-mix(
     in srgb,
     var(--mizu-mizu) 10%,
@@ -474,7 +508,7 @@ function handleClick(event) {
   );
 }
 
-.mizu-button--mizu.mizu-button--text {
+.mizu-button--color-mizu.mizu-button--text {
   background: transparent;
   border: 1px solid transparent;
 }

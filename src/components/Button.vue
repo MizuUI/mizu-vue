@@ -310,20 +310,23 @@ function handleClick(event) {
   );
 }
 
-/* Mizu glass: translucent brand gradient tint */
+/* ==========================================
+   Mizu Glass - Translucent Brand Gradient
+   ========================================== */
+
 .mizu-button--glass.mizu-button--mizu {
   --mizu-glass-bg: linear-gradient(
-    273deg,
-    rgba(32, 200, 255, 0.35),
-    rgba(139, 77, 255, 0.35) 62%,
-    rgba(237, 56, 255, 0.35)
+    90deg,
+    rgba(237, 56, 255, 0.35) 0%,
+    rgba(139, 77, 255, 0.35) 35%,
+    rgba(32, 200, 255, 0.35) 100%
   );
 
   --mizu-glass-bg-hover: linear-gradient(
-    273deg,
-    rgba(32, 200, 255, 0.45),
-    rgba(139, 77, 255, 0.45) 62%,
-    rgba(237, 56, 255, 0.45)
+    90deg,
+    rgba(237, 56, 255, 0.45) 0%,
+    rgba(139, 77, 255, 0.45) 35%,
+    rgba(32, 200, 255, 0.45) 100%
   );
 }
 

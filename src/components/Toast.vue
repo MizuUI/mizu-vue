@@ -6,6 +6,15 @@ import { useToast } from '../composables/useToast.js'
    MizuUI - Toast
    ========================================== */
 
+const props = defineProps({
+  // Default for every toast; toast.add({ variant }) overrides it
+  variant: {
+    type: String,
+    default: 'glass',
+    validator: (value) => ['glass', 'solid'].includes(value),
+  },
+})
+
 const { toasts, remove } = useToast()
 
 /* ==========================================
@@ -38,28 +47,36 @@ function toastIcon(toast) {
   return toast.icon || severityIcons[toast.severity] || 'mi mi-info-circle'
 }
 
+function toastVariant(toast) {
+  const variant = toast.variant || props.variant
+  return variant === 'solid' ? 'solid' : 'glass'
+}
+
+function isGlass(toast) {
+  return toastVariant(toast) === 'glass'
+}
+
 function toastClasses(toast) {
   return [
-    'mizu-glass',
     `mizu-toast--${toast.severity}`,
+    `mizu-toast--${toastVariant(toast)}`,
     `mizu-toast--color-${toastColor(toast)}`,
+    { 'mizu-glass': isGlass(toast) },
   ]
 }
 
 /*
   Toast-local variables, all derived from existing tokens:
 
-  --mizu-toast-accent       solid colour (icon, focus of the glow)
+  --mizu-toast-accent       solid colour (icon)
   --mizu-toast-accent-fill  accent bar fill (colour or gradient)
-  --mizu-toast-tint         colour wash behind the content
-                            (colour or gradient, so Mizu works too)
-  --mizu-toast-glow         coloured elevation glow
-  --mizu-toast-ring         optional inner rim (glass only)
+  --mizu-toast-tint         glass colour wash (colour or gradient)
+  --mizu-toast-glow         glass coloured elevation glow
+  --mizu-toast-ring         glass inner rim (neutral glass only)
 
-  glass -> neutral frosted glass: faint slate wash,
-           neutral glow and a subtle rim for definition
-  mizu  -> brand gradient wash
-  other -> wash using the matching colour token
+  glass -> neutral: faint slate wash, neutral glow, subtle rim
+  mizu  -> brand gradient
+  other -> matching colour token
 */
 function toastStyle(toast) {
   const color = toastColor(toast)
@@ -123,8 +140,9 @@ function dismiss(id) {
           :style="toastStyle(toast)"
           :role="toast.severity === 'error' ? 'alert' : 'status'"
         >
-          <!-- Specular Sheen -->
+          <!-- Specular Sheen (glass only) -->
           <span
+            v-if="isGlass(toast)"
             class="mizu-toast__sheen"
             aria-hidden="true"
           />
@@ -212,15 +230,12 @@ function dismiss(id) {
 }
 
 /* ==========================================
-   Toast
-
-   Base material (fill, highlight, edge ring,
-   hover fill, fallback) comes from glass.css.
-   Toast deepens the frost and elevation only.
-   No overflow: hidden - it clips the glass edge.
+   Toast - Shared Layout
    ========================================== */
 
 .mizu-toast {
+  position: relative;
+
   display: flex;
   align-items: flex-start;
   gap: 0.8rem;
@@ -234,6 +249,47 @@ function dismiss(id) {
 
   pointer-events: auto;
 }
+
+/* ==========================================
+   Accent Bar - Shared
+   ========================================== */
+
+.mizu-toast__accent {
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 0.5rem;
+
+  width: 3px;
+  border-radius: 9999px;
+
+  background: var(--mizu-toast-accent-fill);
+}
+
+/* ==========================================
+   Icon - Shared
+   ========================================== */
+
+.mizu-toast__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+
+  color: var(--mizu-toast-accent);
+  font-size: 1.1rem;
+}
+
+/* ==========================================
+   Glass Variant
+
+   Base material (fill, highlight, edge ring,
+   hover fill, fallback) comes from glass.css.
+   No overflow: hidden - it clips the glass edge.
+   ========================================== */
 
 /* Deeper frost than standard controls */
 .mizu-toast.mizu-glass {
@@ -260,16 +316,10 @@ function dismiss(id) {
     0 6px 26px var(--mizu-toast-glow);
 }
 
-/* ==========================================
-   Colour Wash
-
-   Strongest behind the icon, fading across
-   the toast. Works for colours and the Mizu
-   gradient alike. ::after is reserved for
-   the shared glass edge.
-   ========================================== */
-
-.mizu-toast::before {
+/* Colour wash: strongest behind the icon,
+   fading across. ::after is reserved for
+   the shared glass edge. */
+.mizu-toast.mizu-glass::before {
   content: '';
 
   position: absolute;
@@ -298,13 +348,7 @@ function dismiss(id) {
   pointer-events: none;
 }
 
-/* ==========================================
-   Specular Sheen
-
-   Light catching the top of the glass.
-   Painted above the wash, below content.
-   ========================================== */
-
+/* Specular sheen: light catching the top */
 .mizu-toast__sheen {
   position: absolute;
   inset: 0;
@@ -322,37 +366,12 @@ function dismiss(id) {
   pointer-events: none;
 }
 
-/* ==========================================
-   Accent Bar
-   ========================================== */
-
-.mizu-toast__accent {
-  position: absolute;
-  top: 0.8rem;
-  bottom: 0.8rem;
-  left: 0.5rem;
-
-  width: 3px;
-  border-radius: 9999px;
-
-  background: var(--mizu-toast-accent-fill);
-
+.mizu-glass .mizu-toast__accent {
   box-shadow: 0 0 8px var(--mizu-toast-glow);
 }
 
-/* ==========================================
-   Icon Badge
-   ========================================== */
-
-.mizu-toast__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-
+/* Icon badge */
+.mizu-glass .mizu-toast__icon {
   border-radius: 50%;
 
   background: color-mix(
@@ -365,9 +384,153 @@ function dismiss(id) {
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 0 0 1px var(--mizu-glass-border),
     0 0 16px var(--mizu-toast-glow);
+}
 
-  color: var(--mizu-toast-accent);
-  font-size: 1.1rem;
+@media (prefers-color-scheme: dark) {
+  .mizu-toast.mizu-glass::before {
+    opacity: 0.3;
+  }
+
+  .mizu-toast__sheen {
+    opacity: 0.45;
+  }
+
+  .mizu-glass .mizu-toast__icon {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px var(--mizu-glass-border),
+      0 0 18px var(--mizu-toast-glow);
+  }
+}
+
+/* ==========================================
+   Glass Variant - Neutral Glass Colour
+
+   Placed after the dark-mode rules; extra
+   classes so it wins in both schemes.
+   ========================================== */
+
+.mizu-toast.mizu-glass.mizu-toast--color-glass::before {
+  opacity: 0.12;
+}
+
+/* Accent: a translucent sliver of glass */
+.mizu-glass.mizu-toast--color-glass .mizu-toast__accent {
+  width: 4px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+
+  box-shadow:
+    inset 0 0 0 1px var(--mizu-toast-ring),
+    0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Icon: a frosted bead of glass */
+.mizu-glass.mizu-toast--color-glass .mizu-toast__icon {
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.35) 55%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px var(--mizu-toast-ring),
+    0 0 14px rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  .mizu-glass.mizu-toast--color-glass .mizu-toast__accent {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+
+    box-shadow:
+      inset 0 0 0 1px var(--mizu-glass-border),
+      0 0 8px rgba(255, 255, 255, 0.15);
+  }
+
+  .mizu-glass.mizu-toast--color-glass .mizu-toast__icon {
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.1) 55%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 0 0 1px var(--mizu-glass-border),
+      0 0 14px rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ==========================================
+   Solid Variant
+
+   The original Toast: an opaque surface with
+   a colour line down the left edge. Colour is
+   an accent only; the surface stays neutral.
+   No shared glass edge, so overflow: hidden
+   is safe and clips the line to the corners.
+   ========================================== */
+
+.mizu-toast--solid {
+  overflow: hidden;
+
+  border: 1px solid var(--mizu-glass-border);
+
+  background: color-mix(
+    in srgb,
+    var(--mizu-surface) 85%,
+    transparent
+  );
+
+  -webkit-backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  backdrop-filter:
+    blur(var(--mizu-glass-blur))
+    saturate(var(--mizu-glass-saturate));
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 24px var(--mizu-glass-shadow-color);
+}
+
+/* Flush full-height line, clipped by the radius */
+.mizu-toast--solid .mizu-toast__accent {
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  border-radius: 0;
+}
+
+/* Neutral solid uses the text colour for the line */
+.mizu-toast--solid.mizu-toast--color-glass .mizu-toast__accent {
+  background: var(--mizu-text);
+}
+
+/* Plain icon, no badge */
+.mizu-toast--solid .mizu-toast__icon {
+  width: 24px;
+  height: 24px;
+
+  font-size: 1.25rem;
 }
 
 /* ==========================================
@@ -448,106 +611,6 @@ function dismiss(id) {
 .mizu-toast__close svg {
   width: 15px;
   height: 15px;
-}
-
-/* ==========================================
-   Dark Mode
-   ========================================== */
-
-@media (prefers-color-scheme: dark) {
-  .mizu-toast::before {
-    opacity: 0.3;
-  }
-
-  .mizu-toast__sheen {
-    opacity: 0.45;
-  }
-
-  .mizu-toast__icon {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      inset 0 0 0 1px var(--mizu-glass-border),
-      0 0 18px var(--mizu-toast-glow);
-  }
-}
-
-/* ==========================================
-   Neutral Glass
-
-   A faint slate wash for depth; stays neutral.
-   Two classes and placed after Dark Mode so it
-   wins in both colour schemes.
-   ========================================== */
-
-.mizu-toast.mizu-toast--color-glass::before {
-  opacity: 0.12;
-}
-
-/* Glass accent: a translucent sliver of glass,
-   not a solid grey stroke */
-.mizu-toast--color-glass .mizu-toast__accent {
-  width: 4px;
-
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0.6) 100%
-  );
-
-  box-shadow:
-    inset 0 0 0 1px var(--mizu-toast-ring),
-    0 0 8px rgba(255, 255, 255, 0.5);
-}
-
-@media (prefers-color-scheme: dark) {
-  .mizu-toast--color-glass .mizu-toast__accent {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.15) 50%,
-      rgba(255, 255, 255, 0.3) 100%
-    );
-
-    box-shadow:
-      inset 0 0 0 1px var(--mizu-glass-border),
-      0 0 8px rgba(255, 255, 255, 0.15);
-  }
-}
-
-/* Glass icon badge: a frosted bead of glass,
-   not a grey disc */
-.mizu-toast--color-glass .mizu-toast__icon {
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.35) 55%,
-      rgba(255, 255, 255, 0.5) 100%
-    );
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.4),
-    inset 0 0 0 1px var(--mizu-toast-ring),
-    0 0 14px rgba(255, 255, 255, 0.55);
-}
-
-@media (prefers-color-scheme: dark) {
-  .mizu-toast--color-glass .mizu-toast__icon {
-    background:
-      radial-gradient(
-        120% 90% at 50% 0%,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.1) 55%,
-        rgba(255, 255, 255, 0.18) 100%
-      );
-
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 0 0 1px var(--mizu-glass-border),
-      0 0 14px rgba(255, 255, 255, 0.12);
-  }
 }
 
 /* ==========================================

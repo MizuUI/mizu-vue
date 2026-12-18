@@ -8,48 +8,10 @@ import { Button, Toast, useToast } from '@/index.js'
 const toast = useToast()
 
 /* ==========================================
-   Severity Examples
-   ========================================== */
-
-function showSuccess() {
-  toast.add({
-    severity: 'success',
-    summary: 'Success',
-    detail: 'Your changes have been saved successfully.',
-  })
-}
-
-function showInfo() {
-  toast.add({
-    severity: 'info',
-    summary: 'Information',
-    detail: 'Your request is being processed.',
-  })
-}
-
-function showWarning() {
-  toast.add({
-    severity: 'warn',
-    summary: 'Warning',
-    detail: 'Some fields may require your attention.',
-  })
-}
-
-function showError() {
-  toast.add({
-    severity: 'error',
-    summary: 'Error',
-    detail: 'Something went wrong. Please try again.',
-    icon: 'mi mi-times-circle',
-  })
-}
-
-/* ==========================================
-   Custom Colours
+   Appearance
    ========================================== */
 
 const colors = [
-  'glass',
   'mizu',
   'blue',
   'green',
@@ -63,17 +25,64 @@ const colors = [
   'pink',
 ]
 
-function showColor(color) {
+const variants = ['glass', 'solid']
+
+function capitalise(value) {
+  return `${value.charAt(0).toUpperCase()}${value.slice(1)}`
+}
+
+/* ==========================================
+   Appearance Examples
+   ========================================== */
+
+function showToast(color = 'glass', variant = 'glass') {
+  const isGlass = variant === 'glass'
+
   toast.add({
     severity: 'info',
     color,
-    summary: `${color.charAt(0).toUpperCase()}${color.slice(1)} Toast`,
-    detail: 'Using a custom MizuUI accent colour.',
+    variant,
+    summary: `${capitalise(color)} / ${capitalise(variant)}`,
+    detail: isGlass
+      ? color === 'glass'
+        ? 'MizuUI frosted glass with a glass accent and icon badge.'
+        : 'Frosted glass with a subtle colour tint.'
+      : 'A surface-coloured toast with a matching accent line and icon.',
   })
 }
 
 /* ==========================================
-   Custom Icons
+   Severity Examples
+   ========================================== */
+
+const severityExamples = {
+  success: {
+    summary: 'Success',
+    detail: 'Your changes have been saved successfully.',
+  },
+  info: {
+    summary: 'Information',
+    detail: 'Your request is being processed.',
+  },
+  warn: {
+    summary: 'Warning',
+    detail: 'Some fields may require your attention.',
+  },
+  error: {
+    summary: 'Error',
+    detail: 'Something went wrong. Please try again.',
+  },
+}
+
+function showSeverity(severity) {
+  toast.add({
+    severity,
+    ...severityExamples[severity],
+  })
+}
+
+/* ==========================================
+   Icon Examples
    ========================================== */
 
 function showSaveIcon() {
@@ -94,11 +103,11 @@ function showSearchIcon() {
   })
 }
 
-function showCustomAppearance() {
+function showMizuIcon() {
   toast.add({
     severity: 'success',
     summary: 'MizuUI',
-    detail: 'Custom colour and icon working together.',
+    detail: 'Colour and icon working together.',
     color: 'mizu',
     icon: 'mi mi-star',
   })
@@ -163,12 +172,41 @@ function showMultiple() {
 }
 
 /* ==========================================
-   Clear
+   Dismiss
    ========================================== */
 
 function clearAll() {
   toast.clear()
 }
+
+/* ==========================================
+   Usage Example
+   ========================================== */
+
+const usageCode = `<script setup>
+import { Toast, useToast } from '@mizuui/mizu-vue'
+
+const toast = useToast()
+
+function save() {
+  toast.add({
+    severity: 'success',
+    summary: 'Customer saved',
+    detail: 'Changes saved successfully.',
+    color: 'green',
+    variant: 'glass',
+  })
+}
+<\/script>
+
+<template>
+  <Button label="Save" @click="save" />
+</template>`
+
+const hostCode = `<template>
+  <!-- Mount once in your application shell -->
+  <Toast variant="glass" />
+</template>`
 </script>
 
 <template>
@@ -184,18 +222,136 @@ function clearAll() {
     <h2>Toast</h2>
 
     <p>
-      Toast displays lightweight notifications using MizuUI's
-      signature frosted-glass appearance.
-      Notifications appear in the top-right corner and can
-      dismiss automatically or remain until manually closed.
+      Display lightweight notifications using MizuUI's
+      frosted-glass styling, eleven optional colours,
+      two appearance variants, severity levels and icons.
     </p>
 
     <p>
-      Use the useToast composable to display notifications
-      from anywhere in your application.
-      Toast supports severity defaults, optional MizuUI colours
-      and custom icons.
+      Notifications appear in the top-right corner and
+      disappear automatically or remain until dismissed.
     </p>
+  </section>
+
+  <!-- Usage -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Usage</h3>
+
+      <p>
+        Mount Toast once in your application shell.
+        Use the useToast composable to display notifications
+        from anywhere in your application.
+      </p>
+    </div>
+
+    <pre class="docs-toast-code"><code>{{ hostCode }}</code></pre>
+
+    <pre class="docs-toast-code"><code>{{ usageCode }}</code></pre>
+  </section>
+
+  <!-- Default Glass -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Glass</h3>
+
+      <p>
+        Glass provides MizuUI's signature frosted appearance,
+        including a translucent surface, soft illumination,
+        glass accent and frosted icon badge.
+      </p>
+
+      <p>
+        Use color="glass" to select this appearance without
+        a colour tint. The default variant is also glass.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Button
+        label="Glass"
+        @click="showToast('glass', 'glass')"
+      />
+    </div>
+  </section>
+
+  <!-- Colours -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Colours</h3>
+
+      <p>
+        Eleven optional colours are available, including
+        MizuUI's signature brand gradient.
+      </p>
+
+      <p>
+        With the glass variant, colours tint the frosted
+        surface, accent and icon badge.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <Button
+        v-for="color in colors"
+        :key="color"
+        :label="capitalise(color)"
+        :color="color"
+        @click="showToast(color, 'glass')"
+      />
+    </div>
+  </section>
+
+  <!-- Variants -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Variants</h3>
+
+      <p>
+        Toast supports glass and solid variants.
+        Both support the same eleven colours and Glass.
+      </p>
+
+      <p>
+        Glass uses a translucent, colour-tinted surface
+        with soft illumination.
+        Solid uses a more opaque surface with a coloured
+        accent line and icon.
+      </p>
+
+      <p>
+        Unlike Button, the solid Toast keeps its main
+        surface in the current theme colour rather than
+        filling the entire notification with the selected colour.
+      </p>
+    </div>
+
+    <div class="docs-variants">
+      <div
+        v-for="variant in variants"
+        :key="variant"
+        class="docs-variant"
+      >
+        <h4>{{ capitalise(variant) }}</h4>
+
+        <div class="docs-preview">
+          <Button
+            label="Glass"
+            :variant="variant"
+            @click="showToast('glass', variant)"
+          />
+
+          <Button
+            v-for="color in colors"
+            :key="`${variant}-${color}`"
+            :label="capitalise(color)"
+            :color="color"
+            :variant="variant"
+            @click="showToast(color, variant)"
+          />
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Severity -->
@@ -204,16 +360,9 @@ function clearAll() {
       <h3>Severity</h3>
 
       <p>
-        Four severity levels are supported: success, info,
-        warning and error.
-        Each tints the frosted glass with its severity colour,
-        together with a matching accent bar and icon.
-      </p>
-
-      <p>
-        Each severity has its own default icon.
-        Warning uses an exclamation triangle, while Error
-        uses a circle containing an X.
+        Four severity levels provide default colours and
+        icons. These are used when no colour or icon
+        is explicitly supplied.
       </p>
     </div>
 
@@ -221,109 +370,61 @@ function clearAll() {
       <Button
         label="Success"
         color="green"
-        @click="showSuccess"
+        @click="showSeverity('success')"
       />
 
       <Button
         label="Info"
         color="blue"
-        @click="showInfo"
+        @click="showSeverity('info')"
       />
 
       <Button
         label="Warning"
         color="amber"
-        @click="showWarning"
+        @click="showSeverity('warn')"
       />
 
       <Button
         label="Error"
         color="red"
-        @click="showError"
+        @click="showSeverity('error')"
       />
     </div>
   </section>
 
-  <!-- Custom Colours -->
+  <!-- Icons -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Custom Colours</h3>
+      <h3>Icons</h3>
 
       <p>
-        Override the default severity colour using any
-        existing MizuUI colour.
-      </p>
-
-      <p>
-        The colour tints the frosted-glass body, accent bar
-        and icon. Glass remains neutral, and Mizu uses a
-        subtle tint of the signature brand gradient.
+        Override the default severity icon using the icon
+        property. Icons can be combined with any colour
+        or variant.
       </p>
     </div>
 
     <div class="docs-preview">
       <Button
-        v-for="color in colors"
-        :key="color"
-        :label="color"
-        :color="color"
-        @click="showColor(color)"
-      />
-    </div>
-  </section>
-
-  <!-- Custom Icons -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Custom Icons</h3>
-
-      <p>
-        Use the icon property to override the default
-        severity icon with an icon from MizuUI's icon set.
-      </p>
-
-      <p>
-        Icons inherit the notification's accent colour.
-        When no custom icon is provided, the severity's
-        default icon is displayed.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Button
-        label="Save Icon"
+        label="Save"
         icon="mi mi-save"
         color="green"
         @click="showSaveIcon"
       />
 
       <Button
-        label="Search Icon"
+        label="Search"
         icon="mi mi-search"
         color="blue"
         @click="showSearchIcon"
       />
-    </div>
-  </section>
 
-  <!-- Custom Appearance -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Custom Appearance</h3>
-
-      <p>
-        Custom colours and icons can be combined.
-        Both properties are optional and do not change
-        the notification's severity or dismissal behaviour.
-      </p>
-    </div>
-
-    <div class="docs-preview">
       <Button
-        label="Mizu Toast"
-        color="mizu"
+        label="Mizu"
         icon="mi mi-star"
-        @click="showCustomAppearance"
+        color="mizu"
+        @click="showMizuIcon"
       />
     </div>
   </section>
@@ -334,13 +435,9 @@ function clearAll() {
       <h3>Lifetime</h3>
 
       <p>
-        Notifications disappear automatically after 3 seconds
-        unless a different lifetime is supplied.
-      </p>
-
-      <p>
-        The life property is measured in milliseconds.
-        Use 0 to keep a notification visible until dismissed.
+        Notifications disappear after 3 seconds by default.
+        Set life in milliseconds to change the duration.
+        Use 0 for persistent notifications.
       </p>
     </div>
 
@@ -365,15 +462,19 @@ function clearAll() {
     </div>
   </section>
 
-  <!-- Multiple -->
+  <!-- Multiple Notifications -->
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Multiple Notifications</h3>
 
       <p>
-        Multiple notifications are stacked vertically in the
-        top-right corner. Each notification maintains its own
-        dismissal timer.
+        Notifications stack vertically and maintain their
+        own dismissal timers.
+      </p>
+
+      <p>
+        Every notification includes a close button.
+        Use clear() to dismiss all notifications.
       </p>
     </div>
 
@@ -392,41 +493,13 @@ function clearAll() {
     </div>
   </section>
 
-  <!-- Manual Dismissal -->
+  <!-- Methods -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Manual Dismissal</h3>
+      <h3>Methods</h3>
 
       <p>
-        Every notification includes a close button.
-        Closing a notification removes it immediately,
-        regardless of its remaining lifetime.
-      </p>
-
-      <p>
-        Persistent notifications remain visible until
-        dismissed manually or cleared using toast.clear().
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Button
-        label="Show Persistent Toast"
-        color="purple"
-        @click="showPersistent"
-      />
-    </div>
-  </section>
-
-  <!-- Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
-      <p>
-        Import useToast and call add() to display a notification.
-        The Toast component must be mounted once in the
-        application shell.
+        Methods returned by useToast().
       </p>
     </div>
 
@@ -459,10 +532,46 @@ function clearAll() {
     </div>
   </section>
 
-  <!-- Properties -->
+  <!-- Toast Properties -->
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Notification Properties</h3>
+      <h3>Toast Properties</h3>
+
+      <p>
+        Properties set on the mounted Toast component.
+      </p>
+    </div>
+
+    <div class="docs-table-wrapper">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>variant</td>
+            <td>String</td>
+            <td>glass</td>
+            <td>
+              Default appearance for notifications:
+              glass or solid.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Notification Options -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Notification Options</h3>
 
       <p>
         Available options when calling toast.add().
@@ -473,7 +582,7 @@ function clearAll() {
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Property</th>
+            <th>Option</th>
             <th>Type</th>
             <th>Default</th>
             <th>Description</th>
@@ -517,8 +626,19 @@ function clearAll() {
             <td>String | null</td>
             <td>null</td>
             <td>
-            Optional MizuUI colour used to tint the notification.
-            Defaults to the severity colour.
+              glass, mizu, blue, green, red, amber,
+              cyan, purple, gray, black, white or pink.
+              Defaults to the severity colour.
+            </td>
+          </tr>
+
+          <tr>
+            <td>variant</td>
+            <td>String | null</td>
+            <td>null</td>
+            <td>
+              glass or solid. Overrides the Toast
+              component's default variant.
             </td>
           </tr>
 
@@ -527,7 +647,7 @@ function clearAll() {
             <td>String</td>
             <td>''</td>
             <td>
-              Optional MizuUI icon.
+              MizuUI icon.
               Defaults to the severity icon.
             </td>
           </tr>
@@ -536,3 +656,39 @@ function clearAll() {
     </div>
   </section>
 </template>
+
+<style scoped>
+/* ==========================================
+   Toast Documentation - Code Example
+   ========================================== */
+
+.docs-toast-code {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.75rem;
+
+  background: var(--mizu-glass-bg);
+  color: var(--mizu-text);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+
+  font-size: 0.8rem;
+  line-height: 1.65;
+
+  white-space: pre;
+  tab-size: 2;
+}
+
+.docs-toast-code code {
+  font: inherit;
+}
+</style>

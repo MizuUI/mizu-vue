@@ -31,6 +31,11 @@ const validColors = [
   'pink',
 ]
 
+const validVariants = [
+  'glass',
+  'solid',
+]
+
 /* ==========================================
    Add Toast
    ========================================== */
@@ -42,6 +47,7 @@ function add(options = {}) {
     detail = '',
     life = 3000,
     color = null,
+    variant = null,
     icon = '',
   } = options
 
@@ -59,6 +65,11 @@ function add(options = {}) {
 
     color: validColors.includes(color)
       ? color
+      : null,
+
+    // null = use the Toast component's variant prop
+    variant: validVariants.includes(variant)
+      ? variant
       : null,
 
     icon: typeof icon === 'string'

@@ -48,7 +48,11 @@ const props = defineProps({
     default: 'gold',
   },
 
-  // Optional custom icons
+  glass: {
+    type: Boolean,
+    default: false,
+  },
+
   icon: {
     type: String,
     default: 'star',
@@ -82,7 +86,7 @@ const value = computed(() => {
   const number = Number(props.modelValue)
 
   return Number.isFinite(number)
-    ? Math.min(maximum.value, Math.max(0, number))
+    ? Math.min(maximum.value, Math.max(0, Math.round(number)))
     : 0
 })
 
@@ -96,10 +100,16 @@ const activeValue = computed(() =>
     : value.value
 )
 
+/* ==========================================
+   Appearance
+   ========================================== */
+
 const classes = computed(() => [
   'mizu-rating',
   `mizu-rating--${props.size}`,
   {
+    'mizu-glass': props.glass,
+    'mizu-rating--glass': props.glass,
     'mizu-rating--readonly': props.readonly,
     'mizu-rating--disabled': props.disabled,
     'mizu-rating--interactive': interactive.value,
@@ -108,12 +118,15 @@ const classes = computed(() => [
 
 /* ==========================================
    Colour
+
+   Uses a concrete Mizu colour fallback rather
+   than relying on an undefined CSS variable.
    ========================================== */
 
 const palette = {
   gold: '#f5b942',
-  mizu: 'var(--mizu-primary)',
-  primary: 'var(--mizu-primary)',
+  mizu: '#6366f1',
+  primary: '#6366f1',
   success: '#22c55e',
   warning: '#f59e0b',
   danger: '#ef4444',
@@ -129,6 +142,14 @@ const ratingStyle = computed(() => ({
    Interaction
    ========================================== */
 
+function commit(nextValue) {
+  if (!interactive.value) return
+  if (nextValue === value.value) return
+
+  emit('update:modelValue', nextValue)
+  emit('change', nextValue)
+}
+
 function select(rating) {
   if (!interactive.value) return
 
@@ -137,10 +158,7 @@ function select(rating) {
       ? 0
       : rating
 
-  if (nextValue === value.value) return
-
-  emit('update:modelValue', nextValue)
-  emit('change', nextValue)
+  commit(nextValue)
 }
 
 function handleHover(rating) {
@@ -184,11 +202,7 @@ function handleKeydown(event) {
   }
 
   event.preventDefault()
-
-  if (nextValue === value.value) return
-
-  emit('update:modelValue', nextValue)
-  emit('change', nextValue)
+  commit(nextValue)
 }
 
 /* ==========================================
@@ -222,16 +236,18 @@ const accessibleLabel = computed(() =>
       class="mizu-rating__star"
       :class="{
         'mizu-rating__star--active': rating <= activeValue,
-        'mizu-rating__star--hovered':
-          isHovering && rating <= hovered,
       }"
-      :aria-hidden="true"
+      aria-hidden="true"
       @mouseenter="handleHover(rating)"
       @click="select(rating)"
     >
-      <Icon
-        :name="rating <= activeValue ? iconFill : icon"
-      />
+      <span class="mizu-rating__icon mizu-rating__icon--empty">
+        <Icon :name="icon" />
+      </span>
+
+      <span class="mizu-rating__icon mizu-rating__icon--fill">
+        <Icon :name="iconFill" />
+      </span>
     </span>
   </div>
 </template>
@@ -255,6 +271,7 @@ const accessibleLabel = computed(() =>
   color: var(--mizu-text-muted);
 
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ==========================================
@@ -277,13 +294,34 @@ const accessibleLabel = computed(() =>
 }
 
 /* ==========================================
+   Glass
+
+   Reuses MizuUI's shared .mizu-glass
+   material rather than recreating it.
+   ========================================== */
+
+.mizu-rating--glass {
+  padding: 0.5rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.mizu-rating--glass.mizu-rating--sm {
+  padding: 0.4rem 0.6rem;
+}
+
+.mizu-rating--glass.mizu-rating--lg {
+  padding: 0.65rem 0.9rem;
+}
+
+/* ==========================================
    Stars
    ========================================== */
 
 .mizu-rating__star {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+
+  display: inline-grid;
+  place-items: center;
 
   width: var(--mizu-rating-size);
   height: var(--mizu-rating-size);
@@ -292,17 +330,53 @@ const accessibleLabel = computed(() =>
 
   font-size: var(--mizu-rating-size);
   line-height: 1;
-
-  color: var(--mizu-text-muted);
-
-  transition:
-    color 0.18s ease,
-    transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* Filled stars */
-.mizu-rating__star--active {
+/* ==========================================
+   Icon Layers
+
+   Both icons remain mounted, preventing
+   layout changes during selection.
+   ========================================== */
+
+.mizu-rating__icon {
+  grid-area: 1 / 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  font-size: inherit;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.mizu-rating__icon :deep(svg) {
+  width: 1em;
+  height: 1em;
+}
+
+.mizu-rating__icon--empty {
+  color: var(--mizu-text-muted);
+  opacity: 0.65;
+}
+
+.mizu-rating__icon--fill {
   color: var(--mizu-rating-color);
+
+  opacity: 0;
+
+  transition:
+    opacity 0.18s ease;
+}
+
+.mizu-rating__star--active
+.mizu-rating__icon--fill {
+  opacity: 1;
 }
 
 /* ==========================================
@@ -314,13 +388,13 @@ const accessibleLabel = computed(() =>
 }
 
 .mizu-rating--interactive
-.mizu-rating__star:hover {
-  transform: scale(1.2);
+.mizu-rating__star {
+  transition: filter 0.18s ease;
 }
 
 .mizu-rating--interactive
-.mizu-rating__star--hovered {
-  color: var(--mizu-rating-color);
+.mizu-rating__star:hover {
+  filter: brightness(1.15);
 }
 
 /* ==========================================
@@ -334,7 +408,7 @@ const accessibleLabel = computed(() =>
 .mizu-rating:focus-visible {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 5px;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
 }
 
 /* ==========================================
@@ -359,13 +433,9 @@ const accessibleLabel = computed(() =>
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .mizu-rating__icon--fill,
   .mizu-rating__star {
     transition: none;
-  }
-
-  .mizu-rating--interactive
-  .mizu-rating__star:hover {
-    transform: none;
   }
 }
 </style>

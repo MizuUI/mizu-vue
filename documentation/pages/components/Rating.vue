@@ -11,6 +11,8 @@ import { Rating } from '@/index.js'
    ========================================== */
 
 const rating = ref(3)
+const glassRating = ref(4)
+const mizuGlassRating = ref(3)
 const clearableRating = ref(4)
 const fixedRating = ref(3)
 const tenStarRating = ref(7)
@@ -64,6 +66,17 @@ const rating = ref(3)
   <Rating v-model="rating" />
 </template>`
 
+const glassCode = `<Rating
+  v-model="rating"
+  glass
+/>`
+
+const mizuGlassCode = `<Rating
+  v-model="rating"
+  color="mizu"
+  glass
+/>`
+
 const readonlyCode = `<Rating
   :model-value="4"
   readonly
@@ -87,7 +100,7 @@ const customCode = `<Rating
 const iconsCode = `<Rating
   v-model="rating"
   icon="heart"
-  icon-fill="heartfill"
+  icon-fill="heart-fill"
   color="danger"
 />`
 </script>
@@ -109,7 +122,7 @@ const iconsCode = `<Rating
     <p>
       Rating uses the mi-star and mi-star-fill icons
       by default, with support for different sizes,
-      colours and interaction states.
+      colours, frosted glass and interaction states.
     </p>
   </section>
 
@@ -150,6 +163,66 @@ const iconsCode = `<Rating
         </span>
       </div>
     </div>
+  </section>
+
+  <!-- Glass -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Glass</h3>
+
+      <p>
+        Enable glass to display the rating inside
+        MizuUI's signature frosted-glass material.
+      </p>
+
+      <p>
+        The glass appearance uses the shared
+        mizu-glass styling, keeping it consistent
+        with other MizuUI components.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-stack">
+        <div class="docs-rating-row">
+          <span class="docs-rating-label">
+            Default Glass
+          </span>
+
+          <Rating
+            v-model="glassRating"
+            glass
+          />
+        </div>
+
+        <div class="docs-rating-row">
+          <span class="docs-rating-label">
+            Mizu Glass
+          </span>
+
+          <Rating
+            v-model="mizuGlassRating"
+            color="mizu"
+            glass
+          />
+        </div>
+
+        <div class="docs-rating-row">
+          <span class="docs-rating-label">
+            Read Only
+          </span>
+
+          <Rating
+            :model-value="4"
+            readonly
+            glass
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ glassCode }}</code></pre>
+    <pre class="docs-rating-code"><code>{{ mizuGlassCode }}</code></pre>
   </section>
 
   <!-- Sizes -->
@@ -384,7 +457,7 @@ const iconsCode = `<Rating
         <Rating
           v-model="colouredRating"
           icon="heart"
-          icon-fill="heartfill"
+          icon-fill="heart-fill"
           color="danger"
         />
       </div>
@@ -537,6 +610,13 @@ const iconsCode = `<Rating
           </tr>
 
           <tr>
+            <td>glass</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Enables the shared frosted-glass appearance</td>
+          </tr>
+
+          <tr>
             <td>icon</td>
             <td>String</td>
             <td>star</td>
@@ -616,7 +696,7 @@ const iconsCode = `<Rating
 }
 
 .docs-rating-label {
-  min-width: 5rem;
+  min-width: 7rem;
 
   font-size: 0.875rem;
   font-weight: 500;

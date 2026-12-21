@@ -33,10 +33,12 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
+  // 0 = Sunday, 1 = Monday ... 6 = Saturday
   weekStart: {
     type: Number,
     default: 1,
-    validator: (value) => value >= 0 && value <= 6,
+    validator: (value) =>
+      Number.isInteger(value) && value >= 0 && value <= 6,
   },
   locale: {
     type: String,
@@ -87,6 +89,9 @@ const emit = defineEmits(['update:modelValue', 'change'])
 
 /* ==========================================
    Timezone-safe Date Helpers
+
+   All months below are 1-based (1 = January),
+   matching the YYYY-MM-DD value format.
    ========================================== */
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
@@ -107,6 +112,15 @@ function fromDate(date) {
   )
 }
 
+// Local midday avoids DST edge cases.
+// Month is 1-based; out-of-range values roll over.
+function localDate(year, month, day) {
+  const date = new Date(0)
+  date.setFullYear(year, month - 1, day)
+  date.setHours(12, 0, 0, 0)
+  return date
+}
+
 function parseKey(key) {
   if (
     typeof key !== 'string' ||
@@ -116,10 +130,9 @@ function parseKey(key) {
   }
 
   const [year, month, day] = key.split('-').map(Number)
-  const date = new Date(0)
-  date.setFullYear(year, month - 1, day)
-  date.setHours(12, 0, 0, 0)
+  const date = localDate(year, month, day)
 
+  // Rejects impossible dates such as 2026-02-31
   if (
     date.getFullYear() !== year ||
     date.getMonth() !== month - 1 ||
@@ -129,13 +142,6 @@ function parseKey(key) {
   }
 
   return { year, month, day }
-}
-
-function localDate(year, month, day) {
-  const date = new Date(0)
-  date.setFullYear(year, month - 1, day)
-  date.setHours(12, 0, 0, 0)
-  return date
 }
 
 function toLocalDate(key) {
@@ -157,11 +163,12 @@ function addMonths(key, amount) {
   const parts = parseKey(key)
   if (!parts) return todayKey()
 
-  const target = localDate(parts.year, parts.month - 1 + amount, 1)
+  const target = localDate(parts.year, parts.month + amount, 1)
 
+  // Day 0 of the following month = last day of the target month
   const daysInMonth = localDate(
     target.getFullYear(),
-    target.getMonth() + 1,
+    target.getMonth() + 2,
     0
   ).getDate()
 
@@ -253,15 +260,15 @@ const monthLabel = computed(() =>
     month: 'long',
     year: 'numeric',
   }).format(
-    localDate(view.value.year, view.value.month - 1, 1)
+    localDate(view.value.year, view.value.month, 1)
   )
 )
 
+// 7 January 2024 was a Sunday (day 0)
 const weekdays = computed(() =>
   Array.from({ length: 7 }, (_, index) => {
     const dayOfWeek = (props.weekStart + index) % 7
-
-    const date = localDate(2024, 0, 7 + dayOfWeek)
+    const date = localDate(2024, 1, 7 + dayOfWeek)
 
     return new Intl.DateTimeFormat(props.locale, {
       weekday: 'short',
@@ -274,11 +281,7 @@ const cells = computed(() => {
 
   const firstKey = toKey(year, month, 1)
 
-  const firstDayOfWeek = localDate(
-    year,
-    month - 1,
-    1
-  ).getDay()
+  const firstDayOfWeek = localDate(year, month, 1).getDay()
 
   const offset =
     (firstDayOfWeek - props.weekStart + 7) % 7
@@ -300,6 +303,28 @@ const cells = computed(() => {
       label: format(key, { dateStyle: 'full' }),
     }
   })
+})
+
+/* ==========================================
+   Month Navigation Limits
+   ========================================== */
+
+const canGoPrevious = computed(() => {
+  if (!props.min) return true
+
+  const { year, month } = view.value
+  const previousMonthEnd = addDays(toKey(year, month, 1), -1)
+
+  return previousMonthEnd >= props.min
+})
+
+const canGoNext = computed(() => {
+  if (!props.max) return true
+
+  const { year, month } = view.value
+  const nextMonthStart = fromDate(localDate(year, month + 1, 1))
+
+  return nextMonthStart <= props.max
 })
 
 /* ==========================================
@@ -394,10 +419,11 @@ function clear() {
   close(true)
 }
 
+// Mouse navigation: keeps focus on the arrow button,
+// but stays within min/max so a selectable day remains
 function moveMonth(amount) {
-  focusedKey.value = addMonths(
-    focusedKey.value,
-    amount
+  focusedKey.value = clampToRange(
+    addMonths(focusedKey.value, amount)
   )
 }
 
@@ -424,6 +450,8 @@ function handlePanelKeydown(event) {
   }
 }
 
+// Enter and Space are handled by the native
+// <button> click, so they are not handled here
 function handleGridKeydown(event) {
   const key = focusedKey.value
 
@@ -448,12 +476,6 @@ function handleGridKeydown(event) {
   if (moves[event.key]) {
     event.preventDefault()
     moveFocus(moves[event.key]())
-    return
-  }
-
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault()
-    select(key)
   }
 }
 
@@ -572,6 +594,7 @@ onBeforeUnmount(() => {
           type="button"
           class="mizu-date-picker__nav"
           aria-label="Previous month"
+          :disabled="!canGoPrevious"
           @click="moveMonth(-1)"
         >
           <svg
@@ -598,6 +621,7 @@ onBeforeUnmount(() => {
           type="button"
           class="mizu-date-picker__nav"
           aria-label="Next month"
+          :disabled="!canGoNext"
           @click="moveMonth(1)"
         >
           <svg
@@ -777,7 +801,7 @@ onBeforeUnmount(() => {
   );
 }
 
-/* Neutral glass retains neutral border */
+/* Glass retains its neutral border */
 .mizu-date-picker--glass.mizu-date-picker--open
 .mizu-date-picker__trigger {
   border-color: var(--mizu-glass-border);
@@ -899,8 +923,13 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.mizu-date-picker__nav:hover {
+.mizu-date-picker__nav:hover:not(:disabled) {
   background: var(--mizu-glass-bg-hover);
+}
+
+.mizu-date-picker__nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .mizu-date-picker__nav:focus-visible {
@@ -1009,7 +1038,7 @@ onBeforeUnmount(() => {
   background: var(--mizu-gradient);
 }
 
-/* Selected - neutral glass */
+/* Selected - glass */
 .mizu-date-picker--glass .mizu-date-picker__day--selected {
   background:
     linear-gradient(

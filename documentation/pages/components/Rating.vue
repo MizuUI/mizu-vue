@@ -1,0 +1,669 @@
+<script setup>
+import { ref } from 'vue'
+import { Rating } from '@/index.js'
+
+/* ==========================================
+   MizuUI - Rating Documentation
+   ========================================== */
+
+/* ==========================================
+   Interactive Examples
+   ========================================== */
+
+const rating = ref(3)
+const clearableRating = ref(4)
+const fixedRating = ref(3)
+const tenStarRating = ref(7)
+const colouredRating = ref(4)
+
+/* ==========================================
+   Sizes
+   ========================================== */
+
+const sizes = [
+  { label: 'Small', value: 'sm' },
+  { label: 'Medium', value: 'md' },
+  { label: 'Large', value: 'lg' },
+]
+
+/* ==========================================
+   Colours
+   ========================================== */
+
+const colours = [
+  { label: 'Gold', value: 'gold' },
+  { label: 'Mizu', value: 'mizu' },
+  { label: 'Success', value: 'success' },
+  { label: 'Warning', value: 'warning' },
+  { label: 'Danger', value: 'danger' },
+  { label: 'Info', value: 'info' },
+]
+
+/* ==========================================
+   Events
+   ========================================== */
+
+const lastAction = ref('No rating selected yet')
+
+function handleChange(value) {
+  lastAction.value = `Rating changed to ${value}`
+}
+
+/* ==========================================
+   Code Examples
+   ========================================== */
+
+const usageCode = `<script setup>
+import { ref } from 'vue'
+import { Rating } from '@mizuui/mizu-vue'
+
+const rating = ref(3)
+<\/script>
+
+<template>
+  <Rating v-model="rating" />
+</template>`
+
+const readonlyCode = `<Rating
+  :model-value="4"
+  readonly
+/>`
+
+const clearableCode = `<Rating
+  v-model="rating"
+  clearable
+/>`
+
+const colourCode = `<Rating
+  v-model="rating"
+  color="mizu"
+/>`
+
+const customCode = `<Rating
+  v-model="rating"
+  :stars="10"
+/>`
+
+const iconsCode = `<Rating
+  v-model="rating"
+  icon="heart"
+  icon-fill="heartfill"
+  color="danger"
+/>`
+</script>
+
+<template>
+  <!-- Introduction -->
+  <section class="docs-intro">
+    <div class="docs-breadcrumb">
+      Components / Rating
+    </div>
+
+    <h2>Rating</h2>
+
+    <p>
+      Capture and display ratings using MizuUI's
+      lightweight, accessible Rating component.
+    </p>
+
+    <p>
+      Rating uses the mi-star and mi-star-fill icons
+      by default, with support for different sizes,
+      colours and interaction states.
+    </p>
+  </section>
+
+  <!-- Usage -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Usage</h3>
+
+      <p>
+        Use v-model to bind the selected rating.
+        Five stars are displayed by default.
+      </p>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ usageCode }}</code></pre>
+  </section>
+
+  <!-- Default -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Default</h3>
+
+      <p>
+        Click a star to select a rating.
+        Hover over the stars to preview the selection.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          v-model="rating"
+          @change="handleChange"
+        />
+
+        <span class="docs-rating-value">
+          {{ rating }} / 5
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sizes -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Sizes</h3>
+
+      <p>
+        Rating is available in three sizes:
+        small, medium and large.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-stack">
+        <div
+          v-for="size in sizes"
+          :key="size.value"
+          class="docs-rating-row"
+        >
+          <span class="docs-rating-label">
+            {{ size.label }}
+          </span>
+
+          <Rating
+            :model-value="4"
+            :size="size.value"
+            readonly
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colours -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Colours</h3>
+
+      <p>
+        Gold is the default colour.
+        Use color to select another appearance,
+        including MizuUI's signature colour.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-stack">
+        <div
+          v-for="colour in colours"
+          :key="colour.value"
+          class="docs-rating-row"
+        >
+          <span class="docs-rating-label">
+            {{ colour.label }}
+          </span>
+
+          <Rating
+            :model-value="4"
+            :color="colour.value"
+            readonly
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ colourCode }}</code></pre>
+  </section>
+
+  <!-- Readonly -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Read Only</h3>
+
+      <p>
+        Set readonly to display a rating without
+        allowing users to change it.
+      </p>
+
+      <p>
+        This is useful for reviews, dashboards,
+        tables and summary information.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          :model-value="4"
+          readonly
+        />
+
+        <span class="docs-rating-value">
+          4 / 5
+        </span>
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ readonlyCode }}</code></pre>
+  </section>
+
+  <!-- Disabled -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Disabled</h3>
+
+      <p>
+        Set disabled to prevent interaction
+        and display a visually muted rating.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          :model-value="3"
+          disabled
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Clearable -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Clearable</h3>
+
+      <p>
+        When clearable is enabled, clicking the
+        currently selected star resets the rating
+        to zero.
+      </p>
+
+      <p>
+        Clearable is enabled by default.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          v-model="clearableRating"
+          clearable
+        />
+
+        <span class="docs-rating-value">
+          {{ clearableRating }} / 5
+        </span>
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ clearableCode }}</code></pre>
+  </section>
+
+  <!-- Not Clearable -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Not Clearable</h3>
+
+      <p>
+        Set clearable to false when a selected
+        rating must remain selected until another
+        value is chosen.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          v-model="fixedRating"
+          :clearable="false"
+        />
+
+        <span class="docs-rating-value">
+          {{ fixedRating }} / 5
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Stars -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Custom Star Count</h3>
+
+      <p>
+        Use stars to change the number of available
+        rating positions.
+      </p>
+
+      <p>
+        The default is five, but values between
+        1 and 20 are supported.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          v-model="tenStarRating"
+          :stars="10"
+        />
+
+        <span class="docs-rating-value">
+          {{ tenStarRating }} / 10
+        </span>
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ customCode }}</code></pre>
+  </section>
+
+  <!-- Custom Icons -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Custom Icons</h3>
+
+      <p>
+        Rating uses mi-star and mi-star-fill by default.
+        Use icon and iconFill to specify alternative
+        icons from the MizuUI icon collection.
+      </p>
+
+      <p>
+        The following example uses heart icons.
+        These must be available in your icon collection.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-example">
+        <Rating
+          v-model="colouredRating"
+          icon="heart"
+          icon-fill="heartfill"
+          color="danger"
+        />
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ iconsCode }}</code></pre>
+  </section>
+
+  <!-- Interaction -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Interaction</h3>
+
+      <p>
+        Rating emits a change event whenever
+        the selected value changes.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <span
+        class="docs-interaction"
+        role="status"
+        aria-live="polite"
+      >
+        {{ lastAction }}
+      </span>
+    </div>
+  </section>
+
+  <!-- Keyboard -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Keyboard</h3>
+
+      <p>
+        Interactive ratings support keyboard
+        navigation and selection.
+      </p>
+    </div>
+
+    <div class="docs-table-wrapper">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Tab</td>
+            <td>Focus the rating control</td>
+          </tr>
+
+          <tr>
+            <td>Arrow Right / Up</td>
+            <td>Increase rating</td>
+          </tr>
+
+          <tr>
+            <td>Arrow Left / Down</td>
+            <td>Decrease rating</td>
+          </tr>
+
+          <tr>
+            <td>Home</td>
+            <td>Reset rating to zero</td>
+          </tr>
+
+          <tr>
+            <td>End</td>
+            <td>Select maximum rating</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Properties -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Properties</h3>
+
+      <p>
+        Available properties for the Rating component.
+      </p>
+    </div>
+
+    <div class="docs-table-wrapper">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>modelValue</td>
+            <td>Number</td>
+            <td>0</td>
+            <td>Selected rating value</td>
+          </tr>
+
+          <tr>
+            <td>stars</td>
+            <td>Number</td>
+            <td>5</td>
+            <td>Number of rating positions, from 1 to 20</td>
+          </tr>
+
+          <tr>
+            <td>readonly</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Prevents changes to the rating</td>
+          </tr>
+
+          <tr>
+            <td>disabled</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Disables interaction and reduces opacity</td>
+          </tr>
+
+          <tr>
+            <td>clearable</td>
+            <td>Boolean</td>
+            <td>true</td>
+            <td>Allows the selected rating to be cleared</td>
+          </tr>
+
+          <tr>
+            <td>size</td>
+            <td>String</td>
+            <td>md</td>
+            <td>sm, md or lg</td>
+          </tr>
+
+          <tr>
+            <td>color</td>
+            <td>String</td>
+            <td>gold</td>
+            <td>Rating colour or CSS colour value</td>
+          </tr>
+
+          <tr>
+            <td>icon</td>
+            <td>String</td>
+            <td>star</td>
+            <td>Icon used for empty positions</td>
+          </tr>
+
+          <tr>
+            <td>iconFill</td>
+            <td>String</td>
+            <td>star-fill</td>
+            <td>Icon used for filled positions</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Events</h3>
+    </div>
+
+    <div class="docs-table-wrapper">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Payload</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>update:modelValue</td>
+            <td>Number</td>
+            <td>Emitted when the rating changes</td>
+          </tr>
+
+          <tr>
+            <td>change</td>
+            <td>Number</td>
+            <td>Emitted after a new rating is selected</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+/* ==========================================
+   MizuUI - Rating Documentation
+   ========================================== */
+
+.docs-rating-example {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.docs-rating-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  width: 100%;
+}
+
+.docs-rating-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.docs-rating-label {
+  min-width: 5rem;
+
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--mizu-text-muted);
+}
+
+.docs-rating-value {
+  padding: 0.35rem 0.75rem;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 9999px;
+
+  background: var(--mizu-glass-bg);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mizu-text);
+}
+
+.docs-rating-code {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.75rem;
+
+  background: var(--mizu-glass-bg);
+  color: var(--mizu-text);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+
+  font-size: 0.8rem;
+  line-height: 1.65;
+
+  white-space: pre;
+  tab-size: 2;
+}
+
+.docs-rating-code code {
+  font: inherit;
+}
+</style>

@@ -29,6 +29,7 @@ export { default as Accordion } from './components/Accordion.vue'
 export { default as AccordionPanel } from './components/AccordionPanel.vue'
 export { default as OTP } from './components/OTP.vue'
 export { default as Image } from './components/Image.vue'
+export { default as Rating } from './components/Rating.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

@@ -7,8 +7,13 @@ import {
   ref,
   useAttrs,
   useId,
+  watch,
 } from 'vue'
 import Button from './Button.vue'
+
+/* ==========================================
+   MizuUI - TimePicker
+   ========================================== */
 
 defineOptions({
   inheritAttrs: false,
@@ -21,23 +26,31 @@ const props = defineProps({
     type: String,
     default: null,
   },
+
   placeholder: {
     type: String,
     default: 'Select a time',
   },
+
   step: {
     type: Number,
     default: 15,
-    validator: (value) => value >= 1 && value <= 60,
+    validator: (value) =>
+      Number.isInteger(value) &&
+      value >= 1 &&
+      value <= 60,
   },
+
   min: {
     type: String,
     default: undefined,
   },
+
   max: {
     type: String,
     default: undefined,
   },
+
   color: {
     type: String,
     default: 'glass',
@@ -57,35 +70,43 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+
   id: {
     type: String,
     default: undefined,
   },
+
   name: {
     type: String,
     default: undefined,
   },
+
   invalid: {
     type: Boolean,
     default: false,
   },
+
   disabled: {
     type: Boolean,
     default: false,
   },
+
   required: {
     type: Boolean,
     default: false,
   },
 })
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits([
+  'update:modelValue',
+  'change',
+])
 
 /* ==========================================
    Time Helpers
 
-   Times are HH:mm strings in 24-hour format.
-   No date or time zone conversion is involved.
+   HH:mm, 24-hour format.
+   No date or timezone conversion.
    ========================================== */
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/
@@ -111,14 +132,24 @@ function parseTime(value) {
 }
 
 function isTimeDisabled(time) {
+  if (!parseTime(time)) return true
+
+  const min = parseTime(props.min)
+    ? props.min
+    : null
+
+  const max = parseTime(props.max)
+    ? props.max
+    : null
+
   return Boolean(
-    (props.min && time < props.min) ||
-    (props.max && time > props.max)
+    (min && time < min) ||
+    (max && time > max)
   )
 }
 
 /* ==========================================
-   Options
+   Available Options
    ========================================== */
 
 const hours = Array.from(
@@ -127,31 +158,34 @@ const hours = Array.from(
 )
 
 const minutes = computed(() => {
-  const step = Math.min(
-    Math.max(Math.round(props.step), 1),
-    60
-  )
+  const step = Number.isInteger(props.step) &&
+    props.step >= 1 &&
+    props.step <= 60
+      ? props.step
+      : 15
 
-  const list = []
+  const result = []
 
   for (let minute = 0; minute < 60; minute += step) {
-    list.push(minute)
+    result.push(minute)
   }
 
-  return list
+  return result
 })
 
-function isHourDisabled(hour) {
-  return minutes.value.every((minute) =>
-    isTimeDisabled(toTime(hour, minute))
-  )
-}
-
 function firstEnabledMinute(hour) {
+  if (hour === null || hour === undefined) {
+    return undefined
+  }
+
   return minutes.value.find(
     (minute) =>
       !isTimeDisabled(toTime(hour, minute))
   )
+}
+
+function isHourDisabled(hour) {
+  return firstEnabledMinute(hour) === undefined
 }
 
 const firstEnabledHour = computed(() =>
@@ -190,6 +224,14 @@ const panel = ref(null)
 
 const isOpen = ref(false)
 
+/*
+  workingHour tracks the hour currently being
+  edited, independently of parent v-model timing.
+
+  Clicking an hour still emits a complete time.
+*/
+const workingHour = ref(null)
+
 const selected = computed(() =>
   parseTime(props.modelValue)
 )
@@ -202,19 +244,43 @@ const activeMinute = computed(() =>
   selected.value?.minute ?? null
 )
 
-const baseHour = computed(() =>
-  activeHour.value ?? firstEnabledHour.value
-)
+const baseHour = computed(() => {
+  if (
+    workingHour.value !== null &&
+    !isHourDisabled(workingHour.value)
+  ) {
+    return workingHour.value
+  }
+
+  if (
+    activeHour.value !== null &&
+    !isHourDisabled(activeHour.value)
+  ) {
+    return activeHour.value
+  }
+
+  return firstEnabledHour.value
+})
 
 const focusHour = computed(() =>
   baseHour.value
 )
 
-const focusMinute = computed(() =>
-  minutes.value.includes(activeMinute.value)
-    ? activeMinute.value
-    : firstEnabledMinute(baseHour.value)
-)
+const focusMinute = computed(() => {
+  const hour = baseHour.value
+
+  if (hour === undefined) return undefined
+
+  if (
+    activeMinute.value !== null &&
+    minutes.value.includes(activeMinute.value) &&
+    !isTimeDisabled(toTime(hour, activeMinute.value))
+  ) {
+    return activeMinute.value
+  }
+
+  return firstEnabledMinute(hour)
+})
 
 function isMinuteDisabled(minute) {
   if (baseHour.value === undefined) return true
@@ -223,6 +289,50 @@ function isMinuteDisabled(minute) {
     toTime(baseHour.value, minute)
   )
 }
+
+/* ==========================================
+   Synchronisation
+
+   Preserve externally supplied values.
+   Never silently round or overwrite modelValue.
+   ========================================== */
+
+watch(
+  () => props.modelValue,
+  () => {
+    if (!isOpen.value) {
+      workingHour.value = null
+    }
+  }
+)
+
+watch(
+  () => [props.min, props.max, props.step],
+  () => {
+    if (
+      workingHour.value !== null &&
+      isHourDisabled(workingHour.value)
+    ) {
+      workingHour.value = null
+    }
+
+    if (isOpen.value) {
+      nextTick(() => {
+        scrollColumn('hour')
+        scrollColumn('minute')
+      })
+    }
+  }
+)
+
+watch(
+  () => props.disabled,
+  (disabled) => {
+    if (disabled && isOpen.value) {
+      close()
+    }
+  }
+)
 
 /* ==========================================
    Styling
@@ -259,68 +369,105 @@ function setValue(value) {
   emit('change', value)
 }
 
-function pickHour(hour) {
-  if (isHourDisabled(hour)) return
+/*
+  Selecting an hour immediately updates the
+  value, preserving the minute where possible.
 
-  const current = activeMinute.value
+  The popup stays open so the minute can be
+  adjusted if required.
+*/
+function pickHour(hour) {
+  if (props.disabled || isHourDisabled(hour)) return
+
+  const currentMinute = activeMinute.value
 
   const minute =
-    minutes.value.includes(current) &&
-    !isTimeDisabled(toTime(hour, current))
-      ? current
+    currentMinute !== null &&
+    minutes.value.includes(currentMinute) &&
+    !isTimeDisabled(toTime(hour, currentMinute))
+      ? currentMinute
       : firstEnabledMinute(hour)
 
   if (minute === undefined) return
 
+  workingHour.value = hour
+
   setValue(toTime(hour, minute))
+
+  nextTick(() => {
+    scrollColumn('minute')
+  })
 }
 
+/*
+  Selecting a minute commits the complete
+  time and closes the popup.
+*/
 function pickMinute(minute) {
+  if (props.disabled || isMinuteDisabled(minute)) return
+
   const hour = baseHour.value
 
   if (hour === undefined) return
 
-  const time = toTime(hour, minute)
-
-  if (isTimeDisabled(time)) return
-
-  setValue(time)
+  setValue(toTime(hour, minute))
   close(true)
 }
 
-function setNow() {
-  if (!availableTimes.value.length) return
+/* ==========================================
+   Now
+   ========================================== */
 
+function currentTime() {
   const now = new Date()
 
-  const currentTime = toTime(
+  return toTime(
     now.getHours(),
     now.getMinutes()
   )
+}
 
-  const times = availableTimes.value
+function availableNow() {
+  const now = currentTime()
 
-  const selectedTime =
-    [...times].reverse().find(
-      (time) => time <= currentTime
-    ) ?? times[0]
+  return availableTimes.value.some(
+    (time) => time <= now
+  ) && !isTimeDisabled(now)
+}
+
+function setNow() {
+  if (props.disabled || !availableNow()) return
+
+  const now = currentTime()
+
+  const selectedTime = availableTimes.value
+    .filter((time) => time <= now)
+    .at(-1)
+
+  if (!selectedTime) return
 
   setValue(selectedTime)
   close(true)
 }
 
+/* ==========================================
+   Clear
+   ========================================== */
+
 function clear() {
+  if (props.disabled || props.required) return
+
   setValue(null)
   close(true)
 }
 
 /* ==========================================
-   Open / Close
+   Scrolling
    ========================================== */
 
 function scrollColumn(column) {
   const item = panel.value?.querySelector(
-    `[data-col="${column}"][tabindex="0"]`
+    `[data-col="${column}"][tabindex="0"]:not(:disabled)`
   )
 
   const container = item?.parentElement
@@ -328,6 +475,7 @@ function scrollColumn(column) {
   if (item && container) {
     container.scrollTop =
       item.offsetTop -
+      container.offsetTop -
       container.clientHeight / 2 +
       item.offsetHeight / 2
   }
@@ -335,12 +483,19 @@ function scrollColumn(column) {
   return item
 }
 
+/* ==========================================
+   Open / Close
+   ========================================== */
+
 function open() {
   if (props.disabled || isOpen.value) return
 
+  workingHour.value = null
   isOpen.value = true
 
   nextTick(() => {
+    if (!isOpen.value) return
+
     const hourItem = scrollColumn('hour')
     scrollColumn('minute')
 
@@ -352,9 +507,12 @@ function close(returnFocus = false) {
   if (!isOpen.value) return
 
   isOpen.value = false
+  workingHour.value = null
 
   if (returnFocus) {
-    trigger.value?.focus()
+    nextTick(() => {
+      trigger.value?.focus()
+    })
   }
 }
 
@@ -382,7 +540,7 @@ function handlePanelKeydown(event) {
 
   const column = event.target?.dataset?.col
 
-  if (!column) return
+  if (!column || !panel.value) return
 
   const items = [
     ...panel.value.querySelectorAll(
@@ -392,6 +550,8 @@ function handlePanelKeydown(event) {
 
   const index = items.indexOf(event.target)
 
+  if (index === -1) return
+
   const otherColumn =
     column === 'hour' ? 'minute' : 'hour'
 
@@ -399,11 +559,11 @@ function handlePanelKeydown(event) {
 
   switch (event.key) {
     case 'ArrowDown':
-      target = items[index + 1]
+      target = items[index + 1] || items[0]
       break
 
     case 'ArrowUp':
-      target = items[index - 1]
+      target = items[index - 1] || items.at(-1)
       break
 
     case 'Home':
@@ -434,6 +594,10 @@ function handlePanelKeydown(event) {
   if (target) {
     event.preventDefault()
     target.focus()
+    target.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    })
   }
 }
 
@@ -452,17 +616,28 @@ function handlePointerDown(event) {
 }
 
 function handleFocusOut(event) {
+  if (!isOpen.value) return
+
   const next = event.relatedTarget
 
-  if (
-    isOpen.value &&
-    next &&
-    root.value &&
-    !root.value.contains(next)
-  ) {
-    close()
+  if (next && root.value?.contains(next)) {
+    return
   }
+
+  nextTick(() => {
+    if (
+      isOpen.value &&
+      root.value &&
+      !root.value.contains(document.activeElement)
+    ) {
+      close()
+    }
+  })
 }
+
+/* ==========================================
+   Public API
+   ========================================== */
 
 function focus() {
   trigger.value?.focus()
@@ -471,6 +646,10 @@ function focus() {
 defineExpose({
   focus,
 })
+
+/* ==========================================
+   Lifecycle
+   ========================================== */
 
 onMounted(() => {
   document.addEventListener(
@@ -555,6 +734,7 @@ onBeforeUnmount(() => {
       class="mizu-time-picker__panel"
       @keydown="handlePanelKeydown"
     >
+      <!-- Column Labels -->
       <div
         class="mizu-time-picker__labels"
         aria-hidden="true"
@@ -580,7 +760,7 @@ onBeforeUnmount(() => {
                 hour === activeHour,
             }"
             data-col="hour"
-            :tabindex="hour === focusHour ? 0 : -1"
+            :tabindex="hour === focusHour && !isHourDisabled(hour) ? 0 : -1"
             :disabled="isHourDisabled(hour)"
             :aria-pressed="hour === activeHour"
             :aria-label="`${pad(hour)} hours`"
@@ -606,7 +786,11 @@ onBeforeUnmount(() => {
                 minute === activeMinute,
             }"
             data-col="minute"
-            :tabindex="minute === focusMinute ? 0 : -1"
+            :tabindex="
+              minute === focusMinute && !isMinuteDisabled(minute)
+                ? 0
+                : -1
+            "
             :disabled="isMinuteDisabled(minute)"
             :aria-pressed="minute === activeMinute"
             :aria-label="`${pad(minute)} minutes`"
@@ -617,13 +801,14 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
+      <!-- Footer -->
       <div class="mizu-time-picker__footer">
         <Button
           label="Now"
           size="sm"
           variant="text"
           :color="buttonColor"
-          :disabled="!availableTimes.length"
+          :disabled="!availableNow()"
           @click="setNow"
         />
 
@@ -743,7 +928,7 @@ onBeforeUnmount(() => {
   );
 }
 
-/* Neutral glass retains neutral border */
+/* Glass retains its glass border */
 .mizu-time-picker--glass.mizu-time-picker--open
 .mizu-time-picker__trigger {
   border-color: var(--mizu-glass-border);
@@ -804,6 +989,7 @@ onBeforeUnmount(() => {
   z-index: 1000;
 
   width: 200px;
+  max-width: calc(100vw - 24px);
   padding: 10px;
 
   border: 1px solid var(--mizu-glass-border);
@@ -915,7 +1101,7 @@ onBeforeUnmount(() => {
   background: var(--mizu-gradient);
 }
 
-/* Selected - neutral glass */
+/* Selected - glass */
 .mizu-time-picker--glass .mizu-time-picker__option--selected {
   background:
     linear-gradient(

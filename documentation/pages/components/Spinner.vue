@@ -43,17 +43,23 @@ const sizes = [
 ]
 
 /* ==========================================
-   Colours
+   MizuUI Colours
+
+   Matches the shared design tokens exactly.
    ========================================== */
 
 const colours = [
   { label: 'Mizu', value: 'mizu' },
-  { label: 'Primary', value: 'primary' },
-  { label: 'Success', value: 'success' },
-  { label: 'Warning', value: 'warning' },
-  { label: 'Danger', value: 'danger' },
-  { label: 'Info', value: 'info' },
-  { label: 'Gold', value: 'gold' },
+  { label: 'Blue', value: 'blue' },
+  { label: 'Green', value: 'green' },
+  { label: 'Red', value: 'red' },
+  { label: 'Amber', value: 'amber' },
+  { label: 'Cyan', value: 'cyan' },
+  { label: 'Purple', value: 'purple' },
+  { label: 'Gray', value: 'gray' },
+  { label: 'Black', value: 'black' },
+  { label: 'White', value: 'white' },
+  { label: 'Pink', value: 'pink' },
 ]
 
 /* ==========================================
@@ -99,9 +105,24 @@ const speedCode = `<Spinner speed="slow" />
 <Spinner speed="normal" />
 <Spinner speed="fast" />`
 
-const colourCode = `<Spinner color="success" />
-<Spinner color="warning" />
-<Spinner color="danger" />`
+const colourCode = `<Spinner color="mizu" />
+<Spinner color="blue" />
+<Spinner color="green" />
+<Spinner color="amber" />
+<Spinner color="purple" />
+<Spinner color="pink" />`
+
+const colouredGlassCode = `<Spinner
+  variant="ring"
+  color="blue"
+  glass
+/>
+
+<Spinner
+  variant="orbit"
+  color="amber"
+  glass
+/>`
 </script>
 
 <template>
@@ -123,8 +144,8 @@ const colourCode = `<Spinner color="success" />
 
     <p>
       Spinner supports four animation variants,
-      three sizes, multiple colours, adjustable
-      speeds and optional frosted-glass styling.
+      three sizes, the MizuUI colour palette,
+      adjustable speeds and optional frosted-glass styling.
     </p>
   </section>
 
@@ -247,26 +268,27 @@ const colourCode = `<Spinner color="success" />
       <h3>Colours</h3>
 
       <p>
-        Mizu is the default colour and uses
-        the signature blue-to-purple gradient.
+        Spinner uses MizuUI's shared colour tokens
+        rather than severity-based colours.
       </p>
 
       <p>
-        Other colours use solid values,
-        making them suitable for status-related
-        loading indicators.
+        Mizu is the default and uses the signature
+        brand gradient. Other colours use their
+        corresponding solid palette values.
       </p>
     </div>
 
     <div class="docs-preview">
-      <div class="docs-spinner-row">
+      <div class="docs-spinner-colour-grid">
         <div
           v-for="colour in colours"
           :key="colour.value"
-          class="docs-spinner-option"
+          class="docs-spinner-colour"
         >
           <Spinner
             :color="colour.value"
+            size="lg"
           />
 
           <span>{{ colour.label }}</span>
@@ -292,48 +314,24 @@ const colourCode = `<Spinner color="success" />
       </p>
 
       <p>
-        The glass treatment is independent
-        of the spinner animation and colour,
-        allowing any variant to be used.
+        Glass is independent of the animation
+        and colour, allowing any combination.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-spinner-row">
-        <div class="docs-spinner-option">
+        <div
+          v-for="variant in variants"
+          :key="variant.value"
+          class="docs-spinner-option"
+        >
           <Spinner
-            variant="ring"
+            :variant="variant.value"
             glass
           />
 
-          <span>Ring Glass</span>
-        </div>
-
-        <div class="docs-spinner-option">
-          <Spinner
-            variant="dots"
-            glass
-          />
-
-          <span>Dots Glass</span>
-        </div>
-
-        <div class="docs-spinner-option">
-          <Spinner
-            variant="pulse"
-            glass
-          />
-
-          <span>Pulse Glass</span>
-        </div>
-
-        <div class="docs-spinner-option">
-          <Spinner
-            variant="orbit"
-            glass
-          />
-
-          <span>Orbit Glass</span>
+          <span>{{ variant.label }}</span>
         </div>
       </div>
     </div>
@@ -350,18 +348,23 @@ const colourCode = `<Spinner color="success" />
       <h3>Glass with Colours</h3>
 
       <p>
-        Combine glass with a colour to create
-        a branded or status-specific loading
-        indicator.
+        Combine the shared frosted-glass material
+        with any colour from the MizuUI palette.
+      </p>
+
+      <p>
+        The spinner adopts the selected colour
+        while the glass container retains the
+        shared MizuUI material.
       </p>
     </div>
 
     <div class="docs-preview">
-      <div class="docs-spinner-row">
+      <div class="docs-spinner-colour-grid">
         <div
           v-for="colour in colours"
           :key="colour.value"
-          class="docs-spinner-option"
+          class="docs-spinner-colour"
         >
           <Spinner
             variant="orbit"
@@ -373,6 +376,8 @@ const colourCode = `<Spinner color="success" />
         </div>
       </div>
     </div>
+
+    <pre class="docs-spinner-code"><code>{{ colouredGlassCode }}</code></pre>
   </section>
 
   <!-- ======================================
@@ -520,8 +525,8 @@ const colourCode = `<Spinner color="success" />
             <td>String</td>
             <td>mizu</td>
             <td>
-              mizu, primary, success, warning,
-              danger, info, gold or a CSS colour
+              mizu, blue, green, red, amber, cyan,
+              purple, gray, black, white or pink
             </td>
           </tr>
 
@@ -619,7 +624,7 @@ const colourCode = `<Spinner color="success" />
 }
 
 /* ==========================================
-   Options
+   Rows
    ========================================== */
 
 .docs-spinner-row {
@@ -644,8 +649,39 @@ const colourCode = `<Spinner color="success" />
   text-align: center;
 }
 
-.docs-spinner-option span {
+.docs-spinner-option > span {
   font-size: 0.8rem;
+  color: var(--mizu-text-muted);
+}
+
+/* ==========================================
+   Colour Grid
+   ========================================== */
+
+.docs-spinner-colour-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.docs-spinner-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  min-height: 7rem;
+
+  text-align: center;
+}
+
+.docs-spinner-colour > span {
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--mizu-text-muted);
 }
 

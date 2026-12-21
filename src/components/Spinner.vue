@@ -23,6 +23,20 @@ const props = defineProps({
   color: {
     type: String,
     default: 'mizu',
+    validator: (value) =>
+      [
+        'mizu',
+        'blue',
+        'green',
+        'red',
+        'amber',
+        'cyan',
+        'purple',
+        'gray',
+        'black',
+        'white',
+        'pink',
+      ].includes(value),
   },
 
   glass: {
@@ -52,44 +66,17 @@ const classes = computed(() => [
   `mizu-spinner--${props.variant}`,
   `mizu-spinner--${props.size}`,
   `mizu-spinner--${props.speed}`,
+  `mizu-spinner--${props.color}`,
   {
     'mizu-glass': props.glass,
     'mizu-spinner--glass': props.glass,
-    'mizu-spinner--mizu': props.color === 'mizu',
   },
 ])
-
-/* ==========================================
-   Colours
-
-   Mizu uses a gradient.
-   Other colours use solid values.
-
-   These are component-level colour fallbacks,
-   not replacements for shared theme tokens.
-   ========================================== */
-
-const palette = {
-  gold: '#f5b942',
-  primary: '#6366f1',
-  success: '#22c55e',
-  warning: '#f59e0b',
-  danger: '#ef4444',
-  info: '#3b82f6',
-}
-
-const spinnerStyle = computed(() => ({
-  '--mizu-spinner-color':
-    props.color === 'mizu'
-      ? '#6366f1'
-      : palette[props.color] || props.color,
-}))
 </script>
 
 <template>
   <div
     :class="classes"
-    :style="spinnerStyle"
     role="status"
     :aria-label="label || 'Loading'"
     aria-live="polite"
@@ -160,14 +147,8 @@ const spinnerStyle = computed(() => ({
   --mizu-spinner-stroke: 3px;
   --mizu-spinner-duration: 1s;
 
-  --mizu-spinner-gradient:
-    conic-gradient(
-      from 0deg,
-      #3b82f6,
-      #6366f1,
-      #a855f7,
-      #3b82f6
-    );
+  --mizu-spinner-color: var(--mizu-mizu);
+  --mizu-spinner-gradient: var(--mizu-gradient);
 
   display: inline-flex;
   flex-direction: column;
@@ -182,6 +163,56 @@ const spinnerStyle = computed(() => ({
 
   font-family: var(--mizu-font-family);
   vertical-align: middle;
+}
+
+/* ==========================================
+   Colours
+
+   All colours reference shared MizuUI tokens.
+   ========================================== */
+
+.mizu-spinner--mizu {
+  --mizu-spinner-color: var(--mizu-mizu);
+}
+
+.mizu-spinner--blue {
+  --mizu-spinner-color: var(--mizu-blue);
+}
+
+.mizu-spinner--green {
+  --mizu-spinner-color: var(--mizu-green);
+}
+
+.mizu-spinner--red {
+  --mizu-spinner-color: var(--mizu-red);
+}
+
+.mizu-spinner--amber {
+  --mizu-spinner-color: var(--mizu-amber);
+}
+
+.mizu-spinner--cyan {
+  --mizu-spinner-color: var(--mizu-cyan);
+}
+
+.mizu-spinner--purple {
+  --mizu-spinner-color: var(--mizu-purple);
+}
+
+.mizu-spinner--gray {
+  --mizu-spinner-color: var(--mizu-gray);
+}
+
+.mizu-spinner--black {
+  --mizu-spinner-color: var(--mizu-black);
+}
+
+.mizu-spinner--white {
+  --mizu-spinner-color: var(--mizu-white);
+}
+
+.mizu-spinner--pink {
+  --mizu-spinner-color: var(--mizu-pink);
 }
 
 /* ==========================================
@@ -204,7 +235,7 @@ const spinnerStyle = computed(() => ({
 }
 
 /* ==========================================
-   Speed
+   Animation Speed
    ========================================== */
 
 .mizu-spinner--slow {
@@ -222,7 +253,7 @@ const spinnerStyle = computed(() => ({
 /* ==========================================
    Glass
 
-   Uses the shared Mizu glass material.
+   Reuses MizuUI's shared glass material.
    ========================================== */
 
 .mizu-spinner--glass {
@@ -259,9 +290,6 @@ const spinnerStyle = computed(() => ({
 
 /* ==========================================
    Ring
-
-   A smooth circular spinner with a
-   transparent trailing edge.
    ========================================== */
 
 .mizu-spinner__ring {
@@ -285,7 +313,9 @@ const spinnerStyle = computed(() => ({
     linear infinite;
 }
 
-/* Mizu Gradient Ring */
+/* ==========================================
+   Mizu Gradient Ring
+   ========================================== */
 
 .mizu-spinner--mizu .mizu-spinner__ring {
   border: none;
@@ -295,22 +325,28 @@ const spinnerStyle = computed(() => ({
   -webkit-mask:
     radial-gradient(
       farthest-side,
-      transparent calc(100% - var(--mizu-spinner-stroke)),
-      #000 calc(100% - var(--mizu-spinner-stroke) + 1px)
+      transparent calc(
+        100% - var(--mizu-spinner-stroke)
+      ),
+      #000 calc(
+        100% - var(--mizu-spinner-stroke) + 1px
+      )
     );
 
   mask:
     radial-gradient(
       farthest-side,
-      transparent calc(100% - var(--mizu-spinner-stroke)),
-      #000 calc(100% - var(--mizu-spinner-stroke) + 1px)
+      transparent calc(
+        100% - var(--mizu-spinner-stroke)
+      ),
+      #000 calc(
+        100% - var(--mizu-spinner-stroke) + 1px
+      )
     );
 }
 
 /* ==========================================
    Dots
-
-   Three softly animated dots.
    ========================================== */
 
 .mizu-spinner__dots {
@@ -346,9 +382,6 @@ const spinnerStyle = computed(() => ({
 
 /* ==========================================
    Pulse
-
-   Expanding translucent ring with
-   a solid centre.
    ========================================== */
 
 .mizu-spinner__pulse {
@@ -387,16 +420,12 @@ const spinnerStyle = computed(() => ({
 
 /* ==========================================
    Orbit
-
-   A small illuminated point rotating
-   around a central core.
    ========================================== */
 
 .mizu-spinner__orbit {
   position: relative;
 
   display: block;
-
   width: 100%;
   height: 100%;
 
@@ -410,10 +439,9 @@ const spinnerStyle = computed(() => ({
   position: absolute;
   inset: 0;
 
-  border:
-    1px solid currentColor;
-
+  border: 1px solid currentColor;
   border-radius: 50%;
+
   opacity: 0.25;
 }
 
@@ -426,7 +454,6 @@ const spinnerStyle = computed(() => ({
   height: 25%;
 
   border-radius: 50%;
-
   background: currentColor;
 
   transform: translate(-50%, -25%);
@@ -444,27 +471,20 @@ const spinnerStyle = computed(() => ({
   height: 20%;
 
   border-radius: 50%;
-
   background: currentColor;
 
   transform: translate(-50%, -50%);
 }
 
 /* ==========================================
-   Mizu Colour Treatment
+   Mizu Brand Gradient
    ========================================== */
 
 .mizu-spinner--mizu .mizu-spinner__dot,
 .mizu-spinner--mizu .mizu-spinner__pulse-core,
 .mizu-spinner--mizu .mizu-spinner__orbit-dot,
 .mizu-spinner--mizu .mizu-spinner__orbit-core {
-  background:
-    linear-gradient(
-      135deg,
-      #3b82f6,
-      #6366f1,
-      #a855f7
-    );
+  background: var(--mizu-gradient);
 }
 
 /* ==========================================
@@ -518,9 +538,6 @@ const spinnerStyle = computed(() => ({
 
 /* ==========================================
    Reduced Motion
-
-   Keep a visible loading indicator without
-   continuous animation.
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {

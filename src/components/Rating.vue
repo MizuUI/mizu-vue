@@ -45,7 +45,21 @@ const props = defineProps({
 
   color: {
     type: String,
-    default: 'gold',
+    default: 'amber',
+    validator: (value) =>
+      [
+        'mizu',
+        'blue',
+        'green',
+        'red',
+        'amber',
+        'cyan',
+        'purple',
+        'gray',
+        'black',
+        'white',
+        'pink',
+      ].includes(value),
   },
 
   glass: {
@@ -86,7 +100,10 @@ const value = computed(() => {
   const number = Number(props.modelValue)
 
   return Number.isFinite(number)
-    ? Math.min(maximum.value, Math.max(0, Math.round(number)))
+    ? Math.min(
+        maximum.value,
+        Math.max(0, Math.round(number))
+      )
     : 0
 })
 
@@ -107,6 +124,7 @@ const activeValue = computed(() =>
 const classes = computed(() => [
   'mizu-rating',
   `mizu-rating--${props.size}`,
+  `mizu-rating--${props.color}`,
   {
     'mizu-glass': props.glass,
     'mizu-rating--glass': props.glass,
@@ -115,28 +133,6 @@ const classes = computed(() => [
     'mizu-rating--interactive': interactive.value,
   },
 ])
-
-/* ==========================================
-   Colour
-
-   Uses a concrete Mizu colour fallback rather
-   than relying on an undefined CSS variable.
-   ========================================== */
-
-const palette = {
-  gold: '#f5b942',
-  mizu: '#6366f1',
-  primary: '#6366f1',
-  success: '#22c55e',
-  warning: '#f59e0b',
-  danger: '#ef4444',
-  info: '#3b82f6',
-}
-
-const ratingStyle = computed(() => ({
-  '--mizu-rating-color':
-    palette[props.color] || props.color,
-}))
 
 /* ==========================================
    Interaction
@@ -181,12 +177,18 @@ function handleKeydown(event) {
   switch (event.key) {
     case 'ArrowRight':
     case 'ArrowUp':
-      nextValue = Math.min(maximum.value, value.value + 1)
+      nextValue = Math.min(
+        maximum.value,
+        value.value + 1
+      )
       break
 
     case 'ArrowLeft':
     case 'ArrowDown':
-      nextValue = Math.max(0, value.value - 1)
+      nextValue = Math.max(
+        0,
+        value.value - 1
+      )
       break
 
     case 'Home':
@@ -217,7 +219,6 @@ const accessibleLabel = computed(() =>
 <template>
   <div
     :class="classes"
-    :style="ratingStyle"
     :role="interactive ? 'slider' : 'img'"
     :tabindex="interactive ? 0 : undefined"
     :aria-label="interactive ? 'Rating' : accessibleLabel"
@@ -235,17 +236,26 @@ const accessibleLabel = computed(() =>
       :key="rating"
       class="mizu-rating__star"
       :class="{
-        'mizu-rating__star--active': rating <= activeValue,
+        'mizu-rating__star--active':
+          rating <= activeValue,
       }"
       aria-hidden="true"
       @mouseenter="handleHover(rating)"
       @click="select(rating)"
     >
-      <span class="mizu-rating__icon mizu-rating__icon--empty">
+      <!-- Empty Icon -->
+      <span
+        class="mizu-rating__icon
+               mizu-rating__icon--empty"
+      >
         <Icon :name="icon" />
       </span>
 
-      <span class="mizu-rating__icon mizu-rating__icon--fill">
+      <!-- Filled Icon -->
+      <span
+        class="mizu-rating__icon
+               mizu-rating__icon--fill"
+      >
         <Icon :name="iconFill" />
       </span>
     </span>
@@ -261,6 +271,8 @@ const accessibleLabel = computed(() =>
   --mizu-rating-size: 1.5rem;
   --mizu-rating-gap: 0.25rem;
 
+  --mizu-rating-color: var(--mizu-amber);
+
   display: inline-flex;
   align-items: center;
   gap: var(--mizu-rating-gap);
@@ -272,6 +284,56 @@ const accessibleLabel = computed(() =>
 
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   Colours
+
+   Uses shared MizuUI design tokens.
+   ========================================== */
+
+.mizu-rating--mizu {
+  --mizu-rating-color: var(--mizu-mizu);
+}
+
+.mizu-rating--blue {
+  --mizu-rating-color: var(--mizu-blue);
+}
+
+.mizu-rating--green {
+  --mizu-rating-color: var(--mizu-green);
+}
+
+.mizu-rating--red {
+  --mizu-rating-color: var(--mizu-red);
+}
+
+.mizu-rating--amber {
+  --mizu-rating-color: var(--mizu-amber);
+}
+
+.mizu-rating--cyan {
+  --mizu-rating-color: var(--mizu-cyan);
+}
+
+.mizu-rating--purple {
+  --mizu-rating-color: var(--mizu-purple);
+}
+
+.mizu-rating--gray {
+  --mizu-rating-color: var(--mizu-gray);
+}
+
+.mizu-rating--black {
+  --mizu-rating-color: var(--mizu-black);
+}
+
+.mizu-rating--white {
+  --mizu-rating-color: var(--mizu-white);
+}
+
+.mizu-rating--pink {
+  --mizu-rating-color: var(--mizu-pink);
 }
 
 /* ==========================================
@@ -296,8 +358,7 @@ const accessibleLabel = computed(() =>
 /* ==========================================
    Glass
 
-   Reuses MizuUI's shared .mizu-glass
-   material rather than recreating it.
+   Reuses MizuUI's shared glass material.
    ========================================== */
 
 .mizu-rating--glass {
@@ -335,7 +396,7 @@ const accessibleLabel = computed(() =>
 /* ==========================================
    Icon Layers
 
-   Both icons remain mounted, preventing
+   Both icons remain mounted to prevent
    layout changes during selection.
    ========================================== */
 
@@ -360,10 +421,14 @@ const accessibleLabel = computed(() =>
   height: 1em;
 }
 
+/* Empty Stars */
+
 .mizu-rating__icon--empty {
   color: var(--mizu-text-muted);
   opacity: 0.65;
 }
+
+/* Filled Stars */
 
 .mizu-rating__icon--fill {
   color: var(--mizu-rating-color);
@@ -389,7 +454,8 @@ const accessibleLabel = computed(() =>
 
 .mizu-rating--interactive
 .mizu-rating__star {
-  transition: filter 0.18s ease;
+  transition:
+    filter 0.18s ease;
 }
 
 .mizu-rating--interactive

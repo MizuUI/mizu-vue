@@ -29,16 +29,23 @@ const sizes = [
 ]
 
 /* ==========================================
-   Colours
+   MizuUI Colours
+
+   Matches the shared design tokens.
    ========================================== */
 
 const colours = [
-  { label: 'Gold', value: 'gold' },
   { label: 'Mizu', value: 'mizu' },
-  { label: 'Success', value: 'success' },
-  { label: 'Warning', value: 'warning' },
-  { label: 'Danger', value: 'danger' },
-  { label: 'Info', value: 'info' },
+  { label: 'Blue', value: 'blue' },
+  { label: 'Green', value: 'green' },
+  { label: 'Red', value: 'red' },
+  { label: 'Amber', value: 'amber' },
+  { label: 'Cyan', value: 'cyan' },
+  { label: 'Purple', value: 'purple' },
+  { label: 'Gray', value: 'gray' },
+  { label: 'Black', value: 'black' },
+  { label: 'White', value: 'white' },
+  { label: 'Pink', value: 'pink' },
 ]
 
 /* ==========================================
@@ -87,9 +94,15 @@ const clearableCode = `<Rating
   clearable
 />`
 
-const colourCode = `<Rating
+const colourCode = `<Rating color="mizu" :model-value="4" readonly />
+<Rating color="blue" :model-value="4" readonly />
+<Rating color="amber" :model-value="4" readonly />
+<Rating color="purple" :model-value="4" readonly />`
+
+const colouredGlassCode = `<Rating
   v-model="rating"
-  color="mizu"
+  color="purple"
+  glass
 />`
 
 const customCode = `<Rating
@@ -101,12 +114,15 @@ const iconsCode = `<Rating
   v-model="rating"
   icon="heart"
   icon-fill="heart-fill"
-  color="danger"
+  color="red"
 />`
 </script>
 
 <template>
-  <!-- Introduction -->
+  <!-- ======================================
+       Introduction
+       ====================================== -->
+
   <section class="docs-intro">
     <div class="docs-breadcrumb">
       Components / Rating
@@ -122,11 +138,15 @@ const iconsCode = `<Rating
     <p>
       Rating uses the mi-star and mi-star-fill icons
       by default, with support for different sizes,
-      colours, frosted glass and interaction states.
+      the shared MizuUI colour palette, frosted glass
+      and interaction states.
     </p>
   </section>
 
-  <!-- Usage -->
+  <!-- ======================================
+       Usage
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Usage</h3>
@@ -135,12 +155,21 @@ const iconsCode = `<Rating
         Use v-model to bind the selected rating.
         Five stars are displayed by default.
       </p>
+
+      <p>
+        Amber is the default colour, providing
+        the familiar appearance of a star rating
+        using MizuUI's shared design tokens.
+      </p>
     </div>
 
     <pre class="docs-rating-code"><code>{{ usageCode }}</code></pre>
   </section>
 
-  <!-- Default -->
+  <!-- ======================================
+       Default
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Default</h3>
@@ -165,7 +194,10 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Glass -->
+  <!-- ======================================
+       Glass
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Glass</h3>
@@ -225,7 +257,10 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ mizuGlassCode }}</code></pre>
   </section>
 
-  <!-- Sizes -->
+  <!-- ======================================
+       Sizes
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Sizes</h3>
@@ -257,26 +292,39 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Colours -->
+  <!-- ======================================
+       Colours
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Colours</h3>
 
       <p>
-        Gold is the default colour.
-        Use color to select another appearance,
-        including MizuUI's signature colour.
+        Rating uses the same eleven named colours
+        as the rest of MizuUI.
+      </p>
+
+      <p>
+        Amber is the default. Use color to select
+        another colour from the shared design tokens.
+      </p>
+
+      <p>
+        The Mizu colour uses the solid
+        --mizu-mizu token rather than the
+        brand gradient.
       </p>
     </div>
 
     <div class="docs-preview">
-      <div class="docs-rating-stack">
+      <div class="docs-rating-colour-grid">
         <div
           v-for="colour in colours"
           :key="colour.value"
-          class="docs-rating-row"
+          class="docs-rating-colour"
         >
-          <span class="docs-rating-label">
+          <span class="docs-rating-colour__label">
             {{ colour.label }}
           </span>
 
@@ -292,7 +340,54 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ colourCode }}</code></pre>
   </section>
 
-  <!-- Readonly -->
+  <!-- ======================================
+       Glass with Colours
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Glass with Colours</h3>
+
+      <p>
+        Combine glass with any colour from
+        the MizuUI palette.
+      </p>
+
+      <p>
+        The stars adopt the selected colour
+        while the container retains the shared
+        frosted-glass material.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-rating-colour-grid">
+        <div
+          v-for="colour in colours"
+          :key="colour.value"
+          class="docs-rating-colour"
+        >
+          <span class="docs-rating-colour__label">
+            {{ colour.label }}
+          </span>
+
+          <Rating
+            :model-value="4"
+            :color="colour.value"
+            readonly
+            glass
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-rating-code"><code>{{ colouredGlassCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Read Only
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Read Only</h3>
@@ -324,7 +419,10 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ readonlyCode }}</code></pre>
   </section>
 
-  <!-- Disabled -->
+  <!-- ======================================
+       Disabled
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Disabled</h3>
@@ -345,7 +443,10 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Clearable -->
+  <!-- ======================================
+       Clearable
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Clearable</h3>
@@ -377,7 +478,10 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ clearableCode }}</code></pre>
   </section>
 
-  <!-- Not Clearable -->
+  <!-- ======================================
+       Not Clearable
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Not Clearable</h3>
@@ -403,7 +507,10 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Custom Stars -->
+  <!-- ======================================
+       Custom Star Count
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Custom Star Count</h3>
@@ -435,7 +542,10 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ customCode }}</code></pre>
   </section>
 
-  <!-- Custom Icons -->
+  <!-- ======================================
+       Custom Icons
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Custom Icons</h3>
@@ -447,8 +557,8 @@ const iconsCode = `<Rating
       </p>
 
       <p>
-        The following example uses heart icons.
-        These must be available in your icon collection.
+        The following example uses heart icons
+        with the shared red colour token.
       </p>
     </div>
 
@@ -458,7 +568,7 @@ const iconsCode = `<Rating
           v-model="colouredRating"
           icon="heart"
           icon-fill="heart-fill"
-          color="danger"
+          color="red"
         />
       </div>
     </div>
@@ -466,7 +576,10 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ iconsCode }}</code></pre>
   </section>
 
-  <!-- Interaction -->
+  <!-- ======================================
+       Interaction
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Interaction</h3>
@@ -488,7 +601,10 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Keyboard -->
+  <!-- ======================================
+       Keyboard
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Keyboard</h3>
@@ -538,7 +654,10 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Properties -->
+  <!-- ======================================
+       Properties
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Properties</h3>
@@ -605,8 +724,11 @@ const iconsCode = `<Rating
           <tr>
             <td>color</td>
             <td>String</td>
-            <td>gold</td>
-            <td>Rating colour or CSS colour value</td>
+            <td>amber</td>
+            <td>
+              mizu, blue, green, red, amber, cyan,
+              purple, gray, black, white or pink
+            </td>
           </tr>
 
           <tr>
@@ -634,7 +756,10 @@ const iconsCode = `<Rating
     </div>
   </section>
 
-  <!-- Events -->
+  <!-- ======================================
+       Events
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Events</h3>
@@ -703,6 +828,38 @@ const iconsCode = `<Rating
   color: var(--mizu-text-muted);
 }
 
+/* ==========================================
+   Colour Grid
+   ========================================== */
+
+.docs-rating-colour-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.docs-rating-colour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  min-width: 0;
+}
+
+.docs-rating-colour__label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--mizu-text-muted);
+}
+
+/* ==========================================
+   Rating Value
+   ========================================== */
+
 .docs-rating-value {
   padding: 0.35rem 0.75rem;
 
@@ -716,6 +873,10 @@ const iconsCode = `<Rating
   font-variant-numeric: tabular-nums;
   color: var(--mizu-text);
 }
+
+/* ==========================================
+   Code Examples
+   ========================================== */
 
 .docs-rating-code {
   width: 100%;

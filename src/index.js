@@ -31,7 +31,7 @@ export { default as OTP } from './components/OTP.vue'
 export { default as Image } from './components/Image.vue'
 export { default as Rating } from './components/Rating.vue'
 export { default as Spinner } from './components/Spinner.vue'
-
+export { default as ImageCarousel } from './components/ImageCarousel.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

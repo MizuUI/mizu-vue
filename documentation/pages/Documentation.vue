@@ -32,9 +32,10 @@ import TagDocs from './components/Tag.vue'
 import ToastDocs from './components/Toast.vue'
 import AccordianDocs from './components/Accordian.vue'
 import OTPDocs from './components/OTP.vue'
-import ImageDocs from './components/Image.vue'
 import RatingDocs from './components/Rating.vue'
 import SpinnerDocs from './components/Spinner.vue'
+import ImageDocs from './components/Image.vue'
+import ImageCarouselDocs from './components/ImageCarousel.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -64,9 +65,10 @@ const navigation = [
   { label: 'Toast', component: ToastDocs },
   { label: 'Accordian', component: AccordianDocs },
   { label: 'OTP', component: OTPDocs },
-  { label: 'Image', component: ImageDocs },
   { label: 'Rating', component: RatingDocs },
   { label: 'Spinner', component: SpinnerDocs },
+  { label: 'Image', component: ImageDocs },
+  { label: 'ImageCarousel', component: ImageCarouselDocs },
 ]
 
 /* ==========================================

@@ -36,6 +36,7 @@ const safeDate = ref('2026-06-15')
 const rangedDate = ref(null)
 const usDate = ref(null)
 const disabledDate = ref('2026-12-25')
+const mondayDate = ref('2026-12-10')
 
 /* ==========================================
    Floating Label
@@ -113,11 +114,71 @@ const dateObjectResult = computed(() => {
       converting local dates into UTC timestamps.
     </p>
 
-    <p>
-      DatePicker can be used independently or combined
-      with FormField for floating labels, required indicators
-      and validation feedback.
-    </p>
+    <!-- Locale and Week Start -->
+    <section class="docs-section">
+      <div class="docs-section-heading">
+        <h3>Locale and Week Start</h3>
+
+        <p>
+          DatePicker supports configurable week starts
+          independently of the display locale.
+          Monday is the default, following UK conventions.
+        </p>
+
+        <p>
+          Set weekStart to 0 for Sunday or 1 for Monday.
+          Values from 0 to 6 are supported, representing
+          Sunday through Saturday.
+        </p>
+
+        <p>
+          Locale controls how dates and weekday names are
+          displayed. The selected value always remains
+          a YYYY-MM-DD string.
+        </p>
+      </div>
+
+      <div class="docs-preview">
+        <div class="docs-picker-grid">
+          <!-- Monday -->
+          <div class="docs-picker-example">
+            <label for="date-monday">
+              Monday Start (UK)
+            </label>
+
+            <DatePicker
+              id="date-monday"
+              v-model="mondayDate"
+              locale="en-GB"
+              :week-start="1"
+            />
+
+            <span class="docs-picker-value">
+              Value: {{ mondayDate ?? '(none)' }}
+            </span>
+          </div>
+
+          <!-- Sunday -->
+          <div class="docs-picker-example">
+            <label for="date-us">
+              Sunday Start (US)
+            </label>
+
+            <DatePicker
+              id="date-us"
+              v-model="usDate"
+              locale="en-US"
+              :week-start="0"
+            />
+
+            <span class="docs-picker-value">
+              Value: {{ usDate ?? '(none)' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </section>
 
   <!-- Default -->
@@ -298,8 +359,8 @@ const dateObjectResult = computed(() => {
       </p>
 
       <p>
-        The floating label uses MizuUI's neutral glass
-        appearance regardless of the DatePicker colour.
+        The floating label uses MizuUI's standard glass appearance 
+        regardless of the DatePicker colour.
         See the FormField documentation for additional
         label and validation examples.
       </p>
@@ -536,8 +597,9 @@ const dateObjectResult = computed(() => {
             <td>Number</td>
             <td>1</td>
             <td>
-              First day of the week,
-              0 = Sunday, 1 = Monday
+              First day of the calendar week.
+              0 = Sunday, 1 = Monday, through to 6 = Saturday.
+              Independent of locale.
             </td>
           </tr>
 

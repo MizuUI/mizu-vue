@@ -10,12 +10,6 @@ import Icon from './Icon.vue'
 
 /* ==========================================
    MizuUI - Image
-
-   Simple usage:
-     <Image src="/photo.jpg" alt="Warehouse floor" />
-
-   Click to expand into a frosted-glass lightbox
-   with zoom and pan.
    ========================================== */
 
 const props = defineProps({
@@ -24,7 +18,6 @@ const props = defineProps({
     required: true,
   },
 
-  // Describe the image. Use '' only for decorative images.
   alt: {
     type: String,
     default: '',
@@ -42,7 +35,6 @@ const props = defineProps({
       ['glass', 'overlay', 'plain'].includes(value),
   },
 
-  // e.g. '16/9', '4/3', '1/1'. 'auto' keeps the natural shape.
   ratio: {
     type: String,
     default: 'auto',
@@ -51,7 +43,8 @@ const props = defineProps({
   fit: {
     type: String,
     default: 'cover',
-    validator: (value) => ['cover', 'contain'].includes(value),
+    validator: (value) =>
+      ['cover', 'contain'].includes(value),
   },
 
   width: {
@@ -59,26 +52,43 @@ const props = defineProps({
     default: '100%',
   },
 
-  // Click to open the lightbox
   preview: {
     type: Boolean,
     default: true,
   },
 
-  // Larger image for the lightbox (optional)
   previewSrc: {
     type: String,
     default: '',
   },
+
+  /* ==========================================
+     Lightbox Options
+     ========================================== */
+
+  showCaption: {
+    type: Boolean,
+    default: true,
+  },
+
+  showToolbar: {
+    type: Boolean,
+    default: true,
+  },
 })
 
-const emit = defineEmits(['load', 'error', 'show', 'hide'])
+const emit = defineEmits([
+  'load',
+  'error',
+  'show',
+  'hide',
+])
 
 /* ==========================================
-   Loading State
+   Loading
    ========================================== */
 
-const status = ref('loading') // loading | loaded | error
+const status = ref('loading')
 
 watch(
   () => props.src,
@@ -98,10 +108,12 @@ function handleError(event) {
 }
 
 const canPreview = computed(() =>
-  props.preview && status.value !== 'error'
+  props.preview && status.value === 'loaded'
 )
 
-const fullSrc = computed(() => props.previewSrc || props.src)
+const fullSrc = computed(() =>
+  props.previewSrc || props.src
+)
 
 /* ==========================================
    Appearance
@@ -120,28 +132,35 @@ const classes = computed(() => [
 
 const rootStyle = computed(() => ({
   '--mizu-image-width': props.width,
-  '--mizu-image-ratio': props.ratio === 'auto' ? 'auto' : props.ratio,
+  '--mizu-image-ratio': props.ratio,
   '--mizu-image-fit': props.fit,
 }))
 
 /* ==========================================
-   Lightbox
+   Lightbox State
    ========================================== */
 
 const CLOSE_DURATION = 200
+const CONTROLS_DELAY = 2500
+
 const MIN_ZOOM = 1
 const MAX_ZOOM = 4
 const ZOOM_STEP = 0.5
 
 const dialogRef = ref(null)
+const triggerRef = ref(null)
+
 const isOpen = ref(false)
 const isClosing = ref(false)
+
+const controlsVisible = ref(true)
 
 const zoom = ref(1)
 const offset = ref({ x: 0, y: 0 })
 const isDragging = ref(false)
 
 let closeTimer = null
+let controlsTimer = null
 let dragStart = null
 
 function prefersReducedMotion() {
@@ -150,35 +169,131 @@ function prefersReducedMotion() {
   ).matches
 }
 
+/* ==========================================
+   Controls Visibility
+   ========================================== */
+
+function clearControlsTimer() {
+  clearTimeout(controlsTimer)
+  controlsTimer = null
+}
+
+function scheduleControlsHide() {
+  clearControlsTimer()
+
+  controlsTimer = setTimeout(() => {
+    if (!isOpen.value || isClosing.value) return
+
+    const focused = document.activeElement
+
+    if (
+      focused?.closest?.(
+        '.mizu-image-lightbox__controls'
+      )
+    ) {
+      return
+    }
+
+    controlsVisible.value = false
+  }, CONTROLS_DELAY)
+}
+
+function revealControls() {
+  if (!isOpen.value || isClosing.value) return
+
+  controlsVisible.value = true
+  scheduleControlsHide()
+}
+
+function keepControlsVisible() {
+  clearControlsTimer()
+  controlsVisible.value = true
+}
+
+function handleControlsLeave() {
+  scheduleControlsHide()
+}
+
+function handleControlsFocusOut(event) {
+  if (
+    !event.currentTarget.contains(
+      event.relatedTarget
+    )
+  ) {
+    scheduleControlsHide()
+  }
+}
+
+/* ==========================================
+   Open
+   ========================================== */
+
 async function open() {
   if (!canPreview.value || isOpen.value) return
 
   clearTimeout(closeTimer)
+  clearControlsTimer()
+
   isClosing.value = false
+  controlsVisible.value = true
+
   resetZoom()
 
   isOpen.value = true
+
   await nextTick()
 
-  dialogRef.value?.showModal()
-  dialogRef.value?.focus()
+  const dialog = dialogRef.value
+
+  if (!dialog) return
+
+  if (!dialog.open) {
+    dialog.showModal()
+  }
+
+  dialog.focus()
+
+  scheduleControlsHide()
+
   emit('show')
 }
 
-function finishClose() {
-  clearTimeout(closeTimer)
-  isClosing.value = false
-  isOpen.value = false
+/* ==========================================
+   Close
+   ========================================== */
 
-  if (dialogRef.value?.open) {
-    dialogRef.value.close()
+function finishClose() {
+  if (!isOpen.value) return
+
+  clearTimeout(closeTimer)
+  clearControlsTimer()
+
+  closeTimer = null
+
+  isClosing.value = false
+
+  const dialog = dialogRef.value
+
+  if (dialog?.open) {
+    dialog.close()
   }
 
+  isOpen.value = false
+
+  isDragging.value = false
+  dragStart = null
+
   emit('hide')
+
+  nextTick(() => {
+    triggerRef.value?.focus?.()
+  })
 }
 
 function close() {
   if (!isOpen.value || isClosing.value) return
+
+  clearControlsTimer()
 
   if (prefersReducedMotion()) {
     finishClose()
@@ -186,34 +301,69 @@ function close() {
   }
 
   isClosing.value = true
-  closeTimer = setTimeout(finishClose, CLOSE_DURATION)
+
+  closeTimer = setTimeout(
+    finishClose,
+    CLOSE_DURATION
+  )
 }
 
+/* ==========================================
+   Escape and Backdrop
+   ========================================== */
+
 function handleCancel(event) {
+  // Preserve the exit animation.
   event.preventDefault()
   close()
 }
 
-// Click on the backdrop or empty stage closes
+function handleLightboxKeydown(event) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    event.stopPropagation()
+    close()
+    return
+  }
+
+  const actions = {
+    '+': zoomIn,
+    '=': zoomIn,
+    '-': zoomOut,
+    '0': resetZoom,
+  }
+
+  if (actions[event.key]) {
+    event.preventDefault()
+    actions[event.key]()
+    revealControls()
+  }
+}
+
 function handleStageClick(event) {
   if (
     event.target === dialogRef.value ||
-    event.target.classList?.contains('mizu-image-lightbox__stage')
+    event.target.classList?.contains(
+      'mizu-image-lightbox__stage'
+    )
   ) {
     close()
   }
 }
 
 /* ==========================================
-   Zoom and Pan
+   Zoom
    ========================================== */
 
-const zoomLabel = computed(() => `${Math.round(zoom.value * 100)}%`)
+const zoomLabel = computed(() =>
+  `${Math.round(zoom.value * 100)}%`
+)
 
 const lightboxImageStyle = computed(() => ({
   transform:
     `translate(${offset.value.x}px, ${offset.value.y}px) ` +
     `scale(${zoom.value})`,
+
   cursor:
     zoom.value > 1
       ? (isDragging.value ? 'grabbing' : 'grab')
@@ -221,7 +371,10 @@ const lightboxImageStyle = computed(() => ({
 }))
 
 function setZoom(value) {
-  zoom.value = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value))
+  zoom.value = Math.min(
+    MAX_ZOOM,
+    Math.max(MIN_ZOOM, value)
+  )
 
   if (zoom.value === 1) {
     offset.value = { x: 0, y: 0 }
@@ -230,10 +383,12 @@ function setZoom(value) {
 
 function zoomIn() {
   setZoom(zoom.value + ZOOM_STEP)
+  revealControls()
 }
 
 function zoomOut() {
   setZoom(zoom.value - ZOOM_STEP)
+  revealControls()
 }
 
 function resetZoom() {
@@ -242,19 +397,35 @@ function resetZoom() {
 }
 
 function toggleZoom() {
-  zoom.value > 1 ? resetZoom() : setZoom(2)
+  zoom.value > 1
+    ? resetZoom()
+    : setZoom(2)
+
+  revealControls()
 }
 
+/* ==========================================
+   Pan
+   ========================================== */
+
 function handlePointerDown(event) {
-  if (zoom.value <= 1) return
+  if (
+    zoom.value <= 1 ||
+    event.button !== 0
+  ) {
+    return
+  }
 
   isDragging.value = true
+
   dragStart = {
     x: event.clientX - offset.value.x,
     y: event.clientY - offset.value.y,
   }
 
-  event.currentTarget.setPointerCapture(event.pointerId)
+  event.currentTarget.setPointerCapture(
+    event.pointerId
+  )
 }
 
 function handlePointerMove(event) {
@@ -271,33 +442,23 @@ function handlePointerUp() {
   dragStart = null
 }
 
-function handleLightboxKeydown(event) {
-  const actions = {
-    '+': zoomIn,
-    '=': zoomIn,
-    '-': zoomOut,
-    '0': resetZoom,
-  }
-
-  if (actions[event.key]) {
-    event.preventDefault()
-    actions[event.key]()
-  }
-}
-
 /* ==========================================
-   Cleanup and Public API
+   Cleanup
    ========================================== */
 
 onBeforeUnmount(() => {
   clearTimeout(closeTimer)
+  clearControlsTimer()
 
   if (dialogRef.value?.open) {
     dialogRef.value.close()
   }
 })
 
-defineExpose({ open, close })
+defineExpose({
+  open,
+  close,
+})
 </script>
 
 <template>
@@ -305,22 +466,30 @@ defineExpose({ open, close })
     :class="classes"
     :style="rootStyle"
   >
-    <!-- Image (a button when it can be expanded) -->
+    <!-- ======================================
+         Image Frame
+         ====================================== -->
+
     <component
       :is="canPreview ? 'button' : 'div'"
+      :ref="(element) => { triggerRef = element }"
       :type="canPreview ? 'button' : undefined"
       class="mizu-image__frame"
-      :aria-label="canPreview ? `View larger: ${alt || caption || 'image'}` : undefined"
+      :aria-label="
+        canPreview
+          ? `View larger: ${alt || caption || 'image'}`
+          : undefined
+      "
       @click="canPreview && open()"
     >
-      <!-- Loading shimmer -->
+      <!-- Loading -->
       <span
         v-if="status === 'loading'"
         class="mizu-image__shimmer"
         aria-hidden="true"
       />
 
-      <!-- Error placeholder -->
+      <!-- Error -->
       <span
         v-if="status === 'error'"
         class="mizu-image__fallback"
@@ -328,9 +497,12 @@ defineExpose({ open, close })
         :aria-label="alt || 'Image unavailable'"
       >
         <Icon name="image" />
-        <span>{{ alt || 'Image unavailable' }}</span>
+        <span>
+          {{ alt || 'Image unavailable' }}
+        </span>
       </span>
 
+      <!-- Image -->
       <img
         v-show="status !== 'error'"
         class="mizu-image__img"
@@ -342,7 +514,7 @@ defineExpose({ open, close })
         @error="handleError"
       />
 
-      <!-- Expand badge -->
+      <!-- Expand Indicator -->
       <span
         v-if="canPreview"
         class="mizu-image__badge"
@@ -356,11 +528,13 @@ defineExpose({ open, close })
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          <path
+            d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+          />
         </svg>
       </span>
 
-      <!-- Overlay caption -->
+      <!-- Overlay Caption -->
       <span
         v-if="variant === 'overlay' && caption"
         class="mizu-image__overlay-caption"
@@ -369,6 +543,7 @@ defineExpose({ open, close })
       </span>
     </component>
 
+    <!-- Standard Caption -->
     <figcaption
       v-if="caption && variant !== 'overlay'"
       class="mizu-image__caption"
@@ -376,23 +551,33 @@ defineExpose({ open, close })
       {{ caption }}
     </figcaption>
 
-    <!-- Lightbox -->
+    <!-- ======================================
+         Lightbox
+         ====================================== -->
+
     <Teleport to="body">
       <dialog
         v-if="isOpen"
         ref="dialogRef"
         class="mizu-image-lightbox"
-        :class="{ 'mizu-image-lightbox--closing': isClosing }"
+        :class="{
+          'mizu-image-lightbox--closing': isClosing,
+        }"
         tabindex="-1"
         :aria-label="alt || caption || 'Image preview'"
         @cancel="handleCancel"
         @click="handleStageClick"
         @keydown="handleLightboxKeydown"
+        @pointermove.passive="revealControls"
       >
+        <!-- Image Stage -->
         <div class="mizu-image-lightbox__stage">
           <img
             class="mizu-image-lightbox__img"
-            :class="{ 'mizu-image-lightbox__img--dragging': isDragging }"
+            :class="{
+              'mizu-image-lightbox__img--dragging':
+                isDragging,
+            }"
             :src="fullSrc"
             :alt="alt"
             :style="lightboxImageStyle"
@@ -405,89 +590,136 @@ defineExpose({ open, close })
           />
         </div>
 
-        <!-- Caption -->
-        <p
-          v-if="caption"
-          class="mizu-image-lightbox__caption mizu-glass"
-        >
-          {{ caption }}
-        </p>
+        <!-- ==================================
+             Floating Glass Controls
+             ================================== -->
 
-        <!-- Toolbar -->
         <div
-          class="mizu-image-lightbox__toolbar mizu-glass"
-          role="toolbar"
-          aria-label="Image controls"
+          class="mizu-image-lightbox__controls"
+          :class="{
+            'mizu-image-lightbox__controls--visible':
+              controlsVisible,
+          }"
+          @pointerenter="keepControlsVisible"
+          @pointerleave="handleControlsLeave"
+          @focusin="keepControlsVisible"
+          @focusout="handleControlsFocusOut"
         >
+          <!-- Optional Caption -->
+          <p
+            v-if="showCaption && caption"
+            class="mizu-image-lightbox__caption mizu-glass"
+          >
+            {{ caption }}
+          </p>
+
+          <!-- Full Toolbar -->
+          <div
+            v-if="showToolbar"
+            class="mizu-image-lightbox__toolbar mizu-glass"
+            role="toolbar"
+            aria-label="Image controls"
+          >
+            <!-- Zoom Out -->
+            <button
+              type="button"
+              class="mizu-image-lightbox__tool"
+              aria-label="Zoom out"
+              :disabled="zoom <= MIN_ZOOM"
+              @click="zoomOut"
+            >
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3M8 11h6" />
+              </svg>
+            </button>
+
+            <!-- Zoom Level -->
+            <span
+              class="mizu-image-lightbox__zoom"
+              aria-live="polite"
+            >
+              {{ zoomLabel }}
+            </span>
+
+            <!-- Zoom In -->
+            <button
+              type="button"
+              class="mizu-image-lightbox__tool"
+              aria-label="Zoom in"
+              :disabled="zoom >= MAX_ZOOM"
+              @click="zoomIn"
+            >
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3M8 11h6M11 8v6" />
+              </svg>
+            </button>
+
+            <!-- Reset -->
+            <button
+              type="button"
+              class="mizu-image-lightbox__tool"
+              aria-label="Reset zoom"
+              :disabled="zoom === 1"
+              @click="resetZoom"
+            >
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+
+            <span
+              class="mizu-image-lightbox__divider"
+              aria-hidden="true"
+            />
+
+            <!-- Original -->
+            <a
+              class="mizu-image-lightbox__tool"
+              :href="fullSrc"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open original in a new tab"
+            >
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"
+                />
+              </svg>
+            </a>
+
+            <!-- Close -->
+            <button
+              type="button"
+              class="mizu-image-lightbox__tool"
+              aria-label="Close preview"
+              @click="close"
+            >
+              <Icon name="times" />
+            </button>
+          </div>
+
+          <!-- Minimal Close Button -->
           <button
+            v-else
             type="button"
-            class="mizu-image-lightbox__tool"
-            aria-label="Zoom out"
-            :disabled="zoom <= 1"
-            @click="zoomOut"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M21 21l-4.3-4.3M8 11h6" />
-            </svg>
-          </button>
-
-          <span
-            class="mizu-image-lightbox__zoom"
-            aria-live="polite"
-          >
-            {{ zoomLabel }}
-          </span>
-
-          <button
-            type="button"
-            class="mizu-image-lightbox__tool"
-            aria-label="Zoom in"
-            :disabled="zoom >= 4"
-            @click="zoomIn"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M21 21l-4.3-4.3M8 11h6M11 8v6" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            class="mizu-image-lightbox__tool"
-            aria-label="Reset zoom"
-            :disabled="zoom === 1"
-            @click="resetZoom"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          </button>
-
-          <span class="mizu-image-lightbox__divider" aria-hidden="true" />
-
-          <a
-            class="mizu-image-lightbox__tool"
-            :href="fullSrc"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open original in a new tab"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
-            </svg>
-          </a>
-
-          <button
-            type="button"
-            class="mizu-image-lightbox__tool"
+            class="mizu-image-lightbox__minimal-close mizu-glass"
             aria-label="Close preview"
             @click="close"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
+            <Icon name="times" />
           </button>
         </div>
       </dialog>
@@ -519,7 +751,10 @@ defineExpose({ open, close })
     box-shadow 0.3s ease;
 }
 
-/* Glass: a frosted frame around the image */
+/* ==========================================
+   Glass Frame
+   ========================================== */
+
 .mizu-image--glass {
   padding: 0.5rem;
 }
@@ -559,10 +794,6 @@ button.mizu-image__frame:focus-visible {
   outline-offset: 3px;
 }
 
-.mizu-image--plain {
-  border-radius: 0.875rem;
-}
-
 /* ==========================================
    Image
    ========================================== */
@@ -582,14 +813,18 @@ button.mizu-image__frame:focus-visible {
     transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* Natural shape: let the image set the height */
-.mizu-image:not(.mizu-image--fixed-ratio) .mizu-image__img {
+.mizu-image:not(.mizu-image--fixed-ratio)
+.mizu-image__img {
   height: auto;
 }
 
 .mizu-image--loaded .mizu-image__img {
   opacity: 1;
   transform: none;
+}
+
+.mizu-image--plain {
+  border-radius: 0.875rem;
 }
 
 /* ==========================================
@@ -600,12 +835,13 @@ button.mizu-image__frame:focus-visible {
   transform: translateY(-2px);
 }
 
-.mizu-image--previewable:hover .mizu-image__img {
+.mizu-image--previewable:hover
+.mizu-image__img {
   transform: scale(1.03);
 }
 
 /* ==========================================
-   Loading Shimmer
+   Loading
    ========================================== */
 
 .mizu-image__shimmer {
@@ -623,16 +859,23 @@ button.mizu-image__frame:focus-visible {
 
   background-size: 250% 100%;
 
-  animation: mizu-image-shimmer 1.4s ease-in-out infinite;
+  animation:
+    mizu-image-shimmer
+    1.4s ease-in-out infinite;
 }
 
 @keyframes mizu-image-shimmer {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
 }
 
 /* ==========================================
-   Error Fallback
+   Error
    ========================================== */
 
 .mizu-image__fallback {
@@ -647,14 +890,7 @@ button.mizu-image__frame:focus-visible {
 
   padding: 1rem;
 
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      rgba(255, 255, 255, 0.35),
-      transparent 70%
-    ),
-    var(--mizu-glass-bg);
-
+  background: var(--mizu-glass-bg);
   color: var(--mizu-text-muted);
 
   font-size: 0.85rem;
@@ -687,8 +923,11 @@ button.mizu-image__frame:focus-visible {
   background: rgba(255, 255, 255, 0.55);
   color: #172033;
 
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter:
+    blur(12px) saturate(160%);
+
+  backdrop-filter:
+    blur(12px) saturate(160%);
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
@@ -707,8 +946,10 @@ button.mizu-image__frame:focus-visible {
   height: 14px;
 }
 
-.mizu-image--previewable:hover .mizu-image__badge,
-.mizu-image__frame:focus-visible .mizu-image__badge {
+.mizu-image--previewable:hover
+.mizu-image__badge,
+.mizu-image__frame:focus-visible
+.mizu-image__badge {
   opacity: 1;
   transform: none;
 }
@@ -736,16 +977,14 @@ button.mizu-image__frame:focus-visible {
   background: rgba(255, 255, 255, 0.55);
   color: #172033;
 
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter:
+    blur(16px) saturate(170%);
 
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 6px 18px rgba(15, 23, 42, 0.15);
+  backdrop-filter:
+    blur(16px) saturate(170%);
 
   font-size: 0.85rem;
   font-weight: 500;
-  line-height: 1.4;
   text-align: left;
 }
 
@@ -754,10 +993,6 @@ button.mizu-image__frame:focus-visible {
   .mizu-image__overlay-caption {
     background: rgba(20, 20, 26, 0.55);
     color: #f5f5f7;
-
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 6px 18px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -786,21 +1021,33 @@ button.mizu-image__frame:focus-visible {
   flex-direction: column;
   align-items: center;
 
-  animation: mizu-image-enter 280ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  animation:
+    mizu-image-enter
+    280ms
+    cubic-bezier(0.2, 0.9, 0.3, 1)
+    backwards;
 }
 
 .mizu-image-lightbox:focus {
   outline: none;
 }
 
-/* Frosted backdrop, matching Dialog */
+/* ==========================================
+   Frosted Backdrop
+   ========================================== */
+
 .mizu-image-lightbox::backdrop {
   background: rgba(235, 240, 250, 0.4);
 
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter:
+    blur(24px) saturate(140%);
 
-  animation: mizu-image-fade 280ms ease-out backwards;
+  backdrop-filter:
+    blur(24px) saturate(140%);
+
+  animation:
+    mizu-image-fade
+    280ms ease-out backwards;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -811,15 +1058,20 @@ button.mizu-image__frame:focus-visible {
 
 .mizu-image-lightbox--closing[open] {
   pointer-events: none;
-  animation: mizu-image-exit 200ms ease-in forwards;
+
+  animation:
+    mizu-image-exit
+    200ms ease-in forwards;
 }
 
 .mizu-image-lightbox--closing[open]::backdrop {
-  animation: mizu-image-fade-out 200ms ease-in forwards;
+  animation:
+    mizu-image-fade-out
+    200ms ease-in forwards;
 }
 
 /* ==========================================
-   Stage
+   Image Stage
    ========================================== */
 
 .mizu-image-lightbox__stage {
@@ -831,7 +1083,7 @@ button.mizu-image__frame:focus-visible {
   justify-content: center;
 
   width: 100%;
-  padding: 2rem 2rem 0.5rem;
+  padding: 2rem;
 }
 
 .mizu-image-lightbox__img {
@@ -847,7 +1099,9 @@ button.mizu-image__frame:focus-visible {
   user-select: none;
   touch-action: none;
 
-  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition:
+    transform 0.25s
+    cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 .mizu-image-lightbox__img--dragging {
@@ -855,26 +1109,73 @@ button.mizu-image__frame:focus-visible {
 }
 
 /* ==========================================
-   Caption and Toolbar
+   Floating Controls
+   ========================================== */
+
+.mizu-image-lightbox__controls {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  max-width: calc(100vw - 2rem);
+
+  opacity: 0;
+
+  transform:
+    translateX(-50%)
+    translateY(12px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s
+    cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.mizu-image-lightbox__controls--visible {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+
+  pointer-events: auto;
+}
+
+/* ==========================================
+   Floating Caption
    ========================================== */
 
 .mizu-image-lightbox__caption {
   max-width: min(40rem, calc(100vw - 2rem));
-  margin: 0.5rem 1rem 0;
+
+  margin: 0;
   padding: 0.5rem 1rem;
 
   border-radius: 9999px;
 
   font-size: 0.875rem;
+  line-height: 1.5;
   text-align: center;
 }
+
+/* ==========================================
+   Glass Toolbar
+   ========================================== */
 
 .mizu-image-lightbox__toolbar {
   display: flex;
   align-items: center;
   gap: 0.25rem;
 
-  margin: 0.75rem 1rem 1.25rem;
+  max-width: 100%;
+
   padding: 0.35rem;
 
   border-radius: 9999px;
@@ -884,6 +1185,8 @@ button.mizu-image__frame:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+
+  flex-shrink: 0;
 
   width: 2.25rem;
   height: 2.25rem;
@@ -897,7 +1200,8 @@ button.mizu-image__frame:focus-visible {
 
   cursor: pointer;
 
-  transition: background 0.2s ease;
+  transition:
+    background 0.2s ease;
 }
 
 .mizu-image-lightbox__tool svg {
@@ -914,9 +1218,10 @@ button.mizu-image__frame:focus-visible {
   cursor: not-allowed;
 }
 
-.mizu-image-lightbox__tool:focus-visible {
+.mizu-image-lightbox__tool:focus-visible,
+.mizu-image-lightbox__minimal-close:focus-visible {
   outline: 2px solid var(--mizu-focus);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .mizu-image-lightbox__zoom {
@@ -926,6 +1231,7 @@ button.mizu-image__frame:focus-visible {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: center;
+
   color: var(--mizu-text-muted);
 }
 
@@ -938,17 +1244,50 @@ button.mizu-image__frame:focus-visible {
 }
 
 /* ==========================================
+   Minimal Close
+   ========================================== */
+
+.mizu-image-lightbox__minimal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  border-radius: 50%;
+
+  color: var(--mizu-text);
+
+  cursor: pointer;
+}
+
+/* ==========================================
    Animation
    ========================================== */
 
 @keyframes mizu-image-enter {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes mizu-image-exit {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: scale(0.97); }
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 @keyframes mizu-image-fade {
@@ -970,6 +1309,7 @@ button.mizu-image__frame:focus-visible {
   .mizu-image__img,
   .mizu-image__badge,
   .mizu-image-lightbox__img,
+  .mizu-image-lightbox__controls,
   .mizu-image-lightbox__tool {
     transition: none;
   }
@@ -983,7 +1323,8 @@ button.mizu-image__frame:focus-visible {
   }
 
   .mizu-image--previewable:hover,
-  .mizu-image--previewable:hover .mizu-image__img {
+  .mizu-image--previewable:hover
+  .mizu-image__img {
     transform: none;
   }
 }

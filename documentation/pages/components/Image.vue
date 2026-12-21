@@ -6,22 +6,16 @@ import { Image as MizuImage, Button } from '@/index.js'
    MizuUI - Image Documentation
    ========================================== */
 
-/*
-  Documentation images are local assets.
-
-  Place the example images in:
-  documentation/public/images/
-
-  Replace these filenames with your own
-  appropriately licensed photographs.
-*/
+/* ==========================================
+   Example Images
+   ========================================== */
 
 const images = {
   landscape: '/images/landscape.jpg',
   building: '/images/building.jpg',
   workspace: '/images/workspace.jpg',
   portrait: '/images/portrait.jpg',
-  thumbnail: '/images/thumbnail.jpg',
+  thumbnail: '/images/thumb.jpg',
   full: '/images/full.jpg',
 }
 
@@ -88,7 +82,7 @@ function openPreview() {
 }
 
 /* ==========================================
-   Usage Example
+   Code Examples
    ========================================== */
 
 const usageCode = `<script setup>
@@ -97,7 +91,7 @@ import { Image } from '@mizuui/mizu-vue'
 
 <template>
   <Image
-    src="/images/workspace.jpg"
+    src="/images/workspace.jpeg"
     alt="Office workspace"
     caption="Office workspace"
     variant="glass"
@@ -106,12 +100,41 @@ import { Image } from '@mizuui/mizu-vue'
 </template>`
 
 const previewCode = `<Image
-  src="/images/thumbnail.jpg"
+  src="/images/thumb.jpg"
   preview-src="/images/full.jpg"
   alt="Building exterior"
-  caption="Building exterior"
+  caption="High-resolution preview"
   width="16rem"
   ratio="4/3"
+/>`
+
+const immersiveCode = `<Image
+  src="/images/landscape.jpg"
+  alt="Landscape photograph"
+  caption="Landscape"
+  ratio="16/9"
+/>`
+
+const noCaptionCode = `<Image
+  src="/images/landscape.jpg"
+  alt="Landscape photograph"
+  caption="Landscape"
+  :show-caption="false"
+/>`
+
+const minimalCode = `<Image
+  src="/images/landscape.jpg"
+  alt="Landscape photograph"
+  :show-caption="false"
+  :show-toolbar="false"
+/>`
+
+const toolbarOnlyCode = `<Image
+  src="/images/landscape.jpg"
+  alt="Landscape photograph"
+  caption="Landscape"
+  :show-caption="false"
+  :show-toolbar="true"
 />`
 
 const plainCode = `<Image
@@ -123,7 +146,10 @@ const plainCode = `<Image
 </script>
 
 <template>
-  <!-- Introduction -->
+  <!-- ======================================
+       Introduction
+       ====================================== -->
+
   <section class="docs-intro">
     <div class="docs-breadcrumb">
       Components / Image
@@ -132,19 +158,22 @@ const plainCode = `<Image
     <h2>Image</h2>
 
     <p>
-      Display images with MizuUI's signature frosted-glass
-      styling, responsive sizing and an immersive
-      full-screen preview.
+      Display images with MizuUI's signature
+      frosted-glass styling, responsive sizing
+      and an immersive full-screen preview.
     </p>
 
     <p>
-      Image supports three appearance variants, captions,
-      aspect ratios, loading placeholders and interactive
-      zoom controls.
+      Image supports three appearance variants,
+      captions, aspect ratios, loading placeholders,
+      zoom controls and an auto-hiding glass toolbar.
     </p>
   </section>
 
-  <!-- Usage -->
+  <!-- ======================================
+       Usage
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Usage</h3>
@@ -159,7 +188,10 @@ const plainCode = `<Image
     <pre class="docs-image-code"><code>{{ usageCode }}</code></pre>
   </section>
 
-  <!-- Default Glass -->
+  <!-- ======================================
+       Default Glass
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Default Glass</h3>
@@ -190,7 +222,10 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Variants -->
+  <!-- ======================================
+       Variants
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Variants</h3>
@@ -224,15 +259,18 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Aspect Ratios -->
+  <!-- ======================================
+       Aspect Ratios
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Aspect Ratios</h3>
 
       <p>
         Use ratio to control the image's shape.
-        The default auto value preserves its natural
-        aspect ratio.
+        The default auto value preserves its
+        natural aspect ratio.
       </p>
     </div>
 
@@ -254,15 +292,18 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Image Fit -->
+  <!-- ======================================
+       Image Fit
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Image Fit</h3>
 
       <p>
-        Cover fills the available frame and may crop
-        the image. Contain preserves the complete image
-        within the frame.
+        Cover fills the available frame and may
+        crop the image. Contain preserves the
+        complete image within the frame.
       </p>
     </div>
 
@@ -291,20 +332,29 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Preview -->
+  <!-- ======================================
+       Immersive Preview
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
-      <h3>Full-Screen Preview</h3>
+      <h3>Immersive Preview</h3>
 
       <p>
-        Click an image to open the frosted-glass lightbox.
-        The background uses the same translucent blur
-        treatment as MizuUI Dialog.
+        Click an image to open the frosted-glass
+        lightbox. The background uses the same
+        translucent blur treatment as MizuUI Dialog.
       </p>
 
       <p>
-        The preview provides zoom controls, image dragging,
-        reset, original-image access and dismissal.
+        The glass toolbar appears when the mouse
+        moves and automatically fades away after
+        2.5 seconds of inactivity.
+      </p>
+
+      <p>
+        Press Escape to close the preview and
+        return focus to the original image.
       </p>
     </div>
 
@@ -327,16 +377,103 @@ const plainCode = `<Image
         />
       </div>
     </div>
+
+    <pre class="docs-image-code"><code>{{ immersiveCode }}</code></pre>
   </section>
 
-  <!-- Preview Source -->
+  <!-- ======================================
+       Preview Options
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Preview Options</h3>
+
+      <p>
+        The caption and toolbar can be independently
+        enabled or disabled.
+      </p>
+
+      <p>
+        When the toolbar is disabled, a minimal
+        frosted-glass close button remains available.
+      </p>
+    </div>
+
+    <div class="docs-image-grid">
+      <!-- No Caption -->
+      <div class="docs-image-example">
+        <h4>Without Caption</h4>
+
+        <MizuImage
+          :src="images.landscape"
+          alt="Landscape photograph"
+          caption="Landscape"
+          ratio="16/9"
+          :show-caption="false"
+        />
+
+        <p class="docs-image-description">
+          The image caption remains visible in the
+          normal display but is hidden in the lightbox.
+        </p>
+      </div>
+
+      <!-- Minimal -->
+      <div class="docs-image-example">
+        <h4>Minimal Preview</h4>
+
+        <MizuImage
+          :src="images.building"
+          alt="Building exterior"
+          ratio="16/9"
+          :show-caption="false"
+          :show-toolbar="false"
+        />
+
+        <p class="docs-image-description">
+          No caption or full toolbar.
+          A small glass close button appears
+          when the mouse moves.
+        </p>
+      </div>
+
+      <!-- Toolbar Only -->
+      <div class="docs-image-example">
+        <h4>Toolbar Only</h4>
+
+        <MizuImage
+          :src="images.workspace"
+          alt="Office workspace"
+          caption="Office workspace"
+          ratio="16/9"
+          :show-caption="false"
+          :show-toolbar="true"
+        />
+
+        <p class="docs-image-description">
+          Full zoom controls without a
+          floating caption.
+        </p>
+      </div>
+    </div>
+
+    <pre class="docs-image-code"><code>{{ noCaptionCode }}</code></pre>
+    <pre class="docs-image-code"><code>{{ minimalCode }}</code></pre>
+    <pre class="docs-image-code"><code>{{ toolbarOnlyCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Preview Source
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Preview Source</h3>
 
       <p>
-        Use previewSrc to display a larger image when
-        the thumbnail is opened.
+        Use previewSrc to display a larger image
+        when the thumbnail is opened.
       </p>
 
       <p>
@@ -362,7 +499,10 @@ const plainCode = `<Image
     <pre class="docs-image-code"><code>{{ previewCode }}</code></pre>
   </section>
 
-  <!-- Captions -->
+  <!-- ======================================
+       Captions
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Captions</h3>
@@ -393,14 +533,18 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Preview Disabled -->
+  <!-- ======================================
+       Preview Disabled
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Preview Disabled</h3>
 
       <p>
-        Set preview to false when an image should
-        remain static and not open a lightbox.
+        Set preview to false when an image
+        should remain static and not open
+        a lightbox.
       </p>
     </div>
 
@@ -419,20 +563,24 @@ const plainCode = `<Image
     <pre class="docs-image-code"><code>{{ plainCode }}</code></pre>
   </section>
 
-  <!-- Loading and Errors -->
+  <!-- ======================================
+       Loading and Errors
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Loading and Errors</h3>
 
       <p>
-        A loading shimmer is displayed while an image
-        downloads. Once loaded, the image fades into view.
+        A loading shimmer is displayed while
+        an image downloads. Once loaded,
+        the image fades into view.
       </p>
 
       <p>
-        If loading fails, a glass placeholder displays
-        the alternative text instead of the browser's
-        broken-image icon.
+        If loading fails, a glass placeholder
+        displays the alternative text instead
+        of the browser's broken-image icon.
       </p>
     </div>
 
@@ -461,14 +609,18 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Interaction -->
+  <!-- ======================================
+       Interaction
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Interaction</h3>
 
       <p>
         Image emits events when loading succeeds,
-        loading fails, or the preview opens and closes.
+        loading fails, or the preview opens
+        and closes.
       </p>
     </div>
 
@@ -483,15 +635,19 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Keyboard -->
+  <!-- ======================================
+       Keyboard
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Keyboard</h3>
 
       <p>
-        Previewable images can be opened using Enter
-        or Space. The lightbox provides keyboard controls
-        for zoom and dismissal.
+        Previewable images can be opened using
+        Enter or Space. The lightbox supports
+        keyboard zoom controls and Escape
+        to close.
       </p>
     </div>
 
@@ -512,7 +668,7 @@ const plainCode = `<Image
 
           <tr>
             <td>Escape</td>
-            <td>Close the preview</td>
+            <td>Close the preview and restore focus</td>
           </tr>
 
           <tr>
@@ -534,12 +690,20 @@ const plainCode = `<Image
             <td>Double-click</td>
             <td>Toggle between 100% and 200%</td>
           </tr>
+
+          <tr>
+            <td>Drag</td>
+            <td>Move the image when zoomed in</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- Properties -->
+  <!-- ======================================
+       Properties
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Properties</h3>
@@ -593,7 +757,7 @@ const plainCode = `<Image
             <td>ratio</td>
             <td>String</td>
             <td>auto</td>
-            <td>Aspect ratio, such as 16/9, 4/3 or 1/1</td>
+            <td>Aspect ratio such as 16/9, 4/3 or 1/1</td>
           </tr>
 
           <tr>
@@ -623,12 +787,29 @@ const plainCode = `<Image
             <td>''</td>
             <td>Optional larger image for the lightbox</td>
           </tr>
+
+          <tr>
+            <td>showCaption</td>
+            <td>Boolean</td>
+            <td>true</td>
+            <td>Shows the caption in the expanded preview</td>
+          </tr>
+
+          <tr>
+            <td>showToolbar</td>
+            <td>Boolean</td>
+            <td>true</td>
+            <td>Shows the full glass toolbar in the preview</td>
+          </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- Events -->
+  <!-- ======================================
+       Events
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Events</h3>
@@ -673,7 +854,10 @@ const plainCode = `<Image
     </div>
   </section>
 
-  <!-- Methods -->
+  <!-- ======================================
+       Methods
+       ====================================== -->
+
   <section class="docs-section">
     <div class="docs-section-heading">
       <h3>Methods</h3>

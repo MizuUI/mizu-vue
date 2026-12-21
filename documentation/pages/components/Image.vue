@@ -10,13 +10,15 @@ import { Image as MizuImage, Button } from '@/index.js'
    Example Images
    ========================================== */
 
+const baseUrl = import.meta.env.BASE_URL
+
 const images = {
-  landscape: '/images/landscape.jpg',
-  building: '/images/building.jpg',
-  workspace: '/images/workspace.jpg',
-  portrait: '/images/portrait.jpg',
-  thumbnail: '/images/thumb.jpg',
-  full: '/images/full.jpg',
+  landscape: `${baseUrl}images/landscape.jpg`,
+  building: `${baseUrl}images/building.jpg`,
+  workspace: `${baseUrl}images/workspace.jpg`,
+  portrait: `${baseUrl}images/portrait.jpg`,
+  thumbnail: `${baseUrl}images/thumb.jpg`,
+  full: `${baseUrl}images/full.jpg`,
 }
 
 /* ==========================================

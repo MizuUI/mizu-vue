@@ -12,29 +12,31 @@ import { ImageCarousel } from '@/index.js'
    Reuses the Image documentation photographs.
    ========================================== */
 
+const baseUrl = import.meta.env.BASE_URL
+
 const images = [
   {
-    src: '/images/landscape.jpg',
+    src: `${baseUrl}images/landscape.jpg`,
     alt: 'Landscape photograph',
     caption: 'Landscape',
   },
   {
-    src: '/images/building.jpg',
+    src: `${baseUrl}images/building.jpg`,
     alt: 'Building exterior',
     caption: 'Building',
   },
   {
-    src: '/images/workspace.jpg',
+    src: `${baseUrl}images/workspace.jpg`,
     alt: 'Office workspace',
     caption: 'Workspace',
   },
   {
-    src: '/images/portrait.jpg',
+    src: `${baseUrl}images/portrait.jpg`,
     alt: 'Portrait photograph',
     caption: 'Portrait',
   },
   {
-    src: '/images/full.jpg',
+    src: `${baseUrl}images/full.jpg`,
     alt: 'Mountain landscape',
     caption: 'Mountain landscape',
   },

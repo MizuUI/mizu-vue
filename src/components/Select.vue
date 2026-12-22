@@ -12,43 +12,51 @@ import {
 
 import { useOptionFilter } from '../composables/useOptionFilter.js'
 
+/* ==========================================
+   MizuUI - Select
+   ========================================== */
 
 defineOptions({
   inheritAttrs: false,
 })
 
-
 const attrs = useAttrs()
 
+/* ==========================================
+   Properties
+   ========================================== */
 
 const props = defineProps({
   modelValue: {
     type: [String, Number, Boolean, Object],
     default: null,
   },
+
   options: {
     type: Array,
     default: () => [],
   },
+
   optionLabel: {
     type: String,
     default: undefined,
   },
+
   optionValue: {
     type: String,
     default: undefined,
   },
+
   optionDescription: {
     type: String,
     default: undefined,
   },
+
   optionDisabled: {
     type: String,
     default: 'disabled',
   },
 
-  // Compares object values by this key
-  // instead of by structure.
   dataKey: {
     type: String,
     default: undefined,
@@ -58,6 +66,7 @@ const props = defineProps({
     type: String,
     default: 'Select an option',
   },
+
   color: {
     type: String,
     default: 'glass',
@@ -77,115 +86,117 @@ const props = defineProps({
         'pink',
       ].includes(value),
   },
+
   id: {
     type: String,
     default: undefined,
   },
+
   name: {
     type: String,
     default: undefined,
   },
+
   invalid: {
     type: Boolean,
     default: false,
   },
+
   disabled: {
     type: Boolean,
     default: false,
   },
+
   required: {
     type: Boolean,
     default: false,
   },
 
-  /* ----------------------------------------
+  /* ========================================
      Filtering
-     ---------------------------------------- */
+     ======================================== */
 
   filter: {
     type: Boolean,
     default: false,
   },
+
   filterPlaceholder: {
     type: String,
     default: 'Search...',
   },
 
-  // Option fields to search. Defaults to
-  // the label and description.
   filterFields: {
     type: Array,
     default: undefined,
   },
+
   filterMatchMode: {
     type: String,
     default: 'contains',
     validator: (value) =>
       ['contains', 'startsWith', 'exact'].includes(value),
   },
+
   filterMinLength: {
     type: Number,
     default: 1,
   },
 
-  // (option, query) => boolean
   filterFunction: {
     type: Function,
     default: null,
   },
 
-  // {query} is replaced with the search text
   emptyFilterMessage: {
     type: String,
     default: 'No results for "{query}"',
   },
+
   highlightMatches: {
     type: Boolean,
     default: true,
   },
 })
 
+/* ==========================================
+   Events
+   ========================================== */
 
-const emit = defineEmits(['update:modelValue', 'change'])
-
+const emit = defineEmits([
+  'update:modelValue',
+  'change',
+])
 
 /* ==========================================
    Identifiers
    ========================================== */
 
-
 const generatedId = useId()
-
 
 const triggerId = computed(() =>
   props.id || `${generatedId}-select`
 )
 
-
 const listboxId = computed(() =>
   `${triggerId.value}-listbox`
 )
-
 
 const searchId = computed(() =>
   `${triggerId.value}-search`
 )
 
-
 function optionId(index) {
   return `${triggerId.value}-option-${index}`
 }
-
 
 /* ==========================================
    Option Helpers
    ========================================== */
 
-
 function isObject(option) {
   return option !== null && typeof option === 'object'
 }
-
 
 function getLabel(option) {
   if (isObject(option) && props.optionLabel) {
@@ -195,7 +206,6 @@ function getLabel(option) {
   return String(option)
 }
 
-
 function getValue(option) {
   if (isObject(option) && props.optionValue) {
     return option[props.optionValue]
@@ -203,7 +213,6 @@ function getValue(option) {
 
   return option
 }
-
 
 function getDescription(option) {
   if (isObject(option) && props.optionDescription) {
@@ -213,7 +222,6 @@ function getDescription(option) {
   return ''
 }
 
-
 function getDisabled(option) {
   if (isObject(option) && props.optionDisabled) {
     return Boolean(option[props.optionDisabled])
@@ -222,19 +230,28 @@ function getDisabled(option) {
   return false
 }
 
+/* ==========================================
+   Value Comparison
+   ========================================== */
 
-/*
- * Object values match by dataKey when set,
- * otherwise by structure, so a copy of an
- * object still shows as selected.
- */
 function valuesEqual(a, b) {
-  if (Object.is(a, b)) return true
+  if (Object.is(a, b)) {
+    return true
+  }
 
-  if (!isObject(a) || !isObject(b)) return false
+  if (!isObject(a) || !isObject(b)) {
+    return false
+  }
 
   if (props.dataKey) {
-    return Object.is(a[props.dataKey], b[props.dataKey])
+    const aKey = a[props.dataKey]
+    const bKey = b[props.dataKey]
+
+    return (
+      aKey !== undefined &&
+      bKey !== undefined &&
+      Object.is(aKey, bKey)
+    )
   }
 
   try {
@@ -244,15 +261,9 @@ function valuesEqual(a, b) {
   }
 }
 
-
 /* ==========================================
    Entries
-
-   Each option keeps its original index, so
-   IDs and selection stay stable while the
-   visible list is filtered.
    ========================================== */
-
 
 const entries = computed(() =>
   props.options.map((option, index) => ({
@@ -265,13 +276,14 @@ const entries = computed(() =>
   }))
 )
 
-
 const selectedIndex = computed(() =>
   props.options.findIndex((option) =>
-    valuesEqual(getValue(option), props.modelValue)
+    valuesEqual(
+      getValue(option),
+      props.modelValue
+    )
   )
 )
-
 
 const selectedOption = computed(() =>
   selectedIndex.value >= 0
@@ -279,14 +291,14 @@ const selectedOption = computed(() =>
     : null
 )
 
-
 const hasValue = computed(() =>
   selectedIndex.value >= 0
 )
 
-
 const nativeValue = computed(() => {
-  if (!hasValue.value) return ''
+  if (!hasValue.value) {
+    return ''
+  }
 
   const value = getValue(selectedOption.value)
 
@@ -295,23 +307,22 @@ const nativeValue = computed(() => {
     : String(value)
 })
 
-
 function isSelected(entry) {
   return entry.index === selectedIndex.value
 }
 
-
 /* ==========================================
    Filtering
    ========================================== */
-
 
 function filterTexts(entry) {
   if (
     Array.isArray(props.filterFields) &&
     props.filterFields.length
   ) {
-    if (!isObject(entry.option)) return [entry.label]
+    if (!isObject(entry.option)) {
+      return [entry.label]
+    }
 
     return props.filterFields
       .map((field) => entry.option[field])
@@ -319,9 +330,11 @@ function filterTexts(entry) {
       .map(String)
   }
 
-  return [entry.label, entry.description].filter(Boolean)
+  return [
+    entry.label,
+    entry.description,
+  ].filter(Boolean)
 }
-
 
 const {
   query,
@@ -337,22 +350,35 @@ const {
   enabled: () => props.filter,
   filterFunction: () =>
     typeof props.filterFunction === 'function'
-      ? (entry, text) => props.filterFunction(entry.option, text)
+      ? (entry, text) =>
+          props.filterFunction(entry.option, text)
       : null,
 })
 
-
 function labelSegments(entry) {
-  if (!props.filter || !props.highlightMatches) {
-    return [{ text: entry.label, match: false }]
+  if (
+    !props.filter ||
+    !props.highlightMatches
+  ) {
+    return [
+      {
+        text: entry.label,
+        match: false,
+      },
+    ]
   }
 
   return highlight(entry.label)
 }
 
-
 const emptyMessage = computed(() => {
-  if (!props.options.length) return 'No options available'
+  if (!props.options.length) {
+    return 'No options available'
+  }
+
+  if (!isFiltering.value) {
+    return 'No options available'
+  }
 
   return props.emptyFilterMessage.replace(
     '{query}',
@@ -360,32 +386,29 @@ const emptyMessage = computed(() => {
   )
 })
 
-
 const statusMessage = computed(() => {
-  if (!isFiltering.value) return ''
+  if (!isFiltering.value) {
+    return ''
+  }
 
   const count = visibleOptions.value.length
 
-  return count === 1 ? '1 result' : `${count} results`
+  return count === 1
+    ? '1 result'
+    : `${count} results`
 })
-
 
 /* ==========================================
    State
    ========================================== */
-
 
 const root = ref(null)
 const trigger = ref(null)
 const searchInput = ref(null)
 const optionRefs = ref([])
 
-
 const isOpen = ref(false)
-
-// Position within visibleOptions, not options
 const activeIndex = ref(-1)
-
 
 const activeId = computed(() =>
   activeIndex.value >= 0
@@ -393,15 +416,15 @@ const activeId = computed(() =>
     : undefined
 )
 
-
 /* ==========================================
-   Styling
+   Appearance
    ========================================== */
-
 
 const classes = computed(() => [
   'mizu-select',
+
   `mizu-select--${props.color}`,
+
   {
     'mizu-select--open': isOpen.value,
     'mizu-select--disabled': props.disabled,
@@ -410,7 +433,6 @@ const classes = computed(() => [
   },
 ])
 
-
 const selectStyle = computed(() => ({
   '--mizu-select-color':
     props.color === 'glass'
@@ -418,11 +440,9 @@ const selectStyle = computed(() => ({
       : `var(--mizu-${props.color})`,
 }))
 
-
 /* ==========================================
    Active Option
    ========================================== */
-
 
 function firstEnabled() {
   return visibleOptions.value.findIndex(
@@ -430,22 +450,26 @@ function firstEnabled() {
   )
 }
 
-
 function lastEnabled() {
   for (
     let index = visibleOptions.value.length - 1;
     index >= 0;
-    index -= 1
+    index--
   ) {
-    if (!visibleOptions.value[index].disabled) return index
+    if (!visibleOptions.value[index].disabled) {
+      return index
+    }
   }
 
   return -1
 }
 
-
 function setActive(position) {
-  if (position < 0 || position >= visibleOptions.value.length) {
+  if (
+    position < 0 ||
+    position >= visibleOptions.value.length ||
+    visibleOptions.value[position].disabled
+  ) {
     activeIndex.value = -1
     return
   }
@@ -459,16 +483,27 @@ function setActive(position) {
   })
 }
 
+/* ==========================================
+   Keyboard Navigation
+   ========================================== */
 
-// Moves without wrapping, skipping disabled options
 function move(direction) {
   const list = visibleOptions.value
   let position = activeIndex.value
 
-  for (let attempts = 0; attempts < list.length; attempts += 1) {
+  for (
+    let attempts = 0;
+    attempts < list.length;
+    attempts++
+  ) {
     position += direction
 
-    if (position < 0 || position >= list.length) return
+    if (
+      position < 0 ||
+      position >= list.length
+    ) {
+      return
+    }
 
     if (!list[position].disabled) {
       setActive(position)
@@ -477,31 +512,36 @@ function move(direction) {
   }
 }
 
-
 function hover(position) {
   if (!visibleOptions.value[position]?.disabled) {
     activeIndex.value = position
   }
 }
 
+/* ==========================================
+   Filter Changes
+   ========================================== */
 
-// Typing changes the results, so the first
-// match becomes active.
 watch(visibleOptions, () => {
-  if (!isOpen.value) return
+  if (!isOpen.value) {
+    return
+  }
 
   optionRefs.value = []
   setActive(firstEnabled())
 })
 
-
 /* ==========================================
    Open / Close
    ========================================== */
 
-
 function open(initialQuery = '') {
-  if (props.disabled || isOpen.value) return
+  if (
+    props.disabled ||
+    isOpen.value
+  ) {
+    return
+  }
 
   isOpen.value = true
 
@@ -509,9 +549,12 @@ function open(initialQuery = '') {
     query.value = initialQuery
   }
 
-  const selectedPosition = visibleOptions.value.findIndex(
-    (entry) => isSelected(entry) && !entry.disabled
-  )
+  const selectedPosition =
+    visibleOptions.value.findIndex(
+      (entry) =>
+        isSelected(entry) &&
+        !entry.disabled
+    )
 
   setActive(
     selectedPosition >= 0
@@ -523,7 +566,9 @@ function open(initialQuery = '') {
     nextTick(() => {
       const input = searchInput.value
 
-      if (!input) return
+      if (!input) {
+        return
+      }
 
       input.focus()
 
@@ -533,9 +578,10 @@ function open(initialQuery = '') {
   }
 }
 
-
 function close(returnFocus = false) {
-  if (!isOpen.value) return
+  if (!isOpen.value) {
+    return
+  }
 
   isOpen.value = false
   activeIndex.value = -1
@@ -543,10 +589,11 @@ function close(returnFocus = false) {
   clearQuery()
 
   if (returnFocus) {
-    trigger.value?.focus()
+    nextTick(() => {
+      trigger.value?.focus()
+    })
   }
 }
-
 
 function toggle() {
   if (isOpen.value) {
@@ -556,41 +603,45 @@ function toggle() {
   }
 }
 
-
 /* ==========================================
    Selection
    ========================================== */
 
-
 function select(entry) {
-  if (!entry || entry.disabled) return
+  if (
+    !entry ||
+    entry.disabled ||
+    props.disabled
+  ) {
+    return
+  }
 
   const value = getValue(entry.option)
 
-  emit('update:modelValue', value)
-  emit('change', value)
+  if (!valuesEqual(props.modelValue, value)) {
+    emit('update:modelValue', value)
+    emit('change', value)
+  }
 
   close(true)
 }
 
-
 function selectActive() {
   if (activeIndex.value >= 0) {
-    select(visibleOptions.value[activeIndex.value])
+    select(
+      visibleOptions.value[activeIndex.value]
+    )
   }
 }
-
 
 function clearSearch() {
   clearQuery()
   searchInput.value?.focus()
 }
 
-
 /* ==========================================
-   Keyboard
+   Keyboard Helpers
    ========================================== */
-
 
 function isPrintableKey(event) {
   return (
@@ -601,12 +652,10 @@ function isPrintableKey(event) {
   )
 }
 
+/* ==========================================
+   Keyboard
+   ========================================== */
 
-/*
- * Shared by the trigger and the search input.
- * In the search input, Home, End and Space
- * keep their normal text-editing behaviour.
- */
 function handleListKeydown(event, fromSearch) {
   switch (event.key) {
     case 'ArrowDown':
@@ -629,12 +678,14 @@ function handleListKeydown(event, fromSearch) {
 
     case 'Home':
       if (fromSearch) return
+
       event.preventDefault()
       setActive(firstEnabled())
       break
 
     case 'End':
       if (fromSearch) return
+
       event.preventDefault()
       setActive(lastEnabled())
       break
@@ -646,6 +697,7 @@ function handleListKeydown(event, fromSearch) {
 
     case ' ':
       if (fromSearch) return
+
       event.preventDefault()
       selectActive()
       break
@@ -657,21 +709,20 @@ function handleListKeydown(event, fromSearch) {
 
     case 'Tab':
       if (fromSearch) {
-        // The search input is removed on close,
-        // so focus returns to the trigger rather
-        // than being lost.
         event.preventDefault()
         close(true)
       } else {
         close()
       }
+
       break
   }
 }
 
-
 function handleTriggerKeydown(event) {
-  if (props.disabled) return
+  if (props.disabled) {
+    return
+  }
 
   if (isOpen.value) {
     handleListKeydown(event, false)
@@ -688,24 +739,22 @@ function handleTriggerKeydown(event) {
       return
   }
 
-  // Typing on a closed filterable Select
-  // opens it and starts the search.
-  if (props.filter && isPrintableKey(event)) {
+  if (
+    props.filter &&
+    isPrintableKey(event)
+  ) {
     event.preventDefault()
     open(event.key)
   }
 }
 
-
 function handleSearchKeydown(event) {
   handleListKeydown(event, true)
 }
 
-
 /* ==========================================
    Click Outside
    ========================================== */
-
 
 function handlePointerDown(event) {
   if (
@@ -717,26 +766,27 @@ function handlePointerDown(event) {
   }
 }
 
-
 onMounted(() => {
-  document.addEventListener('pointerdown', handlePointerDown)
+  document.addEventListener(
+    'pointerdown',
+    handlePointerDown
+  )
 })
-
 
 onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', handlePointerDown)
+  document.removeEventListener(
+    'pointerdown',
+    handlePointerDown
+  )
 })
-
 
 /* ==========================================
    Public Methods
    ========================================== */
 
-
 function focus() {
   trigger.value?.focus()
 }
-
 
 defineExpose({
   focus,
@@ -745,14 +795,16 @@ defineExpose({
 })
 </script>
 
-
 <template>
   <div
     ref="root"
     :class="classes"
     :style="selectStyle"
   >
-    <!-- Trigger -->
+    <!-- ======================================
+         Trigger
+         ====================================== -->
+
     <button
       v-bind="attrs"
       :id="triggerId"
@@ -766,10 +818,14 @@ defineExpose({
       :aria-controls="isOpen ? listboxId : undefined"
       :aria-required="required || undefined"
       :aria-invalid="
-        invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
+        invalid
+          ? 'true'
+          : (attrs['aria-invalid'] ?? undefined)
       "
       :aria-activedescendant="
-        isOpen && !filter ? activeId : undefined
+        isOpen && !filter
+          ? activeId
+          : undefined
       "
       @click="toggle"
       @keydown="handleTriggerKeydown"
@@ -780,7 +836,11 @@ defineExpose({
           'mizu-select__value--placeholder': !hasValue,
         }"
       >
-        {{ hasValue ? getLabel(selectedOption) : placeholder }}
+        {{
+          hasValue
+            ? getLabel(selectedOption)
+            : placeholder
+        }}
       </span>
 
       <svg
@@ -797,8 +857,10 @@ defineExpose({
       </svg>
     </button>
 
+    <!-- ======================================
+         Native Form Participation
+         ====================================== -->
 
-    <!-- Native Form Participation -->
     <input
       v-if="name"
       class="mizu-select__native"
@@ -808,13 +870,18 @@ defineExpose({
       :disabled="disabled"
     />
 
+    <!-- ======================================
+         Dropdown Panel
+         ====================================== -->
 
-    <!-- Panel -->
     <div
       v-if="isOpen"
       class="mizu-select__panel"
     >
-      <!-- Search -->
+      <!-- ==================================
+           Search
+           ================================== -->
+
       <div
         v-if="filter"
         class="mizu-select__search"
@@ -874,8 +941,10 @@ defineExpose({
         </button>
       </div>
 
+      <!-- ==================================
+           Options
+           ================================== -->
 
-      <!-- Options -->
       <ul
         :id="listboxId"
         role="listbox"
@@ -886,14 +955,18 @@ defineExpose({
           v-for="(entry, position) in visibleOptions"
           :id="entry.id"
           :key="entry.id"
-          :ref="(el) => (optionRefs[position] = el)"
+          :ref="(element) => {
+            optionRefs[position] = element
+          }"
           role="option"
           class="mizu-select__option"
           :class="{
             'mizu-select__option--active':
               position === activeIndex,
+
             'mizu-select__option--selected':
               isSelected(entry),
+
             'mizu-select__option--disabled':
               entry.disabled,
           }"
@@ -913,7 +986,10 @@ defineExpose({
                   v-if="segment.match"
                   class="mizu-select__match"
                 >{{ segment.text }}</mark>
-                <template v-else>{{ segment.text }}</template>
+
+                <template v-else>
+                  {{ segment.text }}
+                </template>
               </template>
             </span>
 
@@ -940,6 +1016,10 @@ defineExpose({
           </svg>
         </li>
 
+        <!-- ==================================
+             Empty
+             ================================== -->
+
         <li
           v-if="!visibleOptions.length"
           class="mizu-select__empty"
@@ -949,8 +1029,10 @@ defineExpose({
         </li>
       </ul>
 
+      <!-- ==================================
+           Screen Reader Status
+           ================================== -->
 
-      <!-- Result count for screen readers -->
       <span
         v-if="filter"
         class="mizu-select__status"
@@ -963,12 +1045,10 @@ defineExpose({
   </div>
 </template>
 
-
 <style scoped>
 /* ==========================================
    MizuUI - Select
    ========================================== */
-
 
 .mizu-select {
   position: relative;
@@ -978,13 +1058,22 @@ defineExpose({
   min-width: 0;
 
   font-family: var(--mizu-font-family);
-}
 
+  /*
+   * Trigger colours are local to Select.
+   *
+   * Do not override --mizu-glass-bg here,
+   * because the dropdown must use its own
+   * surface treatment.
+   */
+
+  --mizu-select-trigger-bg: var(--mizu-glass-bg);
+  --mizu-select-trigger-hover: var(--mizu-glass-bg-hover);
+}
 
 /* ==========================================
    Trigger
    ========================================== */
-
 
 .mizu-select__trigger {
   display: flex;
@@ -994,13 +1083,18 @@ defineExpose({
 
   width: 100%;
   min-height: var(--mizu-control-height-md);
+
   padding: 0 var(--mizu-control-padding-md);
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.5rem;
 
+  background: var(--mizu-select-trigger-bg);
+
+  font-family: inherit;
   font-size: var(--mizu-font-size-md);
   line-height: 1.4;
+
   text-align: left;
   color: var(--mizu-text);
 
@@ -1012,41 +1106,37 @@ defineExpose({
     box-shadow 0.2s ease;
 }
 
-
 /* ==========================================
-   Coloured Glass
+   Coloured Trigger
    ========================================== */
 
-
 .mizu-select:not(.mizu-select--glass) {
-  --mizu-glass-bg: color-mix(
+  --mizu-select-trigger-bg: color-mix(
     in srgb,
     var(--mizu-select-color) 35%,
     transparent
   );
 
-  --mizu-glass-bg-hover: color-mix(
+  --mizu-select-trigger-hover: color-mix(
     in srgb,
     var(--mizu-select-color) 45%,
     transparent
   );
 }
 
-
 /* ==========================================
    Mizu Brand Gradient
    ========================================== */
 
-
 .mizu-select--mizu {
-  --mizu-glass-bg: linear-gradient(
+  --mizu-select-trigger-bg: linear-gradient(
     273deg,
     rgba(32, 200, 255, 0.35),
     rgba(139, 77, 255, 0.35) 62%,
     rgba(237, 56, 255, 0.35)
   );
 
-  --mizu-glass-bg-hover: linear-gradient(
+  --mizu-select-trigger-hover: linear-gradient(
     273deg,
     rgba(32, 200, 255, 0.45),
     rgba(139, 77, 255, 0.45) 62%,
@@ -1054,28 +1144,21 @@ defineExpose({
   );
 }
 
-
-/* Coloured appearance at rest */
-.mizu-select:not(.mizu-select--glass)
-.mizu-select__trigger {
-  background: var(--mizu-glass-bg);
-}
-
-
 /* ==========================================
-   Hover / Open
+   Trigger Hover
    ========================================== */
 
-
-.mizu-select:not(.mizu-select--glass)
-.mizu-select__trigger:hover:not(:disabled),
-.mizu-select:not(.mizu-select--glass).mizu-select--open
-.mizu-select__trigger {
-  background: var(--mizu-glass-bg-hover);
+.mizu-select__trigger:hover:not(:disabled) {
+  background: var(--mizu-select-trigger-hover);
 }
 
+/* ==========================================
+   Trigger Open
+   ========================================== */
 
 .mizu-select--open .mizu-select__trigger {
+  background: var(--mizu-select-trigger-hover);
+
   border-color: color-mix(
     in srgb,
     var(--mizu-select-color) 55%,
@@ -1083,37 +1166,30 @@ defineExpose({
   );
 }
 
-
-/* Neutral glass retains a neutral border */
 .mizu-select--glass.mizu-select--open
 .mizu-select__trigger {
   border-color: var(--mizu-glass-border);
 }
 
-
 /* ==========================================
    Invalid State
    ========================================== */
-
 
 .mizu-select--invalid .mizu-select__trigger,
 .mizu-select--invalid .mizu-select__trigger:hover,
 .mizu-select--invalid .mizu-select__trigger:focus {
   border-color: var(--mizu-red) !important;
 
-  box-shadow:
-    0 0 0 1px color-mix(
-      in srgb,
-      var(--mizu-red) 35%,
-      transparent
-    ) !important;
+  box-shadow: 0 0 0 1px color-mix(
+    in srgb,
+    var(--mizu-red) 35%,
+    transparent
+  ) !important;
 }
-
 
 /* ==========================================
    Value
    ========================================== */
-
 
 .mizu-select__value {
   min-width: 0;
@@ -1123,24 +1199,13 @@ defineExpose({
   text-overflow: ellipsis;
 }
 
-
 .mizu-select__value--placeholder {
   color: var(--mizu-text-muted);
 }
 
-
-/* ==========================================
-   Floating Label Integration
-   ========================================== */
-
-
-/* Placeholder visibility will be managed by FormField. */
-
-
 /* ==========================================
    Chevron
    ========================================== */
-
 
 .mizu-select__chevron {
   width: 16px;
@@ -1152,40 +1217,25 @@ defineExpose({
   transition: transform 0.2s ease;
 }
 
-
 .mizu-select--open .mizu-select__chevron {
   transform: rotate(180deg);
 }
 
-
 /* ==========================================
-   Native Form Input
+   Dropdown Panel
+
+   Matches DatePicker:
+   85% surface, 15% transparency,
+   16px blur and shared saturation.
    ========================================== */
-
-
-/*
-   The hidden input participates in form
-   submission when name is supplied.
-
-   Required validation is handled by the
-   application/FormField rather than an
-   invisible native input.
-*/
-
-
-/* ==========================================
-   Panel
-
-   Holds the optional search field and the
-   scrolling option list.
-   ========================================== */
-
 
 .mizu-select__panel {
   position: absolute;
+
   top: calc(100% + 6px);
   left: 0;
   right: 0;
+
   z-index: 1000;
 
   display: flex;
@@ -1197,7 +1247,13 @@ defineExpose({
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
 
-  background: var(--mizu-glass-bg);
+  background: color-mix(
+    in srgb,
+    var(--mizu-surface) 85%,
+    transparent
+  );
+
+  color: var(--mizu-text);
 
   -webkit-backdrop-filter:
     blur(16px)
@@ -1212,30 +1268,39 @@ defineExpose({
     0 12px 32px rgba(15, 23, 42, 0.18);
 }
 
+/* ==========================================
+   Options List
+   ========================================== */
 
 .mizu-select__list {
   max-height: 280px;
+
   overflow-y: auto;
+  overscroll-behavior: contain;
 
   margin: 0;
   padding: 0;
-  list-style: none;
-}
 
+  list-style: none;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--mizu-glass-border)
+    transparent;
+}
 
 /* ==========================================
    Search
    ========================================== */
-
 
 .mizu-select__search {
   position: relative;
   flex-shrink: 0;
 }
 
-
 .mizu-select__search-icon {
   position: absolute;
+
   top: 50%;
   left: 0.75rem;
 
@@ -1248,8 +1313,13 @@ defineExpose({
   pointer-events: none;
 }
 
+/* ==========================================
+   Search Input
+   ========================================== */
 
 .mizu-select__search-input {
+  display: block;
+
   width: 100%;
   min-height: var(--mizu-control-height-sm);
   box-sizing: border-box;
@@ -1261,14 +1331,14 @@ defineExpose({
 
   background: color-mix(
     in srgb,
-    var(--mizu-text) 6%,
+    var(--mizu-text) 5%,
     transparent
   );
 
   color: var(--mizu-text);
   caret-color: var(--mizu-text);
 
-  font: inherit;
+  font-family: inherit;
   font-size: var(--mizu-font-size-md);
 
   -webkit-appearance: none;
@@ -1277,16 +1347,31 @@ defineExpose({
   outline: none;
 
   transition:
+    background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
-
 
 .mizu-select__search-input::placeholder {
   color: var(--mizu-text-muted);
   opacity: 1;
 }
 
+/* ==========================================
+   Search Hover
+   ========================================== */
+
+.mizu-select__search-input:hover {
+  background: color-mix(
+    in srgb,
+    var(--mizu-text) 7%,
+    transparent
+  );
+}
+
+/* ==========================================
+   Search Focus
+   ========================================== */
 
 .mizu-select__search-input:focus {
   border-color: color-mix(
@@ -1295,16 +1380,20 @@ defineExpose({
     var(--mizu-glass-border)
   );
 
-  box-shadow: 0 0 0 3px color-mix(
+  box-shadow: 0 0 0 2px color-mix(
     in srgb,
-    var(--mizu-select-color) 15%,
+    var(--mizu-select-color) 12%,
     transparent
   );
 }
 
+/* ==========================================
+   Search Clear
+   ========================================== */
 
 .mizu-select__search-clear {
   position: absolute;
+
   top: 50%;
   right: 0.5rem;
 
@@ -1314,86 +1403,137 @@ defineExpose({
 
   width: 1.5rem;
   height: 1.5rem;
+
   padding: 0;
 
-  border: 0;
+  border: none;
   border-radius: 50%;
 
   background: transparent;
   color: var(--mizu-text-muted);
 
   transform: translateY(-50%);
+
   cursor: pointer;
 }
-
 
 .mizu-select__search-clear:hover {
   background: color-mix(
     in srgb,
-    var(--mizu-text) 10%,
+    var(--mizu-text) 8%,
     transparent
   );
 
   color: var(--mizu-text);
 }
 
-
 .mizu-select__search-clear svg {
   width: 14px;
   height: 14px;
 }
 
-
 /* ==========================================
    Options
    ========================================== */
-
 
 .mizu-select__option {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 0.75rem;
 
-  padding: 0.55rem 0.75rem;
+  padding: 0.625rem 0.75rem;
+
   border-radius: 0.5rem;
 
+  background: transparent;
   color: var(--mizu-text);
-  cursor: pointer;
-}
 
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
 
 .mizu-select__option-text {
   display: flex;
   flex-direction: column;
+
   min-width: 0;
 }
-
 
 .mizu-select__option-label {
   font-size: 0.95rem;
   line-height: 1.35;
 }
 
-
 .mizu-select__option-description {
   margin-top: 2px;
 
   font-size: 0.8rem;
   line-height: 1.35;
+
   color: var(--mizu-text-muted);
 }
 
+/* ==========================================
+   Selected Option
+   ========================================== */
 
-.mizu-select__option--selected .mizu-select__option-label {
+.mizu-select__option--selected
+.mizu-select__option-label {
   font-weight: 600;
 }
 
+/* ==========================================
+   Active Option
+   ========================================== */
+
+.mizu-select__option--active:not(
+  .mizu-select__option--disabled
+) {
+  background: color-mix(
+    in srgb,
+    var(--mizu-select-color) 12%,
+    transparent
+  );
+}
+
+/* ==========================================
+   Neutral Glass Active Option
+   ========================================== */
+
+.mizu-select--glass
+.mizu-select__option--active:not(
+  .mizu-select__option--disabled
+) {
+  background: color-mix(
+    in srgb,
+    var(--mizu-text) 7%,
+    transparent
+  );
+}
+
+/* ==========================================
+   Mizu Active Option
+   ========================================== */
+
+.mizu-select--mizu
+.mizu-select__option--active:not(
+  .mizu-select__option--disabled
+) {
+  background: color-mix(
+    in srgb,
+    var(--mizu-mizu) 12%,
+    transparent
+  );
+}
 
 /* ==========================================
    Match Highlight
    ========================================== */
-
 
 .mizu-select__match {
   background: transparent;
@@ -1407,58 +1547,18 @@ defineExpose({
   text-underline-offset: 3px;
 }
 
-
-.mizu-select--mizu .mizu-select__match {
-  text-decoration-color: var(--mizu-mizu);
-}
-
-
-/* ==========================================
-   Active Option
-   ========================================== */
-
-
-.mizu-select__option--active {
-  background: color-mix(
-    in srgb,
-    var(--mizu-select-color) 15%,
-    transparent
-  );
-}
-
-
-/* Glass uses neutral hover */
-.mizu-select--glass .mizu-select__option--active {
-  background: var(--mizu-glass-bg-hover);
-}
-
-
-/* Mizu uses the brand gradient tint */
-.mizu-select--mizu .mizu-select__option--active {
-  background: linear-gradient(
-    273deg,
-    rgba(32, 200, 255, 0.18),
-    rgba(139, 77, 255, 0.18) 62%,
-    rgba(237, 56, 255, 0.18)
-  );
-}
-
-
 /* ==========================================
    Disabled Option
    ========================================== */
-
 
 .mizu-select__option--disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-
 /* ==========================================
    Selected Check
    ========================================== */
-
 
 .mizu-select__check {
   width: 16px;
@@ -1468,29 +1568,20 @@ defineExpose({
   color: var(--mizu-select-color);
 }
 
-
-.mizu-select--mizu .mizu-select__check {
-  color: var(--mizu-mizu);
-}
-
-
 /* ==========================================
    Empty
    ========================================== */
 
-
 .mizu-select__empty {
-  padding: 0.55rem 0.75rem;
+  padding: 0.625rem 0.75rem;
 
   font-size: 0.9rem;
   color: var(--mizu-text-muted);
 }
 
-
 /* ==========================================
    Screen Reader Status
    ========================================== */
-
 
 .mizu-select__status {
   position: absolute;
@@ -1499,43 +1590,40 @@ defineExpose({
   height: 1px;
 
   overflow: hidden;
+
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
+
   white-space: nowrap;
 }
-
 
 /* ==========================================
    Disabled
    ========================================== */
-
 
 .mizu-select__trigger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-
 /* ==========================================
    Focus
    ========================================== */
-
 
 .mizu-select__trigger:focus-visible {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 2px;
 }
 
-
 /* ==========================================
    Reduced Motion
    ========================================== */
 
-
 @media (prefers-reduced-motion: reduce) {
   .mizu-select__trigger,
   .mizu-select__chevron,
-  .mizu-select__search-input {
+  .mizu-select__search-input,
+  .mizu-select__option {
     transition: none;
   }
 }

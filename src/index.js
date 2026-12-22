@@ -37,6 +37,7 @@ export { default as Skeleton } from './components/Skeleton.vue'
 export { default as ProgressBar } from './components/ProgressBar.vue'
 export { default as FileUpload } from './components/FileUpload.vue'
 export { default as ListBox } from './components/ListBox.vue'
+export { default as PickList } from './components/PickList.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

@@ -867,40 +867,6 @@ const styles = computed(() => ({
 }
 
 /* ==========================================
-   Filter Hover
-   ========================================== */
-
-.mizu-listbox__filter-input:hover:not(:disabled) {
-  background: color-mix(
-    in srgb,
-    var(--mizu-text) 5%,
-    transparent
-  );
-
-  border-color: color-mix(
-    in srgb,
-    var(--mizu-text) 18%,
-    var(--mizu-border)
-  );
-}
-
-/* ==========================================
-   Filter Focus
-   ========================================== */
-
-.mizu-listbox__filter-input:focus {
-  background: var(--mizu-listbox-input-bg);
-
-  border-color: var(--mizu-listbox-color);
-
-  box-shadow: 0 0 0 2px color-mix(
-    in srgb,
-    var(--mizu-listbox-color) 12%,
-    transparent
-  );
-}
-
-/* ==========================================
    Filter Disabled
    ========================================== */
 

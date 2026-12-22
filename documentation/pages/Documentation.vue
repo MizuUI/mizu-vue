@@ -41,6 +41,7 @@ import SkeletonDocs from './components/Skeleton.vue'
 import ProgressBarDocs from './components/ProgressBar.vue'
 import FileUploadDocs from './components/FileUpload.vue'
 import ListBoxDocs from './components/ListBox.vue'
+import PickListDocs from './components/PickList.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -79,6 +80,7 @@ const navigation = [
   { label: 'ProgressBar', component: ProgressBarDocs },
   { label: 'FileUpload', component: FileUploadDocs },
   { label: 'ListBox', component: ListBoxDocs },
+  { label: 'PickList', component: PickListDocs },
 ]
 
 /* ==========================================

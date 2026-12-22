@@ -37,6 +37,7 @@ import SpinnerDocs from './components/Spinner.vue'
 import ImageDocs from './components/Image.vue'
 import ImageCarouselDocs from './components/ImageCarousel.vue'
 import SkeletonDocs from './components/Skeleton.vue'
+import ProgressBarDocs from './components/ProgressBar.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -71,6 +72,7 @@ const navigation = [
   { label: 'Image', component: ImageDocs },
   { label: 'ImageCarousel', component: ImageCarouselDocs },
   { label: 'Skeleton', component: SkeletonDocs },
+  { label: 'ProgressBar', component: ProgressBarDocs },
 ]
 
 /* ==========================================

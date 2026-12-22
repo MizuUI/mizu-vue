@@ -33,6 +33,7 @@ export { default as Rating } from './components/Rating.vue'
 export { default as Spinner } from './components/Spinner.vue'
 export { default as ImageCarousel } from './components/ImageCarousel.vue'
 export { default as Skeleton } from './components/Skeleton.vue'
+export { default as ProgressBar } from './components/ProgressBar.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

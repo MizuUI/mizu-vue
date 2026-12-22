@@ -1,0 +1,733 @@
+<script setup>
+import { ref } from 'vue'
+import { ProgressBar, Button } from '@/index.js'
+
+/* ==========================================
+   MizuUI - ProgressBar Documentation
+   ========================================== */
+
+/* ==========================================
+   Interactive Example
+   ========================================== */
+
+const progress = ref(45)
+
+function increaseProgress() {
+  progress.value = Math.min(100, progress.value + 10)
+}
+
+function decreaseProgress() {
+  progress.value = Math.max(0, progress.value - 10)
+}
+
+function resetProgress() {
+  progress.value = 0
+}
+
+/* ==========================================
+   Sizes
+   ========================================== */
+
+const sizes = [
+  { label: 'Small', value: 'sm' },
+  { label: 'Medium', value: 'md' },
+  { label: 'Large', value: 'lg' },
+]
+
+/* ==========================================
+   MizuUI Colours
+   ========================================== */
+
+const colours = [
+  { label: 'Mizu', value: 'mizu' },
+  { label: 'Blue', value: 'blue' },
+  { label: 'Green', value: 'green' },
+  { label: 'Red', value: 'red' },
+  { label: 'Amber', value: 'amber' },
+  { label: 'Cyan', value: 'cyan' },
+  { label: 'Purple', value: 'purple' },
+  { label: 'Gray', value: 'gray' },
+  { label: 'Black', value: 'black' },
+  { label: 'White', value: 'white' },
+  { label: 'Pink', value: 'pink' },
+]
+
+/* ==========================================
+   Code Examples
+   ========================================== */
+
+const usageCode = `<script setup>
+import { ProgressBar } from '@mizuui/mizu-vue'
+<\/script>
+
+<template>
+  <ProgressBar :value="65" />
+</template>`
+
+const labelCode = `<ProgressBar
+  :value="72"
+  label="Uploading files"
+/>`
+
+const glassCode = `<ProgressBar
+  :value="65"
+  variant="glass"
+/>`
+
+const solidCode = `<ProgressBar
+  :value="65"
+  variant="solid"
+/>`
+
+const colourCode = `<ProgressBar :value="75" color="blue" />
+<ProgressBar :value="50" color="amber" />
+<ProgressBar :value="90" color="green" />`
+
+const indeterminateCode = `<ProgressBar indeterminate />`
+
+const stripedCode = `<ProgressBar
+  :value="70"
+  striped
+  animated
+/>`
+
+const staticStripedCode = `<ProgressBar
+  :value="70"
+  striped
+  :animated="false"
+/>`
+
+const hiddenValueCode = `<ProgressBar
+  :value="65"
+  :show-value="false"
+/>`
+
+const interactiveCode = `<script setup>
+import { ref } from 'vue'
+
+const progress = ref(45)
+<\/script>
+
+<template>
+  <ProgressBar :value="progress" />
+
+  <button
+    @click="progress = Math.min(100, progress + 10)"
+  >
+    Increase
+  </button>
+</template>`
+</script>
+
+<template>
+  <!-- ======================================
+       Introduction
+       ====================================== -->
+
+  <section class="docs-intro">
+    <div class="docs-breadcrumb">
+      Components / ProgressBar
+    </div>
+
+    <h2>ProgressBar</h2>
+
+    <p>
+      Display measurable progress using
+      MizuUI's elegant ProgressBar component.
+    </p>
+
+    <p>
+      ProgressBar supports the shared frosted-glass
+      material, all eleven MizuUI colours,
+      multiple sizes, labels and animated states.
+    </p>
+  </section>
+
+  <!-- ======================================
+       Usage
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Usage</h3>
+
+      <p>
+        Import ProgressBar from MizuUI and provide
+        a numeric value between 0 and 100.
+      </p>
+
+      <p>
+        The default appearance uses the Mizu
+        gradient inside a frosted-glass track.
+      </p>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ usageCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Default
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Default</h3>
+
+      <p>
+        The default ProgressBar displays a
+        percentage above a frosted-glass track.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-feature">
+        <ProgressBar :value="65" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       Interactive Progress
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Interactive Progress</h3>
+
+      <p>
+        ProgressBar is controlled by its value property.
+        Updating the value smoothly adjusts the fill.
+      </p>
+
+      <p>
+        Use the buttons below to test the transition.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-feature">
+        <ProgressBar
+          :value="progress"
+          label="Processing"
+        />
+
+        <div class="docs-progress-actions">
+          <Button
+            label="Decrease"
+            color="gray"
+            @click="decreaseProgress"
+          />
+
+          <Button
+            label="Increase"
+            color="mizu"
+            @click="increaseProgress"
+          />
+
+          <Button
+            label="Reset"
+            color="gray"
+            @click="resetProgress"
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ interactiveCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Variants
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Variants</h3>
+
+      <p>
+        Choose between Glass and Solid.
+      </p>
+
+      <p>
+        Glass is the default and uses MizuUI's
+        shared frosted material for the track.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-stack">
+        <div class="docs-progress-example">
+          <h4>Glass</h4>
+
+          <ProgressBar
+            :value="65"
+            variant="glass"
+          />
+        </div>
+
+        <div class="docs-progress-example">
+          <h4>Solid</h4>
+
+          <ProgressBar
+            :value="65"
+            variant="solid"
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ glassCode }}</code></pre>
+    <pre class="docs-progress-code"><code>{{ solidCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Sizes
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Sizes</h3>
+
+      <p>
+        ProgressBar supports small, medium and large
+        track heights.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-stack">
+        <div
+          v-for="size in sizes"
+          :key="size.value"
+          class="docs-progress-example"
+        >
+          <h4>{{ size.label }}</h4>
+
+          <ProgressBar
+            :value="65"
+            :size="size.value"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       Colours
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Colours</h3>
+
+      <p>
+        ProgressBar uses MizuUI's eleven
+        official colour tokens.
+      </p>
+
+      <p>
+        Mizu uses the brand gradient, while
+        the other colours use their corresponding
+        solid values.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-colour-grid">
+        <div
+          v-for="colour in colours"
+          :key="colour.value"
+          class="docs-progress-colour"
+        >
+          <span>{{ colour.label }}</span>
+
+          <ProgressBar
+            :value="70"
+            :color="colour.value"
+            :show-value="false"
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ colourCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Labels
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Labels</h3>
+
+      <p>
+        Use label to describe the operation
+        being measured.
+      </p>
+
+      <p>
+        The percentage is displayed alongside
+        the label by default.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-feature">
+        <ProgressBar
+          :value="72"
+          label="Uploading files"
+        />
+
+        <ProgressBar
+          :value="35"
+          label="Processing records"
+          color="blue"
+        />
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ labelCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Hide Percentage
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Hide Percentage</h3>
+
+      <p>
+        Set showValue to false when the
+        percentage should not be displayed.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-feature">
+        <ProgressBar
+          :value="65"
+          :show-value="false"
+        />
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ hiddenValueCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Striped
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Striped</h3>
+
+      <p>
+        Enable striped to add a subtle
+        diagonal pattern to the progress fill.
+      </p>
+
+      <p>
+        When animated is enabled, the stripes
+        move continuously.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-stack">
+        <div class="docs-progress-example">
+          <h4>Animated Stripes</h4>
+
+          <ProgressBar
+            :value="70"
+            striped
+            animated
+          />
+        </div>
+
+        <div class="docs-progress-example">
+          <h4>Static Stripes</h4>
+
+          <ProgressBar
+            :value="70"
+            striped
+            :animated="false"
+          />
+        </div>
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ stripedCode }}</code></pre>
+    <pre class="docs-progress-code"><code>{{ staticStripedCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Indeterminate
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Indeterminate</h3>
+
+      <p>
+        Use indeterminate when progress cannot
+        be measured accurately.
+      </p>
+
+      <p>
+        The fill animates without displaying
+        a numeric percentage.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-progress-feature">
+        <ProgressBar indeterminate />
+
+        <ProgressBar
+          indeterminate
+          color="blue"
+          label="Connecting..."
+        />
+      </div>
+    </div>
+
+    <pre class="docs-progress-code"><code>{{ indeterminateCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Accessibility
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Accessibility</h3>
+
+      <p>
+        ProgressBar uses role="progressbar"
+        and exposes the current value to
+        assistive technologies.
+      </p>
+
+      <p>
+        Indeterminate progress does not
+        expose a numeric value.
+      </p>
+
+      <p>
+        The component respects reduced-motion
+        preferences by disabling continuous
+        animations.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================
+       Properties
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Properties</h3>
+
+      <p>
+        Available properties for the ProgressBar component.
+      </p>
+    </div>
+
+    <div class="docs-table-wrapper">
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>value</td>
+            <td>Number</td>
+            <td>0</td>
+            <td>Progress percentage, clamped between 0 and 100</td>
+          </tr>
+
+          <tr>
+            <td>variant</td>
+            <td>String</td>
+            <td>glass</td>
+            <td>glass or solid</td>
+          </tr>
+
+          <tr>
+            <td>color</td>
+            <td>String</td>
+            <td>mizu</td>
+            <td>
+              mizu, blue, green, red, amber, cyan,
+              purple, gray, black, white or pink
+            </td>
+          </tr>
+
+          <tr>
+            <td>size</td>
+            <td>String</td>
+            <td>md</td>
+            <td>sm, md or lg</td>
+          </tr>
+
+          <tr>
+            <td>showValue</td>
+            <td>Boolean</td>
+            <td>true</td>
+            <td>Displays the percentage above the track</td>
+          </tr>
+
+          <tr>
+            <td>label</td>
+            <td>String</td>
+            <td>''</td>
+            <td>Optional progress description</td>
+          </tr>
+
+          <tr>
+            <td>indeterminate</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Displays progress without a numeric value</td>
+          </tr>
+
+          <tr>
+            <td>striped</td>
+            <td>Boolean</td>
+            <td>false</td>
+            <td>Adds diagonal stripes to the fill</td>
+          </tr>
+
+          <tr>
+            <td>animated</td>
+            <td>Boolean</td>
+            <td>true</td>
+            <td>Animates stripes and value changes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+/* ==========================================
+   MizuUI - ProgressBar Documentation
+   ========================================== */
+
+.docs-progress-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* ==========================================
+   Stacked Examples
+   ========================================== */
+
+.docs-progress-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  width: 100%;
+  max-width: 36rem;
+}
+
+.docs-progress-example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  width: 100%;
+}
+
+.docs-progress-example h4 {
+  margin: 0;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mizu-text);
+}
+
+/* ==========================================
+   Interactive Actions
+   ========================================== */
+
+.docs-progress-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================
+   Colour Grid
+   ========================================== */
+
+.docs-progress-colour-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.docs-progress-colour {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  min-width: 0;
+}
+
+.docs-progress-colour > span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--mizu-text-muted);
+}
+
+/* ==========================================
+   Code Examples
+   ========================================== */
+
+.docs-progress-code {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--mizu-glass-border);
+  border-radius: 0.75rem;
+
+  background: var(--mizu-glass-bg);
+  color: var(--mizu-text);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+
+  font-size: 0.8rem;
+  line-height: 1.65;
+
+  white-space: pre;
+  tab-size: 2;
+}
+</style>

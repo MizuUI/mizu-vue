@@ -4,8 +4,8 @@ import { computed } from 'vue'
 /* ==========================================
    MizuUI - Skeleton
 
-   Lightweight loading placeholders using
-   the shared MizuUI design system.
+   Glass-aware loading placeholders built on
+   the shared MizuUI design tokens.
    ========================================== */
 
 const props = defineProps({
@@ -23,9 +23,10 @@ const props = defineProps({
       ['sm', 'md', 'lg'].includes(value),
   },
 
+  // Empty uses the variant default
   width: {
     type: String,
-    default: '100%',
+    default: '',
   },
 
   height: {
@@ -85,43 +86,71 @@ const classes = computed(() => [
   `mizu-skeleton--${props.color}`,
   `mizu-skeleton--${props.animation}`,
   {
-    'mizu-skeleton--glass': props.glass,
     'mizu-glass': props.glass,
+    'mizu-skeleton--glass': props.glass,
   },
 ])
 
 /* ==========================================
    Dimensions
+
+   Only set variables that were provided, so
+   CSS fallbacks work for each variant.
    ========================================== */
 
-const skeletonStyle = computed(() => ({
-  '--mizu-skeleton-width': props.width,
-  '--mizu-skeleton-height':
-    props.height || undefined,
-}))
+const skeletonStyle = computed(() => {
+  const style = {}
+
+  if (props.width) {
+    style['--mizu-skeleton-width'] = props.width
+  }
+
+  if (props.height) {
+    style['--mizu-skeleton-height'] = props.height
+  }
+
+  return style
+})
 
 const skeletonCount = computed(() =>
   Number.isInteger(props.count)
     ? Math.min(20, Math.max(1, props.count))
     : 1
 )
+
+// Staggered shimmer for multi-line placeholders
+function itemStyle(index) {
+  return [
+    skeletonStyle.value,
+    { '--mizu-skeleton-delay': `${(index - 1) * 90}ms` },
+  ]
+}
 </script>
 
 <template>
   <div
     class="mizu-skeleton-group"
-    :class="{
-      'mizu-skeleton-group--multiple':
-        skeletonCount > 1,
-    }"
+    :class="[
+      `mizu-skeleton-group--${size}`,
+      { 'mizu-skeleton-group--multiple': skeletonCount > 1 },
+    ]"
     aria-hidden="true"
   >
     <span
       v-for="index in skeletonCount"
       :key="index"
       :class="classes"
-      :style="skeletonStyle"
-    />
+      :style="itemStyle(index)"
+    >
+      <!-- Colour tint layer -->
+      <span class="mizu-skeleton__tint" />
+
+      <!-- Glass light sweep -->
+      <span
+        v-if="animation === 'shimmer'"
+        class="mizu-skeleton__shine"
+      />
+    </span>
   </div>
 </template>
 
@@ -139,112 +168,77 @@ const skeletonCount = computed(() =>
   min-width: 0;
 }
 
+.mizu-skeleton-group--sm {
+  gap: 0.45rem;
+}
+
+.mizu-skeleton-group--lg {
+  gap: 0.75rem;
+}
+
+/* ==========================================
+   Base
+   ========================================== */
+
 .mizu-skeleton {
   --mizu-skeleton-color: var(--mizu-mizu);
 
-  --mizu-skeleton-width: 100%;
-  --mizu-skeleton-height: auto;
-
-  --mizu-skeleton-base:
-    color-mix(
-      in srgb,
-      var(--mizu-skeleton-color) 12%,
-      var(--mizu-glass-bg)
-    );
-
-  --mizu-skeleton-highlight:
-    color-mix(
-      in srgb,
-      var(--mizu-skeleton-color) 18%,
-      var(--mizu-glass-bg-hover)
-    );
+  --mizu-skeleton-shine:
+    color-mix(in srgb, var(--mizu-white) 60%, transparent);
 
   position: relative;
 
   display: block;
-
-  width: var(--mizu-skeleton-width);
-  max-width: 100%;
-
   flex-shrink: 0;
 
+  width: var(--mizu-skeleton-width, 100%);
+  max-width: 100%;
+
   overflow: hidden;
-
-  background: var(--mizu-skeleton-base);
-
   isolation: isolate;
+}
+
+/* Solid surface when glass is not used */
+.mizu-skeleton:not(.mizu-skeleton--glass) {
+  background:
+    color-mix(in srgb, var(--mizu-border) 75%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .mizu-skeleton {
+    --mizu-skeleton-shine:
+      color-mix(in srgb, var(--mizu-white) 14%, transparent);
+  }
 }
 
 /* ==========================================
    Colours
 
-   All colours use shared MizuUI tokens.
+   Shared MizuUI tokens only.
    ========================================== */
 
-.mizu-skeleton--mizu {
-  --mizu-skeleton-color: var(--mizu-mizu);
-}
-
-.mizu-skeleton--blue {
-  --mizu-skeleton-color: var(--mizu-blue);
-}
-
-.mizu-skeleton--green {
-  --mizu-skeleton-color: var(--mizu-green);
-}
-
-.mizu-skeleton--red {
-  --mizu-skeleton-color: var(--mizu-red);
-}
-
-.mizu-skeleton--amber {
-  --mizu-skeleton-color: var(--mizu-amber);
-}
-
-.mizu-skeleton--cyan {
-  --mizu-skeleton-color: var(--mizu-cyan);
-}
-
-.mizu-skeleton--purple {
-  --mizu-skeleton-color: var(--mizu-purple);
-}
-
-.mizu-skeleton--gray {
-  --mizu-skeleton-color: var(--mizu-gray);
-}
-
-.mizu-skeleton--black {
-  --mizu-skeleton-color: var(--mizu-black);
-}
-
-.mizu-skeleton--white {
-  --mizu-skeleton-color: var(--mizu-white);
-}
-
-.mizu-skeleton--pink {
-  --mizu-skeleton-color: var(--mizu-pink);
-}
+.mizu-skeleton--mizu   { --mizu-skeleton-color: var(--mizu-mizu); }
+.mizu-skeleton--blue   { --mizu-skeleton-color: var(--mizu-blue); }
+.mizu-skeleton--green  { --mizu-skeleton-color: var(--mizu-green); }
+.mizu-skeleton--red    { --mizu-skeleton-color: var(--mizu-red); }
+.mizu-skeleton--amber  { --mizu-skeleton-color: var(--mizu-amber); }
+.mizu-skeleton--cyan   { --mizu-skeleton-color: var(--mizu-cyan); }
+.mizu-skeleton--purple { --mizu-skeleton-color: var(--mizu-purple); }
+.mizu-skeleton--gray   { --mizu-skeleton-color: var(--mizu-gray); }
+.mizu-skeleton--black  { --mizu-skeleton-color: var(--mizu-black); }
+.mizu-skeleton--white  { --mizu-skeleton-color: var(--mizu-white); }
+.mizu-skeleton--pink   { --mizu-skeleton-color: var(--mizu-pink); }
 
 /* ==========================================
-   Sizes
-
-   Primarily affects text placeholders.
+   Sizes (text height)
    ========================================== */
 
-.mizu-skeleton--sm {
-  --mizu-skeleton-text-height: 0.75rem;
-}
-
-.mizu-skeleton--md {
-  --mizu-skeleton-text-height: 1rem;
-}
-
-.mizu-skeleton--lg {
-  --mizu-skeleton-text-height: 1.25rem;
-}
+.mizu-skeleton--sm { --mizu-skeleton-text-height: 0.75rem; }
+.mizu-skeleton--md { --mizu-skeleton-text-height: 1rem; }
+.mizu-skeleton--lg { --mizu-skeleton-text-height: 1.25rem; }
 
 /* ==========================================
-   Text
+   Shapes
    ========================================== */
 
 .mizu-skeleton--text {
@@ -253,115 +247,149 @@ const skeletonCount = computed(() =>
     var(--mizu-skeleton-text-height)
   );
 
-  border-radius: 0.375rem;
+  border-radius: var(--mizu-radius);
 }
 
-/* ==========================================
-   Rectangle
-   ========================================== */
+/* Last line of a paragraph is shorter */
+.mizu-skeleton-group--multiple
+> .mizu-skeleton--text:last-child {
+  width: calc(var(--mizu-skeleton-width, 100%) * 0.7);
+}
 
 .mizu-skeleton--rectangle {
   height: var(--mizu-skeleton-height, 6rem);
   border-radius: 0;
 }
 
-/* ==========================================
-   Rounded
-   ========================================== */
-
 .mizu-skeleton--rounded {
   height: var(--mizu-skeleton-height, 6rem);
   border-radius: 1rem;
 }
 
-/* ==========================================
-   Circle
-   ========================================== */
-
 .mizu-skeleton--circle {
-  width: var(--mizu-skeleton-width);
+  width: var(--mizu-skeleton-width, 3rem);
   height: var(
     --mizu-skeleton-height,
-    var(--mizu-skeleton-width)
+    var(--mizu-skeleton-width, 3rem)
   );
 
   aspect-ratio: 1;
-
   border-radius: 50%;
 }
 
 /* ==========================================
-   Glass
+   Layers
 
-   Uses the shared glass material without
-   redefining its background or blur.
+   Sit above the shared glass material, so
+   .mizu-glass is never overridden.
    ========================================== */
 
-.mizu-skeleton--glass {
-  --mizu-skeleton-base:
-    color-mix(
-      in srgb,
-      var(--mizu-skeleton-color) 8%,
-      var(--mizu-glass-bg)
-    );
+.mizu-skeleton__tint,
+.mizu-skeleton__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 
-  --mizu-skeleton-highlight:
-    color-mix(
-      in srgb,
-      var(--mizu-skeleton-color) 14%,
-      var(--mizu-glass-bg-hover)
-    );
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 /* ==========================================
-   Shimmer Animation
+   Tint
    ========================================== */
 
-.mizu-skeleton--shimmer::after {
-  content: '';
+.mizu-skeleton__tint {
+  background:
+    color-mix(
+      in srgb,
+      var(--mizu-skeleton-color) 14%,
+      transparent
+    );
+}
 
-  position: absolute;
-  inset: 0;
+/* Mizu uses the real brand gradient */
+.mizu-skeleton--mizu .mizu-skeleton__tint {
+  background: var(--mizu-gradient);
+  opacity: 0.16;
+}
 
+/* Lighter tint on glass so the frosting shows */
+.mizu-skeleton--glass .mizu-skeleton__tint {
+  background:
+    color-mix(
+      in srgb,
+      var(--mizu-skeleton-color) 10%,
+      transparent
+    );
+}
+
+.mizu-skeleton--glass.mizu-skeleton--mizu
+.mizu-skeleton__tint {
+  background: var(--mizu-gradient);
+  opacity: 0.2;
+}
+
+/* ==========================================
+   Shine
+
+   A frosted light sweep. Mizu adds a soft
+   iridescent glow at the edges.
+   ========================================== */
+
+.mizu-skeleton__shine {
   background:
     linear-gradient(
-      105deg,
-      transparent 25%,
-      var(--mizu-skeleton-highlight) 50%,
-      transparent 75%
+      100deg,
+      transparent 20%,
+      var(--mizu-skeleton-shine) 50%,
+      transparent 80%
     );
-
-  background-size: 200% 100%;
 
   transform: translateX(-100%);
 
   animation:
-    mizu-skeleton-shimmer
-    1.8s ease-in-out infinite;
+    mizu-skeleton-shine
+    1.8s
+    cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
 
-  pointer-events: none;
+  animation-delay: var(--mizu-skeleton-delay, 0ms);
 }
 
-@keyframes mizu-skeleton-shimmer {
+.mizu-skeleton--mizu .mizu-skeleton__shine {
+  background:
+    linear-gradient(
+      100deg,
+      transparent 22%,
+      color-mix(in srgb, var(--mizu-glow) 35%, transparent) 40%,
+      var(--mizu-skeleton-shine) 50%,
+      color-mix(in srgb, var(--mizu-glow) 35%, transparent) 60%,
+      transparent 78%
+    );
+}
+
+@keyframes mizu-skeleton-shine {
   to {
     transform: translateX(100%);
   }
 }
 
 /* ==========================================
-   Pulse Animation
+   Pulse
    ========================================== */
 
 .mizu-skeleton--pulse {
   animation:
     mizu-skeleton-pulse
     1.8s ease-in-out infinite;
+
+  animation-delay: var(--mizu-skeleton-delay, 0ms);
 }
 
 @keyframes mizu-skeleton-pulse {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
 
   50% {
@@ -370,28 +398,16 @@ const skeletonCount = computed(() =>
 }
 
 /* ==========================================
-   No Animation
-   ========================================== */
-
-.mizu-skeleton--none {
-  animation: none;
-}
-
-/* ==========================================
    Reduced Motion
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .mizu-skeleton,
-  .mizu-skeleton::after {
-    animation: none;
-  }
-
   .mizu-skeleton--pulse {
+    animation: none;
     opacity: 1;
   }
 
-  .mizu-skeleton--shimmer::after {
+  .mizu-skeleton__shine {
     display: none;
   }
 }

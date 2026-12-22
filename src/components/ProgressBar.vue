@@ -174,6 +174,10 @@ const fillStyle = computed(() => ({
   --mizu-progress-color: var(--mizu-mizu);
   --mizu-progress-fill: var(--mizu-gradient);
 
+  --mizu-progress-stripe-size: 1rem;
+  --mizu-progress-stripe:
+    color-mix(in srgb, var(--mizu-white) 22%, transparent);
+
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -252,14 +256,17 @@ const fillStyle = computed(() => ({
 
 .mizu-progress--sm {
   --mizu-progress-height: 0.375rem;
+  --mizu-progress-stripe-size: 0.75rem;
 }
 
 .mizu-progress--md {
   --mizu-progress-height: 0.75rem;
+  --mizu-progress-stripe-size: 1rem;
 }
 
 .mizu-progress--lg {
   --mizu-progress-height: 1.25rem;
+  --mizu-progress-stripe-size: 1.25rem;
 }
 
 /* ==========================================
@@ -333,13 +340,19 @@ const fillStyle = computed(() => ({
   border-radius: inherit;
 
   background: var(--mizu-progress-fill);
+}
 
+/* Width transition only when animated */
+.mizu-progress--animated .mizu-progress__fill {
   transition:
     width 450ms cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 /* ==========================================
    Stripes
+
+   A small square tile repeats seamlessly,
+   so the animation loops without a jump.
    ========================================== */
 
 .mizu-progress--striped
@@ -349,59 +362,77 @@ const fillStyle = computed(() => ({
   position: absolute;
   inset: 0;
 
-  background:
-    repeating-linear-gradient(
+  background-image:
+    linear-gradient(
       45deg,
-      transparent,
-      transparent 0.5rem,
-      rgba(255, 255, 255, 0.2) 0.5rem,
-      rgba(255, 255, 255, 0.2) 1rem
+      var(--mizu-progress-stripe) 25%,
+      transparent 25%,
+      transparent 50%,
+      var(--mizu-progress-stripe) 50%,
+      var(--mizu-progress-stripe) 75%,
+      transparent 75%,
+      transparent
     );
+
+  background-size:
+    var(--mizu-progress-stripe-size)
+    var(--mizu-progress-stripe-size);
 
   pointer-events: none;
 }
 
 /* ==========================================
    Animated Stripes
+
+   Moves exactly one tile per loop.
    ========================================== */
 
 .mizu-progress--striped.mizu-progress--animated
 .mizu-progress__fill::after {
   animation:
     mizu-progress-stripes
-    1s linear infinite;
+    0.8s linear infinite;
 }
 
 @keyframes mizu-progress-stripes {
+  from {
+    background-position: 0 0;
+  }
+
   to {
-    background-position: 2rem 0;
+    background-position:
+      var(--mizu-progress-stripe-size) 0;
   }
 }
 
 /* ==========================================
    Indeterminate
+
+   One continuous sweep: starts fully off the
+   left edge, exits fully off the right edge.
+   Fill is 35% wide, so 100% / 35% ≈ 286%.
    ========================================== */
 
 .mizu-progress--indeterminate
 .mizu-progress__fill {
   width: 35%;
 
+  transition: none;
+
   animation:
     mizu-progress-indeterminate
-    1.6s ease-in-out infinite;
+    1.4s
+    cubic-bezier(0.45, 0, 0.55, 1)
+    infinite;
 }
 
 @keyframes mizu-progress-indeterminate {
-  0% {
-    transform: translateX(-120%);
+  from {
+    transform: translateX(-100%);
   }
 
-  50% {
-    transform: translateX(120%);
-  }
-
-  100% {
-    transform: translateX(300%);
+  to {
+    transform: translateX(290%);
   }
 }
 
@@ -410,7 +441,8 @@ const fillStyle = computed(() => ({
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .mizu-progress__fill {
+  .mizu-progress__fill,
+  .mizu-progress--animated .mizu-progress__fill {
     transition: none;
   }
 

@@ -358,26 +358,17 @@ const styles = computed(() => ({
 
 /* ==========================================
    Legend
-
-   Important:
-   The native legend must size according
-   to its content rather than stretching
-   across the Fieldset.
-
-   This prevents short labels such as
-   "Advanced Settings" from wrapping.
    ========================================== */
 
 .mizu-fieldset__legend {
   width: max-content;
-  max-width: 100%;
+  max-width: calc(100% - 1rem);
   box-sizing: border-box;
 
   margin: 0 0 0 -0.375rem;
   padding: 0 0.375rem;
 
   color: var(--mizu-text);
-
   white-space: nowrap;
 }
 
@@ -393,9 +384,9 @@ const styles = computed(() => ({
 
   gap: 0.5rem;
 
-  width: auto;
-  max-width: 100%;
-  min-width: 0;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
   box-sizing: border-box;
 
   font-family: inherit;
@@ -405,27 +396,21 @@ const styles = computed(() => ({
   letter-spacing: 0.01em;
 
   color: var(--mizu-text);
-
   white-space: nowrap;
 }
 
 /* ==========================================
    Legend Text
-
-   Keep the text on one line.
-
-   Ellipsis is used only when the entire
-   Fieldset is genuinely too narrow.
    ========================================== */
 
 .mizu-fieldset__legend-text {
   display: block;
 
-  flex: 0 1 auto;
-  min-width: 0;
+  flex: 0 0 auto;
+  min-width: max-content;
 
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
 
   white-space: nowrap;
   text-align: left;

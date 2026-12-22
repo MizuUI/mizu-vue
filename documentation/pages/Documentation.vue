@@ -39,6 +39,7 @@ import ImageCarouselDocs from './components/ImageCarousel.vue'
 import SkeletonDocs from './components/Skeleton.vue'
 import ProgressBarDocs from './components/ProgressBar.vue'
 import FileUploadDocs from './components/FileUpload.vue'
+import ListBoxDocs from './components/ListBox.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -75,6 +76,7 @@ const navigation = [
   { label: 'Skeleton', component: SkeletonDocs },
   { label: 'ProgressBar', component: ProgressBarDocs },
   { label: 'FileUpload', component: FileUploadDocs },
+  { label: 'ListBox', component: ListBoxDocs },
 ]
 
 /* ==========================================

@@ -2,11 +2,9 @@
 import { ref } from 'vue'
 import { ListBox, Button } from '@/index.js'
 
-
 /* ==========================================
    MizuUI - ListBox Documentation
    ========================================== */
-
 
 /* ==========================================
    Example Options
@@ -21,7 +19,6 @@ const options = [
   { label: 'Microsoft Teams', value: 'teams' },
 ]
 
-
 /* ==========================================
    Interactive Examples
    ========================================== */
@@ -32,9 +29,10 @@ const filteredSelected = ref(null)
 const glassSelected = ref('azure')
 const solidSelected = ref('sharepoint')
 const disabledSelected = ref('databricks')
+const disabledOptionSelected = ref(null)
 const customSelected = ref(null)
+const heightSelected = ref(null)
 const keyboardSelected = ref(null)
-
 
 /* ==========================================
    Disabled Options
@@ -48,7 +46,6 @@ const disabledOptions = [
   { label: 'Microsoft Fabric', value: 'fabric', disabled: true },
 ]
 
-
 /* ==========================================
    Custom Option Fields
    ========================================== */
@@ -58,7 +55,6 @@ const customOptions = [
   { name: 'Staging', id: 'staging' },
   { name: 'Development', id: 'development' },
 ]
-
 
 /* ==========================================
    Sizes
@@ -70,6 +66,9 @@ const sizes = [
   { label: 'Large', value: 'lg' },
 ]
 
+const sizeValues = ref(
+  Object.fromEntries(sizes.map((size) => [size.value, 'azure']))
+)
 
 /* ==========================================
    MizuUI Colours
@@ -89,6 +88,9 @@ const colours = [
   { label: 'Pink', value: 'pink' },
 ]
 
+const colourValues = ref(
+  Object.fromEntries(colours.map((colour) => [colour.value, 'azure']))
+)
 
 /* ==========================================
    Interaction
@@ -96,17 +98,15 @@ const colours = [
 
 const lastAction = ref('No selection made yet')
 
-
 function handleChange(value) {
   if (Array.isArray(value)) {
-    lastAction.value =
-      `${value.length} options selected`
+    lastAction.value = `${value.length} option${value.length === 1 ? '' : 's'} selected`
+  } else if (value === null || value === undefined) {
+    lastAction.value = 'Selection cleared'
   } else {
-    lastAction.value =
-      `Selected: ${value}`
+    lastAction.value = `Selected: ${value}`
   }
 }
-
 
 /* ==========================================
    Actions
@@ -114,20 +114,20 @@ function handleChange(value) {
 
 function clearSelection() {
   selected.value = null
+  handleChange(null)
 }
-
 
 function clearMultiple() {
   multipleSelected.value = []
+  handleChange([])
 }
-
 
 function selectAll() {
-  multipleSelected.value = options.map(
-    (option) => option.value
-  )
+  multipleSelected.value = options
+    .filter((option) => !option.disabled)
+    .map((option) => option.value)
+  handleChange(multipleSelected.value)
 }
-
 
 /* ==========================================
    Code Examples
@@ -153,19 +153,17 @@ const options = [
   />
 </template>`
 
-
 const singleCode = `<ListBox
   v-model="selected"
   :options="options"
+  @change="handleChange"
 />`
-
 
 const multipleCode = `<ListBox
   v-model="selected"
   :options="options"
   multiple
 />`
-
 
 const filterCode = `<ListBox
   v-model="selected"
@@ -174,20 +172,29 @@ const filterCode = `<ListBox
   filter-placeholder="Search services..."
 />`
 
-
-const glassCode = `<ListBox
+const variantCode = `<!-- Glass (default) -->
+<ListBox
   v-model="selected"
   :options="options"
   variant="glass"
-/>`
+/>
 
-
-const solidCode = `<ListBox
+<!-- Solid -->
+<ListBox
   v-model="selected"
   :options="options"
   variant="solid"
 />`
 
+const sizeCode = `<ListBox v-model="selected" :options="options" size="sm" />
+<ListBox v-model="selected" :options="options" size="md" />
+<ListBox v-model="selected" :options="options" size="lg" />`
+
+const colourCode = `<ListBox
+  v-model="selected"
+  :options="options"
+  color="blue"
+/>`
 
 const disabledCode = `<ListBox
   v-model="selected"
@@ -195,13 +202,16 @@ const disabledCode = `<ListBox
   disabled
 />`
 
+const disabledOptionsCode = `const options = [
+  { label: 'Azure', value: 'azure' },
+  { label: 'SharePoint', value: 'sharepoint', disabled: true },
+]
 
-const disabledOptionsCode = `<ListBox
+<ListBox
   v-model="selected"
   :options="options"
   option-disabled="disabled"
 />`
-
 
 const customCode = `<ListBox
   v-model="selected"
@@ -210,32 +220,21 @@ const customCode = `<ListBox
   option-value="id"
 />`
 
-
 const heightCode = `<ListBox
   v-model="selected"
   :options="options"
   max-height="10rem"
 />`
 
-
 const loadingCode = `<ListBox
   :options="[]"
   loading
 />`
 
-
 const emptyCode = `<ListBox
   :options="[]"
   placeholder="No results available"
 />`
-
-
-const colourCode = `<ListBox
-  v-model="selected"
-  :options="options"
-  color="blue"
-/>`
-
 
 const keyboardCode = `<ListBox
   v-model="selected"
@@ -243,7 +242,6 @@ const keyboardCode = `<ListBox
   aria-label="Choose a service"
 />`
 </script>
-
 
 <template>
   <!-- ======================================
@@ -276,7 +274,6 @@ const keyboardCode = `<ListBox
     </p>
   </section>
 
-
   <!-- ======================================
        Usage
        ====================================== -->
@@ -287,18 +284,14 @@ const keyboardCode = `<ListBox
 
       <p>
         Import ListBox from MizuUI and provide
-        an array of options.
-      </p>
-
-      <p>
-        Use v-model to bind the selected value.
-        Single selection is enabled by default.
+        an array of options. Use v-model to bind
+        the selected value. Single selection is
+        enabled by default.
       </p>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ usageCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Default
@@ -309,12 +302,8 @@ const keyboardCode = `<ListBox
       <h3>Default</h3>
 
       <p>
-        Click an option to select it.
-        The selected option uses the MizuUI
-        accent colour.
-      </p>
-
-      <p>
+        Click an option to select it. The selected
+        option uses the MizuUI accent colour.
         Use Clear to reset the selection.
       </p>
     </div>
@@ -324,6 +313,7 @@ const keyboardCode = `<ListBox
         <ListBox
           v-model="selected"
           :options="options"
+          aria-label="Choose a service"
           @change="handleChange"
         />
 
@@ -345,7 +335,6 @@ const keyboardCode = `<ListBox
     <pre class="docs-listbox-code"><code>{{ singleCode }}</code></pre>
   </section>
 
-
   <!-- ======================================
        Multiple Selection
        ====================================== -->
@@ -356,17 +345,14 @@ const keyboardCode = `<ListBox
 
       <p>
         Enable multiple to select several options
-        simultaneously.
+        at once. The value is an array of selected
+        values.
       </p>
 
       <p>
-        Click an option to toggle its selection.
-        Shift-click selects a contiguous range.
-      </p>
-
-      <p>
-        Multiple selection uses an array of
-        selected values.
+        Click an option to toggle it. Shift-click
+        selects a range of enabled options from the
+        last clicked option.
       </p>
     </div>
 
@@ -376,6 +362,7 @@ const keyboardCode = `<ListBox
           v-model="multipleSelected"
           :options="options"
           multiple
+          aria-label="Choose services"
           @change="handleChange"
         />
 
@@ -396,14 +383,14 @@ const keyboardCode = `<ListBox
 
         <span class="docs-listbox-value">
           {{ multipleSelected.length }}
-          options selected
+          option{{ multipleSelected.length === 1 ? '' : 's' }}
+          selected
         </span>
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ multipleCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Filtering
@@ -415,12 +402,8 @@ const keyboardCode = `<ListBox
 
       <p>
         Enable filter to display a search field
-        above the list.
-      </p>
-
-      <p>
-        Options are filtered by their labels
-        as the user types.
+        above the list. Options are matched against
+        their labels, ignoring case, as the user types.
       </p>
     </div>
 
@@ -431,13 +414,17 @@ const keyboardCode = `<ListBox
           :options="options"
           filter
           filter-placeholder="Search services..."
+          aria-label="Search and choose a service"
         />
+
+        <span class="docs-listbox-value">
+          Selected: {{ filteredSelected ?? 'None' }}
+        </span>
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ filterCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Variants
@@ -448,13 +435,9 @@ const keyboardCode = `<ListBox
       <h3>Variants</h3>
 
       <p>
-        Choose between Glass and Solid.
-      </p>
-
-      <p>
         Glass uses MizuUI's shared frosted-glass
-        material. Solid uses the standard
-        surface background.
+        material and is the default. Solid uses the
+        standard surface background.
       </p>
     </div>
 
@@ -467,6 +450,7 @@ const keyboardCode = `<ListBox
             v-model="glassSelected"
             :options="options"
             variant="glass"
+            aria-label="Glass example"
           />
         </div>
 
@@ -477,16 +461,14 @@ const keyboardCode = `<ListBox
             v-model="solidSelected"
             :options="options"
             variant="solid"
+            aria-label="Solid example"
           />
         </div>
       </div>
     </div>
 
-    <pre class="docs-listbox-code"><code>{{ glassCode }}</code></pre>
-
-    <pre class="docs-listbox-code"><code>{{ solidCode }}</code></pre>
+    <pre class="docs-listbox-code"><code>{{ variantCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Sizes
@@ -498,7 +480,7 @@ const keyboardCode = `<ListBox
 
       <p>
         ListBox supports small, medium and large
-        option sizes.
+        option sizes. Medium is the default.
       </p>
     </div>
 
@@ -512,14 +494,17 @@ const keyboardCode = `<ListBox
           <h4>{{ size.label }}</h4>
 
           <ListBox
+            v-model="sizeValues[size.value]"
             :options="options.slice(0, 3)"
             :size="size.value"
+            :aria-label="`${size.label} example`"
           />
         </div>
       </div>
     </div>
-  </section>
 
+    <pre class="docs-listbox-code"><code>{{ sizeCode }}</code></pre>
+  </section>
 
   <!-- ======================================
        Colours
@@ -530,13 +515,9 @@ const keyboardCode = `<ListBox
       <h3>Colours</h3>
 
       <p>
-        ListBox supports all eleven official
-        MizuUI colours.
-      </p>
-
-      <p>
-        The selected colour controls the
-        selection highlight and focus accents.
+        ListBox supports all eleven MizuUI colours.
+        The colour controls the selection highlight
+        and focus accents.
       </p>
     </div>
 
@@ -550,9 +531,10 @@ const keyboardCode = `<ListBox
           <h4>{{ colour.label }}</h4>
 
           <ListBox
-            :model-value="'azure'"
+            v-model="colourValues[colour.value]"
             :options="options.slice(0, 3)"
             :color="colour.value"
+            :aria-label="`${colour.label} example`"
             size="sm"
             max-height="10rem"
           />
@@ -563,7 +545,6 @@ const keyboardCode = `<ListBox
     <pre class="docs-listbox-code"><code>{{ colourCode }}</code></pre>
   </section>
 
-
   <!-- ======================================
        Disabled
        ====================================== -->
@@ -573,13 +554,9 @@ const keyboardCode = `<ListBox
       <h3>Disabled</h3>
 
       <p>
-        Set disabled to prevent interaction
-        with the entire ListBox.
-      </p>
-
-      <p>
-        The selected value remains visible
-        in a muted state.
+        Set disabled to prevent interaction with the
+        entire ListBox. The selected value remains
+        visible in a muted state.
       </p>
     </div>
 
@@ -589,13 +566,13 @@ const keyboardCode = `<ListBox
           v-model="disabledSelected"
           :options="options"
           disabled
+          aria-label="Disabled example"
         />
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ disabledCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Disabled Options
@@ -606,28 +583,30 @@ const keyboardCode = `<ListBox
       <h3>Disabled Options</h3>
 
       <p>
-        Individual options can be disabled
-        without disabling the entire ListBox.
-      </p>
-
-      <p>
-        Disabled options cannot be selected
-        and are skipped during keyboard navigation.
+        Individual options can be disabled without
+        disabling the entire ListBox. Disabled options
+        cannot be selected and are skipped during
+        keyboard navigation.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-listbox-feature">
         <ListBox
+          v-model="disabledOptionSelected"
           :options="disabledOptions"
           option-disabled="disabled"
+          aria-label="Disabled options example"
         />
+
+        <span class="docs-listbox-value">
+          Selected: {{ disabledOptionSelected ?? 'None' }}
+        </span>
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ disabledOptionsCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Custom Option Fields
@@ -638,14 +617,10 @@ const keyboardCode = `<ListBox
       <h3>Custom Option Fields</h3>
 
       <p>
-        Use optionLabel and optionValue when
-        your option objects use different
-        property names.
-      </p>
-
-      <p>
-        This allows ListBox to work directly
-        with application data structures.
+        Use optionLabel and optionValue when your
+        option objects use different property names,
+        so ListBox can work directly with application
+        data.
       </p>
     </div>
 
@@ -656,6 +631,7 @@ const keyboardCode = `<ListBox
           :options="customOptions"
           option-label="name"
           option-value="id"
+          aria-label="Choose an environment"
         />
 
         <span class="docs-listbox-value">
@@ -667,7 +643,6 @@ const keyboardCode = `<ListBox
     <pre class="docs-listbox-code"><code>{{ customCode }}</code></pre>
   </section>
 
-
   <!-- ======================================
        Maximum Height
        ====================================== -->
@@ -677,28 +652,25 @@ const keyboardCode = `<ListBox
       <h3>Maximum Height</h3>
 
       <p>
-        Use maxHeight to control the height
-        of the visible list.
-      </p>
-
-      <p>
-        When the options exceed the available
-        height, the list becomes scrollable.
+        Use maxHeight to control the height of the
+        visible list. When the options exceed it,
+        the list scrolls.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-listbox-feature">
         <ListBox
+          v-model="heightSelected"
           :options="options"
           max-height="10rem"
+          aria-label="Maximum height example"
         />
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ heightCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Loading
@@ -709,12 +681,8 @@ const keyboardCode = `<ListBox
       <h3>Loading</h3>
 
       <p>
-        Enable loading while options are
-        being retrieved.
-      </p>
-
-      <p>
-        Interaction is disabled until
+        Enable loading while options are being
+        retrieved. Interaction is disabled until
         loading is complete.
       </p>
     </div>
@@ -724,13 +692,13 @@ const keyboardCode = `<ListBox
         <ListBox
           :options="[]"
           loading
+          aria-label="Loading example"
         />
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ loadingCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Empty State
@@ -741,13 +709,9 @@ const keyboardCode = `<ListBox
       <h3>Empty State</h3>
 
       <p>
-        ListBox displays an empty state when
-        no options are available.
-      </p>
-
-      <p>
-        Use placeholder to customise the
-        empty message.
+        ListBox displays an empty state when no
+        options are available. Use placeholder to
+        customise the message.
       </p>
     </div>
 
@@ -756,13 +720,13 @@ const keyboardCode = `<ListBox
         <ListBox
           :options="[]"
           placeholder="No results available"
+          aria-label="Empty example"
         />
       </div>
     </div>
 
     <pre class="docs-listbox-code"><code>{{ emptyCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Keyboard
@@ -773,14 +737,9 @@ const keyboardCode = `<ListBox
       <h3>Keyboard</h3>
 
       <p>
-        ListBox supports keyboard navigation
-        and selection using the
-        aria-activedescendant pattern.
-      </p>
-
-      <p>
-        Focus the list using Tab, then use
-        the arrow keys to navigate options.
+        The list itself receives focus and the active
+        option is tracked with aria-activedescendant.
+        Tab into the list, then use the arrow keys.
       </p>
     </div>
 
@@ -791,6 +750,10 @@ const keyboardCode = `<ListBox
           :options="options"
           aria-label="Choose a service"
         />
+
+        <span class="docs-listbox-value">
+          Selected: {{ keyboardSelected ?? 'None' }}
+        </span>
       </div>
     </div>
 
@@ -806,7 +769,7 @@ const keyboardCode = `<ListBox
         <tbody>
           <tr>
             <td>Tab</td>
-            <td>Focus the list</td>
+            <td>Move focus into or out of the list</td>
           </tr>
 
           <tr>
@@ -831,20 +794,19 @@ const keyboardCode = `<ListBox
 
           <tr>
             <td>Enter / Space</td>
-            <td>Select or toggle the focused option</td>
-          </tr>
-
-          <tr>
-            <td>Shift + Click</td>
-            <td>Select a range in multiple mode</td>
+            <td>Select, or toggle in multiple mode, the active option</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <p class="docs-listbox-note">
+      In multiple mode, Shift + Click also selects a range
+      of enabled options.
+    </p>
+
     <pre class="docs-listbox-code"><code>{{ keyboardCode }}</code></pre>
   </section>
-
 
   <!-- ======================================
        Interaction
@@ -855,12 +817,8 @@ const keyboardCode = `<ListBox
       <h3>Interaction</h3>
 
       <p>
-        ListBox emits a change event whenever
-        the selection changes.
-      </p>
-
-      <p>
-        Interact with the Default or Multiple
+        ListBox emits a change event whenever the
+        selection changes. Use the Default or Multiple
         Selection examples to see the latest event.
       </p>
     </div>
@@ -876,7 +834,6 @@ const keyboardCode = `<ListBox
     </div>
   </section>
 
-
   <!-- ======================================
        Accessibility
        ====================================== -->
@@ -885,35 +842,16 @@ const keyboardCode = `<ListBox
     <div class="docs-section-heading">
       <h3>Accessibility</h3>
 
-      <p>
-        ListBox uses role="listbox" and
-        role="option" to expose selection
-        semantics to assistive technologies.
-      </p>
-
-      <p>
-        Selected options expose aria-selected.
-        Disabled options expose aria-disabled.
-      </p>
-
-      <p>
-        Multiple selection uses
-        aria-multiselectable.
-      </p>
-
-      <p>
-        Keyboard navigation uses
-        aria-activedescendant to identify
-        the active option.
-      </p>
-
-      <p>
-        Reduced-motion preferences are respected
-        by disabling decorative transitions.
-      </p>
+      <ul class="docs-listbox-list">
+        <li>Uses role="listbox" and role="option" to expose selection semantics.</li>
+        <li>Selected options expose aria-selected; disabled options expose aria-disabled.</li>
+        <li>Multiple selection sets aria-multiselectable.</li>
+        <li>Keyboard navigation uses aria-activedescendant to identify the active option.</li>
+        <li>Always provide an aria-label (or equivalent) that describes the list's purpose.</li>
+        <li>Reduced-motion preferences disable decorative transitions.</li>
+      </ul>
     </div>
   </section>
-
 
   <!-- ======================================
        Properties
@@ -944,7 +882,7 @@ const keyboardCode = `<ListBox
             <td>modelValue</td>
             <td>String / Number / Boolean / Array / Object</td>
             <td>null</td>
-            <td>Selected value or array of values</td>
+            <td>Selected value, or array of values in multiple mode</td>
           </tr>
 
           <tr>
@@ -1059,7 +997,6 @@ const keyboardCode = `<ListBox
     </div>
   </section>
 
-
   <!-- ======================================
        Events
        ====================================== -->
@@ -1086,14 +1023,14 @@ const keyboardCode = `<ListBox
         <tbody>
           <tr>
             <td>update:modelValue</td>
-            <td>Value / Array</td>
-            <td>Emitted when the selected value changes</td>
+            <td>value | value[]</td>
+            <td>Emitted when the selection changes; used by v-model</td>
           </tr>
 
           <tr>
             <td>change</td>
-            <td>Value / Array</td>
-            <td>Emitted after a selection changes</td>
+            <td>value | value[]</td>
+            <td>Emitted after a user changes the selection</td>
           </tr>
         </tbody>
       </table>
@@ -1101,243 +1038,105 @@ const keyboardCode = `<ListBox
   </section>
 </template>
 
-
 <style scoped>
 /* ==========================================
-   MizuUI - ListBox Documentation
-   ========================================== */
-
-
-/* ==========================================
-   Section Spacing
+   Section spacing
    ========================================== */
 
 .docs-intro {
   margin-bottom: 3rem;
 }
 
-
-.docs-intro > * + * {
-  margin-top: 1rem;
-}
-
-
 .docs-section {
-  margin-top: 0;
-  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
 }
 
-
-.docs-section + .docs-section {
-  margin-top: 3rem;
+.docs-section:last-child {
+  margin-bottom: 1rem;
 }
 
-
-.docs-section-heading {
-  margin-bottom: 1.5rem;
+.docs-section-heading p {
+  margin: 0.5rem 0 0;
 }
-
-
-.docs-section-heading > * {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-
-.docs-section-heading > * + * {
-  margin-top: 0.75rem;
-}
-
 
 /* ==========================================
-   Preview and Table Spacing
-   ========================================== */
-
-.docs-section > .docs-preview {
-  margin-top: 1.5rem;
-  margin-bottom: 0;
-}
-
-
-.docs-section > .docs-table-wrapper {
-  margin-top: 1.5rem;
-}
-
-
-.docs-section > .docs-listbox-code {
-  margin-top: 1.5rem;
-}
-
-
-.docs-section > .docs-listbox-code + .docs-listbox-code {
-  margin-top: 1rem;
-}
-
-
-/* ==========================================
-   Feature Examples
+   Examples
    ========================================== */
 
 .docs-listbox-feature {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-
-  width: 100%;
-  max-width: 28rem;
-}
-
-
-/* ==========================================
-   Grid Examples
-   ========================================== */
-
-.docs-listbox-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-
-  gap: 1.5rem;
-  width: 100%;
-}
-
-
-.docs-listbox-example {
-  display: flex;
-  flex-direction: column;
   gap: 0.75rem;
-
-  min-width: 0;
-}
-
-
-.docs-listbox-example h4 {
-  margin: 0;
-
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--mizu-text);
-}
-
-
-/* ==========================================
-   Colour Grid
-   ========================================== */
-
-.docs-listbox-colour-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-
-  gap: 1.5rem;
   width: 100%;
+  max-width: 22rem;
 }
-
-
-.docs-listbox-colour {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-
-  min-width: 0;
-}
-
-
-.docs-listbox-colour h4 {
-  margin: 0;
-
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--mizu-text-muted);
-}
-
-
-/* ==========================================
-   Selection Value
-   ========================================== */
-
-.docs-listbox-value {
-  font-size: var(--mizu-font-size-md);
-  font-weight: 500;
-  color: var(--mizu-text-muted);
-}
-
-
-/* ==========================================
-   Actions
-   ========================================== */
 
 .docs-listbox-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
+.docs-listbox-value {
+  font-size: 0.875rem;
+  color: var(--mizu-text-muted);
+}
+
+.docs-listbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.docs-listbox-colour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.docs-listbox-example h4,
+.docs-listbox-colour h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mizu-text-muted);
+}
+
+.docs-listbox-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--mizu-text-muted);
+}
+
+.docs-listbox-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  line-height: 1.7;
+}
+
+.docs-interaction {
+  font-size: 0.9375rem;
+  color: var(--mizu-text);
+}
 
 /* ==========================================
-   Code Examples
+   Code
    ========================================== */
 
 .docs-listbox-code {
-  display: block;
-
-  width: 100%;
   margin: 0;
   padding: 1rem 1.25rem;
-
   overflow-x: auto;
-  box-sizing: border-box;
-
-  border: 1px solid var(--mizu-glass-border);
+  border: 1px solid var(--mizu-border);
   border-radius: 0.75rem;
-
   background: var(--mizu-glass-bg);
+  font-size: 0.8125rem;
+  line-height: 1.6;
   color: var(--mizu-text);
-
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
-
-  font-size: 0.8rem;
-  line-height: 1.65;
-
-  white-space: pre;
-  tab-size: 2;
-}
-
-
-.docs-listbox-code code {
-  font: inherit;
-}
-
-
-/* ==========================================
-   Responsive Spacing
-   ========================================== */
-
-@media (max-width: 640px) {
-  .docs-intro {
-    margin-bottom: 2rem;
-  }
-
-  .docs-section + .docs-section {
-    margin-top: 2.5rem;
-  }
-
-  .docs-section-heading {
-    margin-bottom: 1.25rem;
-  }
-
-  .docs-listbox-grid,
-  .docs-listbox-colour-grid {
-    gap: 1.25rem;
-  }
-
-  .docs-listbox-code {
-    padding: 0.875rem 1rem;
-  }
 }
 </style>

@@ -10,7 +10,6 @@ import {
    MizuUI - ListBox
    ========================================== */
 
-
 /* ==========================================
    Properties
    ========================================== */
@@ -115,7 +114,6 @@ const props = defineProps({
   },
 })
 
-
 /* ==========================================
    Events
    ========================================== */
@@ -124,7 +122,6 @@ const emit = defineEmits([
   'update:modelValue',
   'change',
 ])
-
 
 /* ==========================================
    State
@@ -137,8 +134,8 @@ const anchorIndex = ref(-1)
 const listRef = ref(null)
 const optionRefs = ref([])
 
-const uid = `mizu-listbox-${Math.random().toString(36).slice(2, 10)}`
-
+const uid =
+  `mizu-listbox-${Math.random().toString(36).slice(2, 10)}`
 
 /* ==========================================
    Normalise Options
@@ -153,20 +150,23 @@ const normalizedOptions = computed(() =>
     return {
       id: `${uid}-option-${index}`,
       index,
+
       label: isObject
         ? String(option[props.optionLabel] ?? '')
         : String(option),
+
       value: isObject
         ? option[props.optionValue]
         : option,
+
       disabled: isObject
         ? Boolean(option[props.optionDisabled])
         : false,
+
       original: option,
     }
   })
 )
-
 
 /* ==========================================
    Filtering
@@ -186,7 +186,6 @@ const visibleOptions = computed(() => {
   )
 })
 
-
 /* ==========================================
    Selection
    ========================================== */
@@ -203,22 +202,42 @@ const selectedValues = computed(() => {
     : [props.modelValue]
 })
 
-
 function isSelected(option) {
   return selectedValues.value.some(
     (value) => Object.is(value, option.value)
   )
 }
 
+function sameSelection(a, b) {
+  if (a.length !== b.length) {
+    return false
+  }
+
+  return a.every((value, index) =>
+    Object.is(value, b[index])
+  )
+}
 
 function emitSelection(value) {
+  if (props.multiple) {
+    const next = Array.isArray(value)
+      ? value
+      : []
+
+    if (sameSelection(selectedValues.value, next)) {
+      return
+    }
+  } else if (Object.is(props.modelValue, value)) {
+    return
+  }
+
   emit('update:modelValue', value)
   emit('change', value)
 }
 
-
 function selectOption(option, event = null) {
   if (
+    !option ||
     props.disabled ||
     props.loading ||
     option.disabled
@@ -227,47 +246,66 @@ function selectOption(option, event = null) {
   }
 
   if (!props.multiple) {
-    if (!Object.is(props.modelValue, option.value)) {
-      emitSelection(option.value)
-    }
-
+    anchorIndex.value = option.index
+    emitSelection(option.value)
     return
   }
 
   const current = [...selectedValues.value]
 
-  // Shift-click selects a contiguous range
-  // of enabled visible options.
+  /* ========================================
+     Shift Range Selection
+     ======================================== */
+
   if (
     event?.shiftKey &&
     anchorIndex.value >= 0
   ) {
-    const start = Math.min(
-      anchorIndex.value,
-      option.index
-    )
+    const anchorVisibleIndex =
+      visibleOptions.value.findIndex(
+        (item) => item.index === anchorIndex.value
+      )
 
-    const end = Math.max(
-      anchorIndex.value,
-      option.index
-    )
+    const targetVisibleIndex =
+      visibleOptions.value.findIndex(
+        (item) => item.index === option.index
+      )
 
-    for (const item of normalizedOptions.value) {
-      if (
-        item.index >= start &&
-        item.index <= end &&
-        !item.disabled &&
-        !current.some(
-          (value) => Object.is(value, item.value)
-        )
-      ) {
-        current.push(item.value)
+    if (
+      anchorVisibleIndex >= 0 &&
+      targetVisibleIndex >= 0
+    ) {
+      const start = Math.min(
+        anchorVisibleIndex,
+        targetVisibleIndex
+      )
+
+      const end = Math.max(
+        anchorVisibleIndex,
+        targetVisibleIndex
+      )
+
+      for (let index = start; index <= end; index++) {
+        const item = visibleOptions.value[index]
+
+        if (
+          !item.disabled &&
+          !current.some(
+            (value) => Object.is(value, item.value)
+          )
+        ) {
+          current.push(item.value)
+        }
       }
-    }
 
-    emitSelection(current)
-    return
+      emitSelection(current)
+      return
+    }
   }
+
+  /* ========================================
+     Toggle Selection
+     ======================================== */
 
   const existingIndex = current.findIndex(
     (value) => Object.is(value, option.value)
@@ -280,9 +318,9 @@ function selectOption(option, event = null) {
   }
 
   anchorIndex.value = option.index
+
   emitSelection(current)
 }
-
 
 /* ==========================================
    Keyboard Navigation
@@ -293,7 +331,6 @@ function firstEnabledIndex() {
     (option) => !option.disabled
   )
 }
-
 
 function lastEnabledIndex() {
   for (
@@ -309,15 +346,20 @@ function lastEnabledIndex() {
   return -1
 }
 
-
 function findNextEnabled(start, direction) {
   const options = visibleOptions.value
 
-  if (!options.length) return -1
+  if (!options.length) {
+    return -1
+  }
 
   let index = start
 
-  for (let attempts = 0; attempts < options.length; attempts++) {
+  for (
+    let attempts = 0;
+    attempts < options.length;
+    attempts++
+  ) {
     index =
       (index + direction + options.length) %
       options.length
@@ -330,9 +372,14 @@ function findNextEnabled(start, direction) {
   return -1
 }
 
-
 function focusOption(index) {
-  if (index < 0) return
+  if (
+    index < 0 ||
+    index >= visibleOptions.value.length ||
+    visibleOptions.value[index].disabled
+  ) {
+    return
+  }
 
   focusedIndex.value = index
 
@@ -343,15 +390,17 @@ function focusOption(index) {
   })
 }
 
-
 function onKeydown(event) {
-  if (props.disabled || props.loading) return
+  if (props.disabled || props.loading) {
+    return
+  }
 
   let nextIndex = focusedIndex.value
 
   switch (event.key) {
     case 'ArrowDown':
       event.preventDefault()
+
       nextIndex = findNextEnabled(
         focusedIndex.value,
         1
@@ -360,12 +409,14 @@ function onKeydown(event) {
 
     case 'ArrowUp':
       event.preventDefault()
-      nextIndex = findNextEnabled(
+
+      nextIndex =
         focusedIndex.value < 0
-          ? 0
-          : focusedIndex.value,
-        -1
-      )
+          ? lastEnabledIndex()
+          : findNextEnabled(
+              focusedIndex.value,
+              -1
+            )
       break
 
     case 'Home':
@@ -398,13 +449,21 @@ function onKeydown(event) {
   focusOption(nextIndex)
 }
 
-
 /* ==========================================
    Focus Management
    ========================================== */
 
 function onFocus() {
-  if (focusedIndex.value >= 0) return
+  if (props.disabled || props.loading) {
+    return
+  }
+
+  const currentOption =
+    visibleOptions.value[focusedIndex.value]
+
+  if (currentOption && !currentOption.disabled) {
+    return
+  }
 
   const selectedIndex = visibleOptions.value.findIndex(
     (option) =>
@@ -418,12 +477,67 @@ function onFocus() {
       : firstEnabledIndex()
 }
 
+function onOptionClick(option, index, event) {
+  if (
+    props.disabled ||
+    props.loading ||
+    option.disabled
+  ) {
+    return
+  }
 
-watch(visibleOptions, () => {
-  focusedIndex.value = firstEnabledIndex()
+  focusedIndex.value = index
+
+  listRef.value?.focus({
+    preventScroll: true,
+  })
+
+  selectOption(option, event)
+}
+
+/* ==========================================
+   Options / Filter Changes
+   ========================================== */
+
+watch(visibleOptions, (nextOptions, previousOptions) => {
+  const previousActive =
+    previousOptions?.[focusedIndex.value]
+
+  const preservedIndex = previousActive
+    ? nextOptions.findIndex(
+        (option) =>
+          option.id === previousActive.id &&
+          !option.disabled
+      )
+    : -1
+
+  focusedIndex.value =
+    preservedIndex >= 0
+      ? preservedIndex
+      : nextOptions.findIndex(
+          (option) => !option.disabled
+        )
+
   optionRefs.value = []
+
+  if (
+    anchorIndex.value >= 0 &&
+    !normalizedOptions.value.some(
+      (option) => option.index === anchorIndex.value
+    )
+  ) {
+    anchorIndex.value = -1
+  }
 })
 
+watch(
+  () => [props.disabled, props.loading],
+  ([disabled, loading]) => {
+    if (disabled || loading) {
+      focusedIndex.value = -1
+    }
+  }
+)
 
 /* ==========================================
    Appearance
@@ -432,9 +546,11 @@ watch(visibleOptions, () => {
 const classes = computed(() => [
   'mizu-component',
   'mizu-listbox',
+
   `mizu-listbox--${props.variant}`,
   `mizu-listbox--${props.color}`,
   `mizu-listbox--${props.size}`,
+
   {
     'mizu-glass': props.variant === 'glass',
     'mizu-listbox--disabled': props.disabled,
@@ -445,11 +561,11 @@ const classes = computed(() => [
 const styles = computed(() => ({
   '--mizu-listbox-color':
     `var(--mizu-${props.color})`,
+
   '--mizu-listbox-max-height':
     props.maxHeight,
 }))
 </script>
-
 
 <template>
   <div
@@ -470,10 +586,10 @@ const styles = computed(() => ({
         class="mizu-listbox__filter-input"
         :placeholder="filterPlaceholder"
         :disabled="disabled || loading"
-        aria-label="Filter options"
+        :aria-label="`Filter ${ariaLabel.toLowerCase()}`"
+        autocomplete="off"
       />
     </div>
-
 
     <!-- ======================================
          List
@@ -484,10 +600,14 @@ const styles = computed(() => ({
       class="mizu-listbox__list"
       role="listbox"
       :aria-label="ariaLabel"
-      :aria-multiselectable="multiple || undefined"
-      :aria-disabled="disabled || undefined"
+      :aria-multiselectable="multiple ? 'true' : undefined"
+      :aria-disabled="disabled || loading ? 'true' : undefined"
+      :aria-busy="loading ? 'true' : undefined"
       :aria-activedescendant="
-        focusedIndex >= 0
+        !disabled &&
+        !loading &&
+        focusedIndex >= 0 &&
+        !visibleOptions[focusedIndex]?.disabled
           ? visibleOptions[focusedIndex]?.id
           : undefined
       "
@@ -495,6 +615,10 @@ const styles = computed(() => ({
       @focus="onFocus"
       @keydown="onKeydown"
     >
+      <!-- ==================================
+           Loading
+           ================================== -->
+
       <div
         v-if="loading"
         class="mizu-listbox__empty"
@@ -503,12 +627,20 @@ const styles = computed(() => ({
         Loading options...
       </div>
 
+      <!-- ==================================
+           Empty
+           ================================== -->
+
       <div
         v-else-if="!visibleOptions.length"
         class="mizu-listbox__empty"
       >
         {{ placeholder }}
       </div>
+
+      <!-- ==================================
+           Options
+           ================================== -->
 
       <template v-else>
         <div
@@ -524,18 +656,17 @@ const styles = computed(() => ({
           :class="{
             'mizu-listbox__option--selected':
               isSelected(option),
+
             'mizu-listbox__option--focused':
               focusedIndex === index,
+
             'mizu-listbox__option--disabled':
               option.disabled,
           }"
           role="option"
           :aria-selected="isSelected(option)"
-          :aria-disabled="option.disabled || undefined"
-          @click="
-            focusedIndex = index;
-            selectOption(option, $event)
-          "
+          :aria-disabled="option.disabled ? 'true' : undefined"
+          @click="onOptionClick(option, index, $event)"
         >
           <span class="mizu-listbox__option-label">
             {{ option.label }}
@@ -554,7 +685,6 @@ const styles = computed(() => ({
   </div>
 </template>
 
-
 <style scoped>
 /* ==========================================
    MizuUI - ListBox
@@ -563,6 +693,37 @@ const styles = computed(() => ({
 .mizu-listbox {
   --mizu-listbox-color: var(--mizu-mizu);
   --mizu-listbox-max-height: 16rem;
+
+  /*
+   * Neutral interaction surfaces.
+   *
+   * Using text colour rather than the accent
+   * prevents bright hover backgrounds.
+   */
+
+  --mizu-listbox-hover: color-mix(
+    in srgb,
+    var(--mizu-text) 6%,
+    transparent
+  );
+
+  --mizu-listbox-hover-selected: color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 14%,
+    transparent
+  );
+
+  --mizu-listbox-selected: color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 10%,
+    transparent
+  );
+
+  --mizu-listbox-input-bg: color-mix(
+    in srgb,
+    var(--mizu-text) 3%,
+    transparent
+  );
 
   display: flex;
   flex-direction: column;
@@ -581,20 +742,18 @@ const styles = computed(() => ({
   color: var(--mizu-text);
 }
 
-
 /* ==========================================
    Variants
    ========================================== */
 
 .mizu-listbox--glass {
   border-color: var(--mizu-glass-border);
+  background: var(--mizu-glass-bg);
 }
-
 
 .mizu-listbox--solid {
   background: var(--mizu-surface);
 }
-
 
 /* ==========================================
    Sizes
@@ -605,18 +764,15 @@ const styles = computed(() => ({
   --mizu-listbox-font-size: var(--mizu-font-size-sm);
 }
 
-
 .mizu-listbox--md {
   --mizu-listbox-padding: 0.75rem 1rem;
   --mizu-listbox-font-size: var(--mizu-font-size-md);
 }
 
-
 .mizu-listbox--lg {
   --mizu-listbox-padding: 1rem 1.25rem;
   --mizu-listbox-font-size: var(--mizu-font-size-lg);
 }
-
 
 /* ==========================================
    Filter
@@ -625,30 +781,40 @@ const styles = computed(() => ({
 .mizu-listbox__filter {
   padding: 0.75rem;
 
-  border-bottom: 1px solid var(--mizu-border);
-}
+  border: none;
 
+  background: transparent;
+}
 
 /* ==========================================
    Filter Input
    ========================================== */
 
 .mizu-listbox__filter-input {
+  display: block;
+
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 
   padding: 0.625rem 0.75rem;
 
-  border: 1px solid var(--mizu-border);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 65%,
+    transparent
+  );
+
   border-radius: 0.625rem;
 
-  background: var(--mizu-glass-bg);
+  background: var(--mizu-listbox-input-bg);
 
   color: var(--mizu-text);
-  caret-color: var(--mizu-text);
+  caret-color: var(--mizu-listbox-color);
 
-  font: inherit;
+  font-family: inherit;
   font-size: var(--mizu-font-size-md);
+  line-height: 1.5;
 
   -webkit-appearance: none;
   appearance: none;
@@ -656,10 +822,40 @@ const styles = computed(() => ({
   outline: none;
 
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
+/* ==========================================
+   Filter Hover
+   ========================================== */
+
+.mizu-listbox__filter-input:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--mizu-text) 5%,
+    transparent
+  );
+
+  border-color: var(--mizu-listbox-color);
+}
+
+/* ==========================================
+   Filter Focus
+   ========================================== */
+
+.mizu-listbox__filter-input:focus {
+  background: var(--mizu-listbox-input-bg);
+
+  border-color: var(--mizu-listbox-color);
+
+  box-shadow: 0 0 0 2px color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 15%,
+    transparent
+  );
+}
 
 /* ==========================================
    Filter Placeholder
@@ -670,18 +866,60 @@ const styles = computed(() => ({
   opacity: 1;
 }
 
+/* ==========================================
+   Filter Hover
+   ========================================== */
 
+.mizu-listbox__filter-input:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--mizu-text) 5%,
+    transparent
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-text) 18%,
+    var(--mizu-border)
+  );
+}
+
+/* ==========================================
+   Filter Focus
+   ========================================== */
 
 .mizu-listbox__filter-input:focus {
+  background: var(--mizu-listbox-input-bg);
+
   border-color: var(--mizu-listbox-color);
 
-  box-shadow: 0 0 0 3px color-mix(
+  box-shadow: 0 0 0 2px color-mix(
     in srgb,
-    var(--mizu-listbox-color) 15%,
+    var(--mizu-listbox-color) 12%,
     transparent
   );
 }
 
+/* ==========================================
+   Filter Disabled
+   ========================================== */
+
+.mizu-listbox__filter-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Search Input Native Controls
+   ========================================== */
+
+.mizu-listbox__filter-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+.mizu-listbox__filter-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
 
 /* ==========================================
    List
@@ -690,12 +928,29 @@ const styles = computed(() => ({
 .mizu-listbox__list {
   max-height: var(--mizu-listbox-max-height);
   overflow-y: auto;
+  overscroll-behavior: contain;
 
   padding: 0.375rem;
 
   outline: none;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--mizu-border)
+    transparent;
 }
 
+/* ==========================================
+   List Keyboard Focus
+   ========================================== */
+
+.mizu-listbox__list:focus-visible {
+  box-shadow: inset 0 0 0 1px color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 30%,
+    transparent
+  );
+}
 
 /* ==========================================
    Options
@@ -705,58 +960,114 @@ const styles = computed(() => ({
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 0.75rem;
+
+  min-width: 0;
 
   padding: var(--mizu-listbox-padding);
 
+  border: 1px solid transparent;
   border-radius: 0.625rem;
 
+  background: transparent;
+
   font-size: var(--mizu-listbox-font-size);
+  line-height: 1.45;
+
   color: var(--mizu-text);
 
   cursor: pointer;
   user-select: none;
 
   transition:
-    background 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
     color 0.15s ease;
 }
 
+/* ==========================================
+   Option Label
+   ========================================== */
 
-.mizu-listbox__option:hover:not(
-  .mizu-listbox__option--disabled
-) {
-  background: color-mix(
-    in srgb,
-    var(--mizu-listbox-color) 10%,
-    transparent
-  );
+.mizu-listbox__option-label {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
 }
 
+/* ==========================================
+   Hover
+   ========================================== */
+
+@media (hover: hover) {
+  .mizu-listbox__option:hover:not(
+    .mizu-listbox__option--disabled
+  ):not(
+    .mizu-listbox__option--selected
+  ) {
+    background: var(--mizu-listbox-hover);
+  }
+
+  .mizu-listbox__option--selected:hover:not(
+    .mizu-listbox__option--disabled
+  ) {
+    background: var(--mizu-listbox-hover-selected);
+  }
+}
+
+/* ==========================================
+   Selected
+   ========================================== */
 
 .mizu-listbox__option--selected {
-  background: color-mix(
+  background: var(--mizu-listbox-selected);
+
+  /*
+   * Preserve readable text in dark mode.
+   *
+   * Accent colours such as black, white and
+   * cyan should not replace the text colour.
+   */
+
+  color: var(--mizu-text);
+  font-weight: 600;
+
+  border-color: color-mix(
     in srgb,
-    var(--mizu-listbox-color) 18%,
+    var(--mizu-listbox-color) 16%,
     transparent
   );
-
-  color: var(--mizu-listbox-color);
-  font-weight: 600;
 }
 
+/* ==========================================
+   Focused
+   ========================================== */
 
 .mizu-listbox__option--focused {
+  /*
+   * Focus is only visually highlighted when
+   * keyboard focus is on the list.
+   */
+}
+
+.mizu-listbox__list:focus-visible
+.mizu-listbox__option--focused:not(
+  .mizu-listbox__option--disabled
+) {
   outline: 2px solid var(--mizu-focus);
   outline-offset: -2px;
 }
 
+/* ==========================================
+   Disabled Option
+   ========================================== */
 
 .mizu-listbox__option--disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
 
 /* ==========================================
    Check
@@ -764,13 +1075,13 @@ const styles = computed(() => ({
 
 .mizu-listbox__check {
   flex-shrink: 0;
+
   font-weight: 700;
   color: var(--mizu-listbox-color);
 }
 
-
 /* ==========================================
-   Empty
+   Empty / Loading
    ========================================== */
 
 .mizu-listbox__empty {
@@ -782,7 +1093,6 @@ const styles = computed(() => ({
   color: var(--mizu-text-muted);
 }
 
-
 /* ==========================================
    Disabled
    ========================================== */
@@ -792,6 +1102,13 @@ const styles = computed(() => ({
   pointer-events: none;
 }
 
+/* ==========================================
+   Loading
+   ========================================== */
+
+.mizu-listbox--loading {
+  cursor: progress;
+}
 
 /* ==========================================
    Reduced Motion

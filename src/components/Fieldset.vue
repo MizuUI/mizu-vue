@@ -12,12 +12,11 @@ import Icon from './Icon.vue'
 /* ==========================================
    MizuUI - Fieldset
 
-   Purpose: semantically group related form
-   controls. Visually an outlined group with
-   the native legend set into the top border.
-   No surface, no glass: it sits on whatever
-   is behind it, so it nests cleanly inside
-   Panels, Cards and Dialogs.
+   Semantic grouping for related form controls.
+
+   Uses a native fieldset and legend with
+   an outlined appearance rather than a
+   Panel-style content surface.
    ========================================== */
 
 /* ==========================================
@@ -30,7 +29,6 @@ const props = defineProps({
     default: '',
   },
 
-  // Optional icon shown before the legend text
   icon: {
     type: String,
     default: '',
@@ -46,9 +44,6 @@ const props = defineProps({
     default: false,
   },
 
-  // Natively disables descendant form controls.
-  // Controls inside the legend (the toggle)
-  // remain usable, per the HTML specification.
   disabled: {
     type: Boolean,
     default: false,
@@ -101,10 +96,13 @@ const slots = useSlots()
 const uid = useId()
 const contentId = `${uid}-content`
 
-// Works with or without v-model:collapsed
 const isCollapsed = ref(
   props.collapsible && props.collapsed
 )
+
+/* ==========================================
+   Synchronise State
+   ========================================== */
 
 watch(
   () => [props.collapsed, props.collapsible],
@@ -112,6 +110,10 @@ watch(
     isCollapsed.value = collapsible && collapsed
   }
 )
+
+/* ==========================================
+   Legend
+   ========================================== */
 
 const hasLegend = computed(() =>
   Boolean(
@@ -127,7 +129,9 @@ const hasLegend = computed(() =>
    ========================================== */
 
 function toggle(event) {
-  if (!props.collapsible) return
+  if (!props.collapsible) {
+    return
+  }
 
   const next = !isCollapsed.value
 
@@ -140,7 +144,10 @@ function toggle(event) {
     originalEvent: event,
   })
 
-  emit(next ? 'collapse' : 'expand', event)
+  emit(
+    next ? 'collapse' : 'expand',
+    event
+  )
 }
 
 /* ==========================================
@@ -155,14 +162,20 @@ const classes = computed(() => [
   `mizu-fieldset--${props.size}`,
 
   {
-    'mizu-fieldset--collapsible': props.collapsible,
-    'mizu-fieldset--collapsed': isCollapsed.value,
-    'mizu-fieldset--disabled': props.disabled,
+    'mizu-fieldset--collapsible':
+      props.collapsible,
+
+    'mizu-fieldset--collapsed':
+      isCollapsed.value,
+
+    'mizu-fieldset--disabled':
+      props.disabled,
   },
 ])
 
 const styles = computed(() => ({
-  '--mizu-fieldset-color': `var(--mizu-${props.color})`,
+  '--mizu-fieldset-color':
+    `var(--mizu-${props.color})`,
 }))
 </script>
 
@@ -175,16 +188,19 @@ const styles = computed(() => ({
     <!-- ======================================
          Legend
 
-         Sits in the top border (native notch).
-         When collapsible, the legend content
-         is a button so the toggle stays usable
-         even when the fieldset is disabled.
+         The legend sizes naturally to its
+         content instead of filling or
+         shrinking within the Fieldset.
          ====================================== -->
 
     <legend
       v-if="hasLegend"
       class="mizu-fieldset__legend"
     >
+      <!-- ==================================
+           Collapsible Legend
+           ================================== -->
+
       <button
         v-if="collapsible"
         type="button"
@@ -197,6 +213,7 @@ const styles = computed(() => ({
           v-if="icon"
           :name="icon"
           class="mizu-fieldset__icon"
+          aria-hidden="true"
         />
 
         <span class="mizu-fieldset__legend-text">
@@ -208,8 +225,13 @@ const styles = computed(() => ({
         <Icon
           name="chevron-down"
           class="mizu-fieldset__chevron"
+          aria-hidden="true"
         />
       </button>
+
+      <!-- ==================================
+           Static Legend
+           ================================== -->
 
       <span
         v-else
@@ -219,6 +241,7 @@ const styles = computed(() => ({
           v-if="icon"
           :name="icon"
           class="mizu-fieldset__icon"
+          aria-hidden="true"
         />
 
         <span class="mizu-fieldset__legend-text">
@@ -232,10 +255,9 @@ const styles = computed(() => ({
     <!-- ======================================
          Content
 
-         Grid-row animation collapses smoothly
-         without measuring height. `inert`
-         removes hidden controls from the tab
-         order and assistive technology.
+         Collapses using CSS grid rows.
+         Inert prevents interaction with
+         hidden form controls.
          ====================================== -->
 
     <div
@@ -273,6 +295,7 @@ const styles = computed(() => ({
   box-sizing: border-box;
 
   margin: 0;
+
   padding:
     0
     var(--mizu-fieldset-padding-x)
@@ -281,7 +304,6 @@ const styles = computed(() => ({
   border: 1px solid var(--mizu-fieldset-border);
   border-radius: 0.875rem;
 
-  /* No surface: an outline, not a card */
   background: transparent;
 
   font-family: var(--mizu-font-family);
@@ -299,30 +321,35 @@ const styles = computed(() => ({
 .mizu-fieldset--sm {
   --mizu-fieldset-padding-x: 0.875rem;
   --mizu-fieldset-padding-y: 0.75rem;
-  --mizu-fieldset-legend-size: var(--mizu-font-size-sm);
+
+  --mizu-fieldset-legend-size:
+    var(--mizu-font-size-sm);
+
   --mizu-fieldset-icon-size: 0.9375rem;
 }
 
 .mizu-fieldset--md {
   --mizu-fieldset-padding-x: 1.125rem;
   --mizu-fieldset-padding-y: 1rem;
-  --mizu-fieldset-legend-size: var(--mizu-font-size-sm);
+
+  --mizu-fieldset-legend-size:
+    var(--mizu-font-size-sm);
+
   --mizu-fieldset-icon-size: 1rem;
 }
 
 .mizu-fieldset--lg {
   --mizu-fieldset-padding-x: 1.375rem;
   --mizu-fieldset-padding-y: 1.25rem;
-  --mizu-fieldset-legend-size: var(--mizu-font-size-md);
+
+  --mizu-fieldset-legend-size:
+    var(--mizu-font-size-md);
+
   --mizu-fieldset-icon-size: 1.125rem;
 }
 
 /* ==========================================
    Group Focus
-
-   The group being edited takes the full
-   accent colour. This is the Fieldset's
-   signature behaviour.
    ========================================== */
 
 .mizu-fieldset:focus-within {
@@ -332,26 +359,44 @@ const styles = computed(() => ({
 /* ==========================================
    Legend
 
-   Native legend in the border notch. The
-   transparent fieldset background means the
-   notch reads cleanly on any surface.
+   Important:
+   The native legend must size according
+   to its content rather than stretching
+   across the Fieldset.
+
+   This prevents short labels such as
+   "Advanced Settings" from wrapping.
    ========================================== */
 
 .mizu-fieldset__legend {
+  width: max-content;
   max-width: 100%;
+  box-sizing: border-box;
 
   margin: 0 0 0 -0.375rem;
   padding: 0 0.375rem;
+
+  color: var(--mizu-text);
+
+  white-space: nowrap;
 }
+
+/* ==========================================
+   Legend Layout
+   ========================================== */
 
 .mizu-fieldset__static,
 .mizu-fieldset__toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+
   gap: 0.5rem;
 
+  width: auto;
   max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 
   font-family: inherit;
   font-size: var(--mizu-fieldset-legend-size);
@@ -360,12 +405,29 @@ const styles = computed(() => ({
   letter-spacing: 0.01em;
 
   color: var(--mizu-text);
+
+  white-space: nowrap;
 }
 
+/* ==========================================
+   Legend Text
+
+   Keep the text on one line.
+
+   Ellipsis is used only when the entire
+   Fieldset is genuinely too narrow.
+   ========================================== */
+
 .mizu-fieldset__legend-text {
+  display: block;
+
+  flex: 0 1 auto;
   min-width: 0;
 
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
   text-align: left;
 }
 
@@ -374,7 +436,11 @@ const styles = computed(() => ({
    ========================================== */
 
 .mizu-fieldset__icon {
-  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
 
   font-size: var(--mizu-fieldset-icon-size);
   line-height: 1;
@@ -385,8 +451,8 @@ const styles = computed(() => ({
 /* ==========================================
    Toggle
 
-   A compact pill inside the legend rather
-   than a full-width header bar.
+   Compact rounded control integrated
+   into the native legend.
    ========================================== */
 
 .mizu-fieldset__toggle {
@@ -400,8 +466,13 @@ const styles = computed(() => ({
 
   cursor: pointer;
 
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease;
 }
+
+/* ==========================================
+   Toggle Hover
+   ========================================== */
 
 @media (hover: hover) {
   .mizu-fieldset__toggle:hover {
@@ -413,6 +484,10 @@ const styles = computed(() => ({
   }
 }
 
+/* ==========================================
+   Toggle Focus
+   ========================================== */
+
 .mizu-fieldset__toggle:focus-visible {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 2px;
@@ -423,9 +498,16 @@ const styles = computed(() => ({
    ========================================== */
 
 .mizu-fieldset__chevron {
-  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  font-size: calc(var(--mizu-fieldset-icon-size) * 0.85);
+  flex: 0 0 auto;
+
+  font-size: calc(
+    var(--mizu-fieldset-icon-size) * 0.85
+  );
+
   line-height: 1;
 
   color: var(--mizu-fieldset-color);
@@ -433,7 +515,12 @@ const styles = computed(() => ({
   transition: transform 0.25s ease;
 }
 
-.mizu-fieldset--collapsed .mizu-fieldset__chevron {
+/* ==========================================
+   Collapsed Chevron
+   ========================================== */
+
+.mizu-fieldset--collapsed
+.mizu-fieldset__chevron {
   transform: rotate(-90deg);
 }
 
@@ -445,47 +532,75 @@ const styles = computed(() => ({
   display: grid;
   grid-template-rows: 1fr;
 
-  transition: grid-template-rows 0.25s ease;
+  min-width: 0;
+
+  transition:
+    grid-template-rows 0.25s ease;
 }
 
-.mizu-fieldset--collapsed .mizu-fieldset__region {
+/* ==========================================
+   Collapsed Region
+   ========================================== */
+
+.mizu-fieldset--collapsed
+.mizu-fieldset__region {
   grid-template-rows: 0fr;
 }
 
+/* ==========================================
+   Inner Content
+   ========================================== */
+
 .mizu-fieldset__inner {
+  min-width: 0;
   min-height: 0;
+
   overflow: hidden;
 }
 
+/* ==========================================
+   Content
+   ========================================== */
+
 .mizu-fieldset__content {
-  padding-top: calc(var(--mizu-fieldset-padding-y) * 0.5);
+  padding-top: calc(
+    var(--mizu-fieldset-padding-y) * 0.5
+  );
 
   line-height: 1.6;
 
   transition: opacity 0.2s ease;
 }
 
-.mizu-fieldset--collapsed .mizu-fieldset__content {
+/* ==========================================
+   Collapsed Content
+   ========================================== */
+
+.mizu-fieldset--collapsed
+.mizu-fieldset__content {
   opacity: 0;
 }
 
-/* Collapsed: shrink to a tidy outline */
+/* ==========================================
+   Collapsed Fieldset
+   ========================================== */
+
 .mizu-fieldset--collapsed {
-  padding-bottom: calc(var(--mizu-fieldset-padding-y) * 0.5);
+  padding-bottom: calc(
+    var(--mizu-fieldset-padding-y) * 0.5
+  );
 }
 
 /* ==========================================
    Disabled
-
-   Dashed border signals a locked group.
-   Legend and toggle stay readable.
    ========================================== */
 
 .mizu-fieldset--disabled {
   border-style: dashed;
 }
 
-.mizu-fieldset--disabled .mizu-fieldset__content {
+.mizu-fieldset--disabled
+.mizu-fieldset__content {
   opacity: 0.55;
 }
 

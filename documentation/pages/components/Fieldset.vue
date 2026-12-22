@@ -1,16 +1,33 @@
 <script setup>
 import { ref } from 'vue'
-import {
-  Button,
-  Fieldset,
-} from '@/index.js'
+import { Button, Fieldset } from '@/index.js'
 
 /* ==========================================
    MizuUI - Fieldset Documentation
    ========================================== */
 
 /* ==========================================
-   Interactive State
+   Form State
+   ========================================== */
+
+const customerName = ref('Alex Morgan')
+const customerEmail = ref('alex@example.com')
+
+const contactMethod = ref('email')
+
+const notifications = ref({
+  email: true,
+  push: false,
+  sms: false,
+})
+
+const advancedSettings = ref({
+  reference: 'CUSTOMER-001',
+  notes: '',
+})
+
+/* ==========================================
+   Collapsible State
    ========================================== */
 
 const basicCollapsed = ref(false)
@@ -20,13 +37,6 @@ const disabledCollapsed = ref(false)
 const customCollapsed = ref(false)
 
 const lastAction = ref('No interaction yet')
-
-/* ==========================================
-   Variants
-   ========================================== */
-
-const glassCollapsed = ref(false)
-const solidCollapsed = ref(false)
 
 /* ==========================================
    Sizes
@@ -96,8 +106,6 @@ function expandAll() {
   initiallyCollapsed.value = false
   disabledCollapsed.value = false
   customCollapsed.value = false
-  glassCollapsed.value = false
-  solidCollapsed.value = false
 
   for (const size of sizes) {
     sizeStates.value[size.value] = false
@@ -116,8 +124,6 @@ function collapseAll() {
   initiallyCollapsed.value = true
   disabledCollapsed.value = true
   customCollapsed.value = true
-  glassCollapsed.value = true
-  solidCollapsed.value = true
 
   for (const size of sizes) {
     sizeStates.value[size.value] = true
@@ -135,28 +141,85 @@ function collapseAll() {
    ========================================== */
 
 const usageCode = `<script setup>
+import { ref } from 'vue'
 import { Fieldset } from '@mizuui/mizu-vue'
+
+const name = ref('')
+const email = ref('')
 <\/script>
 
 <template>
   <Fieldset legend="Customer Details">
-    <p>
-      Group related form controls or content
-      inside a Fieldset.
-    </p>
+    <label for="customer-name">Name</label>
+    <input
+      id="customer-name"
+      v-model="name"
+      type="text"
+    />
+
+    <label for="customer-email">Email</label>
+    <input
+      id="customer-email"
+      v-model="email"
+      type="email"
+    />
   </Fieldset>
 </template>`
 
 const defaultCode = `<Fieldset legend="Customer Details">
-  <p>Customer information goes here.</p>
+  <label for="name">Name</label>
+  <input id="name" v-model="name" />
+
+  <label for="email">Email</label>
+  <input id="email" v-model="email" />
+</Fieldset>`
+
+const radioCode = `<Fieldset legend="Preferred Contact Method">
+  <label>
+    <input
+      v-model="contactMethod"
+      type="radio"
+      value="email"
+    />
+    Email
+  </label>
+
+  <label>
+    <input
+      v-model="contactMethod"
+      type="radio"
+      value="phone"
+    />
+    Phone
+  </label>
+</Fieldset>`
+
+const checkboxCode = `<Fieldset legend="Notification Preferences">
+  <label>
+    <input
+      v-model="notifications.email"
+      type="checkbox"
+    />
+    Email notifications
+  </label>
+
+  <label>
+    <input
+      v-model="notifications.push"
+      type="checkbox"
+    />
+    Push notifications
+  </label>
 </Fieldset>`
 
 const collapsibleCode = `<Fieldset
   v-model:collapsed="collapsed"
   legend="Advanced Settings"
+  icon="cog"
   collapsible
 >
-  <p>Additional configuration options.</p>
+  <label for="reference">Reference</label>
+  <input id="reference" v-model="reference" />
 </Fieldset>`
 
 const controlledCode = `<script setup>
@@ -167,7 +230,7 @@ const collapsed = ref(false)
 
 <template>
   <Button
-    label="Toggle"
+    :label="collapsed ? 'Expand' : 'Collapse'"
     @click="collapsed = !collapsed"
   />
 
@@ -176,7 +239,7 @@ const collapsed = ref(false)
     legend="Controlled Fieldset"
     collapsible
   >
-    <p>Controlled using v-model:collapsed.</p>
+    <p>Additional form settings.</p>
   </Fieldset>
 </template>`
 
@@ -188,64 +251,52 @@ const initiallyCollapsedCode = `<Fieldset
   <p>Hidden until expanded.</p>
 </Fieldset>`
 
-const variantCode = `<!-- Glass (default) -->
-<Fieldset
-  legend="Glass"
-  variant="glass"
->
-  <p>Frosted-glass surface.</p>
-</Fieldset>
-
-<!-- Solid -->
-<Fieldset
-  legend="Solid"
-  variant="solid"
->
-  <p>Standard surface background.</p>
-</Fieldset>`
-
 const sizeCode = `<Fieldset legend="Small" size="sm">
-  <p>Small fieldset.</p>
+  <input type="text" />
 </Fieldset>
 
 <Fieldset legend="Medium" size="md">
-  <p>Medium fieldset.</p>
+  <input type="text" />
 </Fieldset>
 
 <Fieldset legend="Large" size="lg">
-  <p>Large fieldset.</p>
+  <input type="text" />
 </Fieldset>`
 
 const colourCode = `<Fieldset
-  legend="Advanced Settings"
-  color="purple"
-  collapsible
->
-  <p>Colour controls the icon and accents.</p>
-</Fieldset>`
-
-const iconCode = `<Fieldset
   legend="Account Settings"
+  color="purple"
   icon="user"
   collapsible
 >
-  <p>Account configuration options.</p>
+  <input type="text" />
 </Fieldset>`
 
-const customLegendCode = `<Fieldset collapsible>
+const iconCode = `<Fieldset
+  legend="Security Settings"
+  icon="lock"
+  color="red"
+  collapsible
+>
+  <p>Security configuration.</p>
+</Fieldset>`
+
+const customLegendCode = `<Fieldset collapsible color="purple">
   <template #legend>
-    <span>Custom Legend</span>
+    <span>Advanced Configuration</span>
+    <span>Optional</span>
   </template>
 
-  <p>Custom fieldset content.</p>
+  <p>Additional configuration options.</p>
 </Fieldset>`
 
 const disabledCode = `<Fieldset
   legend="Disabled Settings"
+  icon="lock"
   disabled
   collapsible
 >
-  <input type="text" value="Read only" />
+  <input type="text" value="Example User" />
 </Fieldset>`
 
 const eventsCode = `<Fieldset
@@ -273,21 +324,27 @@ const eventsCode = `<Fieldset
     <h2>Fieldset</h2>
 
     <p>
-      Group related form controls and content
-      using MizuUI's Fieldset component.
+      Group related form controls using
+      MizuUI's accessible Fieldset component.
     </p>
 
     <p>
-      Fieldset supports optional collapsing,
-      custom legends, icons, Glass and Solid
-      variants, multiple sizes and the shared
-      MizuUI colour palette.
+      Fieldset uses native HTML fieldset and
+      legend elements, providing semantic
+      grouping for forms.
     </p>
 
     <p>
-      Unlike Card, Fieldset uses the native
-      fieldset and legend elements to provide
-      semantic grouping for forms.
+      Its outlined appearance distinguishes it
+      from Panel. Fieldset has a transparent
+      background, an integrated legend and
+      colour-aware focus highlighting.
+    </p>
+
+    <p>
+      Fieldset supports collapsing, custom
+      legends, icons, disabled form controls,
+      multiple sizes and all eleven MizuUI colours.
     </p>
   </section>
 
@@ -300,13 +357,13 @@ const eventsCode = `<Fieldset
       <h3>Usage</h3>
 
       <p>
-        Import Fieldset from MizuUI and provide
-        a legend to describe the grouped content.
+        Import Fieldset and provide a legend
+        describing the grouped form controls.
       </p>
 
       <p>
-        Place related form controls or other
-        content inside the default slot.
+        Place related inputs inside the
+        default slot.
       </p>
     </div>
 
@@ -322,23 +379,181 @@ const eventsCode = `<Fieldset
       <h3>Default</h3>
 
       <p>
-        By default, Fieldset displays its content
-        permanently and uses MizuUI's Glass material.
+        Fieldset displays a compact outline
+        with its legend integrated into the
+        top border.
+      </p>
+
+      <p>
+        Focus an input to see the Fieldset
+        border adopt the MizuUI accent colour.
       </p>
     </div>
 
     <div class="docs-preview">
       <div class="docs-fieldset-feature">
         <Fieldset legend="Customer Details">
-          <p>
-            Customer information and related
-            form controls can be grouped here.
-          </p>
+          <div class="docs-fieldset-form">
+            <div class="docs-fieldset-field">
+              <label for="fieldset-customer-name">
+                Customer Name
+              </label>
+
+              <input
+                id="fieldset-customer-name"
+                v-model="customerName"
+                type="text"
+              />
+            </div>
+
+            <div class="docs-fieldset-field">
+              <label for="fieldset-customer-email">
+                Email Address
+              </label>
+
+              <input
+                id="fieldset-customer-email"
+                v-model="customerEmail"
+                type="email"
+              />
+            </div>
+          </div>
         </Fieldset>
       </div>
     </div>
 
     <pre class="docs-fieldset-code"><code>{{ defaultCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Radio Groups
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Radio Groups</h3>
+
+      <p>
+        Fieldset is particularly useful for
+        grouping related radio buttons.
+      </p>
+
+      <p>
+        The legend describes the question
+        associated with the available choices.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-fieldset-feature">
+        <Fieldset
+          legend="Preferred Contact Method"
+          color="blue"
+        >
+          <div class="docs-fieldset-options">
+            <label class="docs-fieldset-option">
+              <input
+                v-model="contactMethod"
+                type="radio"
+                value="email"
+                name="contact-method"
+              />
+
+              <span>Email</span>
+            </label>
+
+            <label class="docs-fieldset-option">
+              <input
+                v-model="contactMethod"
+                type="radio"
+                value="phone"
+                name="contact-method"
+              />
+
+              <span>Phone</span>
+            </label>
+
+            <label class="docs-fieldset-option">
+              <input
+                v-model="contactMethod"
+                type="radio"
+                value="teams"
+                name="contact-method"
+              />
+
+              <span>Microsoft Teams</span>
+            </label>
+          </div>
+        </Fieldset>
+
+        <span class="docs-fieldset-value">
+          Selected: {{ contactMethod }}
+        </span>
+      </div>
+    </div>
+
+    <pre class="docs-fieldset-code"><code>{{ radioCode }}</code></pre>
+  </section>
+
+  <!-- ======================================
+       Checkbox Groups
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Checkbox Groups</h3>
+
+      <p>
+        Use Fieldset to group related
+        checkboxes under one accessible legend.
+      </p>
+
+      <p>
+        Each checkbox remains independently
+        selectable.
+      </p>
+    </div>
+
+    <div class="docs-preview">
+      <div class="docs-fieldset-feature">
+        <Fieldset
+          legend="Notification Preferences"
+          icon="bell"
+          color="green"
+        >
+          <div class="docs-fieldset-options">
+            <label class="docs-fieldset-option">
+              <input
+                v-model="notifications.email"
+                type="checkbox"
+              />
+
+              <span>Email notifications</span>
+            </label>
+
+            <label class="docs-fieldset-option">
+              <input
+                v-model="notifications.push"
+                type="checkbox"
+              />
+
+              <span>Push notifications</span>
+            </label>
+
+            <label class="docs-fieldset-option">
+              <input
+                v-model="notifications.sms"
+                type="checkbox"
+              />
+
+              <span>SMS notifications</span>
+            </label>
+          </div>
+        </Fieldset>
+      </div>
+    </div>
+
+    <pre class="docs-fieldset-code"><code>{{ checkboxCode }}</code></pre>
   </section>
 
   <!-- ======================================
@@ -351,12 +566,13 @@ const eventsCode = `<Fieldset
 
       <p>
         Enable collapsible to allow users
-        to expand and collapse the content.
+        to expand and collapse a form group.
       </p>
 
       <p>
-        Click the legend or chevron to toggle
-        the fieldset.
+        The legend becomes a compact toggle.
+        Hidden controls are removed from
+        keyboard navigation.
       </p>
     </div>
 
@@ -365,18 +581,35 @@ const eventsCode = `<Fieldset
         <Fieldset
           v-model:collapsed="basicCollapsed"
           legend="Advanced Settings"
+          icon="cog"
           collapsible
           @toggle="handleToggle"
         >
-          <p>
-            Additional configuration options
-            are displayed here.
-          </p>
+          <div class="docs-fieldset-form">
+            <div class="docs-fieldset-field">
+              <label for="fieldset-reference">
+                Customer Reference
+              </label>
 
-          <p>
-            Collapse the fieldset to hide
-            this content.
-          </p>
+              <input
+                id="fieldset-reference"
+                v-model="advancedSettings.reference"
+                type="text"
+              />
+            </div>
+
+            <div class="docs-fieldset-field">
+              <label for="fieldset-notes">
+                Internal Notes
+              </label>
+
+              <textarea
+                id="fieldset-notes"
+                v-model="advancedSettings.notes"
+                rows="3"
+              />
+            </div>
+          </div>
         </Fieldset>
 
         <span class="docs-fieldset-value">
@@ -399,13 +632,12 @@ const eventsCode = `<Fieldset
 
       <p>
         Use v-model:collapsed to control
-        the fieldset from another component.
+        Fieldset from an external component.
       </p>
 
       <p>
-        The state stays synchronised whether
-        the user clicks the legend or an
-        external button.
+        The legend and external button
+        remain synchronised.
       </p>
     </div>
 
@@ -428,8 +660,8 @@ const eventsCode = `<Fieldset
           legend="Controlled Fieldset"
           collapsible
         >
-          <p>
-            This fieldset is controlled
+          <p class="docs-fieldset-description">
+            This form group is controlled
             using v-model:collapsed.
           </p>
         </Fieldset>
@@ -449,11 +681,11 @@ const eventsCode = `<Fieldset
 
       <p>
         Set collapsed to true to hide the
-        content when the component first renders.
+        content initially.
       </p>
 
       <p>
-        Users can expand the fieldset by
+        Users can expand the group by
         clicking its legend.
       </p>
     </div>
@@ -465,7 +697,7 @@ const eventsCode = `<Fieldset
           legend="Advanced Options"
           collapsible
         >
-          <p>
+          <p class="docs-fieldset-description">
             These options are hidden
             until the fieldset is expanded.
           </p>
@@ -474,64 +706,6 @@ const eventsCode = `<Fieldset
     </div>
 
     <pre class="docs-fieldset-code"><code>{{ initiallyCollapsedCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Variants
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
-
-      <p>
-        Choose between Glass and Solid.
-      </p>
-
-      <p>
-        Glass uses MizuUI's shared frosted-glass
-        material. Solid uses the standard
-        surface background.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-grid">
-        <div class="docs-fieldset-example">
-          <h4>Glass</h4>
-
-          <Fieldset
-            v-model:collapsed="glassCollapsed"
-            legend="Glass Fieldset"
-            variant="glass"
-            collapsible
-          >
-            <p>
-              Frosted-glass material with
-              subtle transparency.
-            </p>
-          </Fieldset>
-        </div>
-
-        <div class="docs-fieldset-example">
-          <h4>Solid</h4>
-
-          <Fieldset
-            v-model:collapsed="solidCollapsed"
-            legend="Solid Fieldset"
-            variant="solid"
-            collapsible
-          >
-            <p>
-              Standard surface background
-              without the Glass material.
-            </p>
-          </Fieldset>
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ variantCode }}</code></pre>
   </section>
 
   <!-- ======================================
@@ -549,7 +723,7 @@ const eventsCode = `<Fieldset
 
       <p>
         Size controls the legend text,
-        padding and icon dimensions.
+        internal spacing and icon dimensions.
       </p>
     </div>
 
@@ -568,10 +742,13 @@ const eventsCode = `<Fieldset
             :size="size.value"
             collapsible
           >
-            <p>
-              Example content using
-              the {{ size.label.toLowerCase() }} size.
-            </p>
+            <div class="docs-fieldset-options">
+              <label class="docs-fieldset-option">
+                <input type="checkbox" />
+
+                <span>Enable notifications</span>
+              </label>
+            </div>
           </Fieldset>
         </div>
       </div>
@@ -594,9 +771,17 @@ const eventsCode = `<Fieldset
       </p>
 
       <p>
-        The selected colour controls the
-        legend icon, chevron and subtle
-        border accents.
+        The colour controls the outline,
+        legend icon and collapse chevron.
+        Focusing a control strengthens
+        the outline to the full accent colour.
+      </p>
+
+      <p>
+        Unlike Panel, Fieldset does not tint
+        its background. It remains transparent
+        so it can sit naturally inside forms,
+        Panels and Dialogs.
       </p>
     </div>
 
@@ -611,16 +796,19 @@ const eventsCode = `<Fieldset
 
           <Fieldset
             v-model:collapsed="colourStates[colour.value]"
-            :legend="`${colour.label} Fieldset`"
+            :legend="`${colour.label} Settings`"
             :color="colour.value"
             icon="palette"
             size="sm"
             collapsible
           >
-            <p>
-              This fieldset uses the
-              {{ colour.label }} colour.
-            </p>
+            <div class="docs-fieldset-options">
+              <label class="docs-fieldset-option">
+                <input type="checkbox" />
+
+                <span>Enable option</span>
+              </label>
+            </div>
           </Fieldset>
         </div>
       </div>
@@ -643,7 +831,7 @@ const eventsCode = `<Fieldset
       </p>
 
       <p>
-        Icons inherit the selected colour
+        The icon uses the selected colour
         from the shared MizuUI palette.
       </p>
     </div>
@@ -656,7 +844,7 @@ const eventsCode = `<Fieldset
           color="blue"
           collapsible
         >
-          <p>
+          <p class="docs-fieldset-description">
             Manage account preferences
             and profile information.
           </p>
@@ -668,7 +856,7 @@ const eventsCode = `<Fieldset
           color="red"
           collapsible
         >
-          <p>
+          <p class="docs-fieldset-description">
             Configure security and
             access settings.
           </p>
@@ -680,7 +868,7 @@ const eventsCode = `<Fieldset
           color="amber"
           collapsible
         >
-          <p>
+          <p class="docs-fieldset-description">
             Manage notification preferences.
           </p>
         </Fieldset>
@@ -700,7 +888,7 @@ const eventsCode = `<Fieldset
 
       <p>
         Use the legend slot to customise
-        the heading content.
+        the group heading.
       </p>
 
       <p>
@@ -726,10 +914,10 @@ const eventsCode = `<Fieldset
             </span>
           </template>
 
-          <p>
-            Custom legend content can include
-            badges, labels and other
-            non-interactive elements.
+          <p class="docs-fieldset-description">
+            Custom legends can include badges,
+            labels and other non-interactive
+            elements.
           </p>
         </Fieldset>
       </div>
@@ -747,15 +935,14 @@ const eventsCode = `<Fieldset
       <h3>Disabled</h3>
 
       <p>
-        Set disabled to disable descendant
-        form controls using native fieldset
-        behaviour.
+        Set disabled to disable all descendant
+        native form controls.
       </p>
 
       <p>
+        Disabled Fieldsets use a dashed outline.
         The legend toggle remains available
-        so users can expand the section
-        and read its contents.
+        so users can read the grouped content.
       </p>
     </div>
 
@@ -769,25 +956,29 @@ const eventsCode = `<Fieldset
           collapsible
         >
           <div class="docs-fieldset-form">
-            <label for="fieldset-disabled-name">
-              Display Name
-            </label>
+            <div class="docs-fieldset-field">
+              <label for="fieldset-disabled-name">
+                Display Name
+              </label>
 
-            <input
-              id="fieldset-disabled-name"
-              type="text"
-              value="Example User"
-            />
+              <input
+                id="fieldset-disabled-name"
+                type="text"
+                value="Example User"
+              />
+            </div>
 
-            <label for="fieldset-disabled-email">
-              Email Address
-            </label>
+            <div class="docs-fieldset-field">
+              <label for="fieldset-disabled-email">
+                Email Address
+              </label>
 
-            <input
-              id="fieldset-disabled-email"
-              type="email"
-              value="user@example.com"
-            />
+              <input
+                id="fieldset-disabled-email"
+                type="email"
+                value="user@example.com"
+              />
+            </div>
           </div>
         </Fieldset>
       </div>
@@ -806,7 +997,7 @@ const eventsCode = `<Fieldset
 
       <p>
         Use external state to expand or collapse
-        multiple fieldsets programmatically.
+        multiple Fieldsets programmatically.
       </p>
     </div>
 
@@ -876,7 +1067,13 @@ const eventsCode = `<Fieldset
         </li>
 
         <li>
-          Collapsible fieldsets use a native
+          Radio buttons and checkboxes can
+          share a group label without repeating
+          the question for every control.
+        </li>
+
+        <li>
+          Collapsible Fieldsets use a native
           button with aria-expanded.
         </li>
 
@@ -891,8 +1088,8 @@ const eventsCode = `<Fieldset
         </li>
 
         <li>
-          Disabled fieldsets disable
-          descendant form controls natively.
+          Disabled Fieldsets disable native
+          descendant form controls.
         </li>
 
         <li>
@@ -932,7 +1129,7 @@ const eventsCode = `<Fieldset
             <td>legend</td>
             <td>String</td>
             <td>''</td>
-            <td>Legend text</td>
+            <td>Text displayed in the legend</td>
           </tr>
 
           <tr>
@@ -960,14 +1157,7 @@ const eventsCode = `<Fieldset
             <td>disabled</td>
             <td>Boolean</td>
             <td>false</td>
-            <td>Disables descendant form controls</td>
-          </tr>
-
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>glass or solid</td>
+            <td>Disables descendant native form controls</td>
           </tr>
 
           <tr>
@@ -1016,7 +1206,7 @@ const eventsCode = `<Fieldset
         <tbody>
           <tr>
             <td>default</td>
-            <td>Fieldset content</td>
+            <td>Grouped form controls and content</td>
           </tr>
 
           <tr>
@@ -1062,19 +1252,19 @@ const eventsCode = `<Fieldset
           <tr>
             <td>toggle</td>
             <td>{ collapsed, originalEvent }</td>
-            <td>Emitted whenever the legend is toggled</td>
+            <td>Emitted when the legend is toggled</td>
           </tr>
 
           <tr>
             <td>expand</td>
             <td>Event</td>
-            <td>Emitted when the fieldset expands</td>
+            <td>Emitted when the Fieldset expands</td>
           </tr>
 
           <tr>
             <td>collapse</td>
             <td>Event</td>
-            <td>Emitted when the fieldset collapses</td>
+            <td>Emitted when the Fieldset collapses</td>
           </tr>
         </tbody>
       </table>
@@ -1156,6 +1346,115 @@ const eventsCode = `<Fieldset
 }
 
 /* ==========================================
+   Form Layout
+   ========================================== */
+
+.docs-fieldset-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.docs-fieldset-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.docs-fieldset-field label {
+  font-size: var(--mizu-font-size-sm);
+  font-weight: 500;
+  color: var(--mizu-text);
+}
+
+.docs-fieldset-field input,
+.docs-fieldset-field textarea {
+  display: block;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 0.625rem 0.75rem;
+
+  border: 1px solid var(--mizu-border);
+  border-radius: 0.625rem;
+
+  background: var(--mizu-glass-bg);
+  color: var(--mizu-text);
+
+  font: inherit;
+
+  outline: none;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.docs-fieldset-field input:focus,
+.docs-fieldset-field textarea:focus {
+  border-color: var(--mizu-focus);
+
+  box-shadow: 0 0 0 2px color-mix(
+    in srgb,
+    var(--mizu-focus) 15%,
+    transparent
+  );
+}
+
+.docs-fieldset-field input:disabled,
+.docs-fieldset-field textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   Radio and Checkbox Groups
+   ========================================== */
+
+.docs-fieldset-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.docs-fieldset-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+
+  font-size: var(--mizu-font-size-md);
+  color: var(--mizu-text);
+
+  cursor: pointer;
+}
+
+.docs-fieldset-option input {
+  flex-shrink: 0;
+
+  width: 1rem;
+  height: 1rem;
+
+  margin: 0;
+
+  accent-color: var(--mizu-mizu);
+
+  cursor: inherit;
+}
+
+/* ==========================================
+   Description
+   ========================================== */
+
+.docs-fieldset-description {
+  margin: 0;
+
+  font-size: var(--mizu-font-size-md);
+  line-height: 1.6;
+  color: var(--mizu-text-muted);
+}
+
+/* ==========================================
    Actions
    ========================================== */
 
@@ -1204,10 +1503,11 @@ const eventsCode = `<Fieldset
 }
 
 /* ==========================================
-   Selection Value
+   Value and Status
    ========================================== */
 
-.docs-fieldset-value {
+.docs-fieldset-value,
+.docs-fieldset-status {
   font-size: var(--mizu-font-size-md);
   font-weight: 500;
   color: var(--mizu-text-muted);
@@ -1236,51 +1536,6 @@ const eventsCode = `<Fieldset
   background: var(--mizu-glass-bg);
 
   font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--mizu-text-muted);
-}
-
-/* ==========================================
-   Disabled Form Example
-   ========================================== */
-
-.docs-fieldset-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.docs-fieldset-form label {
-  font-size: var(--mizu-font-size-sm);
-  font-weight: 500;
-  color: var(--mizu-text);
-}
-
-.docs-fieldset-form input {
-  width: 100%;
-  box-sizing: border-box;
-
-  padding: 0.625rem 0.75rem;
-
-  border: 1px solid var(--mizu-border);
-  border-radius: 0.625rem;
-
-  background: var(--mizu-glass-bg);
-  color: var(--mizu-text);
-
-  font: inherit;
-}
-
-.docs-fieldset-form input:disabled {
-  opacity: 0.5;
-}
-
-/* ==========================================
-   Interaction
-   ========================================== */
-
-.docs-fieldset-status {
-  font-size: var(--mizu-font-size-md);
   font-weight: 500;
   color: var(--mizu-text-muted);
 }
@@ -1362,6 +1617,13 @@ const eventsCode = `<Fieldset
 
   .docs-fieldset-code {
     padding: 0.875rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-fieldset-field input,
+  .docs-fieldset-field textarea {
+    transition: none;
   }
 }
 </style>

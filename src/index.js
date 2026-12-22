@@ -39,6 +39,8 @@ export { default as FileUpload } from './components/FileUpload.vue'
 export { default as ListBox } from './components/ListBox.vue'
 export { default as PickList } from './components/PickList.vue'
 export { default as Fieldset } from './components/Fieldset.vue'
+export { default as Panel } from './components/Panel.vue'
+export { default as Slider } from './components/Slider.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

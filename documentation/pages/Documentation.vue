@@ -43,6 +43,8 @@ import FileUploadDocs from './components/FileUpload.vue'
 import ListBoxDocs from './components/ListBox.vue'
 import PickListDocs from './components/PickList.vue'
 import FieldsetDocs from './components/Fieldset.vue'
+import PanelDocs from './components/Panel.vue'
+import SliderDocs from './components/Slider.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -83,6 +85,8 @@ const navigation = [
   { label: 'ListBox', component: ListBoxDocs },
   { label: 'PickList', component: PickListDocs },
   { label: 'Fieldset', component: FieldsetDocs },
+  { label: 'Panel', component: PanelDocs },
+  { label: 'Slider', component: SliderDocs },
 ]
 
 /* ==========================================

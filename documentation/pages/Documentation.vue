@@ -42,6 +42,7 @@ import ProgressBarDocs from './components/ProgressBar.vue'
 import FileUploadDocs from './components/FileUpload.vue'
 import ListBoxDocs from './components/ListBox.vue'
 import PickListDocs from './components/PickList.vue'
+import FieldsetDocs from './components/Fieldset.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -81,6 +82,7 @@ const navigation = [
   { label: 'FileUpload', component: FileUploadDocs },
   { label: 'ListBox', component: ListBoxDocs },
   { label: 'PickList', component: PickListDocs },
+  { label: 'Fieldset', component: FieldsetDocs },
 ]
 
 /* ==========================================

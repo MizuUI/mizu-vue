@@ -36,6 +36,7 @@ import RatingDocs from './components/Rating.vue'
 import SpinnerDocs from './components/Spinner.vue'
 import ImageDocs from './components/Image.vue'
 import ImageCarouselDocs from './components/ImageCarousel.vue'
+import SkeletonDocs from './components/Skeleton.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
@@ -69,6 +70,7 @@ const navigation = [
   { label: 'Spinner', component: SpinnerDocs },
   { label: 'Image', component: ImageDocs },
   { label: 'ImageCarousel', component: ImageCarouselDocs },
+  { label: 'Skeleton', component: SkeletonDocs },
 ]
 
 /* ==========================================

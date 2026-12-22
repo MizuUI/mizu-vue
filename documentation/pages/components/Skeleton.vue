@@ -1,9 +1,11 @@
 <script setup>
 import { Skeleton } from '@/index.js'
 
+
 /* ==========================================
    MizuUI - Skeleton Documentation
    ========================================== */
+
 
 /* ==========================================
    Variants
@@ -32,6 +34,7 @@ const variants = [
   },
 ]
 
+
 /* ==========================================
    Sizes
    ========================================== */
@@ -41,6 +44,7 @@ const sizes = [
   { label: 'Medium', value: 'md' },
   { label: 'Large', value: 'lg' },
 ]
+
 
 /* ==========================================
    MizuUI Colours
@@ -61,6 +65,7 @@ const colours = [
   { label: 'White', value: 'white' },
   { label: 'Pink', value: 'pink' },
 ]
+
 
 /* ==========================================
    Animations
@@ -84,6 +89,7 @@ const animations = [
   },
 ]
 
+
 /* ==========================================
    Code Examples
    ========================================== */
@@ -95,6 +101,7 @@ import { Skeleton } from '@mizuui/mizu-vue'
 <template>
   <Skeleton />
 </template>`
+
 
 const variantsCode = `<Skeleton variant="text" />
 
@@ -113,9 +120,11 @@ const variantsCode = `<Skeleton variant="text" />
   width="3rem"
 />`
 
+
 const countCode = `<Skeleton
   :count="4"
 />`
+
 
 const dimensionsCode = `<Skeleton
   variant="rounded"
@@ -123,20 +132,24 @@ const dimensionsCode = `<Skeleton
   height="12rem"
 />`
 
+
 const glassCode = `<Skeleton
   variant="rounded"
   glass
   height="8rem"
 />`
 
+
 const colourCode = `<Skeleton color="mizu" />
 <Skeleton color="blue" />
 <Skeleton color="amber" />
 <Skeleton color="purple" />`
 
+
 const animationCode = `<Skeleton animation="shimmer" />
 <Skeleton animation="pulse" />
 <Skeleton animation="none" />`
+
 
 const profileCode = `<div class="profile-loading">
   <Skeleton
@@ -149,6 +162,7 @@ const profileCode = `<div class="profile-loading">
     <Skeleton width="40%" size="sm" />
   </div>
 </div>`
+
 
 const cardCode = `<div class="card-loading">
   <Skeleton
@@ -164,6 +178,7 @@ const cardCode = `<div class="card-loading">
   />
 </div>`
 
+
 const tableCode = `<div class="table-loading">
   <Skeleton
     v-for="row in 5"
@@ -173,6 +188,7 @@ const tableCode = `<div class="table-loading">
   />
 </div>`
 </script>
+
 
 <template>
   <!-- ======================================
@@ -204,6 +220,7 @@ const tableCode = `<div class="table-loading">
     </p>
   </section>
 
+
   <!-- ======================================
        Usage
        ====================================== -->
@@ -226,6 +243,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ usageCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Default
        ====================================== -->
@@ -247,6 +265,7 @@ const tableCode = `<div class="table-loading">
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Variants
@@ -301,6 +320,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ variantsCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Sizes
        ====================================== -->
@@ -342,6 +362,7 @@ const tableCode = `<div class="table-loading">
     </div>
   </section>
 
+
   <!-- ======================================
        Multiple Lines
        ====================================== -->
@@ -372,6 +393,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ countCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Custom Dimensions
        ====================================== -->
@@ -398,6 +420,7 @@ const tableCode = `<div class="table-loading">
 
     <pre class="docs-skeleton-code"><code>{{ dimensionsCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Colours
@@ -447,6 +470,7 @@ const tableCode = `<div class="table-loading">
 
     <pre class="docs-skeleton-code"><code>{{ colourCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Glass
@@ -518,6 +542,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ glassCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Glass with Colours
        ====================================== -->
@@ -560,6 +585,7 @@ const tableCode = `<div class="table-loading">
     </div>
   </section>
 
+
   <!-- ======================================
        Animations
        ====================================== -->
@@ -601,6 +627,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ animationCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Profile Loading
        ====================================== -->
@@ -641,6 +668,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ profileCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Card Loading
        ====================================== -->
@@ -680,6 +708,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ cardCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Table Loading
        ====================================== -->
@@ -709,6 +738,7 @@ const tableCode = `<div class="table-loading">
     <pre class="docs-skeleton-code"><code>{{ tableCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Accessibility
        ====================================== -->
@@ -733,6 +763,7 @@ const tableCode = `<div class="table-loading">
       </p>
     </div>
   </section>
+
 
   <!-- ======================================
        Properties
@@ -823,15 +854,93 @@ const tableCode = `<div class="table-loading">
   </section>
 </template>
 
+
 <style scoped>
 /* ==========================================
    MizuUI - Skeleton Documentation
+   ========================================== */
+
+
+/* ==========================================
+   Section Spacing
+   ========================================== */
+
+.docs-intro {
+  margin-bottom: 3rem;
+}
+
+
+.docs-intro > * + * {
+  margin-top: 1rem;
+}
+
+
+.docs-section {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section + .docs-section {
+  margin-top: 3rem;
+}
+
+
+.docs-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+
+.docs-section-heading > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section-heading > * + * {
+  margin-top: 0.75rem;
+}
+
+
+/* ==========================================
+   Preview, Grid and Table Spacing
+   ========================================== */
+
+.docs-section > .docs-preview {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+
+.docs-section > .docs-skeleton-grid {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-table-wrapper {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-skeleton-code {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-skeleton-code + .docs-skeleton-code {
+  margin-top: 1rem;
+}
+
+
+/* ==========================================
+   Feature Examples
    ========================================== */
 
 .docs-skeleton-feature {
   width: 100%;
   max-width: 36rem;
 }
+
 
 /* ==========================================
    Layout
@@ -845,6 +954,7 @@ const tableCode = `<div class="table-loading">
   width: 100%;
 }
 
+
 .docs-skeleton-size-row {
   display: flex;
   align-items: center;
@@ -852,6 +962,7 @@ const tableCode = `<div class="table-loading">
 
   width: 100%;
 }
+
 
 .docs-skeleton-label {
   min-width: 5rem;
@@ -861,10 +972,12 @@ const tableCode = `<div class="table-loading">
   color: var(--mizu-text-muted);
 }
 
+
 .docs-skeleton-size-example {
   flex: 1;
   min-width: 0;
 }
+
 
 /* ==========================================
    Variant Grid
@@ -879,6 +992,7 @@ const tableCode = `<div class="table-loading">
   width: 100%;
 }
 
+
 .docs-skeleton-card {
   display: flex;
   flex-direction: column;
@@ -892,6 +1006,7 @@ const tableCode = `<div class="table-loading">
   background: var(--mizu-glass-bg);
 }
 
+
 .docs-skeleton-card__visual {
   display: flex;
   align-items: center;
@@ -899,6 +1014,7 @@ const tableCode = `<div class="table-loading">
 
   min-height: 5rem;
 }
+
 
 .docs-skeleton-card h4 {
   margin: 0;
@@ -908,6 +1024,7 @@ const tableCode = `<div class="table-loading">
   color: var(--mizu-text);
 }
 
+
 .docs-skeleton-card p {
   margin: 0;
 
@@ -915,6 +1032,7 @@ const tableCode = `<div class="table-loading">
   line-height: 1.5;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Colour Grid
@@ -929,6 +1047,7 @@ const tableCode = `<div class="table-loading">
   width: 100%;
 }
 
+
 .docs-skeleton-colour {
   display: flex;
   flex-direction: column;
@@ -937,11 +1056,13 @@ const tableCode = `<div class="table-loading">
   min-width: 0;
 }
 
+
 .docs-skeleton-colour__label {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Glass
@@ -956,6 +1077,7 @@ const tableCode = `<div class="table-loading">
   width: 100%;
 }
 
+
 .docs-skeleton-option {
   display: flex;
   flex-direction: column;
@@ -964,10 +1086,12 @@ const tableCode = `<div class="table-loading">
   text-align: center;
 }
 
+
 .docs-skeleton-option > span {
   font-size: 0.8rem;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Profile Loading
@@ -982,6 +1106,7 @@ const tableCode = `<div class="table-loading">
   max-width: 26rem;
 }
 
+
 .docs-skeleton-profile__details {
   flex: 1;
   min-width: 0;
@@ -990,6 +1115,7 @@ const tableCode = `<div class="table-loading">
   flex-direction: column;
   gap: 0.75rem;
 }
+
 
 /* ==========================================
    Card Loading
@@ -1011,6 +1137,7 @@ const tableCode = `<div class="table-loading">
   background: var(--mizu-glass-bg);
 }
 
+
 /* ==========================================
    Table Loading
    ========================================== */
@@ -1023,16 +1150,20 @@ const tableCode = `<div class="table-loading">
   width: 100%;
 }
 
+
 /* ==========================================
    Code Examples
    ========================================== */
 
 .docs-skeleton-code {
+  display: block;
+
   width: 100%;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 1rem 1.25rem;
 
   overflow-x: auto;
+  box-sizing: border-box;
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
@@ -1051,5 +1182,32 @@ const tableCode = `<div class="table-loading">
 
   white-space: pre;
   tab-size: 2;
+}
+
+
+/* ==========================================
+   Responsive Spacing
+   ========================================== */
+
+@media (max-width: 640px) {
+  .docs-intro {
+    margin-bottom: 2rem;
+  }
+
+  .docs-section + .docs-section {
+    margin-top: 2.5rem;
+  }
+
+  .docs-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .docs-skeleton-grid {
+    gap: 1.25rem;
+  }
+
+  .docs-skeleton-code {
+    padding: 0.875rem 1rem;
+  }
 }
 </style>

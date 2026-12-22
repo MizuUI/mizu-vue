@@ -11,6 +11,13 @@ const props = defineProps({
     default: 0,
   },
 
+  max: {
+    type: Number,
+    default: 100,
+    validator: (value) =>
+      Number.isFinite(value) && value > 0,
+  },
+
   variant: {
     type: String,
     default: 'glass',
@@ -74,16 +81,28 @@ const props = defineProps({
    Value
    ========================================== */
 
-const percentage = computed(() => {
+const maximum = computed(() => {
+  const max = Number(props.max)
+
+  return Number.isFinite(max) && max > 0
+    ? max
+    : 100
+})
+
+const clampedValue = computed(() => {
   const value = Number(props.value)
 
   if (!Number.isFinite(value)) return 0
 
   return Math.min(
-    100,
+    maximum.value,
     Math.max(0, value)
   )
 })
+
+const percentage = computed(() =>
+  (clampedValue.value / maximum.value) * 100
+)
 
 const formattedValue = computed(() =>
   `${Math.round(percentage.value)}%`
@@ -118,8 +137,8 @@ const fillStyle = computed(() => ({
     role="progressbar"
     :aria-label="label || 'Progress'"
     :aria-valuemin="indeterminate ? undefined : 0"
-    :aria-valuemax="indeterminate ? undefined : 100"
-    :aria-valuenow="indeterminate ? undefined : percentage"
+    :aria-valuemax="indeterminate ? undefined : maximum"
+    :aria-valuenow="indeterminate ? undefined : clampedValue"
     :aria-valuetext="indeterminate ? 'In progress' : formattedValue"
   >
     <!-- ======================================
@@ -177,6 +196,8 @@ const fillStyle = computed(() => ({
   --mizu-progress-stripe-size: 1rem;
   --mizu-progress-stripe:
     color-mix(in srgb, var(--mizu-white) 22%, transparent);
+
+  --mizu-progress-indeterminate-width: 35%;
 
   display: flex;
   flex-direction: column;
@@ -408,14 +429,21 @@ const fillStyle = computed(() => ({
 /* ==========================================
    Indeterminate
 
-   One continuous sweep: starts fully off the
-   left edge, exits fully off the right edge.
-   Fill is 35% wide, so 100% / 35% ≈ 286%.
+   Track-relative sweep: `left` percentages
+   are measured against the track, so the
+   segment width can change without
+   recalculating the travel distance.
    ========================================== */
 
 .mizu-progress--indeterminate
 .mizu-progress__fill {
-  width: 35%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: var(--mizu-progress-indeterminate-width);
+  height: auto;
 
   transition: none;
 
@@ -428,11 +456,13 @@ const fillStyle = computed(() => ({
 
 @keyframes mizu-progress-indeterminate {
   from {
-    transform: translateX(-100%);
+    left: calc(
+      -1 * var(--mizu-progress-indeterminate-width)
+    );
   }
 
   to {
-    transform: translateX(290%);
+    left: 100%;
   }
 }
 
@@ -449,6 +479,7 @@ const fillStyle = computed(() => ({
   .mizu-progress--indeterminate
   .mizu-progress__fill {
     animation: none;
+    left: 0;
     width: 100%;
     opacity: 0.5;
   }

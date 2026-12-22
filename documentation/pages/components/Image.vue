@@ -2,15 +2,18 @@
 import { ref } from 'vue'
 import { Image as MizuImage, Button } from '@/index.js'
 
+
 /* ==========================================
    MizuUI - Image Documentation
    ========================================== */
+
 
 /* ==========================================
    Example Images
    ========================================== */
 
 const baseUrl = import.meta.env.BASE_URL
+
 
 const images = {
   landscape: `${baseUrl}images/landscape.jpg`,
@@ -20,6 +23,7 @@ const images = {
   thumbnail: `${baseUrl}images/thumb.jpg`,
   full: `${baseUrl}images/full.jpg`,
 }
+
 
 /* ==========================================
    Variants
@@ -40,6 +44,7 @@ const variants = [
   },
 ]
 
+
 /* ==========================================
    Aspect Ratios
    ========================================== */
@@ -51,27 +56,33 @@ const ratios = [
   { label: '16:9', value: '16/9' },
 ]
 
+
 /* ==========================================
    Interaction
    ========================================== */
 
 const lastAction = ref('No image interaction yet')
 
+
 function handleShow() {
   lastAction.value = 'Image preview opened'
 }
+
 
 function handleHide() {
   lastAction.value = 'Image preview closed'
 }
 
+
 function handleLoad() {
   lastAction.value = 'Image loaded'
 }
 
+
 function handleError() {
   lastAction.value = 'Image could not be loaded'
 }
+
 
 /* ==========================================
    Programmatic Preview
@@ -79,9 +90,11 @@ function handleError() {
 
 const imageRef = ref(null)
 
+
 function openPreview() {
   imageRef.value?.open()
 }
+
 
 /* ==========================================
    Code Examples
@@ -93,13 +106,14 @@ import { Image } from '@mizuui/mizu-vue'
 
 <template>
   <Image
-    src="/images/workspace.jpeg"
+    src="/images/workspace.jpg"
     alt="Office workspace"
     caption="Office workspace"
     variant="glass"
     ratio="16/9"
   />
 </template>`
+
 
 const previewCode = `<Image
   src="/images/thumb.jpg"
@@ -110,12 +124,14 @@ const previewCode = `<Image
   ratio="4/3"
 />`
 
+
 const immersiveCode = `<Image
   src="/images/landscape.jpg"
   alt="Landscape photograph"
   caption="Landscape"
   ratio="16/9"
 />`
+
 
 const noCaptionCode = `<Image
   src="/images/landscape.jpg"
@@ -124,12 +140,14 @@ const noCaptionCode = `<Image
   :show-caption="false"
 />`
 
+
 const minimalCode = `<Image
   src="/images/landscape.jpg"
   alt="Landscape photograph"
   :show-caption="false"
   :show-toolbar="false"
 />`
+
 
 const toolbarOnlyCode = `<Image
   src="/images/landscape.jpg"
@@ -139,6 +157,7 @@ const toolbarOnlyCode = `<Image
   :show-toolbar="true"
 />`
 
+
 const plainCode = `<Image
   src="/images/portrait.jpg"
   alt="Portrait photograph"
@@ -146,6 +165,7 @@ const plainCode = `<Image
   :preview="false"
 />`
 </script>
+
 
 <template>
   <!-- ======================================
@@ -172,6 +192,7 @@ const plainCode = `<Image
     </p>
   </section>
 
+
   <!-- ======================================
        Usage
        ====================================== -->
@@ -189,6 +210,7 @@ const plainCode = `<Image
 
     <pre class="docs-image-code"><code>{{ usageCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Default Glass
@@ -223,6 +245,7 @@ const plainCode = `<Image
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Variants
@@ -261,6 +284,7 @@ const plainCode = `<Image
     </div>
   </section>
 
+
   <!-- ======================================
        Aspect Ratios
        ====================================== -->
@@ -293,6 +317,7 @@ const plainCode = `<Image
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Image Fit
@@ -333,6 +358,7 @@ const plainCode = `<Image
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Immersive Preview
@@ -382,6 +408,7 @@ const plainCode = `<Image
 
     <pre class="docs-image-code"><code>{{ immersiveCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Preview Options
@@ -461,9 +488,12 @@ const plainCode = `<Image
     </div>
 
     <pre class="docs-image-code"><code>{{ noCaptionCode }}</code></pre>
+
     <pre class="docs-image-code"><code>{{ minimalCode }}</code></pre>
+
     <pre class="docs-image-code"><code>{{ toolbarOnlyCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Preview Source
@@ -501,6 +531,7 @@ const plainCode = `<Image
     <pre class="docs-image-code"><code>{{ previewCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Captions
        ====================================== -->
@@ -535,6 +566,7 @@ const plainCode = `<Image
     </div>
   </section>
 
+
   <!-- ======================================
        Preview Disabled
        ====================================== -->
@@ -564,6 +596,7 @@ const plainCode = `<Image
 
     <pre class="docs-image-code"><code>{{ plainCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Loading and Errors
@@ -611,6 +644,7 @@ const plainCode = `<Image
     </div>
   </section>
 
+
   <!-- ======================================
        Interaction
        ====================================== -->
@@ -636,6 +670,7 @@ const plainCode = `<Image
       </span>
     </div>
   </section>
+
 
   <!-- ======================================
        Keyboard
@@ -701,6 +736,7 @@ const plainCode = `<Image
       </table>
     </div>
   </section>
+
 
   <!-- ======================================
        Properties
@@ -808,6 +844,7 @@ const plainCode = `<Image
     </div>
   </section>
 
+
   <!-- ======================================
        Events
        ====================================== -->
@@ -856,6 +893,7 @@ const plainCode = `<Image
     </div>
   </section>
 
+
   <!-- ======================================
        Methods
        ====================================== -->
@@ -890,9 +928,86 @@ const plainCode = `<Image
   </section>
 </template>
 
+
 <style scoped>
 /* ==========================================
    MizuUI - Image Documentation
+   ========================================== */
+
+
+/* ==========================================
+   Section Spacing
+   ========================================== */
+
+.docs-intro {
+  margin-bottom: 3rem;
+}
+
+
+.docs-intro > * + * {
+  margin-top: 1rem;
+}
+
+
+.docs-section {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section + .docs-section {
+  margin-top: 3rem;
+}
+
+
+.docs-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+
+.docs-section-heading > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section-heading > * + * {
+  margin-top: 0.75rem;
+}
+
+
+/* ==========================================
+   Preview, Grid and Table Spacing
+   ========================================== */
+
+.docs-section > .docs-preview {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+
+.docs-section > .docs-image-grid {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-table-wrapper {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-image-code {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-image-code + .docs-image-code {
+  margin-top: 1rem;
+}
+
+
+/* ==========================================
+   Feature Examples
    ========================================== */
 
 .docs-image-feature {
@@ -905,6 +1020,11 @@ const plainCode = `<Image
   max-width: 36rem;
 }
 
+
+/* ==========================================
+   Image Grid
+   ========================================== */
+
 .docs-image-grid {
   display: grid;
   grid-template-columns: repeat(
@@ -916,6 +1036,7 @@ const plainCode = `<Image
   width: 100%;
 }
 
+
 .docs-image-example {
   display: flex;
   flex-direction: column;
@@ -923,6 +1044,7 @@ const plainCode = `<Image
 
   min-width: 0;
 }
+
 
 .docs-image-example h4 {
   margin: 0;
@@ -933,6 +1055,7 @@ const plainCode = `<Image
   color: var(--mizu-text);
 }
 
+
 .docs-image-description {
   margin: 0;
 
@@ -941,12 +1064,20 @@ const plainCode = `<Image
   color: var(--mizu-text-muted);
 }
 
+
+/* ==========================================
+   Code Examples
+   ========================================== */
+
 .docs-image-code {
+  display: block;
+
   width: 100%;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 1rem 1.25rem;
 
   overflow-x: auto;
+  box-sizing: border-box;
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
@@ -967,7 +1098,35 @@ const plainCode = `<Image
   tab-size: 2;
 }
 
+
 .docs-image-code code {
   font: inherit;
+}
+
+
+/* ==========================================
+   Responsive Spacing
+   ========================================== */
+
+@media (max-width: 640px) {
+  .docs-intro {
+    margin-bottom: 2rem;
+  }
+
+  .docs-section + .docs-section {
+    margin-top: 2.5rem;
+  }
+
+  .docs-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .docs-image-grid {
+    gap: 1.25rem;
+  }
+
+  .docs-image-code {
+    padding: 0.875rem 1rem;
+  }
 }
 </style>

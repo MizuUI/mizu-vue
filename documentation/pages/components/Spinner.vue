@@ -1,9 +1,11 @@
 <script setup>
 import { Spinner } from '@/index.js'
 
+
 /* ==========================================
    MizuUI - Spinner Documentation
    ========================================== */
+
 
 /* ==========================================
    Variants
@@ -32,6 +34,7 @@ const variants = [
   },
 ]
 
+
 /* ==========================================
    Sizes
    ========================================== */
@@ -41,6 +44,7 @@ const sizes = [
   { label: 'Medium', value: 'md' },
   { label: 'Large', value: 'lg' },
 ]
+
 
 /* ==========================================
    MizuUI Colours
@@ -62,6 +66,7 @@ const colours = [
   { label: 'Pink', value: 'pink' },
 ]
 
+
 /* ==========================================
    Speeds
    ========================================== */
@@ -71,6 +76,7 @@ const speeds = [
   { label: 'Normal', value: 'normal' },
   { label: 'Fast', value: 'fast' },
 ]
+
 
 /* ==========================================
    Code Examples
@@ -84,10 +90,12 @@ import { Spinner } from '@mizuui/mizu-vue'
   <Spinner />
 </template>`
 
+
 const variantsCode = `<Spinner variant="ring" />
 <Spinner variant="dots" />
 <Spinner variant="pulse" />
 <Spinner variant="orbit" />`
+
 
 const glassCode = `<Spinner glass />
 
@@ -97,13 +105,16 @@ const glassCode = `<Spinner glass />
   glass
 />`
 
+
 const labelCode = `<Spinner
   label="Loading..."
 />`
 
+
 const speedCode = `<Spinner speed="slow" />
 <Spinner speed="normal" />
 <Spinner speed="fast" />`
+
 
 const colourCode = `<Spinner color="mizu" />
 <Spinner color="blue" />
@@ -111,6 +122,7 @@ const colourCode = `<Spinner color="mizu" />
 <Spinner color="amber" />
 <Spinner color="purple" />
 <Spinner color="pink" />`
+
 
 const colouredGlassCode = `<Spinner
   variant="ring"
@@ -124,6 +136,7 @@ const colouredGlassCode = `<Spinner
   glass
 />`
 </script>
+
 
 <template>
   <!-- ======================================
@@ -149,6 +162,7 @@ const colouredGlassCode = `<Spinner
     </p>
   </section>
 
+
   <!-- ======================================
        Usage
        ====================================== -->
@@ -171,6 +185,7 @@ const colouredGlassCode = `<Spinner
     <pre class="docs-spinner-code"><code>{{ usageCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Default
        ====================================== -->
@@ -192,6 +207,7 @@ const colouredGlassCode = `<Spinner
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Variants
@@ -230,6 +246,7 @@ const colouredGlassCode = `<Spinner
     <pre class="docs-spinner-code"><code>{{ variantsCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Sizes
        ====================================== -->
@@ -258,6 +275,7 @@ const colouredGlassCode = `<Spinner
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Colours
@@ -299,6 +317,7 @@ const colouredGlassCode = `<Spinner
     <pre class="docs-spinner-code"><code>{{ colourCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Glass
        ====================================== -->
@@ -338,6 +357,7 @@ const colouredGlassCode = `<Spinner
 
     <pre class="docs-spinner-code"><code>{{ glassCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Glass with Colours
@@ -380,6 +400,7 @@ const colouredGlassCode = `<Spinner
     <pre class="docs-spinner-code"><code>{{ colouredGlassCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Animation Speed
        ====================================== -->
@@ -413,6 +434,7 @@ const colouredGlassCode = `<Spinner
 
     <pre class="docs-spinner-code"><code>{{ speedCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Labels
@@ -455,6 +477,7 @@ const colouredGlassCode = `<Spinner
     <pre class="docs-spinner-code"><code>{{ labelCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Accessibility
        ====================================== -->
@@ -480,6 +503,7 @@ const colouredGlassCode = `<Spinner
       </p>
     </div>
   </section>
+
 
   <!-- ======================================
        Properties
@@ -556,9 +580,86 @@ const colouredGlassCode = `<Spinner
   </section>
 </template>
 
+
 <style scoped>
 /* ==========================================
    MizuUI - Spinner Documentation
+   ========================================== */
+
+
+/* ==========================================
+   Section Spacing
+   ========================================== */
+
+.docs-intro {
+  margin-bottom: 3rem;
+}
+
+
+.docs-intro > * + * {
+  margin-top: 1rem;
+}
+
+
+.docs-section {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section + .docs-section {
+  margin-top: 3rem;
+}
+
+
+.docs-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+
+.docs-section-heading > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section-heading > * + * {
+  margin-top: 0.75rem;
+}
+
+
+/* ==========================================
+   Preview and Table Spacing
+   ========================================== */
+
+.docs-section > .docs-preview {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+
+.docs-section > .docs-spinner-grid {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-table-wrapper {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-spinner-code {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-spinner-code + .docs-spinner-code {
+  margin-top: 1rem;
+}
+
+
+/* ==========================================
+   Default Feature
    ========================================== */
 
 .docs-spinner-feature {
@@ -569,6 +670,7 @@ const colouredGlassCode = `<Spinner
   min-height: 8rem;
   width: 100%;
 }
+
 
 /* ==========================================
    Variant Grid
@@ -582,6 +684,7 @@ const colouredGlassCode = `<Spinner
   gap: 1rem;
   width: 100%;
 }
+
 
 .docs-spinner-card {
   display: flex;
@@ -599,6 +702,7 @@ const colouredGlassCode = `<Spinner
   text-align: center;
 }
 
+
 .docs-spinner-card__visual {
   display: flex;
   align-items: center;
@@ -606,6 +710,7 @@ const colouredGlassCode = `<Spinner
 
   min-height: 5rem;
 }
+
 
 .docs-spinner-card h4 {
   margin: 0;
@@ -615,6 +720,7 @@ const colouredGlassCode = `<Spinner
   color: var(--mizu-text);
 }
 
+
 .docs-spinner-card p {
   margin: 0;
 
@@ -622,6 +728,7 @@ const colouredGlassCode = `<Spinner
   line-height: 1.5;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Rows
@@ -637,6 +744,7 @@ const colouredGlassCode = `<Spinner
   width: 100%;
 }
 
+
 .docs-spinner-option {
   display: flex;
   flex-direction: column;
@@ -649,10 +757,12 @@ const colouredGlassCode = `<Spinner
   text-align: center;
 }
 
+
 .docs-spinner-option > span {
   font-size: 0.8rem;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Colour Grid
@@ -667,6 +777,7 @@ const colouredGlassCode = `<Spinner
   width: 100%;
 }
 
+
 .docs-spinner-colour {
   display: flex;
   flex-direction: column;
@@ -679,22 +790,27 @@ const colouredGlassCode = `<Spinner
   text-align: center;
 }
 
+
 .docs-spinner-colour > span {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--mizu-text-muted);
 }
 
+
 /* ==========================================
    Code Examples
    ========================================== */
 
 .docs-spinner-code {
+  display: block;
+
   width: 100%;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 1rem 1.25rem;
 
   overflow-x: auto;
+  box-sizing: border-box;
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
@@ -715,7 +831,35 @@ const colouredGlassCode = `<Spinner
   tab-size: 2;
 }
 
+
 .docs-spinner-code code {
   font: inherit;
+}
+
+
+/* ==========================================
+   Responsive Spacing
+   ========================================== */
+
+@media (max-width: 640px) {
+  .docs-intro {
+    margin-bottom: 2rem;
+  }
+
+  .docs-section + .docs-section {
+    margin-top: 2.5rem;
+  }
+
+  .docs-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .docs-spinner-row {
+    gap: 1.5rem;
+  }
+
+  .docs-spinner-code {
+    padding: 0.875rem 1rem;
+  }
 }
 </style>

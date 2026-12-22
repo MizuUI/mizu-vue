@@ -2,9 +2,11 @@
 import { ref } from 'vue'
 import { Rating } from '@/index.js'
 
+
 /* ==========================================
    MizuUI - Rating Documentation
    ========================================== */
+
 
 /* ==========================================
    Interactive Examples
@@ -18,6 +20,7 @@ const fixedRating = ref(3)
 const tenStarRating = ref(7)
 const colouredRating = ref(4)
 
+
 /* ==========================================
    Sizes
    ========================================== */
@@ -27,6 +30,7 @@ const sizes = [
   { label: 'Medium', value: 'md' },
   { label: 'Large', value: 'lg' },
 ]
+
 
 /* ==========================================
    MizuUI Colours
@@ -48,15 +52,18 @@ const colours = [
   { label: 'Pink', value: 'pink' },
 ]
 
+
 /* ==========================================
    Events
    ========================================== */
 
 const lastAction = ref('No rating selected yet')
 
+
 function handleChange(value) {
   lastAction.value = `Rating changed to ${value}`
 }
+
 
 /* ==========================================
    Code Examples
@@ -73,10 +80,12 @@ const rating = ref(3)
   <Rating v-model="rating" />
 </template>`
 
+
 const glassCode = `<Rating
   v-model="rating"
   glass
 />`
+
 
 const mizuGlassCode = `<Rating
   v-model="rating"
@@ -84,20 +93,24 @@ const mizuGlassCode = `<Rating
   glass
 />`
 
+
 const readonlyCode = `<Rating
   :model-value="4"
   readonly
 />`
+
 
 const clearableCode = `<Rating
   v-model="rating"
   clearable
 />`
 
+
 const colourCode = `<Rating color="mizu" :model-value="4" readonly />
 <Rating color="blue" :model-value="4" readonly />
 <Rating color="amber" :model-value="4" readonly />
 <Rating color="purple" :model-value="4" readonly />`
+
 
 const colouredGlassCode = `<Rating
   v-model="rating"
@@ -105,10 +118,12 @@ const colouredGlassCode = `<Rating
   glass
 />`
 
+
 const customCode = `<Rating
   v-model="rating"
   :stars="10"
 />`
+
 
 const iconsCode = `<Rating
   v-model="rating"
@@ -117,6 +132,7 @@ const iconsCode = `<Rating
   color="red"
 />`
 </script>
+
 
 <template>
   <!-- ======================================
@@ -143,6 +159,7 @@ const iconsCode = `<Rating
     </p>
   </section>
 
+
   <!-- ======================================
        Usage
        ====================================== -->
@@ -165,6 +182,7 @@ const iconsCode = `<Rating
 
     <pre class="docs-rating-code"><code>{{ usageCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Default
@@ -193,6 +211,7 @@ const iconsCode = `<Rating
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Glass
@@ -254,8 +273,10 @@ const iconsCode = `<Rating
     </div>
 
     <pre class="docs-rating-code"><code>{{ glassCode }}</code></pre>
+
     <pre class="docs-rating-code"><code>{{ mizuGlassCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Sizes
@@ -291,6 +312,7 @@ const iconsCode = `<Rating
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Colours
@@ -340,6 +362,7 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ colourCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Glass with Colours
        ====================================== -->
@@ -384,6 +407,7 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ colouredGlassCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Read Only
        ====================================== -->
@@ -419,6 +443,7 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ readonlyCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Disabled
        ====================================== -->
@@ -442,6 +467,7 @@ const iconsCode = `<Rating
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Clearable
@@ -478,6 +504,7 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ clearableCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Not Clearable
        ====================================== -->
@@ -506,6 +533,7 @@ const iconsCode = `<Rating
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Custom Star Count
@@ -542,6 +570,7 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ customCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Custom Icons
        ====================================== -->
@@ -576,6 +605,7 @@ const iconsCode = `<Rating
     <pre class="docs-rating-code"><code>{{ iconsCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Interaction
        ====================================== -->
@@ -600,6 +630,7 @@ const iconsCode = `<Rating
       </span>
     </div>
   </section>
+
 
   <!-- ======================================
        Keyboard
@@ -653,6 +684,7 @@ const iconsCode = `<Rating
       </table>
     </div>
   </section>
+
 
   <!-- ======================================
        Properties
@@ -756,6 +788,7 @@ const iconsCode = `<Rating
     </div>
   </section>
 
+
   <!-- ======================================
        Events
        ====================================== -->
@@ -793,9 +826,81 @@ const iconsCode = `<Rating
   </section>
 </template>
 
+
 <style scoped>
 /* ==========================================
    MizuUI - Rating Documentation
+   ========================================== */
+
+
+/* ==========================================
+   Section Spacing
+   ========================================== */
+
+.docs-intro {
+  margin-bottom: 3rem;
+}
+
+
+.docs-intro > * + * {
+  margin-top: 1rem;
+}
+
+
+.docs-section {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section + .docs-section {
+  margin-top: 3rem;
+}
+
+
+.docs-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+
+.docs-section-heading > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section-heading > * + * {
+  margin-top: 0.75rem;
+}
+
+
+/* ==========================================
+   Preview and Table Spacing
+   ========================================== */
+
+.docs-section > .docs-preview {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+
+.docs-section > .docs-table-wrapper {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-rating-code {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-rating-code + .docs-rating-code {
+  margin-top: 1rem;
+}
+
+
+/* ==========================================
+   Rating Examples
    ========================================== */
 
 .docs-rating-example {
@@ -805,6 +910,7 @@ const iconsCode = `<Rating
   gap: 1rem;
 }
 
+
 .docs-rating-stack {
   display: flex;
   flex-direction: column;
@@ -813,12 +919,14 @@ const iconsCode = `<Rating
   width: 100%;
 }
 
+
 .docs-rating-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
 }
+
 
 .docs-rating-label {
   min-width: 7rem;
@@ -827,6 +935,7 @@ const iconsCode = `<Rating
   font-weight: 500;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Colour Grid
@@ -841,6 +950,7 @@ const iconsCode = `<Rating
   width: 100%;
 }
 
+
 .docs-rating-colour {
   display: flex;
   flex-direction: column;
@@ -850,11 +960,13 @@ const iconsCode = `<Rating
   min-width: 0;
 }
 
+
 .docs-rating-colour__label {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Rating Value
@@ -874,16 +986,20 @@ const iconsCode = `<Rating
   color: var(--mizu-text);
 }
 
+
 /* ==========================================
    Code Examples
    ========================================== */
 
 .docs-rating-code {
+  display: block;
+
   width: 100%;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 1rem 1.25rem;
 
   overflow-x: auto;
+  box-sizing: border-box;
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
@@ -904,7 +1020,35 @@ const iconsCode = `<Rating
   tab-size: 2;
 }
 
+
 .docs-rating-code code {
   font: inherit;
+}
+
+
+/* ==========================================
+   Responsive Spacing
+   ========================================== */
+
+@media (max-width: 640px) {
+  .docs-intro {
+    margin-bottom: 2rem;
+  }
+
+  .docs-section + .docs-section {
+    margin-top: 2.5rem;
+  }
+
+  .docs-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .docs-rating-code {
+    padding: 0.875rem 1rem;
+  }
+
+  .docs-rating-row {
+    gap: 1rem;
+  }
 }
 </style>

@@ -2,9 +2,11 @@
 import { ref } from 'vue'
 import { ImageCarousel } from '@/index.js'
 
+
 /* ==========================================
    MizuUI - ImageCarousel Documentation
    ========================================== */
+
 
 /* ==========================================
    Example Images
@@ -13,6 +15,7 @@ import { ImageCarousel } from '@/index.js'
    ========================================== */
 
 const baseUrl = import.meta.env.BASE_URL
+
 
 const images = [
   {
@@ -42,6 +45,7 @@ const images = [
   },
 ]
 
+
 /* ==========================================
    Variants
    ========================================== */
@@ -64,15 +68,18 @@ const variants = [
   },
 ]
 
+
 /* ==========================================
    Interaction
    ========================================== */
 
 const lastAction = ref('No carousel interaction yet')
 
+
 function handleChange(index) {
   lastAction.value = `Carousel moved to image ${index + 1}`
 }
+
 
 /* ==========================================
    Programmatic Navigation
@@ -80,17 +87,21 @@ function handleChange(index) {
 
 const carouselRef = ref(null)
 
+
 function nextImage() {
   carouselRef.value?.next()
 }
+
 
 function previousImage() {
   carouselRef.value?.previous()
 }
 
+
 function firstImage() {
   carouselRef.value?.goTo(0)
 }
+
 
 /* ==========================================
    Code Examples
@@ -106,12 +117,12 @@ const images = [
     caption: 'Landscape',
   },
   {
-    src: '/images/building.jpeg',
+    src: '/images/building.jpg',
     alt: 'Building exterior',
     caption: 'Building',
   },
   {
-    src: '/images/workspace.jpeg',
+    src: '/images/workspace.jpg',
     alt: 'Office workspace',
     caption: 'Workspace',
   },
@@ -122,6 +133,7 @@ const images = [
   <ImageCarousel :images="images" />
 </template>`
 
+
 const multipleCode = `<ImageCarousel
   :images="images"
   :visible="3"
@@ -129,12 +141,14 @@ const multipleCode = `<ImageCarousel
   indicators
 />`
 
+
 const autoplayCode = `<ImageCarousel
   :images="images"
   autoplay
   :interval="5000"
   loop
 />`
+
 
 const minimalCode = `<ImageCarousel
   :images="images"
@@ -145,6 +159,7 @@ const minimalCode = `<ImageCarousel
   autoplay
 />`
 
+
 const overlayCode = `<ImageCarousel
   :images="images"
   :visible="2"
@@ -152,12 +167,14 @@ const overlayCode = `<ImageCarousel
   ratio="4/3"
 />`
 
+
 const previewCode = `<ImageCarousel
   :images="images"
   :visible="3"
   :show-caption="false"
   :show-toolbar="false"
 />`
+
 
 const navigationCode = `<script setup>
 import { ref } from 'vue'
@@ -180,6 +197,7 @@ const carousel = ref(null)
   </button>
 </template>`
 </script>
+
 
 <template>
   <!-- ======================================
@@ -205,6 +223,7 @@ const carousel = ref(null)
     </p>
   </section>
 
+
   <!-- ======================================
        Usage
        ====================================== -->
@@ -227,6 +246,7 @@ const carousel = ref(null)
 
     <pre class="docs-carousel-code"><code>{{ usageCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Default
@@ -256,6 +276,7 @@ const carousel = ref(null)
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Multiple Images
@@ -291,6 +312,7 @@ const carousel = ref(null)
     <pre class="docs-carousel-code"><code>{{ multipleCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Two Images
        ====================================== -->
@@ -316,6 +338,7 @@ const carousel = ref(null)
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Variants
@@ -354,6 +377,7 @@ const carousel = ref(null)
     <pre class="docs-carousel-code"><code>{{ overlayCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Navigation Arrows
        ====================================== -->
@@ -386,6 +410,7 @@ const carousel = ref(null)
     </div>
   </section>
 
+
   <!-- ======================================
        Indicators
        ====================================== -->
@@ -416,6 +441,7 @@ const carousel = ref(null)
       </div>
     </div>
   </section>
+
 
   <!-- ======================================
        Autoplay
@@ -457,6 +483,7 @@ const carousel = ref(null)
     <pre class="docs-carousel-code"><code>{{ autoplayCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Minimal
        ====================================== -->
@@ -487,6 +514,7 @@ const carousel = ref(null)
 
     <pre class="docs-carousel-code"><code>{{ minimalCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Image Preview
@@ -526,6 +554,7 @@ const carousel = ref(null)
 
     <pre class="docs-carousel-code"><code>{{ previewCode }}</code></pre>
   </section>
+
 
   <!-- ======================================
        Programmatic Navigation
@@ -582,6 +611,7 @@ const carousel = ref(null)
     <pre class="docs-carousel-code"><code>{{ navigationCode }}</code></pre>
   </section>
 
+
   <!-- ======================================
        Interaction
        ====================================== -->
@@ -606,6 +636,7 @@ const carousel = ref(null)
       </span>
     </div>
   </section>
+
 
   <!-- ======================================
        Keyboard
@@ -659,6 +690,7 @@ const carousel = ref(null)
       </table>
     </div>
   </section>
+
 
   <!-- ======================================
        Properties
@@ -787,6 +819,7 @@ const carousel = ref(null)
     </div>
   </section>
 
+
   <!-- ======================================
        Events
        ====================================== -->
@@ -816,6 +849,7 @@ const carousel = ref(null)
       </table>
     </div>
   </section>
+
 
   <!-- ======================================
        Methods
@@ -856,9 +890,86 @@ const carousel = ref(null)
   </section>
 </template>
 
+
 <style scoped>
 /* ==========================================
    MizuUI - ImageCarousel Documentation
+   ========================================== */
+
+
+/* ==========================================
+   Section Spacing
+   ========================================== */
+
+.docs-intro {
+  margin-bottom: 3rem;
+}
+
+
+.docs-intro > * + * {
+  margin-top: 1rem;
+}
+
+
+.docs-section {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section + .docs-section {
+  margin-top: 3rem;
+}
+
+
+.docs-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+
+.docs-section-heading > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.docs-section-heading > * + * {
+  margin-top: 0.75rem;
+}
+
+
+/* ==========================================
+   Preview, Variants and Table Spacing
+   ========================================== */
+
+.docs-section > .docs-preview {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+
+.docs-section > .docs-carousel-variants {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-table-wrapper {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-carousel-code {
+  margin-top: 1.5rem;
+}
+
+
+.docs-section > .docs-carousel-code + .docs-carousel-code {
+  margin-top: 1rem;
+}
+
+
+/* ==========================================
+   Carousel Feature
    ========================================== */
 
 .docs-carousel-feature {
@@ -869,6 +980,11 @@ const carousel = ref(null)
   width: 100%;
 }
 
+
+/* ==========================================
+   Carousel Variants
+   ========================================== */
+
 .docs-carousel-variants {
   display: flex;
   flex-direction: column;
@@ -877,11 +993,13 @@ const carousel = ref(null)
   width: 100%;
 }
 
+
 .docs-carousel-variant {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
+
 
 .docs-carousel-variant h4 {
   margin: 0;
@@ -891,6 +1009,7 @@ const carousel = ref(null)
   color: var(--mizu-text);
 }
 
+
 .docs-carousel-variant p {
   margin: 0;
 
@@ -898,6 +1017,7 @@ const carousel = ref(null)
   line-height: 1.5;
   color: var(--mizu-text-muted);
 }
+
 
 /* ==========================================
    Programmatic Navigation
@@ -909,6 +1029,7 @@ const carousel = ref(null)
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
 
 .docs-carousel-action {
   padding: 0.6rem 1rem;
@@ -934,25 +1055,31 @@ const carousel = ref(null)
     background 0.2s ease;
 }
 
+
 .docs-carousel-action:hover {
   background: var(--mizu-glass-bg-hover);
 }
+
 
 .docs-carousel-action:focus-visible {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 2px;
 }
 
+
 /* ==========================================
    Code Examples
    ========================================== */
 
 .docs-carousel-code {
+  display: block;
+
   width: 100%;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 1rem 1.25rem;
 
   overflow-x: auto;
+  box-sizing: border-box;
 
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
@@ -971,5 +1098,32 @@ const carousel = ref(null)
 
   white-space: pre;
   tab-size: 2;
+}
+
+
+/* ==========================================
+   Responsive Spacing
+   ========================================== */
+
+@media (max-width: 640px) {
+  .docs-intro {
+    margin-bottom: 2rem;
+  }
+
+  .docs-section + .docs-section {
+    margin-top: 2.5rem;
+  }
+
+  .docs-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .docs-carousel-variants {
+    gap: 1.5rem;
+  }
+
+  .docs-carousel-code {
+    padding: 0.875rem 1rem;
+  }
 }
 </style>

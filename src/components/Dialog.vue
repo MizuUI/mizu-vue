@@ -319,7 +319,8 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--mizu-border);
+
+  border: none;
 }
 
 .mizu-dialog__title {
@@ -400,7 +401,8 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 
   padding: 1rem 1.5rem;
-  border-top: 1px solid var(--mizu-border);
+
+  border: none;
 }
 
 /* ==========================================

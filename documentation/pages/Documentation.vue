@@ -14,6 +14,7 @@ import InstallationDocs from './getting-started/Installation.vue'
 import ButtonDocs from './components/Button.vue'
 import CardDocs from './components/Card.vue'
 import DialogDocs from './components/Dialog.vue'
+import ConfirmDialogDocs from './components/ConfirmDialog.vue'
 import InputDocs from './components/Input.vue'
 import TextareaDocs from './components/Textarea.vue'
 import CheckboxDocs from './components/Checkbox.vue'
@@ -51,6 +52,7 @@ const navigation = [
   { label: 'Button', component: ButtonDocs },
   { label: 'Card', component: CardDocs },
   { label: 'Dialog', component: DialogDocs },
+  { label: 'ConfirmDialog', component: ConfirmDialogDocs },
   { label: 'Input', component: InputDocs },
   { label: 'Textarea', component: TextareaDocs },
   { label: 'Checkbox', component: CheckboxDocs },

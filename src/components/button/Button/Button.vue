@@ -370,16 +370,30 @@ function handleClick(event) {
 
 .mizu-button--solid {
   color: var(--mizu-white);
-  background: var(--mizu-button-color);
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--mizu-white) 35%, transparent);
+
+  /* Softened fill with a gentle gloss, so solid sits in the glass family */
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mizu-white) 24%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--mizu-button-color) 78%, transparent);
+
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 40%, transparent),
+    0 6px 16px -8px color-mix(in srgb, var(--mizu-button-color) 55%, transparent);
 }
 
 .mizu-button--solid:hover:not(:disabled) {
-  background: color-mix(
-    in srgb,
-    var(--mizu-button-color) 85%,
-    var(--mizu-shade)
-  );
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mizu-white) 30%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--mizu-button-color) 88%, transparent);
 }
 
 /* White solid needs dark text */
@@ -393,7 +407,13 @@ function handleClick(event) {
 
 .mizu-button--solid.mizu-button--color-mizu {
   border: 0;
-  background: var(--mizu-gradient);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mizu-white) 22%, transparent),
+      transparent 60%
+    ),
+    var(--mizu-gradient);
   text-shadow: 0 1px 1px color-mix(in srgb, var(--mizu-shade) 15%, transparent);
 
   box-shadow:
@@ -405,8 +425,14 @@ function handleClick(event) {
 
 /* Darken the gradient on hover */
 .mizu-button--solid.mizu-button--color-mizu:hover:not(:disabled) {
-  background: var(--mizu-gradient);
-  filter: brightness(0.85);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mizu-white) 22%, transparent),
+      transparent 60%
+    ),
+    var(--mizu-gradient);
+  filter: brightness(0.94);
 
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
@@ -417,7 +443,7 @@ function handleClick(event) {
 
 /* Darken further while pressed */
 .mizu-button--solid.mizu-button--color-mizu:active:not(:disabled) {
-  filter: brightness(0.75);
+  filter: brightness(0.86);
 }
 
 /* ==========================================

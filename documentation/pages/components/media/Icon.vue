@@ -189,6 +189,13 @@ const colors = [
                 <td>currentColor</td>
                 <td>Any valid CSS colour or CSS variable.</td>
               </tr>
+
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Accessible name. When set the icon has role="img"; otherwise it is hidden from assistive technology.</td>
+              </tr>
             </tbody>
           </table>
         </div>

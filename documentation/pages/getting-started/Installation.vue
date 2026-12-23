@@ -1,4 +1,5 @@
 <script setup>
+import * as MizuUI from '@/index.js'
 import {
   computed,
   defineComponent,
@@ -101,85 +102,36 @@ const CodeBlock = defineComponent({
    Component Catalogue
    ========================================== */
 
-const componentGroups = [
-  {
-    name: 'Forms and Inputs',
-    components: [
-      'FormField',
-      'Input',
-      'Textarea',
-      'Checkbox',
-      'Radio',
-      'Select',
-      'DataTable',
-      'Column',
-      'DataView',
-      'Paginator',
-      'ListBox',
-      'PickList',
-      'DatePicker',
-      'TimePicker',
-      'Slider',
-      'Rating',
-      'OTP',
-      'FileUpload',
-      'ToggleButton',
-      'ToggleSwitch',
-    ],
-  },
+const groupLabels = {
+  button: 'Buttons and Actions',
+  form: 'Forms and Inputs',
+  data: 'Data',
+  layout: 'Containers and Layout',
+  overlay: 'Overlays',
+  menu: 'Menus and Navigation',
+  feedback: 'Feedback',
+  media: 'Media',
+}
 
-  {
-    name: 'Buttons and Actions',
-    components: [
-      'Button',
-      'SplitButton',
-    ],
-  },
+// Built from the library source so the list cannot go stale.
+const componentGroups = Object.entries(
+  Object.keys(
+    import.meta.glob('@/components/*/*/*.vue', { eager: false })
+  ).reduce((groups, path) => {
+    const [, folder, , file] = path.match(
+      /components\/([^/]+)\/([^/]+)\/([^/]+)\.vue$/
+    ) ?? []
 
-  {
-    name: 'Containers and Layout',
-    components: [
-      'Accordion',
-      'AccordionPanel',
-      'Card',
-      'Panel',
-      'Fieldset',
-      'Divider',
-    ],
-  },
+    if (folder && file in MizuUI) {
+      ;(groups[folder] ??= []).push(file)
+    }
 
-  {
-    name: 'Overlays and Feedback',
-    components: [
-      'Dialog',
-      'ConfirmDialog',
-      'Toast',
-      'ProgressBar',
-      'Skeleton',
-      'Spinner',
-      'Tag',
-    ],
-  },
-
-  {
-    name: 'Navigation',
-    components: [
-      'Menu',
-      'PanelMenu',
-      'TabMenu',
-    ],
-  },
-
-  {
-    name: 'Media and Utilities',
-    components: [
-      'Icon',
-      'Image',
-      'ImageCarousel',
-      'Label',
-    ],
-  },
-]
+    return groups
+  }, {})
+).map(([folder, components]) => ({
+  name: groupLabels[folder] ?? folder,
+  components: components.sort(),
+}))
 
 const allComponents = computed(() =>
   componentGroups.flatMap(

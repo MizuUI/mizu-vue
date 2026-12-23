@@ -140,40 +140,188 @@ function resetForm() {
    ========================================== */
 
 const properties = [
-  ['modelValue', 'Array', '[]', 'Selected values (v-model)'],
-  ['options', 'Array', '[]', 'Strings, numbers or objects'],
-  ['optionLabel', 'String', 'undefined', 'Object property used as the label'],
-  ['optionValue', 'String', 'undefined', 'Object property used as the value'],
-  ['optionDescription', 'String', 'undefined', 'Object property shown beneath the label'],
-  ['optionDisabled', 'String', 'disabled', 'Object property that disables an option'],
-  ['dataKey', 'String', 'undefined', 'Property used to compare object values'],
-  ['placeholder', 'String', 'Select options', 'Text shown when nothing is selected'],
-  ['maxChips', 'Number', '3', 'Show "N selected" instead of chips beyond this count'],
-  ['selectedMessage', 'String', '{count} selected', 'Summary text; {count} is replaced'],
-  ['selectAll', 'Boolean', 'false', 'Adds a Select all row that toggles every visible enabled option'],
-  ['selectAllLabel', 'String', 'Select all', 'Label of the Select all row'],
-  ['clearable', 'Boolean', 'false', 'Shows a button that clears the selection'],
-  ['showClear', 'Boolean', 'false', 'Alias of clearable'],
-  ['color', 'String', 'glass', 'glass, mizu, blue, green, red, amber, cyan, purple, gray, black, white or pink'],
-  ['id', 'String', 'generated', 'Applied to the combobox trigger'],
-  ['name', 'String', 'undefined', 'Renders one hidden input per selected value'],
-  ['invalid', 'Boolean', 'false', 'Displays invalid styling and sets aria-invalid'],
-  ['disabled', 'Boolean', 'false', 'Disables interaction'],
-  ['required', 'Boolean', 'false', 'Sets aria-required on the trigger'],
-  ['filter', 'Boolean', 'false', 'Adds a search box to the dropdown'],
-  ['filterPlaceholder', 'String', 'Search...', 'Placeholder of the search box'],
-  ['filterFields', 'Array', 'undefined', 'Option properties searched'],
-  ['filterMatchMode', 'String', 'contains', 'contains, startsWith or exact'],
-  ['filterMinLength', 'Number', '1', 'Characters required before filtering'],
-  ['filterFunction', 'Function', 'null', 'Custom matcher receiving option and query'],
-  ['emptyFilterMessage', 'String', 'No results for "{query}"', 'Message when filtering finds nothing'],
-  ['highlightMatches', 'Boolean', 'true', 'Highlights matching label text'],
+  {
+    name: 'modelValue',
+    type: 'Array',
+    default: '[]',
+    description: 'Selected values (v-model)',
+  },
+  {
+    name: 'options',
+    type: 'Array',
+    default: '[]',
+    description: 'Strings, numbers or objects',
+  },
+  {
+    name: 'optionLabel',
+    type: 'String',
+    default: 'undefined',
+    description: 'Object property used as the label',
+  },
+  {
+    name: 'optionValue',
+    type: 'String',
+    default: 'undefined',
+    description: 'Object property used as the value',
+  },
+  {
+    name: 'optionDescription',
+    type: 'String',
+    default: 'undefined',
+    description: 'Object property shown beneath the label',
+  },
+  {
+    name: 'optionDisabled',
+    type: 'String',
+    default: 'disabled',
+    description: 'Object property that disables an option',
+  },
+  {
+    name: 'dataKey',
+    type: 'String',
+    default: 'undefined',
+    description: 'Property used to compare object values',
+  },
+  {
+    name: 'placeholder',
+    type: 'String',
+    default: 'Select options',
+    description: 'Text shown when nothing is selected',
+  },
+  {
+    name: 'maxChips',
+    type: 'Number',
+    default: '3',
+    description: 'Show "N selected" instead of chips beyond this count',
+  },
+  {
+    name: 'selectedMessage',
+    type: 'String',
+    default: '{count} selected',
+    description: 'Summary text; {count} is replaced',
+  },
+  {
+    name: 'selectAll',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Adds a Select all row that toggles every visible enabled option',
+  },
+  {
+    name: 'selectAllLabel',
+    type: 'String',
+    default: 'Select all',
+    description: 'Label of the Select all row',
+  },
+  {
+    name: 'clearable',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Shows a button that clears the selection',
+  },
+  {
+    name: 'showClear',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Alias of clearable',
+  },
+  {
+    name: 'color',
+    type: 'String',
+    default: 'glass',
+    description: 'glass, mizu, blue, green, red, amber, cyan, purple, gray, black, white or pink',
+  },
+  {
+    name: 'id',
+    type: 'String',
+    default: 'generated',
+    description: 'Applied to the combobox trigger',
+  },
+  {
+    name: 'name',
+    type: 'String',
+    default: 'undefined',
+    description: 'Renders one hidden input per selected value',
+  },
+  {
+    name: 'invalid',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Displays invalid styling and sets aria-invalid',
+  },
+  {
+    name: 'disabled',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Disables interaction',
+  },
+  {
+    name: 'required',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Sets aria-required on the trigger',
+  },
+  {
+    name: 'filter',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Adds a search box to the dropdown',
+  },
+  {
+    name: 'filterPlaceholder',
+    type: 'String',
+    default: 'Search...',
+    description: 'Placeholder of the search box',
+  },
+  {
+    name: 'filterFields',
+    type: 'Array',
+    default: 'undefined',
+    description: 'Option properties searched',
+  },
+  {
+    name: 'filterMatchMode',
+    type: 'String',
+    default: 'contains',
+    description: 'contains, startsWith or exact',
+  },
+  {
+    name: 'filterMinLength',
+    type: 'Number',
+    default: '1',
+    description: 'Characters required before filtering',
+  },
+  {
+    name: 'filterFunction',
+    type: 'Function',
+    default: 'null',
+    description: 'Custom matcher receiving option and query',
+  },
+  {
+    name: 'emptyFilterMessage',
+    type: 'String',
+    default: 'No results for "{query}"',
+    description: 'Message when filtering finds nothing',
+  },
+  {
+    name: 'highlightMatches',
+    type: 'Boolean',
+    default: 'true',
+    description: 'Highlights matching label text',
+  },
 ]
 
 
 const events = [
-  ['update:modelValue', 'Array', 'Emitted when the selection changes'],
-  ['change', 'Array', 'Emitted with the new selection after a change'],
+  {
+    name: 'update:modelValue',
+    payload: 'Array',
+    description: 'Emitted when the selection changes',
+  },
+  {
+    name: 'change',
+    payload: 'Array',
+    description: 'Emitted with the new selection after a change',
+  },
 ]
 
 
@@ -181,9 +329,18 @@ const slots = []
 
 
 const methods = [
-  ['focus()', 'Focuses the combobox trigger'],
-  ['open()', 'Opens the dropdown'],
-  ['close()', 'Closes the dropdown'],
+  {
+    name: 'focus()',
+    description: 'Focuses the combobox trigger',
+  },
+  {
+    name: 'open()',
+    description: 'Opens the dropdown',
+  },
+  {
+    name: 'close()',
+    description: 'Closes the dropdown',
+  },
 ]
 
 
@@ -618,11 +775,11 @@ const keys = [
             </thead>
 
             <tbody>
-              <tr v-for="row in properties" :key="row[0]">
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
-                <td>{{ row[2] }}</td>
-                <td>{{ row[3] }}</td>
+              <tr v-for="row in properties" :key="row.name">
+                <td>{{ row.name }}</td>
+                <td>{{ row.type }}</td>
+                <td>{{ row.default }}</td>
+                <td>{{ row.description }}</td>
               </tr>
             </tbody>
           </table>
@@ -649,10 +806,10 @@ const keys = [
             </thead>
 
             <tbody>
-              <tr v-for="row in events" :key="row[0]">
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
-                <td>{{ row[2] }}</td>
+              <tr v-for="row in events" :key="row.name">
+                <td>{{ row.name }}</td>
+                <td>{{ row.payload }}</td>
+                <td>{{ row.description }}</td>
               </tr>
             </tbody>
           </table>
@@ -696,9 +853,9 @@ const keys = [
             </thead>
 
             <tbody>
-              <tr v-for="row in methods" :key="row[0]">
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
+              <tr v-for="row in methods" :key="row.name">
+                <td>{{ row.name }}</td>
+                <td>{{ row.description }}</td>
               </tr>
             </tbody>
           </table>

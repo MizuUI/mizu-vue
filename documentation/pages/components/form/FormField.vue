@@ -431,6 +431,82 @@ const disabledValue = ref('Cannot edit this value')
         </div>
       </section>
 
+      <!-- Label -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Label Properties</h3>
+
+          <p>
+            FormField renders Label for you. Label can also be
+            used on its own.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Label text</td>
+              </tr>
+
+              <tr>
+                <td>for</td>
+                <td>String</td>
+                <td>undefined</td>
+                <td>id of the control the label belongs to</td>
+              </tr>
+
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>standard</td>
+                <td>standard, inline or floating</td>
+              </tr>
+
+              <tr>
+                <td>required</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Shows the required indicator</td>
+              </tr>
+
+              <tr>
+                <td>invalid</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Displays invalid styling</td>
+              </tr>
+
+              <tr>
+                <td>floating</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Raises a floating label into its floating position</td>
+              </tr>
+
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Displays disabled styling</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- Slot -->
       <section class="docs-section">
         <div class="docs-section-heading">

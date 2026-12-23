@@ -221,33 +221,144 @@ function searchFloating({ query }) {
    ========================================== */
 
 const properties = [
-  ['modelValue', 'String | Number | Object', 'null', 'The typed text, or the selected suggestion (v-model)'],
-  ['suggestions', 'Array', '[]', 'Suggestions supplied by the application'],
-  ['optionLabel', 'String', 'undefined', 'Object property displayed for each suggestion'],
-  ['optionDescription', 'String', 'undefined', 'Object property shown beneath the label'],
-  ['optionDisabled', 'String', 'disabled', 'Object property that disables a suggestion'],
-  ['minLength', 'Number', '1', 'Characters required before complete is emitted'],
-  ['delay', 'Number', '300', 'Debounce in milliseconds before complete is emitted'],
-  ['forceSelection', 'Boolean', 'false', 'Only a chosen suggestion updates v-model; other text is cleared on blur'],
-  ['loading', 'Boolean', 'false', 'Shows a spinner and loading message'],
-  ['placeholder', 'String', 'undefined', 'Placeholder text'],
-  ['emptyMessage', 'String', 'No results found', 'Shown when a search returns no suggestions'],
-  ['loadingMessage', 'String', 'Loading...', 'Shown while loading with no suggestions'],
-  ['highlightMatches', 'Boolean', 'true', 'Highlights the typed text within suggestions'],
-  ['color', 'String', 'glass', 'glass, mizu, blue, green, red, amber, cyan, purple, gray, black, white or pink'],
-  ['id', 'String', 'generated', 'Applied to the input'],
-  ['name', 'String', 'undefined', 'Applied to the input (submits the displayed text)'],
-  ['invalid', 'Boolean', 'false', 'Displays invalid styling and sets aria-invalid'],
-  ['disabled', 'Boolean', 'false', 'Disables interaction'],
-  ['required', 'Boolean', 'false', 'Native required on the input'],
+  {
+    name: 'modelValue',
+    type: 'String | Number | Object',
+    default: 'null',
+    description: 'The typed text, or the selected suggestion (v-model)',
+  },
+  {
+    name: 'suggestions',
+    type: 'Array',
+    default: '[]',
+    description: 'Suggestions supplied by the application',
+  },
+  {
+    name: 'optionLabel',
+    type: 'String',
+    default: 'undefined',
+    description: 'Object property displayed for each suggestion',
+  },
+  {
+    name: 'optionDescription',
+    type: 'String',
+    default: 'undefined',
+    description: 'Object property shown beneath the label',
+  },
+  {
+    name: 'optionDisabled',
+    type: 'String',
+    default: 'disabled',
+    description: 'Object property that disables a suggestion',
+  },
+  {
+    name: 'minLength',
+    type: 'Number',
+    default: '1',
+    description: 'Characters required before complete is emitted',
+  },
+  {
+    name: 'delay',
+    type: 'Number',
+    default: '300',
+    description: 'Debounce in milliseconds before complete is emitted',
+  },
+  {
+    name: 'forceSelection',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Only a chosen suggestion updates v-model; other text is cleared on blur',
+  },
+  {
+    name: 'loading',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Shows a spinner and loading message',
+  },
+  {
+    name: 'placeholder',
+    type: 'String',
+    default: 'undefined',
+    description: 'Placeholder text',
+  },
+  {
+    name: 'emptyMessage',
+    type: 'String',
+    default: 'No results found',
+    description: 'Shown when a search returns no suggestions',
+  },
+  {
+    name: 'loadingMessage',
+    type: 'String',
+    default: 'Loading...',
+    description: 'Shown while loading with no suggestions',
+  },
+  {
+    name: 'highlightMatches',
+    type: 'Boolean',
+    default: 'true',
+    description: 'Highlights the typed text within suggestions',
+  },
+  {
+    name: 'color',
+    type: 'String',
+    default: 'glass',
+    description: 'glass, mizu, blue, green, red, amber, cyan, purple, gray, black, white or pink',
+  },
+  {
+    name: 'id',
+    type: 'String',
+    default: 'generated',
+    description: 'Applied to the input',
+  },
+  {
+    name: 'name',
+    type: 'String',
+    default: 'undefined',
+    description: 'Applied to the input (submits the displayed text)',
+  },
+  {
+    name: 'invalid',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Displays invalid styling and sets aria-invalid',
+  },
+  {
+    name: 'disabled',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Disables interaction',
+  },
+  {
+    name: 'required',
+    type: 'Boolean',
+    default: 'false',
+    description: 'Native required on the input',
+  },
 ]
 
 
 const events = [
-  ['update:modelValue', 'String | Object', 'Typed text, or the chosen suggestion'],
-  ['complete', '{ query }', 'Emitted after the debounce so the app can supply suggestions'],
-  ['select', 'Suggestion', 'Emitted when a suggestion is chosen'],
-  ['clear', 'None', 'Emitted when the input is emptied or cleared by forceSelection'],
+  {
+    name: 'update:modelValue',
+    payload: 'String | Object',
+    description: 'Typed text, or the chosen suggestion',
+  },
+  {
+    name: 'complete',
+    payload: '{ query }',
+    description: 'Emitted after the debounce so the app can supply suggestions',
+  },
+  {
+    name: 'select',
+    payload: 'Suggestion',
+    description: 'Emitted when a suggestion is chosen',
+  },
+  {
+    name: 'clear',
+    payload: 'None',
+    description: 'Emitted when the input is emptied or cleared by forceSelection',
+  },
 ]
 
 
@@ -255,7 +366,10 @@ const slots = []
 
 
 const methods = [
-  ['focus()', 'Focuses the input'],
+  {
+    name: 'focus()',
+    description: 'Focuses the input',
+  },
 ]
 
 
@@ -631,11 +745,11 @@ const keys = [
             </thead>
 
             <tbody>
-              <tr v-for="row in properties" :key="row[0]">
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
-                <td>{{ row[2] }}</td>
-                <td>{{ row[3] }}</td>
+              <tr v-for="row in properties" :key="row.name">
+                <td>{{ row.name }}</td>
+                <td>{{ row.type }}</td>
+                <td>{{ row.default }}</td>
+                <td>{{ row.description }}</td>
               </tr>
             </tbody>
           </table>
@@ -662,10 +776,10 @@ const keys = [
             </thead>
 
             <tbody>
-              <tr v-for="row in events" :key="row[0]">
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
-                <td>{{ row[2] }}</td>
+              <tr v-for="row in events" :key="row.name">
+                <td>{{ row.name }}</td>
+                <td>{{ row.payload }}</td>
+                <td>{{ row.description }}</td>
               </tr>
             </tbody>
           </table>
@@ -709,9 +823,9 @@ const keys = [
             </thead>
 
             <tbody>
-              <tr v-for="row in methods" :key="row[0]">
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
+              <tr v-for="row in methods" :key="row.name">
+                <td>{{ row.name }}</td>
+                <td>{{ row.description }}</td>
               </tr>
             </tbody>
           </table>

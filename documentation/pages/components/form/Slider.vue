@@ -680,6 +680,13 @@ const eventsCode = `<Slider
               </tr>
 
               <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>glass or solid</td>
+              </tr>
+
+              <tr>
                 <td>showValue</td>
                 <td>Boolean</td>
                 <td>false</td>

@@ -127,6 +127,7 @@ function readComponent(file) {
   }
 
   const template = descriptor.template?.content ?? ''
+
   const names = new Set()
 
   for (const match of template.matchAll(/<slot\b([^>]*)>/g)) {
@@ -198,7 +199,51 @@ function readPage(file) {
     }
   }
 
+
   const template = descriptor.template?.content ?? ''
+
+  // Hand-written HTML tables: Property, Event, Slot and Method
+  for (const table of template.matchAll(/<table class="docs-table"[^>]*>([\s\S]*?)<\/table>/g)) {
+    const cells = (html, tag) =>
+      [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) =>
+        m[1]
+          .replace(/<[^>]+>/g, '')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&amp;/g, '&')
+          .replace(/\s+/g, ' ')
+          .trim()
+      )
+
+    const headers = cells(table[1], 'th').map((h) => h.toLowerCase())
+    const kind = { property: 'properties', event: 'events', slot: 'slots', method: 'methods' }[headers[0]]
+    if (!kind) continue
+
+    const col = (row, name) => (headers.includes(name) ? row[headers.indexOf(name)] ?? '' : '')
+
+    for (const row of table[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+      const values = cells(row[1], 'td')
+      if (!values.length || values[0].includes('{{')) continue
+
+      const name = values[0]
+        .replace(/\s*\(v-model\)$/, '')
+        .replace(/-([a-z])/g, (_, c) => c.toUpperCase())
+
+      const section = [...template.slice(0, table.index).matchAll(/<h[23][^>]*>([^<]*)<\/h[23]>/g)].at(-1)?.[1].trim() ?? ''
+
+      const entry = { section, name, description: col(values, 'description') }
+      if (kind === 'properties') Object.assign(entry, { type: col(values, 'type'), default: col(values, 'default') })
+      if (kind === 'events') entry.payload = col(values, 'payload')
+
+      for (const part of name.split(' / ')) {
+        const item = { ...entry, name: part }
+
+        if (item.description && !tables[kind].some((r) => r.name === part && r.section === section)) {
+          tables[kind].push(item)
+        }
+      }
+    }
+  }
 
   const description = (
     template.match(/<template #description>([\s\S]*?)<\/template>/)?.[1] ?? ''
@@ -250,7 +295,11 @@ function mergeEvents(emits, documented) {
   return emits.map((name) => ({
     name,
     payload: byName.get(name)?.payload ?? '',
-    description: byName.get(name)?.description ?? '',
+    description:
+      byName.get(name)?.description ??
+      (name.startsWith('update:')
+        ? `Emitted when ${name.slice(7)} changes; used by v-model${name === 'update:modelValue' ? '' : ':' + name.slice(7)}`
+        : ''),
   }))
 }
 
@@ -260,17 +309,27 @@ function mergeSlots(slots, documented) {
   return slots.map((name) => ({ name, description: byName.get(name) ?? '' }))
 }
 
+// Sub-components documented on their parent's page, under "<Name> Properties"
+const pageAlias = { AccordionPanel: 'Accordion', Column: 'DataTable', AvatarGroup: 'Avatar', Label: 'FormField' }
+
 const components = [
   ...index.matchAll(
     /export \{ default as (\w+) \} from '(\.\/components\/[^']+\.vue)'/g
   ),
 ].map(([, name, path]) => {
-  const page = pages.get(name)
+  const page = pages.get(name) ?? pages.get(pageAlias[name])
   const source = readComponent(join(root, 'src', path))
   const docs = page ? readPage(page) : null
 
+  const own = `${name} Properties`
+  const documented = docs?.tables.properties ?? []
+  const scoped = documented.filter((row) => row.section === own)
+
   const described = new Map(
-    (docs?.tables.properties ?? []).map((row) => [row.name, row.description])
+    (scoped.length
+      ? scoped
+      : documented.filter((row) => !/^[A-Z]\w+ Properties$/.test(row.section ?? ''))
+    ).map((row) => [row.name, row.description])
   )
 
   return {

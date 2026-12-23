@@ -12,12 +12,10 @@ import Icon from './Icon.vue'
 /* ==========================================
    MizuUI - PickList
 
-   Two ListBoxes with transfer controls and
-   optional reordering.
+   Two colour-aware ListBoxes with transfer
+   controls and optional reordering.
 
-   Moved items arrive unselected. Selection
-   only ever reflects what the user has
-   explicitly ticked.
+   Moved items arrive unselected.
    ========================================== */
 
 /* ==========================================
@@ -347,11 +345,6 @@ async function announce(message) {
 
 /* ==========================================
    Focus Recovery
-
-   If the clicked button becomes disabled
-   after its action, move focus to the next
-   enabled button in the same group so focus
-   is never lost to the document body.
    ========================================== */
 
 function recoverFocus(event) {
@@ -377,8 +370,13 @@ function splitList(list, movedItems) {
   const movedSet = new Set(movedItems)
 
   return {
-    moved: list.filter((item) => movedSet.has(item)),
-    remaining: list.filter((item) => !movedSet.has(item)),
+    moved: list.filter((item) =>
+      movedSet.has(item)
+    ),
+
+    remaining: list.filter((item) =>
+      !movedSet.has(item)
+    ),
   }
 }
 
@@ -426,8 +424,7 @@ function applyTransfer(direction, movedItems) {
   /* ========================================
      Clear Selection
 
-     Moved items arrive unselected, and the
-     origin list no longer contains them.
+     Moved items arrive unselected.
      ======================================== */
 
   sourceSelection.value = []
@@ -473,10 +470,6 @@ function moveToSource() {
 
 /* ==========================================
    Move All
-
-   Operates on visible items only. When
-   filtering is active, hidden items remain
-   in their original list.
    ========================================== */
 
 function moveAllToTarget() {
@@ -503,11 +496,6 @@ function selectionFor(side) {
     : targetSelection.value
 }
 
-/*
-  Reordering is paused while a list is
-  filtered: moving items relative to hidden
-  neighbours gives unpredictable results.
-*/
 function canReorderSide(side) {
   if (props.disabled) return false
   if (props.reorder === 'none') return false
@@ -773,10 +761,6 @@ function countText(list, selection) {
 
 /* ==========================================
    Keep Selection Valid
-
-   Selection is limited to items that exist
-   and are currently visible, so counts and
-   actions always match what the user sees.
    ========================================== */
 
 function prune(selection, items) {
@@ -812,6 +796,7 @@ const classes = computed(() => [
   'mizu-picklist',
 
   `mizu-picklist--${props.variant}`,
+  `mizu-picklist--${props.color}`,
   `mizu-picklist--${props.size}`,
 
   {
@@ -820,8 +805,11 @@ const classes = computed(() => [
 ])
 
 const styles = computed(() => ({
-  '--mizu-picklist-color': `var(--mizu-${props.color})`,
-  '--mizu-picklist-height': props.height,
+  '--mizu-picklist-color':
+    `var(--mizu-${props.color})`,
+
+  '--mizu-picklist-height':
+    props.height,
 }))
 </script>
 
@@ -1046,6 +1034,28 @@ const styles = computed(() => ({
   --mizu-picklist-button-size: 2.5rem;
   --mizu-picklist-icon-size: 1.25rem;
 
+  /* ========================================
+     Colour-Aware Controls
+     ======================================== */
+
+  --mizu-picklist-button-bg: color-mix(
+    in srgb,
+    var(--mizu-picklist-color) 16%,
+    var(--mizu-glass-bg)
+  );
+
+  --mizu-picklist-button-border: color-mix(
+    in srgb,
+    var(--mizu-picklist-color) 35%,
+    var(--mizu-glass-border)
+  );
+
+  --mizu-picklist-button-hover: color-mix(
+    in srgb,
+    var(--mizu-picklist-color) 28%,
+    var(--mizu-glass-bg-hover)
+  );
+
   container-type: inline-size;
 
   position: relative;
@@ -1153,7 +1163,7 @@ const styles = computed(() => ({
 
   background: color-mix(
     in srgb,
-    var(--mizu-text) 3%,
+    var(--mizu-picklist-color) 6%,
     transparent
   );
 
@@ -1164,9 +1174,7 @@ const styles = computed(() => ({
   font-size: var(--mizu-font-size-md);
   line-height: 1.5;
 
-  -webkit-appearance: none;
   appearance: none;
-
   outline: none;
 
   transition:
@@ -1183,7 +1191,7 @@ const styles = computed(() => ({
 .mizu-picklist__filter-input:hover:not(:disabled) {
   background: color-mix(
     in srgb,
-    var(--mizu-text) 5%,
+    var(--mizu-picklist-color) 10%,
     transparent
   );
 
@@ -1195,7 +1203,7 @@ const styles = computed(() => ({
 
   box-shadow: 0 0 0 2px color-mix(
     in srgb,
-    var(--mizu-picklist-color) 15%,
+    var(--mizu-picklist-color) 20%,
     transparent
   );
 }
@@ -1248,10 +1256,10 @@ const styles = computed(() => ({
 
   padding: 0;
 
-  border: 1px solid var(--mizu-glass-border);
+  border: 1px solid var(--mizu-picklist-button-border);
   border-radius: 0.625rem;
 
-  background: var(--mizu-glass-bg);
+  background: var(--mizu-picklist-button-bg);
   color: var(--mizu-text);
 
   font-size: var(--mizu-picklist-icon-size);
@@ -1307,7 +1315,12 @@ const styles = computed(() => ({
    ========================================== */
 
 .mizu-picklist--solid .mizu-picklist__button {
-  border-color: var(--mizu-border);
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-picklist-color) 40%,
+    var(--mizu-border)
+  );
+
   background: var(--mizu-surface);
 }
 
@@ -1317,20 +1330,26 @@ const styles = computed(() => ({
 
 @media (hover: hover) {
   .mizu-picklist__button:hover:not(:disabled) {
-    background: color-mix(
-      in srgb,
-      var(--mizu-text) 6%,
-      transparent
-    );
+    background: var(--mizu-picklist-button-hover);
 
     border-color: color-mix(
       in srgb,
-      var(--mizu-picklist-color) 55%,
+      var(--mizu-picklist-color) 65%,
       transparent
     );
 
     color: var(--mizu-picklist-color);
   }
+}
+
+/* ==========================================
+   Mizu Brand Button Accent
+   ========================================== */
+
+.mizu-picklist--mizu
+.mizu-picklist__button:hover:not(:disabled) {
+  border-color: var(--mizu-mizu);
+  color: var(--mizu-mizu);
 }
 
 /* ==========================================
@@ -1389,18 +1408,20 @@ const styles = computed(() => ({
   .mizu-picklist__controls {
     flex-direction: row;
     justify-content: center;
-
     margin-top: 0;
   }
 
-  /* Rotate transfer icons only; reorder icons keep direction */
+  /* Rotate transfer icons only */
   .mizu-picklist__controls--transfer
   .mizu-picklist__icon {
     transform: rotate(90deg);
   }
 
   .mizu-picklist__listbox :deep(.mizu-listbox__list) {
-    height: min(var(--mizu-picklist-height), 12rem);
+    height: min(
+      var(--mizu-picklist-height),
+      12rem
+    );
   }
 }
 

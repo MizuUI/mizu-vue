@@ -3,11 +3,16 @@ import {
   computed,
   nextTick,
   ref,
+  useId,
   watch,
 } from 'vue'
 
 /* ==========================================
    MizuUI - ListBox
+
+   Accessible single/multiple selection.
+
+   Colour-aware glass and solid variants.
    ========================================== */
 
 /* ==========================================
@@ -134,8 +139,7 @@ const anchorIndex = ref(-1)
 const listRef = ref(null)
 const optionRefs = ref([])
 
-const uid =
-  `mizu-listbox-${Math.random().toString(36).slice(2, 10)}`
+const uid = useId()
 
 /* ==========================================
    Normalise Options
@@ -172,17 +176,27 @@ const normalizedOptions = computed(() =>
    Filtering
    ========================================== */
 
-const visibleOptions = computed(() => {
-  const query = filterText.value
-    .trim()
+function normalizeSearch(value) {
+  return String(value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase()
+    .trim()
+}
 
-  if (!props.filter || !query) {
+const visibleOptions = computed(() => {
+  if (!props.filter) {
+    return normalizedOptions.value
+  }
+
+  const query = normalizeSearch(filterText.value)
+
+  if (!query) {
     return normalizedOptions.value
   }
 
   return normalizedOptions.value.filter((option) =>
-    option.label.toLocaleLowerCase().includes(query)
+    normalizeSearch(option.label).includes(query)
   )
 })
 
@@ -209,12 +223,11 @@ function isSelected(option) {
 }
 
 function sameSelection(a, b) {
-  if (a.length !== b.length) {
-    return false
-  }
-
-  return a.every((value, index) =>
-    Object.is(value, b[index])
+  return (
+    a.length === b.length &&
+    a.every((value, index) =>
+      Object.is(value, b[index])
+    )
   )
 }
 
@@ -234,6 +247,10 @@ function emitSelection(value) {
   emit('update:modelValue', value)
   emit('change', value)
 }
+
+/* ==========================================
+   Select Option
+   ========================================== */
 
 function selectOption(option, event = null) {
   if (
@@ -400,7 +417,6 @@ function onKeydown(event) {
   switch (event.key) {
     case 'ArrowDown':
       event.preventDefault()
-
       nextIndex = findNextEnabled(
         focusedIndex.value,
         1
@@ -409,7 +425,6 @@ function onKeydown(event) {
 
     case 'ArrowUp':
       event.preventDefault()
-
       nextIndex =
         focusedIndex.value < 0
           ? lastEnabledIndex()
@@ -615,10 +630,7 @@ const styles = computed(() => ({
       @focus="onFocus"
       @keydown="onKeydown"
     >
-      <!-- ==================================
-           Loading
-           ================================== -->
-
+      <!-- Loading -->
       <div
         v-if="loading"
         class="mizu-listbox__empty"
@@ -627,10 +639,7 @@ const styles = computed(() => ({
         Loading options...
       </div>
 
-      <!-- ==================================
-           Empty
-           ================================== -->
-
+      <!-- Empty -->
       <div
         v-else-if="!visibleOptions.length"
         class="mizu-listbox__empty"
@@ -638,10 +647,7 @@ const styles = computed(() => ({
         {{ placeholder }}
       </div>
 
-      <!-- ==================================
-           Options
-           ================================== -->
-
+      <!-- Options -->
       <template v-else>
         <div
           v-for="(option, index) in visibleOptions"
@@ -694,28 +700,37 @@ const styles = computed(() => ({
   --mizu-listbox-color: var(--mizu-mizu);
   --mizu-listbox-max-height: 16rem;
 
-  /*
-   * Neutral interaction surfaces.
-   *
-   * Using text colour rather than the accent
-   * prevents bright hover backgrounds.
-   */
+  /* ========================================
+     Colour-Aware Appearance
+     ======================================== */
+
+  --mizu-listbox-tint: color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 18%,
+    var(--mizu-glass-bg)
+  );
+
+  --mizu-listbox-border: color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 40%,
+    var(--mizu-glass-border)
+  );
 
   --mizu-listbox-hover: color-mix(
     in srgb,
-    var(--mizu-text) 6%,
+    var(--mizu-listbox-color) 12%,
     transparent
   );
 
   --mizu-listbox-hover-selected: color-mix(
     in srgb,
-    var(--mizu-listbox-color) 14%,
+    var(--mizu-listbox-color) 32%,
     transparent
   );
 
   --mizu-listbox-selected: color-mix(
     in srgb,
-    var(--mizu-listbox-color) 10%,
+    var(--mizu-listbox-color) 24%,
     transparent
   );
 
@@ -736,23 +751,54 @@ const styles = computed(() => ({
   border: 1px solid var(--mizu-border);
   border-radius: 1rem;
 
-  background: var(--mizu-glass-bg);
+  background: var(--mizu-surface);
 
   font-family: var(--mizu-font-family);
   color: var(--mizu-text);
 }
 
 /* ==========================================
-   Variants
+   Glass Variant
+
+   Override the shared glass fill using
+   the component's colour token.
    ========================================== */
 
-.mizu-listbox--glass {
-  border-color: var(--mizu-glass-border);
-  background: var(--mizu-glass-bg);
+.mizu-listbox--glass.mizu-glass {
+  border-color: var(--mizu-listbox-border);
+
+  background: var(--mizu-listbox-tint);
 }
 
+/* ==========================================
+   Solid Variant
+   ========================================== */
+
 .mizu-listbox--solid {
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-listbox-color) 35%,
+    var(--mizu-border)
+  );
+
   background: var(--mizu-surface);
+}
+
+/* ==========================================
+   Mizu Brand
+
+   Uses a brand-coloured glass wash.
+   ========================================== */
+
+.mizu-listbox--mizu.mizu-listbox--glass {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(32, 200, 255, 0.14),
+      rgba(139, 77, 255, 0.16) 55%,
+      rgba(237, 56, 255, 0.12)
+    ),
+    var(--mizu-glass-bg);
 }
 
 /* ==========================================
@@ -780,15 +826,8 @@ const styles = computed(() => ({
 
 .mizu-listbox__filter {
   padding: 0.75rem;
-
-  border: none;
-
   background: transparent;
 }
-
-/* ==========================================
-   Filter Input
-   ========================================== */
 
 .mizu-listbox__filter-input {
   display: block;
@@ -816,9 +855,7 @@ const styles = computed(() => ({
   font-size: var(--mizu-font-size-md);
   line-height: 1.5;
 
-  -webkit-appearance: none;
   appearance: none;
-
   outline: none;
 
   transition:
@@ -827,57 +864,35 @@ const styles = computed(() => ({
     box-shadow 0.15s ease;
 }
 
-/* ==========================================
-   Filter Hover
-   ========================================== */
-
 .mizu-listbox__filter-input:hover:not(:disabled) {
   background: color-mix(
     in srgb,
-    var(--mizu-text) 5%,
+    var(--mizu-listbox-color) 8%,
     transparent
   );
 
   border-color: var(--mizu-listbox-color);
 }
 
-/* ==========================================
-   Filter Focus
-   ========================================== */
-
 .mizu-listbox__filter-input:focus {
-  background: var(--mizu-listbox-input-bg);
-
   border-color: var(--mizu-listbox-color);
 
   box-shadow: 0 0 0 2px color-mix(
     in srgb,
-    var(--mizu-listbox-color) 15%,
+    var(--mizu-listbox-color) 20%,
     transparent
   );
 }
-
-/* ==========================================
-   Filter Placeholder
-   ========================================== */
 
 .mizu-listbox__filter-input::placeholder {
   color: var(--mizu-text-muted);
   opacity: 1;
 }
 
-/* ==========================================
-   Filter Disabled
-   ========================================== */
-
 .mizu-listbox__filter-input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
-/* ==========================================
-   Search Input Native Controls
-   ========================================== */
 
 .mizu-listbox__filter-input::-webkit-search-decoration {
   -webkit-appearance: none;
@@ -893,6 +908,7 @@ const styles = computed(() => ({
 
 .mizu-listbox__list {
   max-height: var(--mizu-listbox-max-height);
+
   overflow-y: auto;
   overscroll-behavior: contain;
 
@@ -901,9 +917,7 @@ const styles = computed(() => ({
   outline: none;
 
   scrollbar-width: thin;
-  scrollbar-color:
-    var(--mizu-border)
-    transparent;
+  scrollbar-color: var(--mizu-border) transparent;
 }
 
 /* ==========================================
@@ -913,7 +927,7 @@ const styles = computed(() => ({
 .mizu-listbox__list:focus-visible {
   box-shadow: inset 0 0 0 1px color-mix(
     in srgb,
-    var(--mizu-listbox-color) 30%,
+    var(--mizu-listbox-color) 45%,
     transparent
   );
 }
@@ -952,14 +966,9 @@ const styles = computed(() => ({
     color 0.15s ease;
 }
 
-/* ==========================================
-   Option Label
-   ========================================== */
-
 .mizu-listbox__option-label {
   flex: 1;
   min-width: 0;
-
   overflow-wrap: anywhere;
 }
 
@@ -990,19 +999,33 @@ const styles = computed(() => ({
 .mizu-listbox__option--selected {
   background: var(--mizu-listbox-selected);
 
-  /*
-   * Preserve readable text in dark mode.
-   *
-   * Accent colours such as black, white and
-   * cyan should not replace the text colour.
-   */
-
   color: var(--mizu-text);
   font-weight: 600;
 
   border-color: color-mix(
     in srgb,
-    var(--mizu-listbox-color) 16%,
+    var(--mizu-listbox-color) 35%,
+    transparent
+  );
+}
+
+/* ==========================================
+   Mizu Gradient Selection
+   ========================================== */
+
+.mizu-listbox--mizu
+.mizu-listbox__option--selected {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(32, 200, 255, 0.22),
+      rgba(139, 77, 255, 0.26) 55%,
+      rgba(237, 56, 255, 0.2)
+    );
+
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-mizu) 45%,
     transparent
   );
 }
@@ -1010,13 +1033,6 @@ const styles = computed(() => ({
 /* ==========================================
    Focused
    ========================================== */
-
-.mizu-listbox__option--focused {
-  /*
-   * Focus is only visually highlighted when
-   * keyboard focus is on the list.
-   */
-}
 
 .mizu-listbox__list:focus-visible
 .mizu-listbox__option--focused:not(
@@ -1065,7 +1081,10 @@ const styles = computed(() => ({
 
 .mizu-listbox--disabled {
   opacity: 0.5;
-  pointer-events: none;
+}
+
+.mizu-listbox--disabled .mizu-listbox__option {
+  cursor: not-allowed;
 }
 
 /* ==========================================

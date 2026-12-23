@@ -1,7 +1,8 @@
 <script setup>
-import { computed, useSlots } from 'vue'
+import { computed, ref, useSlots } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { TabMenu } from '@/index.js'
+import { useCodePanels } from '../composables/useCodePanels.js'
 
 /* ==========================================
    MizuUI - Documentation Page
@@ -56,10 +57,14 @@ const activeTab = computed({
     })
   },
 })
+
+const page = ref(null)
+
+useCodePanels(page, () => route.fullPath)
 </script>
 
 <template>
-  <div class="docs-page">
+  <div ref="page" class="docs-page">
     <section class="docs-intro">
       <div class="docs-breadcrumb">
         {{ props.section }} / {{ props.title }}

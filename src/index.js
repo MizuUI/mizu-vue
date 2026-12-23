@@ -36,6 +36,8 @@ export { default as ImageCarousel } from './components/media/ImageCarousel/Image
 export { default as Skeleton } from './components/feedback/Skeleton/Skeleton.vue'
 export { default as ProgressBar } from './components/feedback/ProgressBar/ProgressBar.vue'
 export { default as FileUpload } from './components/form/FileUpload/FileUpload.vue'
+export { default as Column } from './components/data/Column/Column.vue'
+export { default as DataTable } from './components/data/DataTable/DataTable.vue'
 export { default as ListBox } from './components/data/ListBox/ListBox.vue'
 export { default as PickList } from './components/data/PickList/PickList.vue'
 export { default as Fieldset } from './components/layout/Fieldset/Fieldset.vue'

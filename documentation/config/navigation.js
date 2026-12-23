@@ -154,6 +154,11 @@ export const navigation = [
     icon: 'list',
     items: [
       {
+        key: 'data-table',
+        label: 'DataTable',
+        to: '/components/data-table',
+      },
+      {
         key: 'list-box',
         label: 'ListBox',
         to: '/components/list-box',

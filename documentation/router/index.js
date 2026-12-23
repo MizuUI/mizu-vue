@@ -228,6 +228,13 @@ const routes = [
   },
 
   {
+    path: '/components/data-table',
+    name: 'data-table',
+    component: () =>
+      import('../pages/components/data/DataTable.vue'),
+  },
+
+  {
     path: '/components/list-box',
     name: 'list-box',
     component: () =>

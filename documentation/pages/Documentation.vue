@@ -13,173 +13,22 @@ import {
 
 import AppSidebar from '../layout/AppSidebar.vue'
 
+import {
+  navigation,
+  findNavigationByLabel,
+} from '../config/navigation.js'
+
 /* ==========================================
-   MizuUI Documentation - Navigation
+   MizuUI Documentation
 
-   Pages are now loaded by Vue Router.
+   Router-based documentation layout.
 
-   Navigation contains paths rather than
-   imported Vue components.
+   Navigation is defined centrally in
+   docs/config/navigation.js.
+
+   AppSidebar handles the grouped navigation
+   using MizuUI PanelMenu.
    ========================================== */
-
-const navigation = [
-  {
-    label: 'Home',
-    path: '/',
-  },
-  {
-    label: 'Installation',
-    path: '/getting-started/installation',
-  },
-  {
-    label: 'Button',
-    path: '/components/button',
-  },
-  {
-    label: 'Card',
-    path: '/components/card',
-  },
-  {
-    label: 'Dialog',
-    path: '/components/dialog',
-  },
-  {
-    label: 'ConfirmDialog',
-    path: '/components/confirm-dialog',
-  },
-  {
-    label: 'Input',
-    path: '/components/input',
-  },
-  {
-    label: 'Textarea',
-    path: '/components/textarea',
-  },
-  {
-    label: 'Checkbox',
-    path: '/components/checkbox',
-  },
-  {
-    label: 'Radio',
-    path: '/components/radio',
-  },
-  {
-    label: 'Select',
-    path: '/components/select',
-  },
-  {
-    label: 'DatePicker',
-    path: '/components/date-picker',
-  },
-  {
-    label: 'TimePicker',
-    path: '/components/time-picker',
-  },
-  {
-    label: 'ToggleButton',
-    path: '/components/toggle-button',
-  },
-  {
-    label: 'ToggleSwitch',
-    path: '/components/toggle-switch',
-  },
-  {
-    label: 'Divider',
-    path: '/components/divider',
-  },
-  {
-    label: 'Icon',
-    path: '/components/icon',
-  },
-  {
-    label: 'SplitButton',
-    path: '/components/split-button',
-  },
-  {
-    label: 'ToolTip',
-    path: '/components/tooltip',
-  },
-  {
-    label: 'FormField',
-    path: '/components/form-field',
-  },
-  {
-    label: 'Tag',
-    path: '/components/tag',
-  },
-  {
-    label: 'Toast',
-    path: '/components/toast',
-  },
-  {
-    label: 'Accordian',
-    path: '/components/accordian',
-  },
-  {
-    label: 'OTP',
-    path: '/components/otp',
-  },
-  {
-    label: 'Rating',
-    path: '/components/rating',
-  },
-  {
-    label: 'Spinner',
-    path: '/components/spinner',
-  },
-  {
-    label: 'Image',
-    path: '/components/image',
-  },
-  {
-    label: 'ImageCarousel',
-    path: '/components/image-carousel',
-  },
-  {
-    label: 'Skeleton',
-    path: '/components/skeleton',
-  },
-  {
-    label: 'ProgressBar',
-    path: '/components/progress-bar',
-  },
-  {
-    label: 'FileUpload',
-    path: '/components/file-upload',
-  },
-  {
-    label: 'ListBox',
-    path: '/components/list-box',
-  },
-  {
-    label: 'PickList',
-    path: '/components/pick-list',
-  },
-  {
-    label: 'Fieldset',
-    path: '/components/fieldset',
-  },
-  {
-    label: 'Panel',
-    path: '/components/panel',
-  },
-  {
-    label: 'Slider',
-    path: '/components/slider',
-  },
-  {
-    label: 'Menu',
-    path: '/components/menu',
-  },
-  {
-    label: 'PanelMenu',
-    path: '/components/panel-menu',
-  },
-  {
-    label: 'TabMenu',
-    path: '/components/tab-menu',
-  },
-]
 
 /* ==========================================
    Router
@@ -205,22 +54,31 @@ function closeSidebar() {
    Programmatic Navigation
 
    Supports existing documentation pages
-   that emit navigate with a component label.
+   that emit navigation labels such as:
+
+   emit('navigate', 'Button')
+
+   The shared configuration resolves labels
+   into their corresponding routes.
    ========================================== */
 
 function navigateTo(label) {
-  const item = navigation.find(
-    (entry) => entry.label === label
-  )
+  const item = findNavigationByLabel(label)
 
-  if (!item) return
+  if (!item?.to) {
+    return
+  }
 
-  router.push(item.path)
+  router.push(item.to)
+
   closeSidebar()
 }
 
 /* ==========================================
    Route Changes
+
+   Automatically close the mobile sidebar
+   whenever navigation occurs.
    ========================================== */
 
 watch(
@@ -245,6 +103,9 @@ function handleKeydown(event) {
 
 /* ==========================================
    Background Scrolling
+
+   Prevent background scrolling while the
+   mobile navigation drawer is open.
    ========================================== */
 
 watch(isSidebarOpen, (open) => {
@@ -252,6 +113,10 @@ watch(isSidebarOpen, (open) => {
     ? 'hidden'
     : ''
 })
+
+/* ==========================================
+   Lifecycle
+   ========================================== */
 
 onMounted(() => {
   window.addEventListener(
@@ -271,6 +136,9 @@ onUnmounted(() => {
 
 /* ==========================================
    Expose Navigation to AppLayout
+
+   AppLayout uses these to control the
+   mobile menu from AppHeader.
    ========================================== */
 
 defineExpose({
@@ -295,6 +163,9 @@ defineExpose({
 
     <!-- ======================================
          Sidebar
+
+         Grouped navigation is provided by
+         docs/config/navigation.js.
          ====================================== -->
 
     <div
@@ -310,6 +181,10 @@ defineExpose({
 
     <!-- ======================================
          Documentation Content
+
+         Vue Router lazy-loads each page.
+         Existing @navigate events continue
+         to work.
          ====================================== -->
 
     <main class="docs-content">
@@ -374,6 +249,10 @@ defineExpose({
     min-height: calc(100vh - 65px);
   }
 
+  /* ========================================
+     Mobile Sidebar
+     ======================================== */
+
   .docs-sidebar-container {
     position: fixed;
 
@@ -401,6 +280,10 @@ defineExpose({
     transform: translateX(0);
   }
 
+  /* ========================================
+     Mobile Backdrop
+     ======================================== */
+
   .docs-sidebar-backdrop {
     display: block;
 
@@ -414,6 +297,10 @@ defineExpose({
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
+
+  /* ========================================
+     Mobile Content
+     ======================================== */
 
   .docs-content {
     max-width: 100%;

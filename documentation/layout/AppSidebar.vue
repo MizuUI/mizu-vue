@@ -1,9 +1,33 @@
 <script setup>
-import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import {
+  computed,
+  ref,
+  watch,
+} from 'vue'
+
+import {
+  useRoute,
+  useRouter,
+} from 'vue-router'
+
+import { PanelMenu } from '@/index.js'
+
+import {
+  findNavigationItem,
+  findNavigationGroup,
+} from '../config/navigation.js'
 
 /* ==========================================
    MizuUI Documentation - Sidebar
+
+   Uses the reusable MizuUI PanelMenu.
+
+   Navigation is controlled by Vue Router,
+   not by the PanelMenu component itself.
+   ========================================== */
+
+/* ==========================================
+   Properties
    ========================================== */
 
 const props = defineProps({
@@ -13,29 +37,79 @@ const props = defineProps({
   },
 })
 
+/* ==========================================
+   Events
+   ========================================== */
+
 const emit = defineEmits(['navigate'])
 
 /* ==========================================
-   Navigation Groups
+   Router
    ========================================== */
 
-const gettingStarted = computed(() =>
-  props.navigation.filter((item) =>
-    ['Home', 'Installation'].includes(item.label)
-  )
+const route = useRoute()
+const router = useRouter()
+
+/* ==========================================
+   Active Navigation
+   ========================================== */
+
+const activeItem = computed(() =>
+  findNavigationItem(route.path)
 )
 
-const components = computed(() =>
-  props.navigation.filter((item) =>
-    !['Home', 'Installation'].includes(item.label)
-  )
+const activeKey = computed(() =>
+  activeItem.value?.key ?? null
 )
 
 /* ==========================================
-   Navigation
+   Expanded Groups
+
+   Getting Started is open initially.
+
+   The group containing the current route
+   is also expanded automatically.
    ========================================== */
 
-function navigate() {
+const expandedKeys = ref(['getting-started'])
+
+function expandActiveGroup() {
+  const group = findNavigationGroup(route.path)
+
+  if (
+    group &&
+    !expandedKeys.value.includes(group.key)
+  ) {
+    expandedKeys.value = [
+      ...expandedKeys.value,
+      group.key,
+    ]
+  }
+}
+
+/* ==========================================
+   Route Synchronisation
+   ========================================== */
+
+watch(
+  () => route.path,
+  () => {
+    expandActiveGroup()
+  },
+  { immediate: true }
+)
+
+/* ==========================================
+   Selection
+   ========================================== */
+
+function handleItemSelect({ item }) {
+  if (!item?.to) {
+    return
+  }
+
+  router.push(item.to)
+
   emit('navigate')
 }
 </script>
@@ -44,45 +118,20 @@ function navigate() {
   <aside class="docs-sidebar">
 
     <!-- ======================================
-         Getting Started
+         MizuUI PanelMenu
          ====================================== -->
 
-    <h2>Getting Started</h2>
-
-    <nav aria-label="Getting started navigation">
-      <RouterLink
-        v-for="item in gettingStarted"
-        :key="item.path"
-        :to="item.path"
-        class="docs-nav-item"
-        active-class="active"
-        exact-active-class="active"
-        @click="navigate"
-      >
-        {{ item.label }}
-      </RouterLink>
-    </nav>
-
-    <!-- ======================================
-         Components
-         ====================================== -->
-
-    <h2 class="docs-sidebar-section">
-      Components
-    </h2>
-
-    <nav aria-label="Component navigation">
-      <RouterLink
-        v-for="item in components"
-        :key="item.path"
-        :to="item.path"
-        class="docs-nav-item"
-        active-class="active"
-        @click="navigate"
-      >
-        {{ item.label }}
-      </RouterLink>
-    </nav>
+    <PanelMenu
+      v-model:expandedKeys="expandedKeys"
+      :model="navigation"
+      :active-key="activeKey"
+      multiple
+      color="mizu"
+      variant="glass"
+      size="md"
+      aria-label="Documentation navigation"
+      @item-select="handleItemSelect"
+    />
 
   </aside>
 </template>
@@ -93,106 +142,29 @@ function navigate() {
    ========================================== */
 
 .docs-sidebar {
-  padding: 32px 20px;
+  padding: 24px 12px;
+
   border-right: 1px solid var(--mizu-border);
 }
 
 /* ==========================================
-   Section Headings
+   PanelMenu Integration
+
+   Keep the component's own styling.
+   Only adjust spacing for the sidebar.
    ========================================== */
 
-.docs-sidebar h2 {
-  margin: 0 0 16px;
-
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-
-  color: var(--mizu-text-muted);
-}
-
-/* ==========================================
-   Navigation
-   ========================================== */
-
-.docs-sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-/* ==========================================
-   Navigation Items
-   ========================================== */
-
-.docs-nav-item {
-  display: block;
-
+.docs-sidebar :deep(.mizu-panelmenu) {
   width: 100%;
-  padding: 10px 12px;
-
-  border: none;
-  border-radius: 8px;
-
-  background: transparent;
-  color: var(--mizu-text);
-
-  text-align: left;
-  text-decoration: none;
-
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
 }
 
 /* ==========================================
-   Hover
+   Responsive
    ========================================== */
 
-.docs-nav-item:hover {
-  background: var(--mizu-glass-bg-hover);
-}
-
-/* ==========================================
-   Active Page
-   ========================================== */
-
-.docs-nav-item.active {
-  background: var(--mizu-glass-bg-hover);
-  font-weight: 600;
-}
-
-/* ==========================================
-   Focus
-   ========================================== */
-
-.docs-nav-item:focus-visible {
-  outline: 2px solid var(--mizu-focus);
-  outline-offset: 2px;
-}
-
-/* ==========================================
-   Sidebar Section Spacing
-   ========================================== */
-
-.docs-sidebar h2.docs-sidebar-section {
-  margin-top: 32px;
-}
-
-/* ==========================================
-   Reduced Motion
-   ========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .docs-nav-item {
-    transition: none;
+@media (max-width: 768px) {
+  .docs-sidebar {
+    padding: 20px 12px;
   }
 }
 </style>

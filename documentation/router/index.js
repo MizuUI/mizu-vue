@@ -1,13 +1,15 @@
 import {
   createRouter,
-  createWebHashHistory,
+  createWebHistory,
 } from 'vue-router'
 
 /* ==========================================
    MizuUI Documentation - Router
 
-   Hash history supports GitHub Pages without
-   requiring server-side route configuration.
+   History mode gives every page its own URL.
+   On GitHub Pages, scripts/publish-docs-site.mjs
+   writes a static copy of each route and a
+   404.html fallback for deep links.
    ========================================== */
 
 const routes = [
@@ -390,7 +392,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 
   scrollBehavior(to, from, savedPosition) {

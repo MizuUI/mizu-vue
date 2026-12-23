@@ -253,14 +253,25 @@ function readPage(file) {
     .trim()
 
   // Live example markup, taken from the first few previews
-  const examples = [
-    ...template.matchAll(
-      /<div class="docs-preview[^"]*"[^>]*>([\s\S]*?)\n\s*<\/div>\s*\n/g
-    ),
-  ]
-    .map((m) => dedent(m[1]))
-    .filter((text) => text.length > 0 && text.length < 1500)
-    .slice(0, 3)
+  const examples = []
+
+  for (const start of template.matchAll(/<div class="docs-preview[^"]*"[^>]*>/g)) {
+    // Walk to the matching closing tag so nested divs stay intact
+    let depth = 1
+    let position = start.index + start[0].length
+
+    for (const tag of template.slice(position).matchAll(/<(\/?)div\b[^>]*>/g)) {
+      depth += tag[1] ? -1 : 1
+
+      if (depth === 0) {
+        const text = dedent(template.slice(position, position + tag.index))
+        if (text.length > 0 && text.length < 1500) examples.push(text)
+        break
+      }
+    }
+
+    if (examples.length === 3) break
+  }
 
   return { description, examples, tables }
 }

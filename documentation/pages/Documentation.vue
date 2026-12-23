@@ -167,6 +167,10 @@ const navigation = [
     label: 'Slider',
     path: '/components/slider',
   },
+  {
+    label: 'PanelMenu',
+    path: '/components/panel-menu',
+  },
 ]
 
 /* ==========================================

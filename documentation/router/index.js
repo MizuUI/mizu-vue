@@ -261,6 +261,13 @@ const routes = [
     component: () =>
       import('../pages/components/Slider.vue'),
   },
+
+  {
+    path: '/components/panel-menu',
+    name: 'panel-menu',
+    component: () =>
+      import('../pages/components/PanelMenu.vue'),
+  },
 ]
 
 const router = createRouter({

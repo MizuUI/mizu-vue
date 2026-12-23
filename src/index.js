@@ -41,6 +41,7 @@ export { default as PickList } from './components/PickList.vue'
 export { default as Fieldset } from './components/Fieldset.vue'
 export { default as Panel } from './components/Panel.vue'
 export { default as Slider } from './components/Slider.vue'
+export { default as PanelMenu } from './components/PanelMenu.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

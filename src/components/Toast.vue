@@ -235,6 +235,7 @@ function dismiss(id) {
 
 .mizu-toast {
   position: relative;
+  isolation: isolate;
 
   display: flex;
   align-items: flex-start;

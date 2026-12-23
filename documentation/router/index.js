@@ -28,259 +28,259 @@ const routes = [
     path: '/components/button',
     name: 'button',
     component: () =>
-      import('../pages/components/Button.vue'),
+      import('../pages/components/button/Button.vue'),
   },
 
   {
     path: '/components/card',
     name: 'card',
     component: () =>
-      import('../pages/components/Card.vue'),
+      import('../pages/components/layout/Card.vue'),
   },
 
   {
     path: '/components/dialog',
     name: 'dialog',
     component: () =>
-      import('../pages/components/Dialog.vue'),
+      import('../pages/components/overlay/Dialog.vue'),
   },
 
   {
     path: '/components/confirm-dialog',
     name: 'confirm-dialog',
     component: () =>
-      import('../pages/components/ConfirmDialog.vue'),
+      import('../pages/components/overlay/ConfirmDialog.vue'),
   },
 
   {
     path: '/components/input',
     name: 'input',
     component: () =>
-      import('../pages/components/Input.vue'),
+      import('../pages/components/form/Input.vue'),
   },
 
   {
     path: '/components/textarea',
     name: 'textarea',
     component: () =>
-      import('../pages/components/Textarea.vue'),
+      import('../pages/components/form/Textarea.vue'),
   },
 
   {
     path: '/components/checkbox',
     name: 'checkbox',
     component: () =>
-      import('../pages/components/Checkbox.vue'),
+      import('../pages/components/form/Checkbox.vue'),
   },
 
   {
     path: '/components/radio',
     name: 'radio',
     component: () =>
-      import('../pages/components/Radio.vue'),
+      import('../pages/components/form/Radio.vue'),
   },
 
   {
     path: '/components/select',
     name: 'select',
     component: () =>
-      import('../pages/components/Select.vue'),
+      import('../pages/components/form/Select.vue'),
   },
 
   {
     path: '/components/date-picker',
     name: 'date-picker',
     component: () =>
-      import('../pages/components/DatePicker.vue'),
+      import('../pages/components/form/DatePicker.vue'),
   },
 
   {
     path: '/components/time-picker',
     name: 'time-picker',
     component: () =>
-      import('../pages/components/TimePicker.vue'),
+      import('../pages/components/form/TimePicker.vue'),
   },
 
   {
     path: '/components/toggle-button',
     name: 'toggle-button',
     component: () =>
-      import('../pages/components/ToggleButton.vue'),
+      import('../pages/components/form/ToggleButton.vue'),
   },
 
   {
     path: '/components/toggle-switch',
     name: 'toggle-switch',
     component: () =>
-      import('../pages/components/ToggleSwitch.vue'),
+      import('../pages/components/form/ToggleSwitch.vue'),
   },
 
   {
     path: '/components/divider',
     name: 'divider',
     component: () =>
-      import('../pages/components/Divider.vue'),
+      import('../pages/components/layout/Divider.vue'),
   },
 
   {
     path: '/components/icon',
     name: 'icon',
     component: () =>
-      import('../pages/components/Icon.vue'),
+      import('../pages/components/media/Icon.vue'),
   },
 
   {
     path: '/components/split-button',
     name: 'split-button',
     component: () =>
-      import('../pages/components/SplitButton.vue'),
+      import('../pages/components/button/SplitButton.vue'),
   },
 
   {
     path: '/components/tooltip',
     name: 'tooltip',
     component: () =>
-      import('../pages/components/Tooltip.vue'),
+      import('../pages/components/overlay/Tooltip.vue'),
   },
 
   {
     path: '/components/form-field',
     name: 'form-field',
     component: () =>
-      import('../pages/components/FormField.vue'),
+      import('../pages/components/form/FormField.vue'),
   },
 
   {
     path: '/components/tag',
     name: 'tag',
     component: () =>
-      import('../pages/components/Tag.vue'),
+      import('../pages/components/feedback/Tag.vue'),
   },
 
   {
     path: '/components/toast',
     name: 'toast',
     component: () =>
-      import('../pages/components/Toast.vue'),
+      import('../pages/components/feedback/Toast.vue'),
   },
 
   {
     path: '/components/accordion',
     name: 'accordion',
     component: () =>
-      import('../pages/components/Accordion.vue'),
+      import('../pages/components/layout/Accordion.vue'),
   },
 
   {
     path: '/components/otp',
     name: 'otp',
     component: () =>
-      import('../pages/components/OTP.vue'),
+      import('../pages/components/form/OTP.vue'),
   },
 
   {
     path: '/components/rating',
     name: 'rating',
     component: () =>
-      import('../pages/components/Rating.vue'),
+      import('../pages/components/form/Rating.vue'),
   },
 
   {
     path: '/components/spinner',
     name: 'spinner',
     component: () =>
-      import('../pages/components/Spinner.vue'),
+      import('../pages/components/feedback/Spinner.vue'),
   },
 
   {
     path: '/components/image',
     name: 'image',
     component: () =>
-      import('../pages/components/Image.vue'),
+      import('../pages/components/media/Image.vue'),
   },
 
   {
     path: '/components/image-carousel',
     name: 'image-carousel',
     component: () =>
-      import('../pages/components/ImageCarousel.vue'),
+      import('../pages/components/media/ImageCarousel.vue'),
   },
 
   {
     path: '/components/skeleton',
     name: 'skeleton',
     component: () =>
-      import('../pages/components/Skeleton.vue'),
+      import('../pages/components/feedback/Skeleton.vue'),
   },
 
   {
     path: '/components/progress-bar',
     name: 'progress-bar',
     component: () =>
-      import('../pages/components/ProgressBar.vue'),
+      import('../pages/components/feedback/ProgressBar.vue'),
   },
 
   {
     path: '/components/file-upload',
     name: 'file-upload',
     component: () =>
-      import('../pages/components/FileUpload.vue'),
+      import('../pages/components/form/FileUpload.vue'),
   },
 
   {
     path: '/components/list-box',
     name: 'list-box',
     component: () =>
-      import('../pages/components/ListBox.vue'),
+      import('../pages/components/data/ListBox.vue'),
   },
 
   {
     path: '/components/pick-list',
     name: 'pick-list',
     component: () =>
-      import('../pages/components/PickList.vue'),
+      import('../pages/components/data/PickList.vue'),
   },
 
   {
     path: '/components/fieldset',
     name: 'fieldset',
     component: () =>
-      import('../pages/components/Fieldset.vue'),
+      import('../pages/components/layout/Fieldset.vue'),
   },
 
   {
     path: '/components/panel',
     name: 'panel',
     component: () =>
-      import('../pages/components/Panel.vue'),
+      import('../pages/components/layout/Panel.vue'),
   },
 
   {
     path: '/components/slider',
     name: 'slider',
     component: () =>
-      import('../pages/components/Slider.vue'),
+      import('../pages/components/form/Slider.vue'),
   },
 
   {
     path: '/components/menu',
     name: 'menu',
     component: () =>
-      import('../pages/components/Menu.vue'),
+      import('../pages/components/menu/Menu.vue'),
   },
 
   {
     path: '/components/panel-menu',
     name: 'panel-menu',
     component: () =>
-      import('../pages/components/PanelMenu.vue'),
+      import('../pages/components/menu/PanelMenu.vue'),
   },
 
   {
     path: '/components/tab-menu',
     name: 'tab-menu',
     component: () =>
-      import('../pages/components/TabMenu.vue'),
+      import('../pages/components/menu/TabMenu.vue'),
   },
 ]
 

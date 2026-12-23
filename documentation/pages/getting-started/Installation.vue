@@ -116,6 +116,9 @@ const componentGroups = [
       'DatePicker',
       'TimePicker',
       'Slider',
+      'Rating',
+      'OTP',
+      'FileUpload',
       'ToggleButton',
       'ToggleSwitch',
     ],
@@ -148,15 +151,27 @@ const componentGroups = [
       'ConfirmDialog',
       'Toast',
       'ProgressBar',
+      'Skeleton',
+      'Spinner',
       'Tag',
     ],
   },
 
   {
-    name: 'Navigation and Utilities',
+    name: 'Navigation',
     components: [
       'Menu',
+      'PanelMenu',
+      'TabMenu',
+    ],
+  },
+
+  {
+    name: 'Media and Utilities',
+    components: [
       'Icon',
+      'Image',
+      'ImageCarousel',
       'Label',
     ],
   },
@@ -296,19 +311,28 @@ import {
   Dialog,
   Divider,
   Fieldset,
+  FileUpload,
   FormField,
   Icon,
+  Image,
+  ImageCarousel,
   Input,
   Label,
   ListBox,
   Menu,
+  OTP,
   Panel,
+  PanelMenu,
   PickList,
   ProgressBar,
   Radio,
+  Rating,
   Select,
+  Skeleton,
   Slider,
+  Spinner,
   SplitButton,
+  TabMenu,
   Tag,
   Textarea,
   TimePicker,
@@ -405,6 +429,9 @@ export default {
       TimePicker: withAppDefaults(TimePicker, color),
 
       Slider: withAppDefaults(Slider, color),
+      Rating: withAppDefaults(Rating, color),
+      OTP: withAppDefaults(OTP, color),
+      FileUpload: withAppDefaults(FileUpload, color),
 
       ToggleButton: withAppDefaults(
         ToggleButton,
@@ -452,6 +479,8 @@ export default {
         color
       ),
 
+      Skeleton: withAppDefaults(Skeleton, color),
+      Spinner: withAppDefaults(Spinner, color),
       Tag: withAppDefaults(Tag, color),
 
       /* ====================================
@@ -471,9 +500,18 @@ export default {
 
       FormField,
       Icon,
+      Image,
+      ImageCarousel,
       Label,
-      Menu,
       Toast,
+
+      /* ====================================
+         Menus
+         ==================================== */
+
+      Menu,
+      PanelMenu: withAppDefaults(PanelMenu, color),
+      TabMenu: withAppDefaults(TabMenu, color),
     }
 
     Object.entries(components).forEach(

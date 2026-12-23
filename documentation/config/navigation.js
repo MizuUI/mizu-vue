@@ -41,6 +41,28 @@ export const navigation = [
   },
 
   /* ========================================
+     Button
+     ======================================== */
+
+  {
+    key: 'button',
+    label: 'Button',
+    icon: 'bolt',
+    items: [
+      {
+        key: 'button-component',
+        label: 'Button',
+        to: '/components/button',
+      },
+      {
+        key: 'split-button',
+        label: 'SplitButton',
+        to: '/components/split-button',
+      },
+    ],
+  },
+
+  /* ========================================
      Form
      ======================================== */
 
@@ -58,6 +80,11 @@ export const navigation = [
         key: 'date-picker',
         label: 'DatePicker',
         to: '/components/date-picker',
+      },
+      {
+        key: 'file-upload',
+        label: 'FileUpload',
+        to: '/components/file-upload',
       },
       {
         key: 'form-field',
@@ -118,28 +145,6 @@ export const navigation = [
   },
 
   /* ========================================
-     Button
-     ======================================== */
-
-  {
-    key: 'button',
-    label: 'Button',
-    icon: 'bolt',
-    items: [
-      {
-        key: 'button-component',
-        label: 'Button',
-        to: '/components/button',
-      },
-      {
-        key: 'split-button',
-        label: 'SplitButton',
-        to: '/components/split-button',
-      },
-    ],
-  },
-
-  /* ========================================
      Data
      ======================================== */
 
@@ -184,23 +189,6 @@ export const navigation = [
         key: 'tooltip',
         label: 'Tooltip',
         to: '/components/tooltip',
-      },
-    ],
-  },
-
-  /* ========================================
-     File
-     ======================================== */
-
-  {
-    key: 'file',
-    label: 'File',
-    icon: 'file',
-    items: [
-      {
-        key: 'file-upload',
-        label: 'FileUpload',
-        to: '/components/file-upload',
       },
     ],
   },

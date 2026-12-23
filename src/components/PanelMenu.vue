@@ -1,17 +1,19 @@
 <script setup>
 import {
   computed,
+  provide,
   ref,
+  useId,
   watch,
 } from 'vue'
 
-import Icon from './Icon.vue'
+import PanelMenuList from './PanelMenuList.vue'
 
 /* ==========================================
    MizuUI - PanelMenu
 
-   Hierarchical navigation with collapsible
-   groups and selectable menu items.
+   Hierarchical navigation with animated,
+   collapsible groups.
 
    Framework-independent navigation:
    applications handle routing through
@@ -28,6 +30,11 @@ import Icon from './Icon.vue'
      url,
      command
    }
+
+   Rendering is delegated to the internal
+   PanelMenuList, which recurses for nested
+   groups so each group owns an animatable
+   region.
    ========================================== */
 
 defineOptions({
@@ -117,6 +124,8 @@ const emit = defineEmits([
    State
    ========================================== */
 
+const uid = useId()
+
 const internalExpanded = ref([
   ...props.expandedKeys,
 ])
@@ -125,42 +134,49 @@ const internalExpanded = ref([
    Model Helpers
    ========================================== */
 
-function itemKey(item, path) {
-  return item.key ?? path
-}
-
 function hasChildren(item) {
-  return Array.isArray(item.items) &&
+  return Array.isArray(item?.items) &&
     item.items.length > 0
 }
 
 function isDisabled(item) {
-  return props.disabled || Boolean(item.disabled)
+  return props.disabled || Boolean(item?.disabled)
 }
 
 function isExpanded(key) {
   return internalExpanded.value.includes(key)
 }
 
-function isActive(item, key) {
+function isActive(key) {
   return props.activeKey !== null &&
     props.activeKey === key
+}
+
+// Accepts "mi mi-home", "mi-home" or "home"
+function iconName(icon) {
+  if (!icon) return ''
+
+  return String(icon)
+    .trim()
+    .replace(/^(mi\s+)?mi-/, '')
+}
+
+function regionId(key) {
+  return `${uid}-region-${String(key).replace(/[^\w-]/g, '-')}`
 }
 
 /* ==========================================
    Normalise Model
 
-   Every item receives a stable path within
-   the current model.
-
-   Explicit keys are preferred, particularly
-   when the model changes dynamically.
+   Used to find the parents of the active
+   item. Paths match PanelMenuList so keys
+   are consistent when items have no key.
    ========================================== */
 
 const allNodes = computed(() => {
   const result = []
 
-  function walk(items, depth = 0, parent = null, path = '') {
+  function walk(items, parent = null, path = '') {
     items.forEach((item, index) => {
       if (!item || typeof item !== 'object') return
 
@@ -168,72 +184,12 @@ const allNodes = computed(() => {
         ? `${path}-${index}`
         : String(index)
 
-      const key = itemKey(item, currentPath)
+      const key = item.key ?? currentPath
 
-      const node = {
-        key,
-        item,
-        depth,
-        parent,
-        hasChildren: hasChildren(item),
-      }
+      result.push({ key, parent })
 
-      result.push(node)
-
-      if (node.hasChildren) {
-        walk(
-          item.items,
-          depth + 1,
-          key,
-          currentPath
-        )
-      }
-    })
-  }
-
-  walk(props.model)
-
-  return result
-})
-
-/* ==========================================
-   Visible Nodes
-
-   Only descendants of expanded groups
-   appear in the rendered menu.
-   ========================================== */
-
-const visibleNodes = computed(() => {
-  const result = []
-
-  function walk(items, depth = 0, path = '') {
-    items.forEach((item, index) => {
-      if (!item || typeof item !== 'object') return
-
-      const currentPath = path
-        ? `${path}-${index}`
-        : String(index)
-
-      const key = itemKey(item, currentPath)
-
-      const node = {
-        key,
-        item,
-        depth,
-        hasChildren: hasChildren(item),
-      }
-
-      result.push(node)
-
-      if (
-        node.hasChildren &&
-        isExpanded(key)
-      ) {
-        walk(
-          item.items,
-          depth + 1,
-          currentPath
-        )
+      if (hasChildren(item)) {
+        walk(item.items, key, currentPath)
       }
     })
   }
@@ -247,10 +203,14 @@ const visibleNodes = computed(() => {
    Expansion
    ========================================== */
 
-function toggleGroup(node) {
-  if (isDisabled(node.item)) return
+function setExpanded(next) {
+  internalExpanded.value = next
+  emit('update:expandedKeys', [...next])
+}
 
-  const key = node.key
+function toggleGroup(key, item) {
+  if (isDisabled(item)) return
+
   const expanded = isExpanded(key)
 
   let next
@@ -260,20 +220,15 @@ function toggleGroup(node) {
       (entry) => entry !== key
     )
   } else if (props.multiple) {
-    next = [
-      ...internalExpanded.value,
-      key,
-    ]
+    next = [...internalExpanded.value, key]
   } else {
     next = [key]
   }
 
-  internalExpanded.value = next
-
-  emit('update:expandedKeys', [...next])
+  setExpanded(next)
 
   emit('group-toggle', {
-    item: node.item,
+    item,
     key,
     expanded: !expanded,
   })
@@ -283,14 +238,12 @@ function toggleGroup(node) {
    Selection
    ========================================== */
 
-function selectItem(node, event) {
-  if (isDisabled(node.item)) return
-
-  const item = node.item
+function selectItem(key, item, event) {
+  if (isDisabled(item)) return
 
   emit('item-select', {
     item,
-    key: node.key,
+    key,
     originalEvent: event,
   })
 
@@ -306,27 +259,35 @@ function selectItem(node, event) {
    Keyboard
    ========================================== */
 
-function handleKeydown(event, node) {
-  if (isDisabled(node.item)) return
+function handleKeydown(event, key, item) {
+  if (isDisabled(item) || !hasChildren(item)) return
 
-  if (!node.hasChildren) return
-
-  if (
-    event.key === 'ArrowRight' &&
-    !isExpanded(node.key)
-  ) {
+  if (event.key === 'ArrowRight' && !isExpanded(key)) {
     event.preventDefault()
-    toggleGroup(node)
+    toggleGroup(key, item)
   }
 
-  if (
-    event.key === 'ArrowLeft' &&
-    isExpanded(node.key)
-  ) {
+  if (event.key === 'ArrowLeft' && isExpanded(key)) {
     event.preventDefault()
-    toggleGroup(node)
+    toggleGroup(key, item)
   }
 }
+
+/* ==========================================
+   Shared Context for PanelMenuList
+   ========================================== */
+
+provide('mizuPanelMenu', {
+  hasChildren,
+  isDisabled,
+  isExpanded,
+  isActive,
+  iconName,
+  regionId,
+  toggleGroup,
+  selectItem,
+  handleKeydown,
+})
 
 /* ==========================================
    Synchronisation
@@ -343,8 +304,8 @@ watch(
 /* ==========================================
    Active Item Expansion
 
-   Automatically reveal the active item
-   when activeKey changes.
+   Reveals the active item by expanding
+   its parent groups.
    ========================================== */
 
 watch(
@@ -383,16 +344,15 @@ watch(
       }
     })
 
-    if (
+    const changed =
       next.length !== internalExpanded.value.length ||
       next.some(
         (key, index) =>
           key !== internalExpanded.value[index]
       )
-    ) {
-      internalExpanded.value = next
 
-      emit('update:expandedKeys', [...next])
+    if (changed) {
+      setExpanded(next)
     }
   },
   { immediate: true }
@@ -407,6 +367,7 @@ const classes = computed(() => [
   'mizu-panelmenu',
 
   `mizu-panelmenu--${props.variant}`,
+  `mizu-panelmenu--${props.color}`,
   `mizu-panelmenu--${props.size}`,
 
   {
@@ -426,119 +387,62 @@ const styles = computed(() => ({
     :style="styles"
     :aria-label="ariaLabel"
   >
-    <div class="mizu-panelmenu__list">
-      <template
-        v-for="node in visibleNodes"
-        :key="node.key"
-      >
-        <!-- ==================================
-             Expandable Group
-             ================================== -->
-
-        <button
-          v-if="node.hasChildren"
-          type="button"
-          class="mizu-panelmenu__item mizu-panelmenu__group"
-          :class="{
-            'mizu-panelmenu__item--expanded':
-              isExpanded(node.key),
-
-            'mizu-panelmenu__item--disabled':
-              isDisabled(node.item),
-          }"
-          :style="{
-            '--mizu-panelmenu-depth': node.depth,
-          }"
-          :disabled="isDisabled(node.item)"
-          :aria-expanded="isExpanded(node.key)"
-          @click="toggleGroup(node)"
-          @keydown="handleKeydown($event, node)"
-        >
-          <span class="mizu-panelmenu__leading">
-            <Icon
-              v-if="node.item.icon"
-              :name="node.item.icon"
-              class="mizu-panelmenu__icon"
-              aria-hidden="true"
-            />
-
-            <span class="mizu-panelmenu__label">
-              {{ node.item.label }}
-            </span>
-          </span>
-
-          <Icon
-            name="chevron-down"
-            class="mizu-panelmenu__chevron"
-            :class="{
-              'mizu-panelmenu__chevron--expanded':
-                isExpanded(node.key),
-            }"
-            aria-hidden="true"
-          />
-        </button>
-
-        <!-- ==================================
-             Navigation Item
-             ================================== -->
-
-        <button
-          v-else
-          type="button"
-          class="mizu-panelmenu__item mizu-panelmenu__link"
-          :class="{
-            'mizu-panelmenu__item--active':
-              isActive(node.item, node.key),
-
-            'mizu-panelmenu__item--disabled':
-              isDisabled(node.item),
-          }"
-          :style="{
-            '--mizu-panelmenu-depth': node.depth,
-          }"
-          :disabled="isDisabled(node.item)"
-          :aria-current="
-            isActive(node.item, node.key)
-              ? 'page'
-              : undefined
-          "
-          @click="selectItem(node, $event)"
-        >
-          <span class="mizu-panelmenu__leading">
-            <Icon
-              v-if="node.item.icon"
-              :name="node.item.icon"
-              class="mizu-panelmenu__icon"
-              aria-hidden="true"
-            />
-
-            <span class="mizu-panelmenu__label">
-              {{ node.item.label }}
-            </span>
-          </span>
-        </button>
-      </template>
-    </div>
+    <PanelMenuList
+      :items="model"
+      :depth="0"
+      path=""
+    />
   </nav>
 </template>
 
 <style scoped>
 /* ==========================================
    MizuUI - PanelMenu
+
+   Root tokens only. Item, region and
+   animation styles live in PanelMenuList.
    ========================================== */
 
 .mizu-panelmenu {
   --mizu-panelmenu-color: var(--mizu-mizu);
+  --mizu-panelmenu-accent: var(--mizu-panelmenu-color);
+  --mizu-panelmenu-active-base: transparent;
 
   --mizu-panelmenu-indent: 1.125rem;
   --mizu-panelmenu-gap: 0.25rem;
   --mizu-panelmenu-padding: 0.65rem 0.75rem;
+
+  /* Motion */
+  --mizu-panelmenu-duration: 0.34s;
+  --mizu-panelmenu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mizu-panelmenu-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mizu-panelmenu-stagger: 30ms;
 
   width: 100%;
   min-width: 0;
 
   font-family: var(--mizu-font-family);
   color: var(--mizu-text);
+}
+
+/* ==========================================
+   Mizu Brand Accent
+   ========================================== */
+
+.mizu-panelmenu--mizu {
+  --mizu-panelmenu-accent: var(--mizu-gradient);
+}
+
+/* ==========================================
+   Variants
+   ========================================== */
+
+.mizu-panelmenu--glass {
+  --mizu-panelmenu-active-base: var(--mizu-glass-bg);
+}
+
+.mizu-panelmenu--solid {
+  --mizu-panelmenu-active-base: var(--mizu-surface);
 }
 
 /* ==========================================
@@ -564,260 +468,10 @@ const styles = computed(() => ({
 }
 
 /* ==========================================
-   List
-   ========================================== */
-
-.mizu-panelmenu__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mizu-panelmenu-gap);
-}
-
-/* ==========================================
-   Items
-   ========================================== */
-
-.mizu-panelmenu__item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-
-  width: 100%;
-  min-width: 0;
-
-  box-sizing: border-box;
-
-  padding: var(--mizu-panelmenu-padding);
-
-  padding-left: calc(
-    0.75rem +
-    var(--mizu-panelmenu-depth) *
-    var(--mizu-panelmenu-indent)
-  );
-
-  border: 1px solid transparent;
-  border-radius: 0.625rem;
-
-  background: transparent;
-  color: var(--mizu-text);
-
-  font-family: inherit;
-  font-size: var(--mizu-font-size-md);
-  line-height: 1.4;
-  text-align: left;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-}
-
-/* ==========================================
-   Leading Content
-   ========================================== */
-
-.mizu-panelmenu__leading {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-
-  min-width: 0;
-  flex: 1;
-}
-
-/* ==========================================
-   Label
-   ========================================== */
-
-.mizu-panelmenu__label {
-  min-width: 0;
-
-  overflow-wrap: anywhere;
-}
-
-/* ==========================================
-   Icons
-   ========================================== */
-
-.mizu-panelmenu__icon {
-  flex-shrink: 0;
-
-  font-size: 1.125rem;
-  line-height: 1;
-
-  color: var(--mizu-text-muted);
-}
-
-/* ==========================================
-   Groups
-
-   Subtle colour highlighting distinguishes
-   expandable sections from navigation items.
-   ========================================== */
-
-.mizu-panelmenu__group {
-  font-weight: 600;
-
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 7%,
-    transparent
-  );
-
-  border-color: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 12%,
-    transparent
-  );
-}
-
-/* ==========================================
-   Expanded Group
-   ========================================== */
-
-.mizu-panelmenu__group.mizu-panelmenu__item--expanded {
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 12%,
-    transparent
-  );
-
-  border-color: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 22%,
-    transparent
-  );
-
-  color: var(--mizu-text);
-}
-
-/* ==========================================
-   Group Icons
-   ========================================== */
-
-.mizu-panelmenu__group .mizu-panelmenu__icon {
-  color: var(--mizu-panelmenu-color);
-}
-
-/* ==========================================
-   Chevron
-   ========================================== */
-
-.mizu-panelmenu__chevron {
-  flex-shrink: 0;
-
-  font-size: 0.875rem;
-  line-height: 1;
-
-  color: var(--mizu-text-muted);
-
-  transition: transform 0.2s ease;
-}
-
-.mizu-panelmenu__chevron--expanded {
-  transform: rotate(180deg);
-}
-
-/* ==========================================
-   Hover
-   ========================================== */
-
-@media (hover: hover) {
-  .mizu-panelmenu__item:hover:not(:disabled) {
-    background: color-mix(
-      in srgb,
-      var(--mizu-panelmenu-color) 9%,
-      transparent
-    );
-  }
-}
-
-/* ==========================================
-   Active Item
-   ========================================== */
-
-.mizu-panelmenu__item--active {
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 15%,
-    transparent
-  );
-
-  border-color: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 30%,
-    transparent
-  );
-
-  color: var(--mizu-text);
-
-  font-weight: 600;
-}
-
-.mizu-panelmenu__item--active
-.mizu-panelmenu__icon {
-  color: var(--mizu-panelmenu-color);
-}
-
-/* ==========================================
-   Glass Variant
-   ========================================== */
-
-.mizu-panelmenu--glass
-.mizu-panelmenu__item--active {
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 15%,
-    var(--mizu-glass-bg)
-  );
-}
-
-/* ==========================================
-   Solid Variant
-   ========================================== */
-
-.mizu-panelmenu--solid
-.mizu-panelmenu__item--active {
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 12%,
-    var(--mizu-surface)
-  );
-}
-
-/* ==========================================
-   Focus
-   ========================================== */
-
-.mizu-panelmenu__item:focus-visible {
-  outline: 2px solid var(--mizu-focus);
-  outline-offset: 2px;
-}
-
-/* ==========================================
    Disabled
    ========================================== */
 
-.mizu-panelmenu__item:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .mizu-panelmenu--disabled {
   opacity: 0.6;
-}
-
-/* ==========================================
-   Reduced Motion
-   ========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .mizu-panelmenu__item,
-  .mizu-panelmenu__chevron {
-    transition: none;
-  }
 }
 </style>

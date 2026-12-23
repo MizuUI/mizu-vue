@@ -885,7 +885,7 @@ const styles = computed(() => ({
 }
 
 .mizu-listbox__filter-input::placeholder {
-  color: var(--mizu-text-muted);
+  color: var(--mizu-placeholder);
   opacity: 1;
 }
 

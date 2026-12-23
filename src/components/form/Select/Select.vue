@@ -1200,7 +1200,7 @@ defineExpose({
 }
 
 .mizu-select__value--placeholder {
-  color: var(--mizu-text-muted);
+  color: var(--mizu-placeholder);
 }
 
 /* ==========================================
@@ -1353,7 +1353,7 @@ defineExpose({
 }
 
 .mizu-select__search-input::placeholder {
-  color: var(--mizu-text-muted);
+  color: var(--mizu-placeholder);
   opacity: 1;
 }
 

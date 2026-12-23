@@ -1781,6 +1781,11 @@ defineExpose({ exportCSV })
   font: inherit;
 }
 
+.mizu-datatable__filter-input::placeholder {
+  color: var(--mizu-placeholder);
+  opacity: 1;
+}
+
 .mizu-datatable__filter-input:focus-visible {
   outline: 2px solid var(--mizu-focus);
   outline-offset: 1px;

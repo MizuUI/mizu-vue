@@ -1184,7 +1184,7 @@ const styles = computed(() => ({
 }
 
 .mizu-picklist__filter-input::placeholder {
-  color: var(--mizu-text-muted);
+  color: var(--mizu-placeholder);
   opacity: 1;
 }
 

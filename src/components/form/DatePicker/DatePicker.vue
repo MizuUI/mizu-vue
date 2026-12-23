@@ -841,7 +841,7 @@ onBeforeUnmount(() => {
 }
 
 .mizu-date-picker__value--placeholder {
-  color: var(--mizu-text-muted);
+  color: var(--mizu-placeholder);
 }
 
 /* ==========================================

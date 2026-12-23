@@ -10,6 +10,9 @@
   --mizu-text: #172033;
   --mizu-text-muted: #64748b;
 
+  /* Derived from the text colour so it stays legible on glass in both modes */
+  --mizu-placeholder: color-mix(in srgb, var(--mizu-text) 62%, transparent);
+
   /* Surfaces */
   --mizu-surface: #ffffff;
   --mizu-border: #dce5f0;

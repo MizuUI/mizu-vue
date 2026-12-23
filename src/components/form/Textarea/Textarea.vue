@@ -246,8 +246,8 @@ defineExpose({
    ========================================== */
 
 .mizu-textarea::placeholder {
-  color: var(--mizu-text-muted);
-  opacity: 0.75;
+  color: var(--mizu-placeholder);
+  opacity: 1;
 }
 
 /* ==========================================

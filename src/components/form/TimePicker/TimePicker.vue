@@ -971,7 +971,7 @@ onBeforeUnmount(() => {
 }
 
 .mizu-time-picker__value--placeholder {
-  color: var(--mizu-text-muted);
+  color: var(--mizu-placeholder);
 }
 
 /* ==========================================

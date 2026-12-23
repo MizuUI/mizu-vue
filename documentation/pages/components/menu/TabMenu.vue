@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { TabMenu } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 /* ==========================================
    MizuUI Documentation - TabMenu
    ========================================== */
@@ -242,15 +243,8 @@ const modelProperties = [
 </script>
 
 <template>
-  <div class="docs-page">
-
-    <!-- ======================================
-         Introduction
-         ====================================== -->
-
-    <section class="docs-intro">
-      <h1>TabMenu</h1>
-
+  <Documentation title="TabMenu">
+    <template #description>
       <p>
         TabMenu is a horizontal navigation component
         that displays menu items as tabs with a
@@ -269,64 +263,65 @@ const modelProperties = [
         Applications decide what content or route
         each tab represents.
       </p>
-    </section>
+    </template>
 
-    <!-- ======================================
-         Import
-         ====================================== -->
+    <template #examples>
+      <!-- ======================================
+           Import
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Import</h2>
+      <section class="docs-section">
+        <h2>Import</h2>
 
-      <pre><code>import { TabMenu } from '@mizuui/mizu-vue'</code></pre>
-    </section>
+        <pre><code>import { TabMenu } from '@mizuui/mizu-vue'</code></pre>
+      </section>
 
-    <!-- ======================================
-         Basic
-         ====================================== -->
+      <!-- ======================================
+           Basic
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Basic</h2>
+      <section class="docs-section">
+        <h2>Basic</h2>
 
-      <p>
-        Provide an array of menu items and use
-        <code>v-model</code> to control the
-        active tab.
-      </p>
+        <p>
+          Provide an array of menu items and use
+          <code>v-model</code> to control the
+          active tab.
+        </p>
 
-      <div class="docs-preview">
-        <TabMenu
-          v-model="basicActive"
-          :model="basicItems"
-        />
-      </div>
+        <div class="docs-preview">
+          <TabMenu
+            v-model="basicActive"
+            :model="basicItems"
+          />
+        </div>
 
-      <pre><code>&lt;TabMenu
+        <pre><code>&lt;TabMenu
   v-model="activeTab"
   :model="items"
 /&gt;</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Icons
-         ====================================== -->
+      <!-- ======================================
+           Icons
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Icons</h2>
+      <section class="docs-section">
+        <h2>Icons</h2>
 
-      <p>
-        Add an <code>icon</code> property to
-        display a MizuUI icon before the tab label.
-      </p>
+        <p>
+          Add an <code>icon</code> property to
+          display a MizuUI icon before the tab label.
+        </p>
 
-      <div class="docs-preview">
-        <TabMenu
-          v-model="iconActive"
-          :model="iconItems"
-        />
-      </div>
+        <div class="docs-preview">
+          <TabMenu
+            v-model="iconActive"
+            :model="iconItems"
+          />
+        </div>
 
-      <pre><code>const items = [
+        <pre><code>const items = [
   {
     key: 'dashboard',
     label: 'Dashboard',
@@ -338,236 +333,182 @@ const modelProperties = [
     icon: 'list',
   },
 ]</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Disabled
-         ====================================== -->
+      <!-- ======================================
+           Disabled
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Disabled Items</h2>
+      <section class="docs-section">
+        <h2>Disabled Items</h2>
 
-      <p>
-        Individual tabs can be disabled using
-        the <code>disabled</code> property.
-      </p>
+        <p>
+          Individual tabs can be disabled using
+          the <code>disabled</code> property.
+        </p>
 
-      <div class="docs-preview">
-        <TabMenu
-          v-model="disabledActive"
-          :model="disabledItems"
-        />
-      </div>
-    </section>
+        <div class="docs-preview">
+          <TabMenu
+            v-model="disabledActive"
+            :model="disabledItems"
+          />
+        </div>
+      </section>
 
-    <!-- ======================================
-         Variants
-         ====================================== -->
+      <!-- ======================================
+           Variants
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Variants</h2>
+      <section class="docs-section">
+        <h2>Variants</h2>
 
-      <p>
-        TabMenu supports glass and solid appearances.
-        Both retain the same underline navigation style.
-      </p>
+        <p>
+          TabMenu supports glass and solid appearances.
+          Both retain the same underline navigation style.
+        </p>
 
-      <div class="docs-grid docs-grid--two">
-        <div class="docs-example">
-          <h3>Glass</h3>
+        <div class="docs-grid docs-grid--two">
+          <div class="docs-example">
+            <h3>Glass</h3>
 
-          <div class="docs-preview">
-            <TabMenu
-              v-model="glassActive"
-              :model="variantItems"
-              variant="glass"
-            />
+            <div class="docs-preview">
+              <TabMenu
+                v-model="glassActive"
+                :model="variantItems"
+                variant="glass"
+              />
+            </div>
+          </div>
+
+          <div class="docs-example">
+            <h3>Solid</h3>
+
+            <div class="docs-preview">
+              <TabMenu
+                v-model="solidActive"
+                :model="variantItems"
+                variant="solid"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Sizes
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Sizes</h2>
+
+        <p>
+          TabMenu supports three sizes:
+          small, medium and large.
+        </p>
+
+        <div class="docs-grid docs-grid--three">
+          <div
+            v-for="size in sizes"
+            :key="size"
+            class="docs-example"
+          >
+            <h3>{{ size.toUpperCase() }}</h3>
+
+            <div class="docs-preview">
+              <TabMenu
+                v-model="sizeActive[size]"
+                :model="variantItems"
+                :size="size"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Colours
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Colours</h2>
+
+        <p>
+          TabMenu supports all eleven official
+          MizuUI colours.
+        </p>
+
+        <p>
+          The colour controls the active tab text,
+          underline and hover appearance.
+        </p>
+
+        <div class="docs-grid docs-grid--three">
+          <div
+            v-for="color in colors"
+            :key="color"
+            class="docs-example"
+          >
+            <h3 class="docs-capitalize">
+              {{ color }}
+            </h3>
+
+            <div class="docs-preview">
+              <TabMenu
+                v-model="colorActive[color]"
+                :model="variantItems"
+                :color="color"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Events
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Events</h2>
+
+        <p>
+          Use <code>item-select</code> to respond
+          when a navigation item is selected.
+        </p>
+
+        <div class="docs-preview">
+          <TabMenu
+            v-model="eventActive"
+            :model="variantItems"
+            @item-select="handleItemSelect"
+          />
+
+          <div class="docs-event-output">
+            {{ lastEvent }}
           </div>
         </div>
 
-        <div class="docs-example">
-          <h3>Solid</h3>
-
-          <div class="docs-preview">
-            <TabMenu
-              v-model="solidActive"
-              :model="variantItems"
-              variant="solid"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Sizes
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Sizes</h2>
-
-      <p>
-        TabMenu supports three sizes:
-        small, medium and large.
-      </p>
-
-      <div class="docs-grid docs-grid--three">
-        <div
-          v-for="size in sizes"
-          :key="size"
-          class="docs-example"
-        >
-          <h3>{{ size.toUpperCase() }}</h3>
-
-          <div class="docs-preview">
-            <TabMenu
-              v-model="sizeActive[size]"
-              :model="variantItems"
-              :size="size"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Colours
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Colours</h2>
-
-      <p>
-        TabMenu supports all eleven official
-        MizuUI colours.
-      </p>
-
-      <p>
-        The colour controls the active tab text,
-        underline and hover appearance.
-      </p>
-
-      <div class="docs-grid docs-grid--three">
-        <div
-          v-for="color in colors"
-          :key="color"
-          class="docs-example"
-        >
-          <h3 class="docs-capitalize">
-            {{ color }}
-          </h3>
-
-          <div class="docs-preview">
-            <TabMenu
-              v-model="colorActive[color]"
-              :model="variantItems"
-              :color="color"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Keyboard Navigation
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Keyboard Navigation</h2>
-
-      <p>
-        TabMenu uses native buttons and supports
-        keyboard navigation between enabled items.
-      </p>
-
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Key</th>
-              <th>Behaviour</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td><code>Tab</code></td>
-              <td>Moves focus into or out of the TabMenu.</td>
-            </tr>
-
-            <tr>
-              <td><code>ArrowRight</code></td>
-              <td>Moves focus to the next enabled item.</td>
-            </tr>
-
-            <tr>
-              <td><code>ArrowLeft</code></td>
-              <td>Moves focus to the previous enabled item.</td>
-            </tr>
-
-            <tr>
-              <td><code>Home</code></td>
-              <td>Moves focus to the first enabled item.</td>
-            </tr>
-
-            <tr>
-              <td><code>End</code></td>
-              <td>Moves focus to the last enabled item.</td>
-            </tr>
-
-            <tr>
-              <td><code>Enter</code> / <code>Space</code></td>
-              <td>Activates the focused item.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Events
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Events</h2>
-
-      <p>
-        Use <code>item-select</code> to respond
-        when a navigation item is selected.
-      </p>
-
-      <div class="docs-preview">
-        <TabMenu
-          v-model="eventActive"
-          :model="variantItems"
-          @item-select="handleItemSelect"
-        />
-
-        <div class="docs-event-output">
-          {{ lastEvent }}
-        </div>
-      </div>
-
-      <pre><code>&lt;TabMenu
+        <pre><code>&lt;TabMenu
   v-model="activeTab"
   :model="items"
   @item-select="handleItemSelect"
 /&gt;</code></pre>
-    </section>
+      </section>
+    </template>
 
-    <!-- ======================================
-         Model Structure
-         ====================================== -->
+    <template #api>
+      <!-- ======================================
+           Model Structure
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Model Structure</h2>
+      <section class="docs-section">
+        <h2>Model Structure</h2>
 
-      <p>
-        TabMenu accepts an array of menu item objects.
-        Each item should have a unique key.
-      </p>
+        <p>
+          TabMenu accepts an array of menu item objects.
+          Each item should have a unique key.
+        </p>
 
-      <pre><code>const items = [
+        <pre><code>const items = [
   {
     key: 'dashboard',
     label: 'Dashboard',
@@ -586,139 +527,197 @@ const modelProperties = [
   },
 ]</code></pre>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tbody>
-            <tr
-              v-for="property in modelProperties"
-              :key="property.name"
-            >
-              <td><code>{{ property.name }}</code></td>
-              <td>{{ property.type }}</td>
-              <td>{{ property.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            <tbody>
+              <tr
+                v-for="property in modelProperties"
+                :key="property.name"
+              >
+                <td><code>{{ property.name }}</code></td>
+                <td>{{ property.type }}</td>
+                <td>{{ property.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-      <p class="docs-note">
-        The <code>to</code> and <code>url</code> fields
-        are application metadata. TabMenu does not
-        navigate automatically.
-      </p>
-    </section>
+        <p class="docs-note">
+          The <code>to</code> and <code>url</code> fields
+          are application metadata. TabMenu does not
+          navigate automatically.
+        </p>
+      </section>
 
-    <!-- ======================================
-         Accessibility
-         ====================================== -->
+      <!-- ======================================
+           Properties
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Accessibility</h2>
+      <section class="docs-section">
+        <h2>Properties</h2>
 
-      <ul class="docs-list">
-        <li>
-          Uses a native navigation landmark.
-        </li>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-        <li>
-          Each tab is a native button.
-        </li>
+            <tbody>
+              <tr
+                v-for="property in properties"
+                :key="property.name"
+              >
+                <td><code>{{ property.name }}</code></td>
+                <td>{{ property.type }}</td>
+                <td><code>{{ property.default }}</code></td>
+                <td>{{ property.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <li>
-          The active item exposes
-          <code>aria-current="page"</code>.
-        </li>
+      <!-- ======================================
+           Event Reference
+           ====================================== -->
 
-        <li>
-          Disabled items use native button
-          disabled behaviour.
-        </li>
+      <section class="docs-section">
+        <h2>Event Reference</h2>
 
-        <li>
-          Focus indicators use
-          <code>--mizu-focus</code>.
-        </li>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-        <li>
-          Horizontal scrolling allows tabs to
-          remain accessible on smaller screens.
-        </li>
-      </ul>
-    </section>
+            <tbody>
+              <tr
+                v-for="event in events"
+                :key="event.name"
+              >
+                <td><code>{{ event.name }}</code></td>
+                <td><code>{{ event.payload }}</code></td>
+                <td>{{ event.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
 
-    <!-- ======================================
-         Properties
-         ====================================== -->
+    <template #accessibility>
+      <!-- ======================================
+           Keyboard Navigation
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Properties</h2>
+      <section class="docs-section">
+        <h2>Keyboard Navigation</h2>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+        <p>
+          TabMenu uses native buttons and supports
+          keyboard navigation between enabled items.
+        </p>
 
-          <tbody>
-            <tr
-              v-for="property in properties"
-              :key="property.name"
-            >
-              <td><code>{{ property.name }}</code></td>
-              <td>{{ property.type }}</td>
-              <td><code>{{ property.default }}</code></td>
-              <td>{{ property.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Behaviour</th>
+              </tr>
+            </thead>
 
-    <!-- ======================================
-         Event Reference
-         ====================================== -->
+            <tbody>
+              <tr>
+                <td><code>Tab</code></td>
+                <td>Moves focus into or out of the TabMenu.</td>
+              </tr>
 
-    <section class="docs-section">
-      <h2>Event Reference</h2>
+              <tr>
+                <td><code>ArrowRight</code></td>
+                <td>Moves focus to the next enabled item.</td>
+              </tr>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Event</th>
-              <th>Payload</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+              <tr>
+                <td><code>ArrowLeft</code></td>
+                <td>Moves focus to the previous enabled item.</td>
+              </tr>
 
-          <tbody>
-            <tr
-              v-for="event in events"
-              :key="event.name"
-            >
-              <td><code>{{ event.name }}</code></td>
-              <td><code>{{ event.payload }}</code></td>
-              <td>{{ event.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+              <tr>
+                <td><code>Home</code></td>
+                <td>Moves focus to the first enabled item.</td>
+              </tr>
 
-  </div>
+              <tr>
+                <td><code>End</code></td>
+                <td>Moves focus to the last enabled item.</td>
+              </tr>
+
+              <tr>
+                <td><code>Enter</code> / <code>Space</code></td>
+                <td>Activates the focused item.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Accessibility</h2>
+
+        <ul class="docs-list">
+          <li>
+            Uses a native navigation landmark.
+          </li>
+
+          <li>
+            Each tab is a native button.
+          </li>
+
+          <li>
+            The active item exposes
+            <code>aria-current="page"</code>.
+          </li>
+
+          <li>
+            Disabled items use native button
+            disabled behaviour.
+          </li>
+
+          <li>
+            Focus indicators use
+            <code>--mizu-focus</code>.
+          </li>
+
+          <li>
+            Horizontal scrolling allows tabs to
+            remain accessible on smaller screens.
+          </li>
+        </ul>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>
@@ -732,31 +731,6 @@ const modelProperties = [
   padding-bottom: 4rem;
 
   color: var(--mizu-text);
-}
-
-/* ==========================================
-   Introduction
-   ========================================== */
-
-.docs-intro {
-  margin-bottom: 3.5rem;
-}
-
-.docs-intro h1 {
-  margin: 0 0 1.25rem;
-
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.docs-intro p {
-  max-width: 75ch;
-
-  margin: 0 0 1rem;
-
-  color: var(--mizu-text-muted);
-  line-height: 1.7;
 }
 
 /* ==========================================

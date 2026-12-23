@@ -4,6 +4,7 @@ import {
   Button,
   Slider,
 } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 /* ==========================================
    MizuUI - Slider Documentation
@@ -194,671 +195,669 @@ const eventsCode = `<Slider
 </script>
 
 <template>
-  <!-- ======================================
-       Introduction
-       ====================================== -->
-
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Slider
-    </div>
-
-    <h2>Slider</h2>
-
-    <p>
-      Select a numeric value or range by
-      dragging a handle along a track.
-    </p>
-
-    <p>
-      Slider supports horizontal and vertical
-      orientations, range selection, custom
-      minimum and maximum values, step
-      increments, multiple sizes and the
-      shared MizuUI colour palette.
-    </p>
-
-    <p>
-      Slider uses native range inputs 
-      for keyboard interaction and accessibility, 
-      with rounded tracks, solid accent-coloured 
-      handles and the shared MizuUI colour palette.
-    </p>
-  </section>
-
-  <!-- ======================================
-       Usage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="Slider">
+    <template #description>
       <p>
-        Import Slider from MizuUI and bind
-        its value using v-model.
+        Select a numeric value or range by
+        dragging a handle along a track.
       </p>
 
       <p>
-        Single-value mode uses a number.
-        Range mode uses an array containing
-        the minimum and maximum selections.
-      </p>
-    </div>
-
-    <pre class="docs-slider-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Default
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default</h3>
-
-      <p>
-        Drag the handle to change the value.
-        The selected portion of the track
-        uses the MizuUI accent colour.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-slider-feature">
-        <Slider
-          v-model="basicValue"
-          show-value
-          aria-label="Basic slider"
-          @change="handleChange"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-slider-code"><code>{{ defaultCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Interactive
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interactive</h3>
-
-      <p>
-        Use external controls to update
-        the Slider value programmatically.
+        Slider supports horizontal and vertical
+        orientations, range selection, custom
+        minimum and maximum values, step
+        increments, multiple sizes and the
+        shared MizuUI colour palette.
       </p>
 
       <p>
-        The Slider stays synchronised
-        through v-model.
+        Slider uses native range inputs 
+        for keyboard interaction and accessibility, 
+        with rounded tracks, solid accent-coloured 
+        handles and the shared MizuUI colour palette.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <div class="docs-slider-feature">
-        <Slider
-          v-model="interactiveValue"
-          :min="0"
-          :max="100"
-          :step="10"
-          show-value
-          aria-label="Interactive slider"
-          @change="handleChange"
-        />
+    <template #examples>
+      <!-- ======================================
+           Usage
+           ====================================== -->
 
-        <div class="docs-slider-actions">
-          <Button
-            label="-10"
-            color="gray"
-            variant="outlined"
-            @click="decreaseValue"
-          />
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-          <Button
-            label="+10"
-            color="mizu"
-            @click="increaseValue"
-          />
+          <p>
+            Import Slider from MizuUI and bind
+            its value using v-model.
+          </p>
 
-          <Button
-            label="Reset"
-            color="gray"
-            variant="outlined"
-            @click="resetValue"
-          />
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-slider-code"><code>{{ interactiveCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Range
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Range</h3>
-
-      <p>
-        Enable range to select two values
-        using separate handles.
-      </p>
-
-      <p>
-        The selected interval is highlighted.
-        Handles cannot cross one another.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-slider-feature">
-        <Slider
-          v-model="rangeValue"
-          range
-          :min="0"
-          :max="100"
-          :step="5"
-          show-value
-          aria-label="Price range"
-          @change="handleChange"
-        />
-
-        <div class="docs-slider-actions">
-          <Button
-            label="Reset Range"
-            color="gray"
-            variant="outlined"
-            @click="resetRange"
-          />
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-slider-code"><code>{{ rangeCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Step
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Step</h3>
-
-      <p>
-        Use min, max and step to control
-        the available values.
-      </p>
-
-      <p>
-        This example moves between 0 and 500
-        in increments of 25.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-slider-feature">
-        <Slider
-          v-model="stepValue"
-          :min="0"
-          :max="500"
-          :step="25"
-          show-value
-          aria-label="Step slider"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-slider-code"><code>{{ stepCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Vertical
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Vertical</h3>
-
-      <p>
-        Set orientation to vertical to
-        display the Slider upright.
-      </p>
-
-      <p>
-        Values increase from bottom to top.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-slider-vertical-grid">
-        <div class="docs-slider-vertical-example">
-          <h4>Single Value</h4>
-
-          <Slider
-            v-model="verticalValue"
-            orientation="vertical"
-            color="blue"
-            show-value
-            aria-label="Vertical slider"
-          />
+          <p>
+            Single-value mode uses a number.
+            Range mode uses an array containing
+            the minimum and maximum selections.
+          </p>
         </div>
 
-        <div class="docs-slider-vertical-example">
-          <h4>Range</h4>
+        <pre class="docs-slider-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-          <Slider
-            v-model="verticalRangeValue"
-            range
-            orientation="vertical"
-            color="purple"
-            show-value
-            aria-label="Vertical range slider"
-          />
+      <!-- ======================================
+           Default
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default</h3>
+
+          <p>
+            Drag the handle to change the value.
+            The selected portion of the track
+            uses the MizuUI accent colour.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-slider-code"><code>{{ verticalCode }}</code></pre>
-    <pre class="docs-slider-code"><code>{{ verticalRangeCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Sizes
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
-
-      <p>
-        Slider supports small, medium
-        and large sizes.
-      </p>
-
-      <p>
-        Size controls the track thickness
-        and handle dimensions.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-slider-grid">
-        <div
-          v-for="size in sizes"
-          :key="size.value"
-          class="docs-slider-example"
-        >
-          <h4>{{ size.label }}</h4>
-
-          <Slider
-            v-model="sizeValues[size.value]"
-            :size="size.value"
-            show-value
-          />
+        <div class="docs-preview">
+          <div class="docs-slider-feature">
+            <Slider
+              v-model="basicValue"
+              show-value
+              aria-label="Basic slider"
+              @change="handleChange"
+            />
+          </div>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-slider-code"><code>{{ sizeCode }}</code></pre>
-  </section>
+        <pre class="docs-slider-code"><code>{{ defaultCode }}</code></pre>
+      </section>
 
-  <!-- ======================================
-       Colours
-       ====================================== -->
+      <!-- ======================================
+           Interactive
+           ====================================== -->
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interactive</h3>
 
-      <p>
-        Slider supports all eleven official
-        MizuUI colours.
-      </p>
+          <p>
+            Use external controls to update
+            the Slider value programmatically.
+          </p>
 
-      <p>
-        The selected colour controls the
-        track fill, handle border and
-        focus accents.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-slider-colour-grid">
-        <div
-          v-for="colour in colours"
-          :key="colour.value"
-          class="docs-slider-example"
-        >
-          <h4>{{ colour.label }}</h4>
-
-          <Slider
-            v-model="colourValues[colour.value]"
-            :color="colour.value"
-            size="sm"
-            show-value
-          />
+          <p>
+            The Slider stays synchronised
+            through v-model.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-slider-code"><code>{{ colourCode }}</code></pre>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-slider-feature">
+            <Slider
+              v-model="interactiveValue"
+              :min="0"
+              :max="100"
+              :step="10"
+              show-value
+              aria-label="Interactive slider"
+              @change="handleChange"
+            />
 
-  <!-- ======================================
-       Disabled
-       ====================================== -->
+            <div class="docs-slider-actions">
+              <Button
+                label="-10"
+                color="gray"
+                variant="outlined"
+                @click="decreaseValue"
+              />
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Disabled</h3>
+              <Button
+                label="+10"
+                color="mizu"
+                @click="increaseValue"
+              />
 
-      <p>
-        Set disabled to prevent interaction
-        with the Slider.
-      </p>
+              <Button
+                label="Reset"
+                color="gray"
+                variant="outlined"
+                @click="resetValue"
+              />
+            </div>
+          </div>
+        </div>
 
-      <p>
-        The current value remains visible
-        in a muted state.
-      </p>
-    </div>
+        <pre class="docs-slider-code"><code>{{ interactiveCode }}</code></pre>
+      </section>
 
-    <div class="docs-preview">
-      <div class="docs-slider-feature">
-        <Slider
-          v-model="disabledValue"
-          disabled
-          show-value
-        />
-      </div>
-    </div>
+      <!-- ======================================
+           Range
+           ====================================== -->
 
-    <pre class="docs-slider-code"><code>{{ disabledCode }}</code></pre>
-  </section>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Range</h3>
 
-  <!-- ======================================
-       Keyboard
-       ====================================== -->
+          <p>
+            Enable range to select two values
+            using separate handles.
+          </p>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Keyboard</h3>
+          <p>
+            The selected interval is highlighted.
+            Handles cannot cross one another.
+          </p>
+        </div>
 
-      <p>
-        Slider uses native range inputs,
-        providing keyboard interaction
-        and accessible value semantics.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <div class="docs-slider-feature">
+            <Slider
+              v-model="rangeValue"
+              range
+              :min="0"
+              :max="100"
+              :step="5"
+              show-value
+              aria-label="Price range"
+              @change="handleChange"
+            />
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Key</th>
-            <th>Action</th>
-          </tr>
-        </thead>
+            <div class="docs-slider-actions">
+              <Button
+                label="Reset Range"
+                color="gray"
+                variant="outlined"
+                @click="resetRange"
+              />
+            </div>
+          </div>
+        </div>
 
-        <tbody>
-          <tr>
-            <td>Tab</td>
-            <td>Focus a slider handle</td>
-          </tr>
+        <pre class="docs-slider-code"><code>{{ rangeCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>Arrow Left / Down</td>
-            <td>Decrease the value by one step</td>
-          </tr>
+      <!-- ======================================
+           Step
+           ====================================== -->
 
-          <tr>
-            <td>Arrow Right / Up</td>
-            <td>Increase the value by one step</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Step</h3>
 
-          <tr>
-            <td>Home</td>
-            <td>Move to the minimum value</td>
-          </tr>
+          <p>
+            Use min, max and step to control
+            the available values.
+          </p>
 
-          <tr>
-            <td>End</td>
-            <td>Move to the maximum value</td>
-          </tr>
+          <p>
+            This example moves between 0 and 500
+            in increments of 25.
+          </p>
+        </div>
 
-          <tr>
-            <td>Page Up / Down</td>
-            <td>Adjust by a larger increment where supported</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-slider-feature">
+            <Slider
+              v-model="stepValue"
+              :min="0"
+              :max="500"
+              :step="25"
+              show-value
+              aria-label="Step slider"
+            />
+          </div>
+        </div>
 
-  <!-- ======================================
-       Interaction
-       ====================================== -->
+        <pre class="docs-slider-code"><code>{{ stepCode }}</code></pre>
+      </section>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interaction</h3>
+      <!-- ======================================
+           Vertical
+           ====================================== -->
 
-      <p>
-        Move the handles in the Default,
-        Interactive or Range examples to
-        see the latest change event.
-      </p>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Vertical</h3>
 
-    <div class="docs-preview">
-      <span
-        class="docs-slider-status"
-        role="status"
-        aria-live="polite"
-      >
-        {{ lastAction }}
-      </span>
-    </div>
+          <p>
+            Set orientation to vertical to
+            display the Slider upright.
+          </p>
 
-    <pre class="docs-slider-code"><code>{{ eventsCode }}</code></pre>
-  </section>
+          <p>
+            Values increase from bottom to top.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Accessibility
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-slider-vertical-grid">
+            <div class="docs-slider-vertical-example">
+              <h4>Single Value</h4>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+              <Slider
+                v-model="verticalValue"
+                orientation="vertical"
+                color="blue"
+                show-value
+                aria-label="Vertical slider"
+              />
+            </div>
 
-      <ul class="docs-slider-list">
-        <li>
-          Uses native input type="range"
-          elements for keyboard interaction.
-        </li>
+            <div class="docs-slider-vertical-example">
+              <h4>Range</h4>
 
-        <li>
-          Exposes minimum, maximum and
-          current values to assistive technologies.
-        </li>
+              <Slider
+                v-model="verticalRangeValue"
+                range
+                orientation="vertical"
+                color="purple"
+                show-value
+                aria-label="Vertical range slider"
+              />
+            </div>
+          </div>
+        </div>
 
-        <li>
-          Range mode provides separately
-          labelled minimum and maximum handles.
-        </li>
+        <pre class="docs-slider-code"><code>{{ verticalCode }}</code></pre>
+        <pre class="docs-slider-code"><code>{{ verticalRangeCode }}</code></pre>
+      </section>
 
-        <li>
-          Disabled sliders cannot receive
-          keyboard focus.
-        </li>
+      <!-- ======================================
+           Sizes
+           ====================================== -->
 
-        <li>
-          Focus indicators use the selected
-          MizuUI colour.
-        </li>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
 
-        <li>
-          Reduced-motion preferences disable
-          decorative transitions.
-        </li>
-      </ul>
-    </div>
-  </section>
+          <p>
+            Slider supports small, medium
+            and large sizes.
+          </p>
 
-  <!-- ======================================
-       Properties
-       ====================================== -->
+          <p>
+            Size controls the track thickness
+            and handle dimensions.
+          </p>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <div class="docs-preview">
+          <div class="docs-slider-grid">
+            <div
+              v-for="size in sizes"
+              :key="size.value"
+              class="docs-slider-example"
+            >
+              <h4>{{ size.label }}</h4>
 
-      <p>
-        Available properties for Slider.
-      </p>
-    </div>
+              <Slider
+                v-model="sizeValues[size.value]"
+                :size="size.value"
+                show-value
+              />
+            </div>
+          </div>
+        </div>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+        <pre class="docs-slider-code"><code>{{ sizeCode }}</code></pre>
+      </section>
 
-        <tbody>
-          <tr>
-            <td>modelValue</td>
-            <td>Number / Array</td>
-            <td>0</td>
-            <td>Selected value or range</td>
-          </tr>
+      <!-- ======================================
+           Colours
+           ====================================== -->
 
-          <tr>
-            <td>min</td>
-            <td>Number</td>
-            <td>0</td>
-            <td>Minimum allowed value</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-          <tr>
-            <td>max</td>
-            <td>Number</td>
-            <td>100</td>
-            <td>Maximum allowed value</td>
-          </tr>
+          <p>
+            Slider supports all eleven official
+            MizuUI colours.
+          </p>
 
-          <tr>
-            <td>step</td>
-            <td>Number</td>
-            <td>1</td>
-            <td>Value increment</td>
-          </tr>
+          <p>
+            The selected colour controls the
+            track fill, handle border and
+            focus accents.
+          </p>
+        </div>
 
-          <tr>
-            <td>range</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Enables two-handle range selection</td>
-          </tr>
+        <div class="docs-preview">
+          <div class="docs-slider-colour-grid">
+            <div
+              v-for="colour in colours"
+              :key="colour.value"
+              class="docs-slider-example"
+            >
+              <h4>{{ colour.label }}</h4>
 
-          <tr>
-            <td>orientation</td>
-            <td>String</td>
-            <td>horizontal</td>
-            <td>horizontal or vertical</td>
-          </tr>
+              <Slider
+                v-model="colourValues[colour.value]"
+                :color="colour.value"
+                size="sm"
+                show-value
+              />
+            </div>
+          </div>
+        </div>
 
-          <tr>
-            <td>disabled</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables slider interaction</td>
-          </tr>
+        <pre class="docs-slider-code"><code>{{ colourCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>showValue</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Displays the current value</td>
-          </tr>
+      <!-- ======================================
+           Disabled
+           ====================================== -->
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>mizu</td>
-            <td>
-              mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Disabled</h3>
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
+          <p>
+            Set disabled to prevent interaction
+            with the Slider.
+          </p>
 
-          <tr>
-            <td>ariaLabel</td>
-            <td>String</td>
-            <td>Slider</td>
-            <td>Accessible label for the slider</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            The current value remains visible
+            in a muted state.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Events
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-slider-feature">
+            <Slider
+              v-model="disabledValue"
+              disabled
+              show-value
+            />
+          </div>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Events</h3>
+        <pre class="docs-slider-code"><code>{{ disabledCode }}</code></pre>
+      </section>
 
-      <p>
-        Slider emits the following events.
-      </p>
-    </div>
+      <!-- ======================================
+           Interaction
+           ====================================== -->
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Payload</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interaction</h3>
 
-        <tbody>
-          <tr>
-            <td>update:modelValue</td>
-            <td>Number / Array</td>
-            <td>Emitted as the slider value changes</td>
-          </tr>
+          <p>
+            Move the handles in the Default,
+            Interactive or Range examples to
+            see the latest change event.
+          </p>
+        </div>
 
-          <tr>
-            <td>change</td>
-            <td>Number / Array</td>
-            <td>Emitted when the user commits a value change</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <span
+            class="docs-slider-status"
+            role="status"
+            aria-live="polite"
+          >
+            {{ lastAction }}
+          </span>
+        </div>
+
+        <pre class="docs-slider-code"><code>{{ eventsCode }}</code></pre>
+      </section>
+    </template>
+
+    <template #api>
+      <!-- ======================================
+           Properties
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for Slider.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>modelValue</td>
+                <td>Number / Array</td>
+                <td>0</td>
+                <td>Selected value or range</td>
+              </tr>
+
+              <tr>
+                <td>min</td>
+                <td>Number</td>
+                <td>0</td>
+                <td>Minimum allowed value</td>
+              </tr>
+
+              <tr>
+                <td>max</td>
+                <td>Number</td>
+                <td>100</td>
+                <td>Maximum allowed value</td>
+              </tr>
+
+              <tr>
+                <td>step</td>
+                <td>Number</td>
+                <td>1</td>
+                <td>Value increment</td>
+              </tr>
+
+              <tr>
+                <td>range</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Enables two-handle range selection</td>
+              </tr>
+
+              <tr>
+                <td>orientation</td>
+                <td>String</td>
+                <td>horizontal</td>
+                <td>horizontal or vertical</td>
+              </tr>
+
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables slider interaction</td>
+              </tr>
+
+              <tr>
+                <td>showValue</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Displays the current value</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>mizu</td>
+                <td>
+                  mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
+
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
+
+              <tr>
+                <td>ariaLabel</td>
+                <td>String</td>
+                <td>Slider</td>
+                <td>Accessible label for the slider</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Events
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Events</h3>
+
+          <p>
+            Slider emits the following events.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>update:modelValue</td>
+                <td>Number / Array</td>
+                <td>Emitted as the slider value changes</td>
+              </tr>
+
+              <tr>
+                <td>change</td>
+                <td>Number / Array</td>
+                <td>Emitted when the user commits a value change</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <template #accessibility>
+      <!-- ======================================
+           Keyboard
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Keyboard</h3>
+
+          <p>
+            Slider uses native range inputs,
+            providing keyboard interaction
+            and accessible value semantics.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Tab</td>
+                <td>Focus a slider handle</td>
+              </tr>
+
+              <tr>
+                <td>Arrow Left / Down</td>
+                <td>Decrease the value by one step</td>
+              </tr>
+
+              <tr>
+                <td>Arrow Right / Up</td>
+                <td>Increase the value by one step</td>
+              </tr>
+
+              <tr>
+                <td>Home</td>
+                <td>Move to the minimum value</td>
+              </tr>
+
+              <tr>
+                <td>End</td>
+                <td>Move to the maximum value</td>
+              </tr>
+
+              <tr>
+                <td>Page Up / Down</td>
+                <td>Adjust by a larger increment where supported</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
+
+          <ul class="docs-slider-list">
+            <li>
+              Uses native input type="range"
+              elements for keyboard interaction.
+            </li>
+
+            <li>
+              Exposes minimum, maximum and
+              current values to assistive technologies.
+            </li>
+
+            <li>
+              Range mode provides separately
+              labelled minimum and maximum handles.
+            </li>
+
+            <li>
+              Disabled sliders cannot receive
+              keyboard focus.
+            </li>
+
+            <li>
+              Focus indicators use the selected
+              MizuUI colour.
+            </li>
+
+            <li>
+              Reduced-motion preferences disable
+              decorative transitions.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

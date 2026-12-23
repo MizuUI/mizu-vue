@@ -6,11 +6,10 @@ import {
   onUnmounted,
 } from 'vue'
 
-import { useRoute } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
 
 import AppHeader from './AppHeader.vue'
 import AppSidebar from './AppSidebar.vue'
-import Documentation from '../pages/Documentation.vue'
 
 import { navigation } from '../config/navigation.js'
 
@@ -158,7 +157,7 @@ onUnmounted(() => {
            ================================== -->
 
       <main class="docs-content">
-        <Documentation />
+        <RouterView />
       </main>
 
     </div>

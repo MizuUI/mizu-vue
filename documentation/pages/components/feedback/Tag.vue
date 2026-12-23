@@ -1,6 +1,7 @@
 <script setup>
 import { Tag } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 /* ==========================================
    MizuUI - Tag Documentation
    ========================================== */
@@ -31,157 +32,156 @@ const statuses = [
 </script>
 
 <template>
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Tag
-    </div>
-
-    <h2>Tag</h2>
-
-    <p>
-      Tag is a lightweight, display-only component for
-      highlighting statuses, categories and short pieces
-      of information.
-    </p>
-
-    <p>
-      It uses MizuUI's neutral frosted-glass appearance
-      by default, with optional colours featuring subtle
-      tinted backgrounds and stronger matching text.
-    </p>
-  </section>
-
-  <!-- Default -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default Glass</h3>
-
+  <Documentation title="Tag">
+    <template #description>
       <p>
-        Tags use neutral frosted glass by default.
-        No colour property is required.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Tag label="Default" />
-      <Tag label="Draft" />
-      <Tag label="Unassigned" />
-    </div>
-  </section>
-
-  <!-- Colours -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
-
-      <p>
-        Tags support MizuUI's existing colour palette.
-        Each colour uses a soft translucent background
-        with stronger, colour-matched text.
+        Tag is a lightweight, display-only component for
+        highlighting statuses, categories and short pieces
+        of information.
       </p>
 
       <p>
-        The Mizu colour uses the signature cyan-to-purple
-        brand gradient.
+        It uses MizuUI's neutral frosted-glass appearance
+        by default, with optional colours featuring subtle
+        tinted backgrounds and stronger matching text.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <Tag
-        v-for="color in colors"
-        :key="color"
-        :label="color"
-        :color="color"
-      />
-    </div>
-  </section>
+    <template #examples>
+      <!-- Default -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default Glass</h3>
 
-  <!-- Status Examples -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Status Examples</h3>
+          <p>
+            Tags use neutral frosted glass by default.
+            No colour property is required.
+          </p>
+        </div>
 
-      <p>
-        Tags are useful for displaying business statuses
-        without requiring additional interaction.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <Tag label="Default" />
+          <Tag label="Draft" />
+          <Tag label="Unassigned" />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Tag
-        v-for="status in statuses"
-        :key="status.label"
-        :label="status.label"
-        :color="status.color"
-      />
-    </div>
-  </section>
+      <!-- Colours -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-  <!-- Label and Slot -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Label and Slot</h3>
+          <p>
+            Tags support MizuUI's existing colour palette.
+            Each colour uses a soft translucent background
+            with stronger, colour-matched text.
+          </p>
 
-      <p>
-        Use the label property for simple text.
-        The default slot can also provide the content.
-      </p>
-    </div>
+          <p>
+            The Mizu colour uses the signature cyan-to-purple
+            brand gradient.
+          </p>
+        </div>
 
-    <div class="docs-preview">
-      <Tag label="Using label" color="blue" />
+        <div class="docs-preview">
+          <Tag
+            v-for="color in colors"
+            :key="color"
+            :label="color"
+            :color="color"
+          />
+        </div>
+      </section>
 
-      <Tag color="purple">
-        Using slot
-      </Tag>
+      <!-- Status Examples -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Status Examples</h3>
 
-      <Tag color="green">
-        Completed
-      </Tag>
-    </div>
-  </section>
+          <p>
+            Tags are useful for displaying business statuses
+            without requiring additional interaction.
+          </p>
+        </div>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <div class="docs-preview">
+          <Tag
+            v-for="status in statuses"
+            :key="status.label"
+            :label="status.label"
+            :color="status.color"
+          />
+        </div>
+      </section>
 
-      <p>
-        Available properties for the Tag component.
-      </p>
-    </div>
+      <!-- Label and Slot -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Label and Slot</h3>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+          <p>
+            Use the label property for simple text.
+            The default slot can also provide the content.
+          </p>
+        </div>
 
-        <tbody>
-          <tr>
-            <td>label</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Text displayed inside the tag</td>
-          </tr>
+        <div class="docs-preview">
+          <Tag label="Using label" color="blue" />
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>
-              glass, mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <Tag color="purple">
+            Using slot
+          </Tag>
+
+          <Tag color="green">
+            Completed
+          </Tag>
+        </div>
+      </section>
+    </template>
+
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for the Tag component.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Text displayed inside the tag</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>
+                  glass, mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>

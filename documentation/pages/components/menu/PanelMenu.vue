@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { PanelMenu } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 /* ==========================================
    MizuUI Documentation - PanelMenu
    ========================================== */
@@ -474,15 +475,8 @@ const title = computed(() => 'PanelMenu')
 </script>
 
 <template>
-  <div class="docs-page">
-
-    <!-- ======================================
-         Introduction
-         ====================================== -->
-
-    <section class="docs-intro">
-      <h1>{{ title }}</h1>
-
+  <Documentation :title="title">
+    <template #description>
       <p>
         PanelMenu is a hierarchical navigation component
         that organises related menu items into expandable
@@ -500,324 +494,327 @@ const title = computed(() => 'PanelMenu')
         Applications can handle navigation through
         its events or item commands.
       </p>
-    </section>
+    </template>
 
-    <!-- ======================================
-         Import
-         ====================================== -->
+    <template #examples>
+      <!-- ======================================
+           Import
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Import</h2>
+      <section class="docs-section">
+        <h2>Import</h2>
 
-      <pre><code>import { PanelMenu } from '@mizuui/mizu-vue'</code></pre>
-    </section>
+        <pre><code>import { PanelMenu } from '@mizuui/mizu-vue'</code></pre>
+      </section>
 
-    <!-- ======================================
-         Basic
-         ====================================== -->
+      <!-- ======================================
+           Basic
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Basic</h2>
+      <section class="docs-section">
+        <h2>Basic</h2>
 
-      <p>
-        Provide a hierarchical model containing
-        navigation groups and items.
-      </p>
+        <p>
+          Provide a hierarchical model containing
+          navigation groups and items.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <PanelMenu
-            v-model:expandedKeys="basicExpanded"
-            :model="basicItems"
-            :active-key="basicActive"
-            @item-select="handleBasicSelect"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <PanelMenu
+              v-model:expandedKeys="basicExpanded"
+              :model="basicItems"
+              :active-key="basicActive"
+              @item-select="handleBasicSelect"
+            />
+          </div>
         </div>
-      </div>
 
-      <pre><code>&lt;PanelMenu
+        <pre><code>&lt;PanelMenu
   v-model:expandedKeys="expandedKeys"
   :model="items"
   active-key="button"
 /&gt;</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Nested Groups
-         ====================================== -->
+      <!-- ======================================
+           Nested Groups
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Nested Groups</h2>
+      <section class="docs-section">
+        <h2>Nested Groups</h2>
 
-      <p>
-        Menu items can contain further groups,
-        allowing navigation to be organised into
-        multiple levels.
-      </p>
+        <p>
+          Menu items can contain further groups,
+          allowing navigation to be organised into
+          multiple levels.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <PanelMenu
-            v-model:expandedKeys="nestedExpanded"
-            :model="nestedItems"
-            :active-key="nestedActive"
-            @item-select="handleNestedSelect"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <PanelMenu
+              v-model:expandedKeys="nestedExpanded"
+              :model="nestedItems"
+              :active-key="nestedActive"
+              @item-select="handleNestedSelect"
+            />
+          </div>
         </div>
-      </div>
 
-      <p class="docs-note">
-        Explicit keys are recommended for every item,
-        particularly when the model changes dynamically.
-      </p>
-    </section>
+        <p class="docs-note">
+          Explicit keys are recommended for every item,
+          particularly when the model changes dynamically.
+        </p>
+      </section>
 
-    <!-- ======================================
-         Multiple Expansion
-         ====================================== -->
+      <!-- ======================================
+           Multiple Expansion
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Multiple Expansion</h2>
+      <section class="docs-section">
+        <h2>Multiple Expansion</h2>
 
-      <p>
-        By default, multiple groups can remain expanded
-        simultaneously.
-      </p>
+        <p>
+          By default, multiple groups can remain expanded
+          simultaneously.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <PanelMenu
-            v-model:expandedKeys="multipleExpanded"
-            :model="multipleItems"
-            multiple
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <PanelMenu
+              v-model:expandedKeys="multipleExpanded"
+              :model="multipleItems"
+              multiple
+            />
+          </div>
         </div>
-      </div>
 
-      <pre><code>&lt;PanelMenu
+        <pre><code>&lt;PanelMenu
   v-model:expandedKeys="expandedKeys"
   :model="items"
   multiple
 /&gt;</code></pre>
 
-      <p>
-        Set <code>:multiple="false"</code> to allow
-        only one expanded group at a time.
-      </p>
-    </section>
+        <p>
+          Set <code>:multiple="false"</code> to allow
+          only one expanded group at a time.
+        </p>
+      </section>
 
-    <!-- ======================================
-         Active Item
-         ====================================== -->
+      <!-- ======================================
+           Active Item
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Active Item</h2>
+      <section class="docs-section">
+        <h2>Active Item</h2>
 
-      <p>
-        Use <code>activeKey</code> to highlight the
-        currently selected navigation item.
-      </p>
+        <p>
+          Use <code>activeKey</code> to highlight the
+          currently selected navigation item.
+        </p>
 
-      <p>
-        PanelMenu automatically expands the parent
-        groups of the active item.
-      </p>
+        <p>
+          PanelMenu automatically expands the parent
+          groups of the active item.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <PanelMenu
-            :model="nestedItems"
-            :active-key="nestedActive"
-            v-model:expandedKeys="nestedExpanded"
-            @item-select="handleNestedSelect"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <PanelMenu
+              :model="nestedItems"
+              :active-key="nestedActive"
+              v-model:expandedKeys="nestedExpanded"
+              @item-select="handleNestedSelect"
+            />
+          </div>
         </div>
-      </div>
 
-      <pre><code>&lt;PanelMenu
+        <pre><code>&lt;PanelMenu
   :model="items"
   :active-key="activeKey"
   @item-select="({ key }) =&gt; activeKey = key"
 /&gt;</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Disabled
-         ====================================== -->
+      <!-- ======================================
+           Disabled
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Disabled Items</h2>
+      <section class="docs-section">
+        <h2>Disabled Items</h2>
 
-      <p>
-        Individual items and groups can be disabled
-        using the <code>disabled</code> model property.
-      </p>
+        <p>
+          Individual items and groups can be disabled
+          using the <code>disabled</code> model property.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <PanelMenu
-            v-model:expandedKeys="disabledExpanded"
-            :model="disabledItems"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Variants
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Variants</h2>
-
-      <p>
-        PanelMenu supports glass and solid appearances.
-        Both use MizuUI design tokens.
-      </p>
-
-      <div class="docs-grid docs-grid--two">
-        <div class="docs-example">
-          <h3>Glass</h3>
-
-          <div class="docs-preview">
+        <div class="docs-preview">
+          <div class="docs-menu-example">
             <PanelMenu
-              v-model:expandedKeys="glassExpanded"
-              :model="variantItems"
-              :active-key="glassActive"
-              variant="glass"
-              @item-select="({ key }) => glassActive = key"
+              v-model:expandedKeys="disabledExpanded"
+              :model="disabledItems"
             />
           </div>
         </div>
+      </section>
 
-        <div class="docs-example">
-          <h3>Solid</h3>
+      <!-- ======================================
+           Variants
+           ====================================== -->
 
-          <div class="docs-preview">
+      <section class="docs-section">
+        <h2>Variants</h2>
+
+        <p>
+          PanelMenu supports glass and solid appearances.
+          Both use MizuUI design tokens.
+        </p>
+
+        <div class="docs-grid docs-grid--two">
+          <div class="docs-example">
+            <h3>Glass</h3>
+
+            <div class="docs-preview">
+              <PanelMenu
+                v-model:expandedKeys="glassExpanded"
+                :model="variantItems"
+                :active-key="glassActive"
+                variant="glass"
+                @item-select="({ key }) => glassActive = key"
+              />
+            </div>
+          </div>
+
+          <div class="docs-example">
+            <h3>Solid</h3>
+
+            <div class="docs-preview">
+              <PanelMenu
+                v-model:expandedKeys="solidExpanded"
+                :model="variantItems"
+                :active-key="solidActive"
+                variant="solid"
+                @item-select="({ key }) => solidActive = key"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Sizes
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Sizes</h2>
+
+        <p>
+          Three sizes are available: small, medium
+          and large.
+        </p>
+
+        <div class="docs-grid docs-grid--three">
+          <div
+            v-for="size in sizes"
+            :key="size"
+            class="docs-example"
+          >
+            <h3>{{ size.toUpperCase() }}</h3>
+
+            <div class="docs-preview">
+              <PanelMenu
+                v-model:expandedKeys="sizeExpanded[size]"
+                :model="variantItems"
+                :size="size"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Colours
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Colours</h2>
+
+        <p>
+          PanelMenu supports all eleven official
+          MizuUI colours.
+        </p>
+
+        <p>
+          The colour controls active-item backgrounds,
+          borders and hover states.
+        </p>
+
+        <div class="docs-grid docs-grid--three">
+          <div
+            v-for="color in colors"
+            :key="color"
+            class="docs-example"
+          >
+            <h3 class="docs-capitalize">
+              {{ color }}
+            </h3>
+
+            <div class="docs-preview">
+              <PanelMenu
+                v-model:expandedKeys="colorExpanded[color]"
+                :model="variantItems"
+                active-key="overview"
+                :color="color"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Events
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Events</h2>
+
+        <p>
+          PanelMenu emits events when items are
+          selected or groups are toggled.
+        </p>
+
+        <div class="docs-preview">
+          <div class="docs-menu-example">
             <PanelMenu
-              v-model:expandedKeys="solidExpanded"
-              :model="variantItems"
-              :active-key="solidActive"
-              variant="solid"
-              @item-select="({ key }) => solidActive = key"
+              v-model:expandedKeys="eventExpanded"
+              :model="eventItems"
+              @item-select="handleItemSelect"
+              @group-toggle="handleGroupToggle"
             />
+
+            <div class="docs-event-output">
+              {{ lastEvent }}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </template>
 
-    <!-- ======================================
-         Sizes
-         ====================================== -->
+    <template #api>
+      <!-- ======================================
+           Model Structure
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Sizes</h2>
+      <section class="docs-section">
+        <h2>Model Structure</h2>
 
-      <p>
-        Three sizes are available: small, medium
-        and large.
-      </p>
+        <p>
+          The model is an array of menu item objects.
+          Items containing a non-empty <code>items</code>
+          array become expandable groups.
+        </p>
 
-      <div class="docs-grid docs-grid--three">
-        <div
-          v-for="size in sizes"
-          :key="size"
-          class="docs-example"
-        >
-          <h3>{{ size.toUpperCase() }}</h3>
-
-          <div class="docs-preview">
-            <PanelMenu
-              v-model:expandedKeys="sizeExpanded[size]"
-              :model="variantItems"
-              :size="size"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Colours
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Colours</h2>
-
-      <p>
-        PanelMenu supports all eleven official
-        MizuUI colours.
-      </p>
-
-      <p>
-        The colour controls active-item backgrounds,
-        borders and hover states.
-      </p>
-
-      <div class="docs-grid docs-grid--three">
-        <div
-          v-for="color in colors"
-          :key="color"
-          class="docs-example"
-        >
-          <h3 class="docs-capitalize">
-            {{ color }}
-          </h3>
-
-          <div class="docs-preview">
-            <PanelMenu
-              v-model:expandedKeys="colorExpanded[color]"
-              :model="variantItems"
-              active-key="overview"
-              :color="color"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Events
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Events</h2>
-
-      <p>
-        PanelMenu emits events when items are
-        selected or groups are toggled.
-      </p>
-
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <PanelMenu
-            v-model:expandedKeys="eventExpanded"
-            :model="eventItems"
-            @item-select="handleItemSelect"
-            @group-toggle="handleGroupToggle"
-          />
-
-          <div class="docs-event-output">
-            {{ lastEvent }}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Model Structure
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Model Structure</h2>
-
-      <p>
-        The model is an array of menu item objects.
-        Items containing a non-empty <code>items</code>
-        array become expandable groups.
-      </p>
-
-      <pre><code>const items = [
+        <pre><code>const items = [
   {
     key: 'components',
     label: 'Components',
@@ -838,157 +835,159 @@ const title = computed(() => 'PanelMenu')
   },
 ]</code></pre>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tbody>
-            <tr
-              v-for="property in modelProperties"
-              :key="property.name"
-            >
-              <td><code>{{ property.name }}</code></td>
-              <td>{{ property.type }}</td>
-              <td>{{ property.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            <tbody>
+              <tr
+                v-for="property in modelProperties"
+                :key="property.name"
+              >
+                <td><code>{{ property.name }}</code></td>
+                <td>{{ property.type }}</td>
+                <td>{{ property.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-      <p class="docs-note">
-        The <code>to</code> and <code>url</code> fields
-        are application metadata. PanelMenu does not
-        automatically navigate to these destinations.
-      </p>
-    </section>
+        <p class="docs-note">
+          The <code>to</code> and <code>url</code> fields
+          are application metadata. PanelMenu does not
+          automatically navigate to these destinations.
+        </p>
+      </section>
 
-    <!-- ======================================
-         Accessibility
-         ====================================== -->
+      <!-- ======================================
+           Properties
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Accessibility</h2>
+      <section class="docs-section">
+        <h2>Properties</h2>
 
-      <ul class="docs-list">
-        <li>
-          Uses a native navigation landmark.
-        </li>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-        <li>
-          Expandable groups use native buttons
-          with <code>aria-expanded</code>.
-        </li>
+            <tbody>
+              <tr
+                v-for="property in properties"
+                :key="property.name"
+              >
+                <td>
+                  <code>{{ property.name }}</code>
+                </td>
 
-        <li>
-          Active navigation items expose
-          <code>aria-current="page"</code>.
-        </li>
+                <td>{{ property.type }}</td>
 
-        <li>
-          Disabled items use native button
-          disabled behaviour.
-        </li>
+                <td>
+                  <code>{{ property.default }}</code>
+                </td>
 
-        <li>
-          Enter and Space activate focused items.
-        </li>
+                <td>{{ property.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <li>
-          Left and Right arrow keys collapse
-          and expand focused groups.
-        </li>
+      <!-- ======================================
+           Event Reference
+           ====================================== -->
 
-        <li>
-          Focus indicators use the shared
-          <code>--mizu-focus</code> token.
-        </li>
-      </ul>
-    </section>
+      <section class="docs-section">
+        <h2>Event Reference</h2>
 
-    <!-- ======================================
-         Properties
-         ====================================== -->
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-    <section class="docs-section">
-      <h2>Properties</h2>
+            <tbody>
+              <tr
+                v-for="event in events"
+                :key="event.name"
+              >
+                <td>
+                  <code>{{ event.name }}</code>
+                </td>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+                <td>
+                  <code>{{ event.payload }}</code>
+                </td>
 
-          <tbody>
-            <tr
-              v-for="property in properties"
-              :key="property.name"
-            >
-              <td>
-                <code>{{ property.name }}</code>
-              </td>
+                <td>{{ event.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
 
-              <td>{{ property.type }}</td>
+    <template #accessibility>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
 
-              <td>
-                <code>{{ property.default }}</code>
-              </td>
+      <section class="docs-section">
+        <h2>Accessibility</h2>
 
-              <td>{{ property.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <ul class="docs-list">
+          <li>
+            Uses a native navigation landmark.
+          </li>
 
-    <!-- ======================================
-         Event Reference
-         ====================================== -->
+          <li>
+            Expandable groups use native buttons
+            with <code>aria-expanded</code>.
+          </li>
 
-    <section class="docs-section">
-      <h2>Event Reference</h2>
+          <li>
+            Active navigation items expose
+            <code>aria-current="page"</code>.
+          </li>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Event</th>
-              <th>Payload</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+          <li>
+            Disabled items use native button
+            disabled behaviour.
+          </li>
 
-          <tbody>
-            <tr
-              v-for="event in events"
-              :key="event.name"
-            >
-              <td>
-                <code>{{ event.name }}</code>
-              </td>
+          <li>
+            Enter and Space activate focused items.
+          </li>
 
-              <td>
-                <code>{{ event.payload }}</code>
-              </td>
+          <li>
+            Left and Right arrow keys collapse
+            and expand focused groups.
+          </li>
 
-              <td>{{ event.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </div>
+          <li>
+            Focus indicators use the shared
+            <code>--mizu-focus</code> token.
+          </li>
+        </ul>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>
@@ -1002,31 +1001,6 @@ const title = computed(() => 'PanelMenu')
   padding-bottom: 4rem;
 
   color: var(--mizu-text);
-}
-
-/* ==========================================
-   Introduction
-   ========================================== */
-
-.docs-intro {
-  margin-bottom: 3.5rem;
-}
-
-.docs-intro h1 {
-  margin: 0 0 1.25rem;
-
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.docs-intro p {
-  max-width: 75ch;
-
-  margin: 0 0 1rem;
-
-  color: var(--mizu-text-muted);
-  line-height: 1.7;
 }
 
 /* ==========================================

@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { FileUpload, Button } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 
 /* ==========================================
@@ -488,966 +489,945 @@ const xhrCode = `function uploadFile(file, { onProgress, signal }) {
 
 
 <template>
-  <!-- ======================================
-       Introduction
-       ====================================== -->
-
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / FileUpload
-    </div>
-
-    <h2>FileUpload</h2>
-
-    <p>
-      Select and upload files using MizuUI's
-      lightweight FileUpload component.
-    </p>
-
-    <p>
-      FileUpload supports a compact file picker
-      and an advanced frosted-glass
-      drag-and-drop experience.
-    </p>
-
-    <p>
-      Both modes support uploading, progress
-      tracking, cancellation and retry.
-    </p>
-
-    <p>
-      All interactive examples on this page use
-      simulated uploads. No files are transmitted
-      to a server.
-    </p>
-  </section>
-
-
-  <!-- ======================================
-       Usage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="FileUpload">
+    <template #description>
       <p>
-        Import FileUpload from MizuUI and use
-        v-model to access the selected files.
+        Select and upload files using MizuUI's
+        lightweight FileUpload component.
       </p>
 
       <p>
-        Supply an uploadHandler function to
-        perform uploads. Advanced mode is the default.
+        FileUpload supports a compact file picker
+        and an advanced frosted-glass
+        drag-and-drop experience.
       </p>
 
       <p>
-        The application controls where files
-        are uploaded, while FileUpload handles
-        selection, validation and progress.
-      </p>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Basic
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Basic</h3>
-
-      <p>
-        Basic mode provides a compact file picker
-        using the existing MizuUI Button component.
+        Both modes support uploading, progress
+        tracking, cancellation and retry.
       </p>
 
       <p>
-        Select a file and click Upload to start
-        the simulated upload.
+        All interactive examples on this page use
+        simulated uploads. No files are transmitted
+        to a server.
       </p>
+    </template>
 
-      <p>
-        ProgressBar appears beneath the file
-        controls and displays the upload progress.
-      </p>
-    </div>
+    <template #examples>
+      <!-- ======================================
+           Usage
+           ====================================== -->
 
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          v-model="basicFiles"
-          mode="basic"
-          :upload-handler="simulateUpload"
-          @select="handleSelect"
-          @progress="handleProgress"
-          @upload="handleUpload"
-          @error="handleError"
-          @clear="handleClear"
-        />
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-        <span class="docs-upload-detail">
-          {{ basicFiles.length }}
-          {{ basicFiles.length === 1 ? 'file' : 'files' }}
-          selected
-        </span>
-      </div>
-    </div>
+          <p>
+            Import FileUpload from MizuUI and use
+            v-model to access the selected files.
+          </p>
 
-    <pre class="docs-upload-code"><code>{{ basicCode }}</code></pre>
-  </section>
+          <p>
+            Supply an uploadHandler function to
+            perform uploads. Advanced mode is the default.
+          </p>
 
-
-  <!-- ======================================
-       Advanced
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Advanced</h3>
-
-      <p>
-        Advanced mode provides a frosted-glass
-        drag-and-drop area with a file list.
-      </p>
-
-      <p>
-        Drag files into the drop zone or click
-        Choose files to open the native picker.
-      </p>
-
-      <p>
-        Once files are selected, click Upload
-        to start the simulation.
-      </p>
-
-      <p>
-        Each file displays its own progress
-        indicator using MizuUI ProgressBar.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          v-model="advancedFiles"
-          mode="advanced"
-          multiple
-          :upload-handler="simulateUpload"
-          @select="handleSelect"
-          @remove="handleRemove"
-          @upload="handleUpload"
-          @error="handleError"
-          @clear="handleClear"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ advancedCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Multiple Files
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Multiple Files</h3>
-
-      <p>
-        Enable multiple to select more than
-        one file at a time.
-      </p>
-
-      <p>
-        Each selected file appears with its name,
-        size and optional image thumbnail.
-      </p>
-
-      <p>
-        Click Upload to simulate uploading
-        all pending files simultaneously.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          v-model="multipleFiles"
-          multiple
-          :upload-handler="simulateUpload"
-        />
-
-        <span class="docs-upload-detail">
-          {{ multipleFiles.length }}
-          {{ multipleFiles.length === 1 ? 'file' : 'files' }}
-          selected
-        </span>
-      </div>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ multipleCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Variants
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
-
-      <p>
-        Choose between Glass and Solid.
-      </p>
-
-      <p>
-        Glass uses MizuUI's shared frosted material.
-        Solid uses a standard surface without
-        the frosted-glass treatment.
-      </p>
-
-      <p>
-        Both variants support the same upload
-        functionality.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-stack">
-        <div class="docs-upload-example">
-          <h4>Glass</h4>
-
-          <FileUpload
-            v-model="glassFiles"
-            variant="glass"
-            multiple
-            :upload-handler="simulateUpload"
-          />
+          <p>
+            The application controls where files
+            are uploaded, while FileUpload handles
+            selection, validation and progress.
+          </p>
         </div>
 
-        <div class="docs-upload-example">
-          <h4>Solid</h4>
+        <pre class="docs-upload-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-          <FileUpload
-            v-model="solidFiles"
-            variant="solid"
-            multiple
-            :upload-handler="simulateUpload"
-          />
+      <!-- ======================================
+           Basic
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Basic</h3>
+
+          <p>
+            Basic mode provides a compact file picker
+            using the existing MizuUI Button component.
+          </p>
+
+          <p>
+            Select a file and click Upload to start
+            the simulated upload.
+          </p>
+
+          <p>
+            ProgressBar appears beneath the file
+            controls and displays the upload progress.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-upload-code"><code>{{ glassCode }}</code></pre>
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              v-model="basicFiles"
+              mode="basic"
+              :upload-handler="simulateUpload"
+              @select="handleSelect"
+              @progress="handleProgress"
+              @upload="handleUpload"
+              @error="handleError"
+              @clear="handleClear"
+            />
 
-    <pre class="docs-upload-code"><code>{{ solidCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Colours
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
-
-      <p>
-        FileUpload supports all eleven MizuUI
-        colour tokens.
-      </p>
-
-      <p>
-        The selected colour controls the Choose
-        button, drag-over accents and progress bar.
-      </p>
-
-      <p>
-        Select a file in any example to test
-        the compact upload experience.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-colour-grid">
-        <div
-          v-for="colour in colours"
-          :key="colour.value"
-          class="docs-upload-colour"
-        >
-          <h4>{{ colour.label }}</h4>
-
-          <FileUpload
-            mode="basic"
-            :color="colour.value"
-            :upload-handler="simulateUpload"
-          />
+            <span class="docs-upload-detail">
+              {{ basicFiles.length }}
+              {{ basicFiles.length === 1 ? 'file' : 'files' }}
+              selected
+            </span>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-upload-code"><code>{{ colourCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Validation
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Validation</h3>
-
-      <p>
-        Restrict selected files using accept,
-        maxFileSize and fileLimit.
-      </p>
-
-      <p>
-        Maximum file size is measured in bytes.
-        This example allows PDF, Excel and image
-        files up to 10 MiB each, with a maximum
-        of five files.
-      </p>
-
-      <p>
-        Invalid files are rejected with a
-        descriptive error message.
-      </p>
-
-      <p>
-        Accepted files can be uploaded using
-        the simulated handler.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          v-model="validatedFiles"
-          multiple
-          accept=".pdf,.xlsx,image/*"
-          :max-file-size="10485760"
-          :file-limit="5"
-          :upload-handler="simulateUpload"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ validationCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Manual Upload
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Manual Upload</h3>
-
-      <p>
-        Supply uploadHandler to connect FileUpload
-        to your application's upload logic.
-      </p>
-
-      <p>
-        When auto is false, selected files remain
-        pending until Upload is clicked.
-      </p>
-
-      <p>
-        This example simulates a three-second
-        upload without sending files to a server.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          v-model="manualFiles"
-          multiple
-          :upload-handler="simulateUpload"
-          @select="handleSelect"
-          @progress="handleProgress"
-          @upload="handleUpload"
-          @error="handleError"
-          @complete="handleComplete"
-          @clear="handleClear"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ manualCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Automatic Upload
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Automatic Upload</h3>
-
-      <p>
-        Enable auto to begin uploading files
-        immediately after selection.
-      </p>
-
-      <p>
-        No manual Upload button is required.
-      </p>
-
-      <p>
-        Each file displays its own progress
-        indicator while uploading.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          v-model="automaticFiles"
-          multiple
-          auto
-          :upload-handler="simulateUpload"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ automaticCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Cancellation and Retry
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Cancellation and Retry</h3>
-
-      <p>
-        Active uploads can be cancelled without
-        removing the selected file.
-      </p>
-
-      <p>
-        Cancelled files return to Pending and
-        can be uploaded again.
-      </p>
-
-      <p>
-        Failed uploads display a Retry button.
-        This example deliberately fails on
-        the first attempt for each file.
-      </p>
-
-      <p>
-        Select a file, click Upload, then click
-        Retry after the simulated failure.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          multiple
-          :upload-handler="simulateRetry"
-          @error="handleError"
-          @upload="handleUpload"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ retryCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Simulated Upload Handler
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Simulated Upload Handler</h3>
-
-      <p>
-        The documentation uses a simulated upload
-        handler to demonstrate progress without
-        contacting a server.
-      </p>
-
-      <p>
-        It reports uploaded bytes every 100 milliseconds
-        and completes after approximately three seconds.
-      </p>
-
-      <p>
-        The handler also supports cancellation
-        through AbortSignal.
-      </p>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ simulationCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Upload Handler
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Upload Handler</h3>
-
-      <p>
-        FileUpload does not make HTTP requests
-        automatically.
-      </p>
-
-      <p>
-        The consuming application supplies an
-        uploadHandler function.
-      </p>
-
-      <p>
-        The handler receives the File object,
-        a progress callback and an AbortSignal.
-      </p>
-
-      <p>
-        Report uploaded bytes through onProgress.
-        Resolve when uploading succeeds or
-        reject when uploading fails.
-      </p>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ handlerCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       XMLHttpRequest Example
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>XMLHttpRequest Example</h3>
-
-      <p>
-        XMLHttpRequest supports upload progress
-        events, making it suitable for applications
-        requiring accurate byte-level progress.
-      </p>
-
-      <p>
-        The example below demonstrates uploading
-        a file to an application endpoint.
-      </p>
-
-      <p>
-        Replace /api/files with your application's
-        upload endpoint.
-      </p>
-    </div>
-
-    <pre class="docs-upload-code"><code>{{ xhrCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Programmatic Control
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Programmatic Control</h3>
-
-      <p>
-        FileUpload exposes choose, upload, clear
-        and cancelAll methods.
-      </p>
-
-      <p>
-        Use a Vue template ref to call these
-        methods from application logic.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-upload-feature">
-        <FileUpload
-          ref="uploaderRef"
-          :upload-handler="simulateUpload"
-        />
-
-        <div class="docs-upload-actions">
-          <Button
-            label="Choose"
-            color="mizu"
-            @click="chooseFiles"
-          />
-
-          <Button
-            label="Upload"
-            color="green"
-            @click="startUpload"
-          />
-
-          <Button
-            label="Cancel"
-            color="gray"
-            variant="outlined"
-            @click="cancelUploads"
-          />
-
-          <Button
-            label="Clear"
-            color="gray"
-            @click="clearFiles"
-          />
+        <pre class="docs-upload-code"><code>{{ basicCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Advanced
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Advanced</h3>
+
+          <p>
+            Advanced mode provides a frosted-glass
+            drag-and-drop area with a file list.
+          </p>
+
+          <p>
+            Drag files into the drop zone or click
+            Choose files to open the native picker.
+          </p>
+
+          <p>
+            Once files are selected, click Upload
+            to start the simulation.
+          </p>
+
+          <p>
+            Each file displays its own progress
+            indicator using MizuUI ProgressBar.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-upload-code"><code>{{ navigationCode }}</code></pre>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              v-model="advancedFiles"
+              mode="advanced"
+              multiple
+              :upload-handler="simulateUpload"
+              @select="handleSelect"
+              @remove="handleRemove"
+              @upload="handleUpload"
+              @error="handleError"
+              @clear="handleClear"
+            />
+          </div>
+        </div>
 
+        <pre class="docs-upload-code"><code>{{ advancedCode }}</code></pre>
+      </section>
 
-  <!-- ======================================
-       Interaction
-       ====================================== -->
+      <!-- ======================================
+           Multiple Files
+           ====================================== -->
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interaction</h3>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Multiple Files</h3>
 
-      <p>
-        FileUpload emits events when files are
-        selected, removed, uploaded or cleared.
-      </p>
+          <p>
+            Enable multiple to select more than
+            one file at a time.
+          </p>
 
-      <p>
-        Interact with the examples above to
-        see the latest event.
-      </p>
-    </div>
+          <p>
+            Each selected file appears with its name,
+            size and optional image thumbnail.
+          </p>
 
-    <div class="docs-preview">
-      <span
-        class="docs-interaction"
-        role="status"
-        aria-live="polite"
-      >
-        {{ lastAction }}
-      </span>
-    </div>
-  </section>
+          <p>
+            Click Upload to simulate uploading
+            all pending files simultaneously.
+          </p>
+        </div>
 
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              v-model="multipleFiles"
+              multiple
+              :upload-handler="simulateUpload"
+            />
 
-  <!-- ======================================
-       Accessibility
-       ====================================== -->
+            <span class="docs-upload-detail">
+              {{ multipleFiles.length }}
+              {{ multipleFiles.length === 1 ? 'file' : 'files' }}
+              selected
+            </span>
+          </div>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+        <pre class="docs-upload-code"><code>{{ multipleCode }}</code></pre>
+      </section>
 
-      <p>
-        FileUpload uses native file inputs
-        and accessible MizuUI buttons.
-      </p>
+      <!-- ======================================
+           Variants
+           ====================================== -->
 
-      <p>
-        Files can be selected using the keyboard
-        without requiring drag and drop.
-      </p>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Variants</h3>
 
-      <p>
-        File removal and retry buttons provide
-        descriptive accessible labels.
-      </p>
+          <p>
+            Choose between Glass and Solid.
+          </p>
 
-      <p>
-        Status changes are announced through
-        an aria-live region.
-      </p>
+          <p>
+            Glass uses MizuUI's shared frosted material.
+            Solid uses a standard surface without
+            the frosted-glass treatment.
+          </p>
 
-      <p>
-        ProgressBar exposes upload progress
-        to assistive technologies.
-      </p>
+          <p>
+            Both variants support the same upload
+            functionality.
+          </p>
+        </div>
 
-      <p>
-        Animations respect reduced-motion
-        preferences.
-      </p>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-upload-stack">
+            <div class="docs-upload-example">
+              <h4>Glass</h4>
 
+              <FileUpload
+                v-model="glassFiles"
+                variant="glass"
+                multiple
+                :upload-handler="simulateUpload"
+              />
+            </div>
 
-  <!-- ======================================
-       Properties
-       ====================================== -->
+            <div class="docs-upload-example">
+              <h4>Solid</h4>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+              <FileUpload
+                v-model="solidFiles"
+                variant="solid"
+                multiple
+                :upload-handler="simulateUpload"
+              />
+            </div>
+          </div>
+        </div>
 
-      <p>
-        Available properties for FileUpload.
-      </p>
-    </div>
+        <pre class="docs-upload-code"><code>{{ glassCode }}</code></pre>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+        <pre class="docs-upload-code"><code>{{ solidCode }}</code></pre>
+      </section>
 
-        <tbody>
-          <tr>
-            <td>modelValue</td>
-            <td>Array</td>
-            <td>undefined</td>
-            <td>Selected File objects through v-model</td>
-          </tr>
+      <!-- ======================================
+           Colours
+           ====================================== -->
 
-          <tr>
-            <td>mode</td>
-            <td>String</td>
-            <td>advanced</td>
-            <td>basic or advanced</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>glass or solid</td>
-          </tr>
+          <p>
+            FileUpload supports all eleven MizuUI
+            colour tokens.
+          </p>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>mizu</td>
-            <td>
-              mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+          <p>
+            The selected colour controls the Choose
+            button, drag-over accents and progress bar.
+          </p>
 
-          <tr>
-            <td>multiple</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Allows multiple files to be selected</td>
-          </tr>
+          <p>
+            Select a file in any example to test
+            the compact upload experience.
+          </p>
+        </div>
 
-          <tr>
-            <td>accept</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Accepted file types or extensions</td>
-          </tr>
+        <div class="docs-preview">
+          <div class="docs-upload-colour-grid">
+            <div
+              v-for="colour in colours"
+              :key="colour.value"
+              class="docs-upload-colour"
+            >
+              <h4>{{ colour.label }}</h4>
 
-          <tr>
-            <td>disabled</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables file selection and upload actions</td>
-          </tr>
+              <FileUpload
+                mode="basic"
+                :color="colour.value"
+                :upload-handler="simulateUpload"
+              />
+            </div>
+          </div>
+        </div>
 
-          <tr>
-            <td>maxFileSize</td>
-            <td>Number</td>
-            <td>null</td>
-            <td>Maximum file size in bytes</td>
-          </tr>
+        <pre class="docs-upload-code"><code>{{ colourCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>fileLimit</td>
-            <td>Number</td>
-            <td>null</td>
-            <td>Maximum number of selected files</td>
-          </tr>
+      <!-- ======================================
+           Validation
+           ====================================== -->
 
-          <tr>
-            <td>auto</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Uploads immediately after selection in either mode</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Validation</h3>
 
-          <tr>
-            <td>uploadHandler</td>
-            <td>Function</td>
-            <td>null</td>
-            <td>Application-provided asynchronous upload function</td>
-          </tr>
+          <p>
+            Restrict selected files using accept,
+            maxFileSize and fileLimit.
+          </p>
 
-          <tr>
-            <td>showPreview</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Displays image thumbnails in advanced mode</td>
-          </tr>
+          <p>
+            Maximum file size is measured in bytes.
+            This example allows PDF, Excel and image
+            files up to 10 MiB each, with a maximum
+            of five files.
+          </p>
 
-          <tr>
-            <td>chooseLabel</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Custom choose button text</td>
-          </tr>
+          <p>
+            Invalid files are rejected with a
+            descriptive error message.
+          </p>
 
-          <tr>
-            <td>uploadLabel</td>
-            <td>String</td>
-            <td>Upload</td>
-            <td>Custom upload button text</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            Accepted files can be uploaded using
+            the simulated handler.
+          </p>
+        </div>
 
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              v-model="validatedFiles"
+              multiple
+              accept=".pdf,.xlsx,image/*"
+              :max-file-size="10485760"
+              :file-limit="5"
+              :upload-handler="simulateUpload"
+            />
+          </div>
+        </div>
 
-  <!-- ======================================
-       Events
-       ====================================== -->
+        <pre class="docs-upload-code"><code>{{ validationCode }}</code></pre>
+      </section>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Events</h3>
+      <!-- ======================================
+           Manual Upload
+           ====================================== -->
 
-      <p>
-        FileUpload emits the following events.
-      </p>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Manual Upload</h3>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Payload</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+          <p>
+            Supply uploadHandler to connect FileUpload
+            to your application's upload logic.
+          </p>
 
-        <tbody>
-          <tr>
-            <td>update:modelValue</td>
-            <td>File[]</td>
-            <td>Emitted when the selected files change</td>
-          </tr>
+          <p>
+            When auto is false, selected files remain
+            pending until Upload is clicked.
+          </p>
 
-          <tr>
-            <td>select</td>
-            <td>Object</td>
-            <td>Contains accepted and rejected files</td>
-          </tr>
+          <p>
+            This example simulates a three-second
+            upload without sending files to a server.
+          </p>
+        </div>
 
-          <tr>
-            <td>remove</td>
-            <td>Object</td>
-            <td>Contains the removed file</td>
-          </tr>
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              v-model="manualFiles"
+              multiple
+              :upload-handler="simulateUpload"
+              @select="handleSelect"
+              @progress="handleProgress"
+              @upload="handleUpload"
+              @error="handleError"
+              @complete="handleComplete"
+              @clear="handleClear"
+            />
+          </div>
+        </div>
 
-          <tr>
-            <td>clear</td>
-            <td>None</td>
-            <td>Emitted when all files are cleared</td>
-          </tr>
+        <pre class="docs-upload-code"><code>{{ manualCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>progress</td>
-            <td>Object</td>
-            <td>Contains file, loaded bytes, total bytes and percentage</td>
-          </tr>
+      <!-- ======================================
+           Automatic Upload
+           ====================================== -->
 
-          <tr>
-            <td>upload</td>
-            <td>Object</td>
-            <td>Contains the uploaded file and handler result</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Automatic Upload</h3>
 
-          <tr>
-            <td>error</td>
-            <td>Object</td>
-            <td>Contains the failed file and error</td>
-          </tr>
+          <p>
+            Enable auto to begin uploading files
+            immediately after selection.
+          </p>
 
-          <tr>
-            <td>complete</td>
-            <td>Object</td>
-            <td>Contains successful and failed files from the upload batch</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            No manual Upload button is required.
+          </p>
 
+          <p>
+            Each file displays its own progress
+            indicator while uploading.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Methods
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              v-model="automaticFiles"
+              multiple
+              auto
+              :upload-handler="simulateUpload"
+            />
+          </div>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Methods</h3>
+        <pre class="docs-upload-code"><code>{{ automaticCode }}</code></pre>
+      </section>
 
-      <p>
-        Access these methods using a Vue template ref.
-      </p>
-    </div>
+      <!-- ======================================
+           Cancellation and Retry
+           ====================================== -->
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Cancellation and Retry</h3>
 
-        <tbody>
-          <tr>
-            <td>choose()</td>
-            <td>Opens the native file picker</td>
-          </tr>
+          <p>
+            Active uploads can be cancelled without
+            removing the selected file.
+          </p>
 
-          <tr>
-            <td>upload()</td>
-            <td>Uploads pending and failed files using uploadHandler</td>
-          </tr>
+          <p>
+            Cancelled files return to Pending and
+            can be uploaded again.
+          </p>
 
-          <tr>
-            <td>cancelAll()</td>
-            <td>Cancels active uploads and returns them to Pending</td>
-          </tr>
+          <p>
+            Failed uploads display a Retry button.
+            This example deliberately fails on
+            the first attempt for each file.
+          </p>
 
-          <tr>
-            <td>clear()</td>
-            <td>Removes all files and cancels active uploads</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            Select a file, click Upload, then click
+            Retry after the simulated failure.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              multiple
+              :upload-handler="simulateRetry"
+              @error="handleError"
+              @upload="handleUpload"
+            />
+          </div>
+        </div>
+
+        <pre class="docs-upload-code"><code>{{ retryCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Simulated Upload Handler
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Simulated Upload Handler</h3>
+
+          <p>
+            The documentation uses a simulated upload
+            handler to demonstrate progress without
+            contacting a server.
+          </p>
+
+          <p>
+            It reports uploaded bytes every 100 milliseconds
+            and completes after approximately three seconds.
+          </p>
+
+          <p>
+            The handler also supports cancellation
+            through AbortSignal.
+          </p>
+        </div>
+
+        <pre class="docs-upload-code"><code>{{ simulationCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Upload Handler
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Upload Handler</h3>
+
+          <p>
+            FileUpload does not make HTTP requests
+            automatically.
+          </p>
+
+          <p>
+            The consuming application supplies an
+            uploadHandler function.
+          </p>
+
+          <p>
+            The handler receives the File object,
+            a progress callback and an AbortSignal.
+          </p>
+
+          <p>
+            Report uploaded bytes through onProgress.
+            Resolve when uploading succeeds or
+            reject when uploading fails.
+          </p>
+        </div>
+
+        <pre class="docs-upload-code"><code>{{ handlerCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           XMLHttpRequest Example
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>XMLHttpRequest Example</h3>
+
+          <p>
+            XMLHttpRequest supports upload progress
+            events, making it suitable for applications
+            requiring accurate byte-level progress.
+          </p>
+
+          <p>
+            The example below demonstrates uploading
+            a file to an application endpoint.
+          </p>
+
+          <p>
+            Replace /api/files with your application's
+            upload endpoint.
+          </p>
+        </div>
+
+        <pre class="docs-upload-code"><code>{{ xhrCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Programmatic Control
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Programmatic Control</h3>
+
+          <p>
+            FileUpload exposes choose, upload, clear
+            and cancelAll methods.
+          </p>
+
+          <p>
+            Use a Vue template ref to call these
+            methods from application logic.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-upload-feature">
+            <FileUpload
+              ref="uploaderRef"
+              :upload-handler="simulateUpload"
+            />
+
+            <div class="docs-upload-actions">
+              <Button
+                label="Choose"
+                color="mizu"
+                @click="chooseFiles"
+              />
+
+              <Button
+                label="Upload"
+                color="green"
+                @click="startUpload"
+              />
+
+              <Button
+                label="Cancel"
+                color="gray"
+                variant="outlined"
+                @click="cancelUploads"
+              />
+
+              <Button
+                label="Clear"
+                color="gray"
+                @click="clearFiles"
+              />
+            </div>
+          </div>
+        </div>
+
+        <pre class="docs-upload-code"><code>{{ navigationCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Interaction
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interaction</h3>
+
+          <p>
+            FileUpload emits events when files are
+            selected, removed, uploaded or cleared.
+          </p>
+
+          <p>
+            Interact with the examples above to
+            see the latest event.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <span
+            class="docs-interaction"
+            role="status"
+            aria-live="polite"
+          >
+            {{ lastAction }}
+          </span>
+        </div>
+      </section>
+    </template>
+
+    <template #api>
+      <!-- ======================================
+           Properties
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for FileUpload.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>modelValue</td>
+                <td>Array</td>
+                <td>undefined</td>
+                <td>Selected File objects through v-model</td>
+              </tr>
+
+              <tr>
+                <td>mode</td>
+                <td>String</td>
+                <td>advanced</td>
+                <td>basic or advanced</td>
+              </tr>
+
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>glass or solid</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>mizu</td>
+                <td>
+                  mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
+
+              <tr>
+                <td>multiple</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Allows multiple files to be selected</td>
+              </tr>
+
+              <tr>
+                <td>accept</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Accepted file types or extensions</td>
+              </tr>
+
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables file selection and upload actions</td>
+              </tr>
+
+              <tr>
+                <td>maxFileSize</td>
+                <td>Number</td>
+                <td>null</td>
+                <td>Maximum file size in bytes</td>
+              </tr>
+
+              <tr>
+                <td>fileLimit</td>
+                <td>Number</td>
+                <td>null</td>
+                <td>Maximum number of selected files</td>
+              </tr>
+
+              <tr>
+                <td>auto</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Uploads immediately after selection in either mode</td>
+              </tr>
+
+              <tr>
+                <td>uploadHandler</td>
+                <td>Function</td>
+                <td>null</td>
+                <td>Application-provided asynchronous upload function</td>
+              </tr>
+
+              <tr>
+                <td>showPreview</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Displays image thumbnails in advanced mode</td>
+              </tr>
+
+              <tr>
+                <td>chooseLabel</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Custom choose button text</td>
+              </tr>
+
+              <tr>
+                <td>uploadLabel</td>
+                <td>String</td>
+                <td>Upload</td>
+                <td>Custom upload button text</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Events
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Events</h3>
+
+          <p>
+            FileUpload emits the following events.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>update:modelValue</td>
+                <td>File[]</td>
+                <td>Emitted when the selected files change</td>
+              </tr>
+
+              <tr>
+                <td>select</td>
+                <td>Object</td>
+                <td>Contains accepted and rejected files</td>
+              </tr>
+
+              <tr>
+                <td>remove</td>
+                <td>Object</td>
+                <td>Contains the removed file</td>
+              </tr>
+
+              <tr>
+                <td>clear</td>
+                <td>None</td>
+                <td>Emitted when all files are cleared</td>
+              </tr>
+
+              <tr>
+                <td>progress</td>
+                <td>Object</td>
+                <td>Contains file, loaded bytes, total bytes and percentage</td>
+              </tr>
+
+              <tr>
+                <td>upload</td>
+                <td>Object</td>
+                <td>Contains the uploaded file and handler result</td>
+              </tr>
+
+              <tr>
+                <td>error</td>
+                <td>Object</td>
+                <td>Contains the failed file and error</td>
+              </tr>
+
+              <tr>
+                <td>complete</td>
+                <td>Object</td>
+                <td>Contains successful and failed files from the upload batch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Methods
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Methods</h3>
+
+          <p>
+            Access these methods using a Vue template ref.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>choose()</td>
+                <td>Opens the native file picker</td>
+              </tr>
+
+              <tr>
+                <td>upload()</td>
+                <td>Uploads pending and failed files using uploadHandler</td>
+              </tr>
+
+              <tr>
+                <td>cancelAll()</td>
+                <td>Cancels active uploads and returns them to Pending</td>
+              </tr>
+
+              <tr>
+                <td>clear()</td>
+                <td>Removes all files and cancels active uploads</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <template #accessibility>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
+
+          <p>
+            FileUpload uses native file inputs
+            and accessible MizuUI buttons.
+          </p>
+
+          <p>
+            Files can be selected using the keyboard
+            without requiring drag and drop.
+          </p>
+
+          <p>
+            File removal and retry buttons provide
+            descriptive accessible labels.
+          </p>
+
+          <p>
+            Status changes are announced through
+            an aria-live region.
+          </p>
+
+          <p>
+            ProgressBar exposes upload progress
+            to assistive technologies.
+          </p>
+
+          <p>
+            Animations respect reduced-motion
+            preferences.
+          </p>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 

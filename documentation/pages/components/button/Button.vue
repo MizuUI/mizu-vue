@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { Button } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 /* ==========================================
    MizuUI - Button Documentation
@@ -113,401 +114,400 @@ function save() {
 </script>
 
 <template>
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Button
-    </div>
-
-    <h2>Button</h2>
-
-    <p>
-      A versatile button component featuring MizuUI's
-      signature frosted-glass styling, eleven optional colours,
-      four appearance variants, icons and optional interaction effects.
-    </p>
-  </section>
-
-  <!-- Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="Button">
+    <template #description>
       <p>
-        Import Button from MizuUI and include the stylesheet once,
-        usually in main.js.
+        A versatile button component featuring MizuUI's
+        signature frosted-glass styling, eleven optional colours,
+        four appearance variants, icons and optional interaction effects.
       </p>
-    </div>
+    </template>
 
-    <pre class="docs-button-code"><code>{{ usageCode }}</code></pre>
-  </section>
+    <template #examples>
+      <!-- Usage -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-  <!-- Default Glass -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default Glass</h3>
+          <p>
+            Import Button from MizuUI and include the stylesheet once,
+            usually in main.js.
+          </p>
+        </div>
 
-      <p>
-        Buttons use MizuUI's signature frosted-glass appearance
-        when no colour or variant is specified.
-        Both color and variant default to glass.
-      </p>
-    </div>
+        <pre class="docs-button-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-    <div class="docs-preview">
-      <Button
-        label="glass"
-        @click="handleClick('glass', 'glass')"
-      />
+      <!-- Default Glass -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default Glass</h3>
 
-      <Button
-        label="Disabled"
-        disabled
-      />
-    </div>
-  </section>
-
-  <!-- Shape -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Shape</h3>
-
-      <p>
-        Choose between pill-shaped and softly rounded buttons.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Button
-        label="Rounded"
-        color="blue"
-      />
-
-      <Button
-        label="Square"
-        color="blue"
-        :rounded="false"
-      />
-    </div>
-  </section>
-
-  <!-- Icons -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icons</h3>
-
-      <p>
-        Add an icon from the MizuUI icon set, for example mi mi-save.
-        Use iconPos to place it on the right.
-        Icon-only buttons must have an aria-label.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Button
-        icon="mi mi-save"
-        label="Save"
-        color="blue"
-        variant="solid"
-        @click="handleClick('blue', 'icon left')"
-      />
-
-      <Button
-        icon="mi mi-arrow-right"
-        icon-pos="right"
-        label="Next"
-        @click="handleClick('glass', 'icon right')"
-      />
-
-      <Button
-        icon="mi mi-star"
-        label="Favourite"
-        color="mizu"
-        variant="outlined"
-        @click="handleClick('mizu', 'outlined icon')"
-      />
-
-      <Button
-        icon="mi mi-trash"
-        color="red"
-        aria-label="Delete"
-        @click="handleClick('red', 'icon only')"
-      />
-
-      <Button
-        icon="mi mi-star"
-        color="mizu"
-        variant="solid"
-        aria-label="Favourite"
-        @click="handleClick('mizu', 'icon only')"
-      />
-    </div>
-  </section>
-
-  <!-- Colours -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
-
-      <p>
-        Eleven optional colours are available, including MizuUI's
-        signature cyan-to-violet brand colour.
-        Glass is the default colour and appearance.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Button
-        v-for="color in colors"
-        :key="color"
-        :label="color"
-        :color="color"
-        @click="handleClick(color, 'glass')"
-      />
-    </div>
-  </section>
-
-  <!-- Variants -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
-
-      <p>
-        Choose between glass, solid, outlined and text appearances.
-        Every variant supports Glass and all eleven colours.
-        The Mizu solid variant includes the signature brand gradient.
-      </p>
-
-      <p>
-        Glass is the default colour.
-        For solid, outlined and text variants, it uses the
-        standard MizuUI gray token rather than a coloured tint.
-      </p>
-    </div>
-
-    <div class="docs-variants">
-      <div
-        v-for="variant in variants"
-        :key="variant"
-        class="docs-variant"
-      >
-        <h4>{{ variant }}</h4>
+          <p>
+            Buttons use MizuUI's signature frosted-glass appearance
+            when no colour or variant is specified.
+            Both color and variant default to glass.
+          </p>
+        </div>
 
         <div class="docs-preview">
           <Button
             label="glass"
-            color="glass"
-            :variant="variant"
-            @click="handleClick('glass', variant)"
+            @click="handleClick('glass', 'glass')"
           />
 
+          <Button
+            label="Disabled"
+            disabled
+          />
+        </div>
+      </section>
+
+      <!-- Shape -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Shape</h3>
+
+          <p>
+            Choose between pill-shaped and softly rounded buttons.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <Button
+            label="Rounded"
+            color="blue"
+          />
+
+          <Button
+            label="Square"
+            color="blue"
+            :rounded="false"
+          />
+        </div>
+      </section>
+
+      <!-- Icons -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icons</h3>
+
+          <p>
+            Add an icon from the MizuUI icon set, for example mi mi-save.
+            Use iconPos to place it on the right.
+            Icon-only buttons must have an aria-label.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <Button
+            icon="mi mi-save"
+            label="Save"
+            color="blue"
+            variant="solid"
+            @click="handleClick('blue', 'icon left')"
+          />
+
+          <Button
+            icon="mi mi-arrow-right"
+            icon-pos="right"
+            label="Next"
+            @click="handleClick('glass', 'icon right')"
+          />
+
+          <Button
+            icon="mi mi-star"
+            label="Favourite"
+            color="mizu"
+            variant="outlined"
+            @click="handleClick('mizu', 'outlined icon')"
+          />
+
+          <Button
+            icon="mi mi-trash"
+            color="red"
+            aria-label="Delete"
+            @click="handleClick('red', 'icon only')"
+          />
+
+          <Button
+            icon="mi mi-star"
+            color="mizu"
+            variant="solid"
+            aria-label="Favourite"
+            @click="handleClick('mizu', 'icon only')"
+          />
+        </div>
+      </section>
+
+      <!-- Colours -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
+
+          <p>
+            Eleven optional colours are available, including MizuUI's
+            signature cyan-to-violet brand colour.
+            Glass is the default colour and appearance.
+          </p>
+        </div>
+
+        <div class="docs-preview">
           <Button
             v-for="color in colors"
             :key="color"
             :label="color"
             :color="color"
-            :variant="variant"
-            @click="handleClick(color, variant)"
+            @click="handleClick(color, 'glass')"
           />
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Effects -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Effects</h3>
+      <!-- Variants -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Variants</h3>
 
-      <p>
-        Ripple, sheen and lift can be enabled independently
-        or combined. All effects are disabled by default
-        and respect reduced-motion accessibility preferences.
-      </p>
+          <p>
+            Choose between glass, solid, outlined and text appearances.
+            Every variant supports Glass and all eleven colours.
+            The Mizu solid variant includes the signature brand gradient.
+          </p>
 
-      <p>
-        Try each combination to see how the effects
-        change the button's behaviour.
-      </p>
-    </div>
+          <p>
+            Glass is the default colour.
+            For solid, outlined and text variants, it uses the
+            standard MizuUI gray token rather than a coloured tint.
+          </p>
+        </div>
 
-    <div class="docs-preview">
-      <Button
-        v-for="effect in effects"
-        :key="effect.label"
-        :label="effect.label"
-        color="blue"
-        variant="solid"
-        :ripple="effect.ripple"
-        :sheen="effect.sheen"
-        :lift="effect.lift"
-        @click="handleClick('blue', effect.label)"
-      />
-    </div>
-  </section>
+        <div class="docs-variants">
+          <div
+            v-for="variant in variants"
+            :key="variant"
+            class="docs-variant"
+          >
+            <h4>{{ variant }}</h4>
 
-  <!-- Sizes -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
+            <div class="docs-preview">
+              <Button
+                label="glass"
+                color="glass"
+                :variant="variant"
+                @click="handleClick('glass', variant)"
+              />
 
-      <p>
-        Three sizes are available to suit different interfaces.
-      </p>
-    </div>
+              <Button
+                v-for="color in colors"
+                :key="color"
+                :label="color"
+                :color="color"
+                :variant="variant"
+                @click="handleClick(color, variant)"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Button
-        v-for="size in sizes"
-        :key="size"
-        :label="size"
-        :size="size"
-        color="blue"
-        @click="handleClick('blue', size)"
-      />
-    </div>
-  </section>
+      <!-- Effects -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Effects</h3>
 
-  <!-- Interaction -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interaction</h3>
+          <p>
+            Ripple, sheen and lift can be enabled independently
+            or combined. All effects are disabled by default
+            and respect reduced-motion accessibility preferences.
+          </p>
 
-      <p>
-        Buttons emit a standard click event.
-        The result below updates when an example button is clicked.
-      </p>
-    </div>
+          <p>
+            Try each combination to see how the effects
+            change the button's behaviour.
+          </p>
+        </div>
 
-    <div class="docs-preview">
-      <span
-        class="docs-interaction"
-        aria-live="polite"
-      >
-        Last clicked: {{ lastAction }}
-      </span>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <Button
+            v-for="effect in effects"
+            :key="effect.label"
+            :label="effect.label"
+            color="blue"
+            variant="solid"
+            :ripple="effect.ripple"
+            :sheen="effect.sheen"
+            :lift="effect.lift"
+            @click="handleClick('blue', effect.label)"
+          />
+        </div>
+      </section>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+      <!-- Sizes -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
 
-      <p>
-        Available properties for the Button component.
-      </p>
-    </div>
+          <p>
+            Three sizes are available to suit different interfaces.
+          </p>
+        </div>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+        <div class="docs-preview">
+          <Button
+            v-for="size in sizes"
+            :key="size"
+            :label="size"
+            :size="size"
+            color="blue"
+            @click="handleClick('blue', size)"
+          />
+        </div>
+      </section>
 
-        <tbody>
-          <tr>
-            <td>label</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Button text</td>
-          </tr>
+      <!-- Interaction -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interaction</h3>
 
-          <tr>
-            <td>icon</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Icon from the MizuUI icon set, e.g. mi mi-save</td>
-          </tr>
+          <p>
+            Buttons emit a standard click event.
+            The result below updates when an example button is clicked.
+          </p>
+        </div>
 
-          <tr>
-            <td>iconPos</td>
-            <td>String</td>
-            <td>left</td>
-            <td>left or right</td>
-          </tr>
+        <div class="docs-preview">
+          <span
+            class="docs-interaction"
+            aria-live="polite"
+          >
+            Last clicked: {{ lastAction }}
+          </span>
+        </div>
+      </section>
+    </template>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>
-              glass, mizu, blue, green, red, amber,
-              cyan, purple, gray, black, white or pink
-            </td>
-          </tr>
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
 
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>glass, solid, outlined or text</td>
-          </tr>
+          <p>
+            Available properties for the Button component.
+          </p>
+        </div>
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tr>
-            <td>rounded</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Uses pill-shaped corners when enabled</td>
-          </tr>
+            <tbody>
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Button text</td>
+              </tr>
 
-          <tr>
-            <td>ripple</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Enables a ripple effect when pressed</td>
-          </tr>
+              <tr>
+                <td>icon</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Icon from the MizuUI icon set, e.g. mi mi-save</td>
+              </tr>
 
-          <tr>
-            <td>sheen</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Enables a sweeping light reflection on hover</td>
-          </tr>
+              <tr>
+                <td>iconPos</td>
+                <td>String</td>
+                <td>left</td>
+                <td>left or right</td>
+              </tr>
 
-          <tr>
-            <td>lift</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Raises the button slightly on hover</td>
-          </tr>
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>
+                  glass, mizu, blue, green, red, amber,
+                  cyan, purple, gray, black, white or pink
+                </td>
+              </tr>
 
-          <tr>
-            <td>disabled</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables interaction</td>
-          </tr>
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>glass, solid, outlined or text</td>
+              </tr>
 
-          <tr>
-            <td>block</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Full-width button</td>
-          </tr>
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
 
-          <tr>
-            <td>type</td>
-            <td>String</td>
-            <td>button</td>
-            <td>button, submit or reset</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <tr>
+                <td>rounded</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Uses pill-shaped corners when enabled</td>
+              </tr>
+
+              <tr>
+                <td>ripple</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Enables a ripple effect when pressed</td>
+              </tr>
+
+              <tr>
+                <td>sheen</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Enables a sweeping light reflection on hover</td>
+              </tr>
+
+              <tr>
+                <td>lift</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Raises the button slightly on hover</td>
+              </tr>
+
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables interaction</td>
+              </tr>
+
+              <tr>
+                <td>block</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Full-width button</td>
+              </tr>
+
+              <tr>
+                <td>type</td>
+                <td>String</td>
+                <td>button</td>
+                <td>button, submit or reset</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

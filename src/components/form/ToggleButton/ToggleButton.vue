@@ -92,14 +92,8 @@ const currentIcon = computed(() =>
    Appearance
    ========================================== */
 
-// Glass maps to Button's neutral colour.
-// All other colours remain visible in both states.
-const buttonColor = computed(() =>
-  props.color === 'glass' ? 'neutral' : props.color
-)
-
 // Off uses coloured glass; on uses solid colour.
-// Neutral glass stays glass in both states.
+// Glass stays glass in both states.
 const buttonVariant = computed(() =>
   props.modelValue && props.color !== 'glass'
     ? 'solid'
@@ -127,7 +121,7 @@ function toggle() {
     :label="currentLabel"
     :icon="currentIcon"
     :icon-pos="iconPos"
-    :color="buttonColor"
+    :color="color"
     :variant="buttonVariant"
     :size="size"
     :rounded="rounded"

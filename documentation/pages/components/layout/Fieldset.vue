@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { Button, Fieldset } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 /* ==========================================
    MizuUI - Fieldset Documentation
@@ -312,964 +313,962 @@ const eventsCode = `<Fieldset
 </script>
 
 <template>
-  <!-- ======================================
-       Introduction
-       ====================================== -->
-
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Fieldset
-    </div>
-
-    <h2>Fieldset</h2>
-
-    <p>
-      Group related form controls using
-      MizuUI's accessible Fieldset component.
-    </p>
-
-    <p>
-      Fieldset uses native HTML fieldset and
-      legend elements, providing semantic
-      grouping for forms.
-    </p>
-
-    <p>
-      Its outlined appearance distinguishes it
-      from Panel. Fieldset has a transparent
-      background, an integrated legend and
-      colour-aware focus highlighting.
-    </p>
-
-    <p>
-      Fieldset supports collapsing, custom
-      legends, icons, disabled form controls,
-      multiple sizes and all eleven MizuUI colours.
-    </p>
-  </section>
-
-  <!-- ======================================
-       Usage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="Fieldset">
+    <template #description>
       <p>
-        Import Fieldset and provide a legend
-        describing the grouped form controls.
+        Group related form controls using
+        MizuUI's accessible Fieldset component.
       </p>
 
       <p>
-        Place related inputs inside the
-        default slot.
-      </p>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Default
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default</h3>
-
-      <p>
-        Fieldset displays a compact outline
-        with its legend integrated into the
-        top border.
+        Fieldset uses native HTML fieldset and
+        legend elements, providing semantic
+        grouping for forms.
       </p>
 
       <p>
-        Focus an input to see the Fieldset
-        border adopt the MizuUI accent colour.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset legend="Customer Details">
-          <div class="docs-fieldset-form">
-            <div class="docs-fieldset-field">
-              <label for="fieldset-customer-name">
-                Customer Name
-              </label>
-
-              <input
-                id="fieldset-customer-name"
-                v-model="customerName"
-                type="text"
-              />
-            </div>
-
-            <div class="docs-fieldset-field">
-              <label for="fieldset-customer-email">
-                Email Address
-              </label>
-
-              <input
-                id="fieldset-customer-email"
-                v-model="customerEmail"
-                type="email"
-              />
-            </div>
-          </div>
-        </Fieldset>
-      </div>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ defaultCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Radio Groups
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Radio Groups</h3>
-
-      <p>
-        Fieldset is particularly useful for
-        grouping related radio buttons.
+        Its outlined appearance distinguishes it
+        from Panel. Fieldset has a transparent
+        background, an integrated legend and
+        colour-aware focus highlighting.
       </p>
 
       <p>
-        The legend describes the question
-        associated with the available choices.
+        Fieldset supports collapsing, custom
+        legends, icons, disabled form controls,
+        multiple sizes and all eleven MizuUI colours.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset
-          legend="Preferred Contact Method"
-          color="blue"
-        >
-          <div class="docs-fieldset-options">
-            <label class="docs-fieldset-option">
-              <input
-                v-model="contactMethod"
-                type="radio"
-                value="email"
-                name="contact-method"
-              />
+    <template #examples>
+      <!-- ======================================
+           Usage
+           ====================================== -->
 
-              <span>Email</span>
-            </label>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-            <label class="docs-fieldset-option">
-              <input
-                v-model="contactMethod"
-                type="radio"
-                value="phone"
-                name="contact-method"
-              />
+          <p>
+            Import Fieldset and provide a legend
+            describing the grouped form controls.
+          </p>
 
-              <span>Phone</span>
-            </label>
-
-            <label class="docs-fieldset-option">
-              <input
-                v-model="contactMethod"
-                type="radio"
-                value="teams"
-                name="contact-method"
-              />
-
-              <span>Microsoft Teams</span>
-            </label>
-          </div>
-        </Fieldset>
-
-        <span class="docs-fieldset-value">
-          Selected: {{ contactMethod }}
-        </span>
-      </div>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ radioCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Checkbox Groups
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Checkbox Groups</h3>
-
-      <p>
-        Use Fieldset to group related
-        checkboxes under one accessible legend.
-      </p>
-
-      <p>
-        Each checkbox remains independently
-        selectable.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset
-          legend="Notification Preferences"
-          icon="bell"
-          color="green"
-        >
-          <div class="docs-fieldset-options">
-            <label class="docs-fieldset-option">
-              <input
-                v-model="notifications.email"
-                type="checkbox"
-              />
-
-              <span>Email notifications</span>
-            </label>
-
-            <label class="docs-fieldset-option">
-              <input
-                v-model="notifications.push"
-                type="checkbox"
-              />
-
-              <span>Push notifications</span>
-            </label>
-
-            <label class="docs-fieldset-option">
-              <input
-                v-model="notifications.sms"
-                type="checkbox"
-              />
-
-              <span>SMS notifications</span>
-            </label>
-          </div>
-        </Fieldset>
-      </div>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ checkboxCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Collapsible
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Collapsible</h3>
-
-      <p>
-        Enable collapsible to allow users
-        to expand and collapse a form group.
-      </p>
-
-      <p>
-        The legend becomes a compact toggle.
-        Hidden controls are removed from
-        keyboard navigation.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset
-          v-model:collapsed="basicCollapsed"
-          legend="Advanced Settings"
-          icon="cog"
-          collapsible
-          @toggle="handleToggle"
-        >
-          <div class="docs-fieldset-form">
-            <div class="docs-fieldset-field">
-              <label for="fieldset-reference">
-                Customer Reference
-              </label>
-
-              <input
-                id="fieldset-reference"
-                v-model="advancedSettings.reference"
-                type="text"
-              />
-            </div>
-
-            <div class="docs-fieldset-field">
-              <label for="fieldset-notes">
-                Internal Notes
-              </label>
-
-              <textarea
-                id="fieldset-notes"
-                v-model="advancedSettings.notes"
-                rows="3"
-              />
-            </div>
-          </div>
-        </Fieldset>
-
-        <span class="docs-fieldset-value">
-          State:
-          {{ basicCollapsed ? 'Collapsed' : 'Expanded' }}
-        </span>
-      </div>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ collapsibleCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Controlled
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Controlled</h3>
-
-      <p>
-        Use v-model:collapsed to control
-        Fieldset from an external component.
-      </p>
-
-      <p>
-        The legend and external button
-        remain synchronised.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <div class="docs-fieldset-actions">
-          <Button
-            :label="
-              controlledCollapsed
-                ? 'Expand'
-                : 'Collapse'
-            "
-            color="mizu"
-            @click="controlledCollapsed = !controlledCollapsed"
-          />
+          <p>
+            Place related inputs inside the
+            default slot.
+          </p>
         </div>
 
-        <Fieldset
-          v-model:collapsed="controlledCollapsed"
-          legend="Controlled Fieldset"
-          collapsible
-        >
-          <p class="docs-fieldset-description">
-            This form group is controlled
-            using v-model:collapsed.
+        <pre class="docs-fieldset-code"><code>{{ usageCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Default
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default</h3>
+
+          <p>
+            Fieldset displays a compact outline
+            with its legend integrated into the
+            top border.
           </p>
-        </Fieldset>
-      </div>
-    </div>
 
-    <pre class="docs-fieldset-code"><code>{{ controlledCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Initially Collapsed
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Initially Collapsed</h3>
-
-      <p>
-        Set collapsed to true to hide the
-        content initially.
-      </p>
-
-      <p>
-        Users can expand the group by
-        clicking its legend.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset
-          v-model:collapsed="initiallyCollapsed"
-          legend="Advanced Options"
-          collapsible
-        >
-          <p class="docs-fieldset-description">
-            These options are hidden
-            until the fieldset is expanded.
+          <p>
+            Focus an input to see the Fieldset
+            border adopt the MizuUI accent colour.
           </p>
-        </Fieldset>
-      </div>
-    </div>
-
-    <pre class="docs-fieldset-code"><code>{{ initiallyCollapsedCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Sizes
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
-
-      <p>
-        Fieldset supports small, medium
-        and large sizes.
-      </p>
-
-      <p>
-        Size controls the legend text,
-        internal spacing and icon dimensions.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-grid">
-        <div
-          v-for="size in sizes"
-          :key="size.value"
-          class="docs-fieldset-example"
-        >
-          <h4>{{ size.label }}</h4>
-
-          <Fieldset
-            v-model:collapsed="sizeStates[size.value]"
-            :legend="`${size.label} Fieldset`"
-            :size="size.value"
-            collapsible
-          >
-            <div class="docs-fieldset-options">
-              <label class="docs-fieldset-option">
-                <input type="checkbox" />
-
-                <span>Enable notifications</span>
-              </label>
-            </div>
-          </Fieldset>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-fieldset-code"><code>{{ sizeCode }}</code></pre>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset legend="Customer Details">
+              <div class="docs-fieldset-form">
+                <div class="docs-fieldset-field">
+                  <label for="fieldset-customer-name">
+                    Customer Name
+                  </label>
 
-  <!-- ======================================
-       Colours
-       ====================================== -->
+                  <input
+                    id="fieldset-customer-name"
+                    v-model="customerName"
+                    type="text"
+                  />
+                </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+                <div class="docs-fieldset-field">
+                  <label for="fieldset-customer-email">
+                    Email Address
+                  </label>
 
-      <p>
-        Fieldset supports all eleven official
-        MizuUI colours.
-      </p>
-
-      <p>
-        The colour controls the outline,
-        legend icon and collapse chevron.
-        Focusing a control strengthens
-        the outline to the full accent colour.
-      </p>
-
-      <p>
-        Unlike Panel, Fieldset does not tint
-        its background. It remains transparent
-        so it can sit naturally inside forms,
-        Panels and Dialogs.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-colour-grid">
-        <div
-          v-for="colour in colours"
-          :key="colour.value"
-          class="docs-fieldset-example"
-        >
-          <h4>{{ colour.label }}</h4>
-
-          <Fieldset
-            v-model:collapsed="colourStates[colour.value]"
-            :legend="`${colour.label} Settings`"
-            :color="colour.value"
-            icon="palette"
-            size="sm"
-            collapsible
-          >
-            <div class="docs-fieldset-options">
-              <label class="docs-fieldset-option">
-                <input type="checkbox" />
-
-                <span>Enable option</span>
-              </label>
-            </div>
-          </Fieldset>
+                  <input
+                    id="fieldset-customer-email"
+                    v-model="customerEmail"
+                    type="email"
+                  />
+                </div>
+              </div>
+            </Fieldset>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-fieldset-code"><code>{{ colourCode }}</code></pre>
-  </section>
+        <pre class="docs-fieldset-code"><code>{{ defaultCode }}</code></pre>
+      </section>
 
-  <!-- ======================================
-       Icons
-       ====================================== -->
+      <!-- ======================================
+           Radio Groups
+           ====================================== -->
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icons</h3>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Radio Groups</h3>
 
-      <p>
-        Use icon to display a MizuUI icon
-        before the legend text.
-      </p>
-
-      <p>
-        The icon uses the selected colour
-        from the shared MizuUI palette.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-fieldset-grid">
-        <Fieldset
-          legend="Account Settings"
-          icon="user"
-          color="blue"
-          collapsible
-        >
-          <p class="docs-fieldset-description">
-            Manage account preferences
-            and profile information.
+          <p>
+            Fieldset is particularly useful for
+            grouping related radio buttons.
           </p>
-        </Fieldset>
 
-        <Fieldset
-          legend="Security"
-          icon="lock"
-          color="red"
-          collapsible
-        >
-          <p class="docs-fieldset-description">
-            Configure security and
-            access settings.
+          <p>
+            The legend describes the question
+            associated with the available choices.
           </p>
-        </Fieldset>
+        </div>
 
-        <Fieldset
-          legend="Notifications"
-          icon="bell"
-          color="amber"
-          collapsible
-        >
-          <p class="docs-fieldset-description">
-            Manage notification preferences.
-          </p>
-        </Fieldset>
-      </div>
-    </div>
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset
+              legend="Preferred Contact Method"
+              color="blue"
+            >
+              <div class="docs-fieldset-options">
+                <label class="docs-fieldset-option">
+                  <input
+                    v-model="contactMethod"
+                    type="radio"
+                    value="email"
+                    name="contact-method"
+                  />
 
-    <pre class="docs-fieldset-code"><code>{{ iconCode }}</code></pre>
-  </section>
+                  <span>Email</span>
+                </label>
 
-  <!-- ======================================
-       Custom Legend
-       ====================================== -->
+                <label class="docs-fieldset-option">
+                  <input
+                    v-model="contactMethod"
+                    type="radio"
+                    value="phone"
+                    name="contact-method"
+                  />
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Custom Legend</h3>
+                  <span>Phone</span>
+                </label>
 
-      <p>
-        Use the legend slot to customise
-        the group heading.
-      </p>
+                <label class="docs-fieldset-option">
+                  <input
+                    v-model="contactMethod"
+                    type="radio"
+                    value="teams"
+                    name="contact-method"
+                  />
 
-      <p>
-        The legend remains clickable when
-        collapsible is enabled.
-      </p>
-    </div>
+                  <span>Microsoft Teams</span>
+                </label>
+              </div>
+            </Fieldset>
 
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset
-          v-model:collapsed="customCollapsed"
-          collapsible
-          color="purple"
-        >
-          <template #legend>
-            <span class="docs-fieldset-custom-legend">
-              Advanced Configuration
-
-              <span class="docs-fieldset-badge">
-                Optional
-              </span>
+            <span class="docs-fieldset-value">
+              Selected: {{ contactMethod }}
             </span>
-          </template>
+          </div>
+        </div>
 
-          <p class="docs-fieldset-description">
-            Custom legends can include badges,
-            labels and other non-interactive
-            elements.
+        <pre class="docs-fieldset-code"><code>{{ radioCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Checkbox Groups
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Checkbox Groups</h3>
+
+          <p>
+            Use Fieldset to group related
+            checkboxes under one accessible legend.
           </p>
-        </Fieldset>
-      </div>
-    </div>
 
-    <pre class="docs-fieldset-code"><code>{{ customLegendCode }}</code></pre>
-  </section>
+          <p>
+            Each checkbox remains independently
+            selectable.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Disabled
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset
+              legend="Notification Preferences"
+              icon="bell"
+              color="green"
+            >
+              <div class="docs-fieldset-options">
+                <label class="docs-fieldset-option">
+                  <input
+                    v-model="notifications.email"
+                    type="checkbox"
+                  />
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Disabled</h3>
+                  <span>Email notifications</span>
+                </label>
 
-      <p>
-        Set disabled to disable all descendant
-        native form controls.
-      </p>
+                <label class="docs-fieldset-option">
+                  <input
+                    v-model="notifications.push"
+                    type="checkbox"
+                  />
 
-      <p>
-        Disabled Fieldsets use a dashed outline.
-        The legend toggle remains available
-        so users can read the grouped content.
-      </p>
-    </div>
+                  <span>Push notifications</span>
+                </label>
 
-    <div class="docs-preview">
-      <div class="docs-fieldset-feature">
-        <Fieldset
-          v-model:collapsed="disabledCollapsed"
-          legend="Disabled Settings"
-          icon="lock"
-          disabled
-          collapsible
-        >
-          <div class="docs-fieldset-form">
-            <div class="docs-fieldset-field">
-              <label for="fieldset-disabled-name">
-                Display Name
-              </label>
+                <label class="docs-fieldset-option">
+                  <input
+                    v-model="notifications.sms"
+                    type="checkbox"
+                  />
 
-              <input
-                id="fieldset-disabled-name"
-                type="text"
-                value="Example User"
+                  <span>SMS notifications</span>
+                </label>
+              </div>
+            </Fieldset>
+          </div>
+        </div>
+
+        <pre class="docs-fieldset-code"><code>{{ checkboxCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Collapsible
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Collapsible</h3>
+
+          <p>
+            Enable collapsible to allow users
+            to expand and collapse a form group.
+          </p>
+
+          <p>
+            The legend becomes a compact toggle.
+            Hidden controls are removed from
+            keyboard navigation.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset
+              v-model:collapsed="basicCollapsed"
+              legend="Advanced Settings"
+              icon="cog"
+              collapsible
+              @toggle="handleToggle"
+            >
+              <div class="docs-fieldset-form">
+                <div class="docs-fieldset-field">
+                  <label for="fieldset-reference">
+                    Customer Reference
+                  </label>
+
+                  <input
+                    id="fieldset-reference"
+                    v-model="advancedSettings.reference"
+                    type="text"
+                  />
+                </div>
+
+                <div class="docs-fieldset-field">
+                  <label for="fieldset-notes">
+                    Internal Notes
+                  </label>
+
+                  <textarea
+                    id="fieldset-notes"
+                    v-model="advancedSettings.notes"
+                    rows="3"
+                  />
+                </div>
+              </div>
+            </Fieldset>
+
+            <span class="docs-fieldset-value">
+              State:
+              {{ basicCollapsed ? 'Collapsed' : 'Expanded' }}
+            </span>
+          </div>
+        </div>
+
+        <pre class="docs-fieldset-code"><code>{{ collapsibleCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Controlled
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Controlled</h3>
+
+          <p>
+            Use v-model:collapsed to control
+            Fieldset from an external component.
+          </p>
+
+          <p>
+            The legend and external button
+            remain synchronised.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <div class="docs-fieldset-actions">
+              <Button
+                :label="
+                  controlledCollapsed
+                    ? 'Expand'
+                    : 'Collapse'
+                "
+                color="mizu"
+                @click="controlledCollapsed = !controlledCollapsed"
               />
             </div>
 
-            <div class="docs-fieldset-field">
-              <label for="fieldset-disabled-email">
-                Email Address
-              </label>
+            <Fieldset
+              v-model:collapsed="controlledCollapsed"
+              legend="Controlled Fieldset"
+              collapsible
+            >
+              <p class="docs-fieldset-description">
+                This form group is controlled
+                using v-model:collapsed.
+              </p>
+            </Fieldset>
+          </div>
+        </div>
 
-              <input
-                id="fieldset-disabled-email"
-                type="email"
-                value="user@example.com"
-              />
+        <pre class="docs-fieldset-code"><code>{{ controlledCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Initially Collapsed
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Initially Collapsed</h3>
+
+          <p>
+            Set collapsed to true to hide the
+            content initially.
+          </p>
+
+          <p>
+            Users can expand the group by
+            clicking its legend.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset
+              v-model:collapsed="initiallyCollapsed"
+              legend="Advanced Options"
+              collapsible
+            >
+              <p class="docs-fieldset-description">
+                These options are hidden
+                until the fieldset is expanded.
+              </p>
+            </Fieldset>
+          </div>
+        </div>
+
+        <pre class="docs-fieldset-code"><code>{{ initiallyCollapsedCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Sizes
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
+
+          <p>
+            Fieldset supports small, medium
+            and large sizes.
+          </p>
+
+          <p>
+            Size controls the legend text,
+            internal spacing and icon dimensions.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-fieldset-grid">
+            <div
+              v-for="size in sizes"
+              :key="size.value"
+              class="docs-fieldset-example"
+            >
+              <h4>{{ size.label }}</h4>
+
+              <Fieldset
+                v-model:collapsed="sizeStates[size.value]"
+                :legend="`${size.label} Fieldset`"
+                :size="size.value"
+                collapsible
+              >
+                <div class="docs-fieldset-options">
+                  <label class="docs-fieldset-option">
+                    <input type="checkbox" />
+
+                    <span>Enable notifications</span>
+                  </label>
+                </div>
+              </Fieldset>
             </div>
           </div>
-        </Fieldset>
-      </div>
-    </div>
+        </div>
 
-    <pre class="docs-fieldset-code"><code>{{ disabledCode }}</code></pre>
-  </section>
+        <pre class="docs-fieldset-code"><code>{{ sizeCode }}</code></pre>
+      </section>
 
-  <!-- ======================================
-       Global Controls
-       ====================================== -->
+      <!-- ======================================
+           Colours
+           ====================================== -->
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Global Controls</h3>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-      <p>
-        Use external state to expand or collapse
-        multiple Fieldsets programmatically.
-      </p>
-    </div>
+          <p>
+            Fieldset supports all eleven official
+            MizuUI colours.
+          </p>
 
-    <div class="docs-preview">
-      <div class="docs-fieldset-actions">
-        <Button
-          label="Expand All"
-          color="mizu"
-          @click="expandAll"
-        />
+          <p>
+            The colour controls the outline,
+            legend icon and collapse chevron.
+            Focusing a control strengthens
+            the outline to the full accent colour.
+          </p>
 
-        <Button
-          label="Collapse All"
-          color="gray"
-          variant="outlined"
-          @click="collapseAll"
-        />
-      </div>
-    </div>
-  </section>
+          <p>
+            Unlike Panel, Fieldset does not tint
+            its background. It remains transparent
+            so it can sit naturally inside forms,
+            Panels and Dialogs.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Interaction
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-fieldset-colour-grid">
+            <div
+              v-for="colour in colours"
+              :key="colour.value"
+              class="docs-fieldset-example"
+            >
+              <h4>{{ colour.label }}</h4>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interaction</h3>
+              <Fieldset
+                v-model:collapsed="colourStates[colour.value]"
+                :legend="`${colour.label} Settings`"
+                :color="colour.value"
+                icon="palette"
+                size="sm"
+                collapsible
+              >
+                <div class="docs-fieldset-options">
+                  <label class="docs-fieldset-option">
+                    <input type="checkbox" />
 
-      <p>
-        Interact with the collapsible examples
-        to see the latest toggle event.
-      </p>
-    </div>
+                    <span>Enable option</span>
+                  </label>
+                </div>
+              </Fieldset>
+            </div>
+          </div>
+        </div>
 
-    <div class="docs-preview">
-      <span
-        class="docs-fieldset-status"
-        role="status"
-        aria-live="polite"
-      >
-        {{ lastAction }}
-      </span>
-    </div>
+        <pre class="docs-fieldset-code"><code>{{ colourCode }}</code></pre>
+      </section>
 
-    <pre class="docs-fieldset-code"><code>{{ eventsCode }}</code></pre>
-  </section>
+      <!-- ======================================
+           Icons
+           ====================================== -->
 
-  <!-- ======================================
-       Accessibility
-       ====================================== -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icons</h3>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+          <p>
+            Use icon to display a MizuUI icon
+            before the legend text.
+          </p>
 
-      <p>
-        Fieldset uses native HTML fieldset
-        and legend elements to group related
-        form controls.
-      </p>
+          <p>
+            The icon uses the selected colour
+            from the shared MizuUI palette.
+          </p>
+        </div>
 
-      <ul class="docs-fieldset-list">
-        <li>
-          The legend provides an accessible
-          name for the grouped controls.
-        </li>
+        <div class="docs-preview">
+          <div class="docs-fieldset-grid">
+            <Fieldset
+              legend="Account Settings"
+              icon="user"
+              color="blue"
+              collapsible
+            >
+              <p class="docs-fieldset-description">
+                Manage account preferences
+                and profile information.
+              </p>
+            </Fieldset>
 
-        <li>
-          Radio buttons and checkboxes can
-          share a group label without repeating
-          the question for every control.
-        </li>
+            <Fieldset
+              legend="Security"
+              icon="lock"
+              color="red"
+              collapsible
+            >
+              <p class="docs-fieldset-description">
+                Configure security and
+                access settings.
+              </p>
+            </Fieldset>
 
-        <li>
-          Collapsible Fieldsets use a native
-          button with aria-expanded.
-        </li>
+            <Fieldset
+              legend="Notifications"
+              icon="bell"
+              color="amber"
+              collapsible
+            >
+              <p class="docs-fieldset-description">
+                Manage notification preferences.
+              </p>
+            </Fieldset>
+          </div>
+        </div>
 
-        <li>
-          The toggle references the content
-          region using aria-controls.
-        </li>
+        <pre class="docs-fieldset-code"><code>{{ iconCode }}</code></pre>
+      </section>
 
-        <li>
-          Collapsed content uses inert to
-          prevent keyboard interaction.
-        </li>
+      <!-- ======================================
+           Custom Legend
+           ====================================== -->
 
-        <li>
-          Disabled Fieldsets disable native
-          descendant form controls.
-        </li>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Custom Legend</h3>
 
-        <li>
-          Reduced-motion preferences disable
-          decorative transitions.
-        </li>
-      </ul>
-    </div>
-  </section>
+          <p>
+            Use the legend slot to customise
+            the group heading.
+          </p>
 
-  <!-- ======================================
-       Properties
-       ====================================== -->
+          <p>
+            The legend remains clickable when
+            collapsible is enabled.
+          </p>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset
+              v-model:collapsed="customCollapsed"
+              collapsible
+              color="purple"
+            >
+              <template #legend>
+                <span class="docs-fieldset-custom-legend">
+                  Advanced Configuration
 
-      <p>
-        Available properties for Fieldset.
-      </p>
-    </div>
+                  <span class="docs-fieldset-badge">
+                    Optional
+                  </span>
+                </span>
+              </template>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+              <p class="docs-fieldset-description">
+                Custom legends can include badges,
+                labels and other non-interactive
+                elements.
+              </p>
+            </Fieldset>
+          </div>
+        </div>
 
-        <tbody>
-          <tr>
-            <td>legend</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Text displayed in the legend</td>
-          </tr>
+        <pre class="docs-fieldset-code"><code>{{ customLegendCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>icon</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Optional icon before the legend</td>
-          </tr>
+      <!-- ======================================
+           Disabled
+           ====================================== -->
 
-          <tr>
-            <td>collapsible</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Enables collapsing and expanding</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Disabled</h3>
 
-          <tr>
-            <td>collapsed</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Collapsed state; supports v-model:collapsed</td>
-          </tr>
+          <p>
+            Set disabled to disable all descendant
+            native form controls.
+          </p>
 
-          <tr>
-            <td>disabled</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables descendant native form controls</td>
-          </tr>
+          <p>
+            Disabled Fieldsets use a dashed outline.
+            The legend toggle remains available
+            so users can read the grouped content.
+          </p>
+        </div>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>mizu</td>
-            <td>
-              mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+        <div class="docs-preview">
+          <div class="docs-fieldset-feature">
+            <Fieldset
+              v-model:collapsed="disabledCollapsed"
+              legend="Disabled Settings"
+              icon="lock"
+              disabled
+              collapsible
+            >
+              <div class="docs-fieldset-form">
+                <div class="docs-fieldset-field">
+                  <label for="fieldset-disabled-name">
+                    Display Name
+                  </label>
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+                  <input
+                    id="fieldset-disabled-name"
+                    type="text"
+                    value="Example User"
+                  />
+                </div>
 
-  <!-- ======================================
-       Slots
-       ====================================== -->
+                <div class="docs-fieldset-field">
+                  <label for="fieldset-disabled-email">
+                    Email Address
+                  </label>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Slots</h3>
+                  <input
+                    id="fieldset-disabled-email"
+                    type="email"
+                    value="user@example.com"
+                  />
+                </div>
+              </div>
+            </Fieldset>
+          </div>
+        </div>
 
-      <p>
-        Fieldset supports the following slots.
-      </p>
-    </div>
+        <pre class="docs-fieldset-code"><code>{{ disabledCode }}</code></pre>
+      </section>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Slot</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+      <!-- ======================================
+           Global Controls
+           ====================================== -->
 
-        <tbody>
-          <tr>
-            <td>default</td>
-            <td>Grouped form controls and content</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Global Controls</h3>
 
-          <tr>
-            <td>legend</td>
-            <td>Custom legend content</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            Use external state to expand or collapse
+            multiple Fieldsets programmatically.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Events
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-fieldset-actions">
+            <Button
+              label="Expand All"
+              color="mizu"
+              @click="expandAll"
+            />
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Events</h3>
+            <Button
+              label="Collapse All"
+              color="gray"
+              variant="outlined"
+              @click="collapseAll"
+            />
+          </div>
+        </div>
+      </section>
 
-      <p>
-        Fieldset emits the following events
-        when its collapsed state changes.
-      </p>
-    </div>
+      <!-- ======================================
+           Interaction
+           ====================================== -->
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Payload</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interaction</h3>
 
-        <tbody>
-          <tr>
-            <td>update:collapsed</td>
-            <td>Boolean</td>
-            <td>Emitted when collapsed state changes</td>
-          </tr>
+          <p>
+            Interact with the collapsible examples
+            to see the latest toggle event.
+          </p>
+        </div>
 
-          <tr>
-            <td>toggle</td>
-            <td>{ collapsed, originalEvent }</td>
-            <td>Emitted when the legend is toggled</td>
-          </tr>
+        <div class="docs-preview">
+          <span
+            class="docs-fieldset-status"
+            role="status"
+            aria-live="polite"
+          >
+            {{ lastAction }}
+          </span>
+        </div>
 
-          <tr>
-            <td>expand</td>
-            <td>Event</td>
-            <td>Emitted when the Fieldset expands</td>
-          </tr>
+        <pre class="docs-fieldset-code"><code>{{ eventsCode }}</code></pre>
+      </section>
+    </template>
 
-          <tr>
-            <td>collapse</td>
-            <td>Event</td>
-            <td>Emitted when the Fieldset collapses</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <template #api>
+      <!-- ======================================
+           Properties
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for Fieldset.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>legend</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Text displayed in the legend</td>
+              </tr>
+
+              <tr>
+                <td>icon</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Optional icon before the legend</td>
+              </tr>
+
+              <tr>
+                <td>collapsible</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Enables collapsing and expanding</td>
+              </tr>
+
+              <tr>
+                <td>collapsed</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Collapsed state; supports v-model:collapsed</td>
+              </tr>
+
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables descendant native form controls</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>mizu</td>
+                <td>
+                  mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
+
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Slots
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Slots</h3>
+
+          <p>
+            Fieldset supports the following slots.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>default</td>
+                <td>Grouped form controls and content</td>
+              </tr>
+
+              <tr>
+                <td>legend</td>
+                <td>Custom legend content</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Events
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Events</h3>
+
+          <p>
+            Fieldset emits the following events
+            when its collapsed state changes.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>update:collapsed</td>
+                <td>Boolean</td>
+                <td>Emitted when collapsed state changes</td>
+              </tr>
+
+              <tr>
+                <td>toggle</td>
+                <td>{ collapsed, originalEvent }</td>
+                <td>Emitted when the legend is toggled</td>
+              </tr>
+
+              <tr>
+                <td>expand</td>
+                <td>Event</td>
+                <td>Emitted when the Fieldset expands</td>
+              </tr>
+
+              <tr>
+                <td>collapse</td>
+                <td>Event</td>
+                <td>Emitted when the Fieldset collapses</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <template #accessibility>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
+
+          <p>
+            Fieldset uses native HTML fieldset
+            and legend elements to group related
+            form controls.
+          </p>
+
+          <ul class="docs-fieldset-list">
+            <li>
+              The legend provides an accessible
+              name for the grouped controls.
+            </li>
+
+            <li>
+              Radio buttons and checkboxes can
+              share a group label without repeating
+              the question for every control.
+            </li>
+
+            <li>
+              Collapsible Fieldsets use a native
+              button with aria-expanded.
+            </li>
+
+            <li>
+              The toggle references the content
+              region using aria-controls.
+            </li>
+
+            <li>
+              Collapsed content uses inert to
+              prevent keyboard interaction.
+            </li>
+
+            <li>
+              Disabled Fieldsets disable native
+              descendant form controls.
+            </li>
+
+            <li>
+              Reduced-motion preferences disable
+              decorative transitions.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

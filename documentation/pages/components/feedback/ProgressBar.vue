@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { ProgressBar, Button } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 
 /* ==========================================
@@ -204,676 +205,660 @@ const totalItems = ref(10)
 
 
 <template>
-  <!-- ======================================
-       Introduction
-       ====================================== -->
-
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / ProgressBar
-    </div>
-
-    <h2>ProgressBar</h2>
-
-    <p>
-      Display measurable progress using
-      MizuUI's elegant ProgressBar component.
-    </p>
-
-    <p>
-      ProgressBar supports the shared frosted-glass
-      material, all eleven MizuUI colours,
-      multiple sizes, labels and animated states.
-    </p>
-
-    <p>
-      Use custom maximum values to track anything
-      from percentages to file uploads and
-      multi-step operations.
-    </p>
-  </section>
-
-
-  <!-- ======================================
-       Usage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="ProgressBar">
+    <template #description>
       <p>
-        Import ProgressBar from MizuUI and provide
-        a numeric value between 0 and 100.
+        Display measurable progress using
+        MizuUI's elegant ProgressBar component.
       </p>
 
       <p>
-        The default appearance uses the Mizu
-        gradient inside a frosted-glass track.
-      </p>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Default
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default</h3>
-
-      <p>
-        The default ProgressBar displays a
-        percentage above a frosted-glass track.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar :value="65" />
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ======================================
-       Interactive Progress
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interactive Progress</h3>
-
-      <p>
-        ProgressBar is controlled by its value property.
-        Updating the value smoothly adjusts the fill.
+        ProgressBar supports the shared frosted-glass
+        material, all eleven MizuUI colours,
+        multiple sizes, labels and animated states.
       </p>
 
       <p>
-        Use the buttons below to test the transition.
+        Use custom maximum values to track anything
+        from percentages to file uploads and
+        multi-step operations.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar
-          :value="progress"
-          label="Processing"
-        />
+    <template #examples>
+      <!-- ======================================
+           Usage
+           ====================================== -->
 
-        <div class="docs-progress-actions">
-          <Button
-            label="Decrease"
-            color="gray"
-            @click="decreaseProgress"
-          />
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-          <Button
-            label="Increase"
-            color="mizu"
-            @click="increaseProgress"
-          />
+          <p>
+            Import ProgressBar from MizuUI and provide
+            a numeric value between 0 and 100.
+          </p>
 
-          <Button
-            label="Reset"
-            color="gray"
-            @click="resetProgress"
-          />
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ interactiveCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Custom Maximum
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Custom Maximum</h3>
-
-      <p>
-        ProgressBar supports values beyond percentages
-        using the max property.
-      </p>
-
-      <p>
-        The displayed percentage is calculated
-        automatically from value and max.
-      </p>
-
-      <p>
-        This is useful for processing records,
-        tracking completed steps and measuring
-        other operations with a known total.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar
-          :value="completedItems"
-          :max="totalItems"
-          label="Processing records"
-        />
-
-        <span class="docs-progress-detail">
-          {{ completedItems }} of {{ totalItems }}
-          records processed
-        </span>
-
-        <div class="docs-progress-actions">
-          <Button
-            label="Decrease"
-            color="gray"
-            @click="decreaseItems"
-          />
-
-          <Button
-            label="Increase"
-            color="mizu"
-            @click="increaseItems"
-          />
-
-          <Button
-            label="Reset"
-            color="gray"
-            @click="resetItems"
-          />
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ maximumCode }}</code></pre>
-
-    <pre class="docs-progress-code"><code>{{ interactiveMaximumCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       File Upload Progress
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>File Upload Progress</h3>
-
-      <p>
-        ProgressBar can accept uploaded bytes and
-        total file size directly.
-      </p>
-
-      <p>
-        The component calculates the percentage
-        automatically, so applications do not need
-        to convert byte counts into percentages.
-      </p>
-
-      <p>
-        The example below demonstrates 750 KB
-        uploaded from a 1 MB file.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar
-          :value="750000"
-          :max="1000000"
-          label="Uploading document.pdf"
-        />
-
-        <span class="docs-progress-detail">
-          750 KB of 1 MB uploaded
-        </span>
-      </div>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ uploadCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Variants
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
-
-      <p>
-        Choose between Glass and Solid.
-      </p>
-
-      <p>
-        Glass is the default and uses MizuUI's
-        shared frosted material for the track.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-stack">
-        <div class="docs-progress-example">
-          <h4>Glass</h4>
-
-          <ProgressBar
-            :value="65"
-            variant="glass"
-          />
+          <p>
+            The default appearance uses the Mizu
+            gradient inside a frosted-glass track.
+          </p>
         </div>
 
-        <div class="docs-progress-example">
-          <h4>Solid</h4>
+        <pre class="docs-progress-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-          <ProgressBar
-            :value="65"
-            variant="solid"
-          />
-        </div>
-      </div>
-    </div>
+      <!-- ======================================
+           Default
+           ====================================== -->
 
-    <pre class="docs-progress-code"><code>{{ glassCode }}</code></pre>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default</h3>
 
-    <pre class="docs-progress-code"><code>{{ solidCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Sizes
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
-
-      <p>
-        ProgressBar supports small, medium and large
-        track heights.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-stack">
-        <div
-          v-for="size in sizes"
-          :key="size.value"
-          class="docs-progress-example"
-        >
-          <h4>{{ size.label }}</h4>
-
-          <ProgressBar
-            :value="65"
-            :size="size.value"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ======================================
-       Colours
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
-
-      <p>
-        ProgressBar uses MizuUI's eleven
-        official colour tokens.
-      </p>
-
-      <p>
-        Mizu uses the brand gradient, while
-        the other colours use their corresponding
-        solid values.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-colour-grid">
-        <div
-          v-for="colour in colours"
-          :key="colour.value"
-          class="docs-progress-colour"
-        >
-          <span>{{ colour.label }}</span>
-
-          <ProgressBar
-            :value="70"
-            :color="colour.value"
-            :show-value="false"
-          />
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ colourCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Labels
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Labels</h3>
-
-      <p>
-        Use label to describe the operation
-        being measured.
-      </p>
-
-      <p>
-        The percentage is displayed alongside
-        the label by default.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar
-          :value="72"
-          label="Uploading files"
-        />
-
-        <ProgressBar
-          :value="35"
-          label="Processing records"
-          color="blue"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ labelCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Hide Percentage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Hide Percentage</h3>
-
-      <p>
-        Set showValue to false when the
-        percentage should not be displayed.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar
-          :value="65"
-          :show-value="false"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-progress-code"><code>{{ hiddenValueCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Striped
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Striped</h3>
-
-      <p>
-        Enable striped to add a subtle
-        diagonal pattern to the progress fill.
-      </p>
-
-      <p>
-        When animated is enabled, the stripes
-        move continuously.
-      </p>
-
-      <p>
-        Disable animated to display static stripes
-        without a width transition.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-progress-stack">
-        <div class="docs-progress-example">
-          <h4>Animated Stripes</h4>
-
-          <ProgressBar
-            :value="70"
-            striped
-            animated
-          />
+          <p>
+            The default ProgressBar displays a
+            percentage above a frosted-glass track.
+          </p>
         </div>
 
-        <div class="docs-progress-example">
-          <h4>Static Stripes</h4>
-
-          <ProgressBar
-            :value="70"
-            striped
-            :animated="false"
-          />
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar :value="65" />
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <pre class="docs-progress-code"><code>{{ stripedCode }}</code></pre>
+      <!-- ======================================
+           Interactive Progress
+           ====================================== -->
 
-    <pre class="docs-progress-code"><code>{{ staticStripedCode }}</code></pre>
-  </section>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interactive Progress</h3>
 
+          <p>
+            ProgressBar is controlled by its value property.
+            Updating the value smoothly adjusts the fill.
+          </p>
 
-  <!-- ======================================
-       Indeterminate
-       ====================================== -->
+          <p>
+            Use the buttons below to test the transition.
+          </p>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Indeterminate</h3>
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar
+              :value="progress"
+              label="Processing"
+            />
 
-      <p>
-        Use indeterminate when progress cannot
-        be measured accurately.
-      </p>
+            <div class="docs-progress-actions">
+              <Button
+                label="Decrease"
+                color="gray"
+                @click="decreaseProgress"
+              />
 
-      <p>
-        The fill sweeps across the track without
-        displaying a numeric percentage.
-      </p>
+              <Button
+                label="Increase"
+                color="mizu"
+                @click="increaseProgress"
+              />
 
-      <p>
-        This is useful when waiting for a server
-        response or performing an operation
-        with an unknown duration.
-      </p>
-    </div>
+              <Button
+                label="Reset"
+                color="gray"
+                @click="resetProgress"
+              />
+            </div>
+          </div>
+        </div>
 
-    <div class="docs-preview">
-      <div class="docs-progress-feature">
-        <ProgressBar indeterminate />
+        <pre class="docs-progress-code"><code>{{ interactiveCode }}</code></pre>
+      </section>
 
-        <ProgressBar
-          indeterminate
-          color="blue"
-          label="Connecting..."
-        />
-      </div>
-    </div>
+      <!-- ======================================
+           Custom Maximum
+           ====================================== -->
 
-    <pre class="docs-progress-code"><code>{{ indeterminateCode }}</code></pre>
-  </section>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Custom Maximum</h3>
 
+          <p>
+            ProgressBar supports values beyond percentages
+            using the max property.
+          </p>
 
-  <!-- ======================================
-       Accessibility
-       ====================================== -->
+          <p>
+            The displayed percentage is calculated
+            automatically from value and max.
+          </p>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+          <p>
+            This is useful for processing records,
+            tracking completed steps and measuring
+            other operations with a known total.
+          </p>
+        </div>
 
-      <p>
-        ProgressBar uses role="progressbar"
-        and exposes the current value to
-        assistive technologies.
-      </p>
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar
+              :value="completedItems"
+              :max="totalItems"
+              label="Processing records"
+            />
 
-      <p>
-        The aria-valuenow and aria-valuemax
-        attributes reflect the actual progress
-        values, including custom maximums.
-      </p>
+            <span class="docs-progress-detail">
+              {{ completedItems }} of {{ totalItems }}
+              records processed
+            </span>
 
-      <p>
-        The aria-valuetext attribute provides
-        the calculated percentage.
-      </p>
+            <div class="docs-progress-actions">
+              <Button
+                label="Decrease"
+                color="gray"
+                @click="decreaseItems"
+              />
 
-      <p>
-        Indeterminate progress does not expose
-        a numeric value.
-      </p>
+              <Button
+                label="Increase"
+                color="mizu"
+                @click="increaseItems"
+              />
 
-      <p>
-        The component respects reduced-motion
-        preferences by disabling continuous
-        animations and width transitions.
-      </p>
-    </div>
-  </section>
+              <Button
+                label="Reset"
+                color="gray"
+                @click="resetItems"
+              />
+            </div>
+          </div>
+        </div>
 
+        <pre class="docs-progress-code"><code>{{ maximumCode }}</code></pre>
 
-  <!-- ======================================
-       Properties
-       ====================================== -->
+        <pre class="docs-progress-code"><code>{{ interactiveMaximumCode }}</code></pre>
+      </section>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+      <!-- ======================================
+           File Upload Progress
+           ====================================== -->
 
-      <p>
-        Available properties for the ProgressBar component.
-      </p>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>File Upload Progress</h3>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+          <p>
+            ProgressBar can accept uploaded bytes and
+            total file size directly.
+          </p>
 
-        <tbody>
-          <tr>
-            <td>value</td>
-            <td>Number</td>
-            <td>0</td>
-            <td>
-              Current progress value, clamped between
-              zero and max
-            </td>
-          </tr>
+          <p>
+            The component calculates the percentage
+            automatically, so applications do not need
+            to convert byte counts into percentages.
+          </p>
 
-          <tr>
-            <td>max</td>
-            <td>Number</td>
-            <td>100</td>
-            <td>
-              Maximum progress value. Must be greater
-              than zero. The displayed percentage is
-              calculated as value / max × 100.
-            </td>
-          </tr>
+          <p>
+            The example below demonstrates 750 KB
+            uploaded from a 1 MB file.
+          </p>
+        </div>
 
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>glass or solid</td>
-          </tr>
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar
+              :value="750000"
+              :max="1000000"
+              label="Uploading document.pdf"
+            />
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>mizu</td>
-            <td>
-              mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+            <span class="docs-progress-detail">
+              750 KB of 1 MB uploaded
+            </span>
+          </div>
+        </div>
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
+        <pre class="docs-progress-code"><code>{{ uploadCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>showValue</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>
-              Displays the calculated percentage
-              above the track
-            </td>
-          </tr>
+      <!-- ======================================
+           Variants
+           ====================================== -->
 
-          <tr>
-            <td>label</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Optional progress description</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Variants</h3>
 
-          <tr>
-            <td>indeterminate</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>
-              Displays progress without a numeric value
-            </td>
-          </tr>
+          <p>
+            Choose between Glass and Solid.
+          </p>
 
-          <tr>
-            <td>striped</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Adds diagonal stripes to the fill</td>
-          </tr>
+          <p>
+            Glass is the default and uses MizuUI's
+            shared frosted material for the track.
+          </p>
+        </div>
 
-          <tr>
-            <td>animated</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>
-              Animates stripes and value changes
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-progress-stack">
+            <div class="docs-progress-example">
+              <h4>Glass</h4>
+
+              <ProgressBar
+                :value="65"
+                variant="glass"
+              />
+            </div>
+
+            <div class="docs-progress-example">
+              <h4>Solid</h4>
+
+              <ProgressBar
+                :value="65"
+                variant="solid"
+              />
+            </div>
+          </div>
+        </div>
+
+        <pre class="docs-progress-code"><code>{{ glassCode }}</code></pre>
+
+        <pre class="docs-progress-code"><code>{{ solidCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Sizes
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
+
+          <p>
+            ProgressBar supports small, medium and large
+            track heights.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-progress-stack">
+            <div
+              v-for="size in sizes"
+              :key="size.value"
+              class="docs-progress-example"
+            >
+              <h4>{{ size.label }}</h4>
+
+              <ProgressBar
+                :value="65"
+                :size="size.value"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Colours
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
+
+          <p>
+            ProgressBar uses MizuUI's eleven
+            official colour tokens.
+          </p>
+
+          <p>
+            Mizu uses the brand gradient, while
+            the other colours use their corresponding
+            solid values.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-progress-colour-grid">
+            <div
+              v-for="colour in colours"
+              :key="colour.value"
+              class="docs-progress-colour"
+            >
+              <span>{{ colour.label }}</span>
+
+              <ProgressBar
+                :value="70"
+                :color="colour.value"
+                :show-value="false"
+              />
+            </div>
+          </div>
+        </div>
+
+        <pre class="docs-progress-code"><code>{{ colourCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Labels
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Labels</h3>
+
+          <p>
+            Use label to describe the operation
+            being measured.
+          </p>
+
+          <p>
+            The percentage is displayed alongside
+            the label by default.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar
+              :value="72"
+              label="Uploading files"
+            />
+
+            <ProgressBar
+              :value="35"
+              label="Processing records"
+              color="blue"
+            />
+          </div>
+        </div>
+
+        <pre class="docs-progress-code"><code>{{ labelCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Hide Percentage
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Hide Percentage</h3>
+
+          <p>
+            Set showValue to false when the
+            percentage should not be displayed.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar
+              :value="65"
+              :show-value="false"
+            />
+          </div>
+        </div>
+
+        <pre class="docs-progress-code"><code>{{ hiddenValueCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Striped
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Striped</h3>
+
+          <p>
+            Enable striped to add a subtle
+            diagonal pattern to the progress fill.
+          </p>
+
+          <p>
+            When animated is enabled, the stripes
+            move continuously.
+          </p>
+
+          <p>
+            Disable animated to display static stripes
+            without a width transition.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-progress-stack">
+            <div class="docs-progress-example">
+              <h4>Animated Stripes</h4>
+
+              <ProgressBar
+                :value="70"
+                striped
+                animated
+              />
+            </div>
+
+            <div class="docs-progress-example">
+              <h4>Static Stripes</h4>
+
+              <ProgressBar
+                :value="70"
+                striped
+                :animated="false"
+              />
+            </div>
+          </div>
+        </div>
+
+        <pre class="docs-progress-code"><code>{{ stripedCode }}</code></pre>
+
+        <pre class="docs-progress-code"><code>{{ staticStripedCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Indeterminate
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Indeterminate</h3>
+
+          <p>
+            Use indeterminate when progress cannot
+            be measured accurately.
+          </p>
+
+          <p>
+            The fill sweeps across the track without
+            displaying a numeric percentage.
+          </p>
+
+          <p>
+            This is useful when waiting for a server
+            response or performing an operation
+            with an unknown duration.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-progress-feature">
+            <ProgressBar indeterminate />
+
+            <ProgressBar
+              indeterminate
+              color="blue"
+              label="Connecting..."
+            />
+          </div>
+        </div>
+
+        <pre class="docs-progress-code"><code>{{ indeterminateCode }}</code></pre>
+      </section>
+    </template>
+
+    <template #api>
+      <!-- ======================================
+           Properties
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for the ProgressBar component.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>value</td>
+                <td>Number</td>
+                <td>0</td>
+                <td>
+                  Current progress value, clamped between
+                  zero and max
+                </td>
+              </tr>
+
+              <tr>
+                <td>max</td>
+                <td>Number</td>
+                <td>100</td>
+                <td>
+                  Maximum progress value. Must be greater
+                  than zero. The displayed percentage is
+                  calculated as value / max × 100.
+                </td>
+              </tr>
+
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>glass or solid</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>mizu</td>
+                <td>
+                  mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
+
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
+
+              <tr>
+                <td>showValue</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>
+                  Displays the calculated percentage
+                  above the track
+                </td>
+              </tr>
+
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Optional progress description</td>
+              </tr>
+
+              <tr>
+                <td>indeterminate</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>
+                  Displays progress without a numeric value
+                </td>
+              </tr>
+
+              <tr>
+                <td>striped</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Adds diagonal stripes to the fill</td>
+              </tr>
+
+              <tr>
+                <td>animated</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>
+                  Animates stripes and value changes
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <template #accessibility>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
+
+          <p>
+            ProgressBar uses role="progressbar"
+            and exposes the current value to
+            assistive technologies.
+          </p>
+
+          <p>
+            The aria-valuenow and aria-valuemax
+            attributes reflect the actual progress
+            values, including custom maximums.
+          </p>
+
+          <p>
+            The aria-valuetext attribute provides
+            the calculated percentage.
+          </p>
+
+          <p>
+            Indeterminate progress does not expose
+            a numeric value.
+          </p>
+
+          <p>
+            The component respects reduced-motion
+            preferences by disabling continuous
+            animations and width transitions.
+          </p>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 

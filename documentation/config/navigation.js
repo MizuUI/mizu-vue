@@ -258,6 +258,23 @@ export const navigation = [
   },
 
   /* ========================================
+     Icons
+     ======================================== */
+
+  {
+    key: 'icons',
+    label: 'Icons',
+    icon: 'star',
+    items: [
+      {
+        key: 'icon',
+        label: 'Icon',
+        to: '/components/icon',
+      },
+    ],
+  },
+
+  /* ========================================
      Media
      ======================================== */
 
@@ -266,11 +283,6 @@ export const navigation = [
     label: 'Media',
     icon: 'image',
     items: [
-      {
-        key: 'icon',
-        label: 'Icon',
-        to: '/components/icon',
-      },
       {
         key: 'image',
         label: 'Image',

@@ -1,5 +1,6 @@
 <script setup>
 import { Skeleton } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 
 /* ==========================================
@@ -191,667 +192,650 @@ const tableCode = `<div class="table-loading">
 
 
 <template>
-  <!-- ======================================
-       Introduction
-       ====================================== -->
-
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Skeleton
-    </div>
-
-    <h2>Skeleton</h2>
-
-    <p>
-      Create elegant loading placeholders using
-      MizuUI's lightweight Skeleton component.
-    </p>
-
-    <p>
-      Skeleton supports different shapes, sizes,
-      colours, animations and the shared
-      frosted-glass material.
-    </p>
-
-    <p>
-      Combine multiple Skeleton components to
-      represent the structure of content while
-      an application loads data.
-    </p>
-  </section>
-
-
-  <!-- ======================================
-       Usage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="Skeleton">
+    <template #description>
       <p>
-        Import Skeleton from MizuUI and place it
-        wherever content is temporarily unavailable.
+        Create elegant loading placeholders using
+        MizuUI's lightweight Skeleton component.
       </p>
 
       <p>
-        The default appearance is a single text
-        placeholder with a subtle shimmer animation.
-      </p>
-    </div>
-
-    <pre class="docs-skeleton-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Default
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default</h3>
-
-      <p>
-        The default Skeleton represents a line
-        of text and uses MizuUI's signature
-        colour with a subtle shimmer.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-feature">
-        <Skeleton />
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ======================================
-       Variants
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
-
-      <p>
-        Choose between Text, Rectangle,
-        Rounded and Circle.
-      </p>
-
-      <p>
-        Each variant provides a different shape
-        suitable for representing content
-        before it becomes available.
-      </p>
-    </div>
-
-    <div class="docs-skeleton-grid">
-      <div
-        v-for="variant in variants"
-        :key="variant.value"
-        class="docs-skeleton-card"
-      >
-        <div class="docs-skeleton-card__visual">
-          <Skeleton
-            :variant="variant.value"
-            :width="
-              variant.value === 'circle'
-                ? '3.5rem'
-                : '100%'
-            "
-            :height="
-              variant.value === 'text'
-                ? ''
-                : variant.value === 'circle'
-                  ? ''
-                  : '4rem'
-            "
-          />
-        </div>
-
-        <h4>{{ variant.label }}</h4>
-
-        <p>{{ variant.description }}</p>
-      </div>
-    </div>
-
-    <pre class="docs-skeleton-code"><code>{{ variantsCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Sizes
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
-
-      <p>
-        Skeleton supports small, medium and large
-        sizes for text placeholders.
-      </p>
-
-      <p>
-        For other shapes, use width and height
-        to control their dimensions.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-stack">
-        <div
-          v-for="size in sizes"
-          :key="size.value"
-          class="docs-skeleton-size-row"
-        >
-          <span class="docs-skeleton-label">
-            {{ size.label }}
-          </span>
-
-          <div class="docs-skeleton-size-example">
-            <Skeleton
-              :size="size.value"
-              width="80%"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ======================================
-       Multiple Lines
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Multiple Lines</h3>
-
-      <p>
-        Use count to generate multiple
-        identical placeholders.
-      </p>
-
-      <p>
-        This is useful for paragraphs,
-        descriptions and lists of loading content.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-feature">
-        <Skeleton
-          :count="4"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-skeleton-code"><code>{{ countCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Custom Dimensions
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Custom Dimensions</h3>
-
-      <p>
-        Use width and height to create placeholders
-        for images, cards and other interface elements.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-feature">
-        <Skeleton
-          variant="rounded"
-          width="100%"
-          height="12rem"
-        />
-      </div>
-    </div>
-
-    <pre class="docs-skeleton-code"><code>{{ dimensionsCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Colours
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
-
-      <p>
-        Skeleton uses the same eleven named
-        colours as the rest of MizuUI.
-      </p>
-
-      <p>
-        All colours reference the shared design
-        tokens rather than component-specific
-        colour values.
-      </p>
-
-      <p>
-        Colour treatments are deliberately subtle
-        so placeholders remain visually secondary
-        to loaded content.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-colour-grid">
-        <div
-          v-for="colour in colours"
-          :key="colour.value"
-          class="docs-skeleton-colour"
-        >
-          <span class="docs-skeleton-colour__label">
-            {{ colour.label }}
-          </span>
-
-          <Skeleton
-            :color="colour.value"
-            variant="rounded"
-            height="3rem"
-          />
-        </div>
-      </div>
-    </div>
-
-    <pre class="docs-skeleton-code"><code>{{ colourCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Glass
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Glass</h3>
-
-      <p>
-        Enable glass to apply MizuUI's shared
+        Skeleton supports different shapes, sizes,
+        colours, animations and the shared
         frosted-glass material.
       </p>
 
       <p>
-        The glass treatment uses the same
-        underlying material tokens as other
-        MizuUI components.
+        Combine multiple Skeleton components to
+        represent the structure of content while
+        an application loads data.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <div class="docs-skeleton-glass-grid">
-        <div class="docs-skeleton-option">
-          <Skeleton
-            variant="rounded"
-            glass
-            height="5rem"
-          />
+    <template #examples>
+      <!-- ======================================
+           Usage
+           ====================================== -->
 
-          <span>Default Glass</span>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
+
+          <p>
+            Import Skeleton from MizuUI and place it
+            wherever content is temporarily unavailable.
+          </p>
+
+          <p>
+            The default appearance is a single text
+            placeholder with a subtle shimmer animation.
+          </p>
         </div>
 
-        <div class="docs-skeleton-option">
-          <Skeleton
-            variant="rounded"
-            color="mizu"
-            glass
-            height="5rem"
-          />
+        <pre class="docs-skeleton-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-          <span>Mizu Glass</span>
+      <!-- ======================================
+           Default
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default</h3>
+
+          <p>
+            The default Skeleton represents a line
+            of text and uses MizuUI's signature
+            colour with a subtle shimmer.
+          </p>
         </div>
 
-        <div class="docs-skeleton-option">
-          <Skeleton
-            variant="rounded"
-            color="purple"
-            glass
-            height="5rem"
-          />
+        <div class="docs-preview">
+          <div class="docs-skeleton-feature">
+            <Skeleton />
+          </div>
+        </div>
+      </section>
 
-          <span>Purple Glass</span>
+      <!-- ======================================
+           Variants
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Variants</h3>
+
+          <p>
+            Choose between Text, Rectangle,
+            Rounded and Circle.
+          </p>
+
+          <p>
+            Each variant provides a different shape
+            suitable for representing content
+            before it becomes available.
+          </p>
         </div>
 
-        <div class="docs-skeleton-option">
-          <Skeleton
-            variant="rounded"
-            color="cyan"
-            glass
-            height="5rem"
-          />
+        <div class="docs-skeleton-grid">
+          <div
+            v-for="variant in variants"
+            :key="variant.value"
+            class="docs-skeleton-card"
+          >
+            <div class="docs-skeleton-card__visual">
+              <Skeleton
+                :variant="variant.value"
+                :width="
+                  variant.value === 'circle'
+                    ? '3.5rem'
+                    : '100%'
+                "
+                :height="
+                  variant.value === 'text'
+                    ? ''
+                    : variant.value === 'circle'
+                      ? ''
+                      : '4rem'
+                "
+              />
+            </div>
 
-          <span>Cyan Glass</span>
-        </div>
-      </div>
-    </div>
+            <h4>{{ variant.label }}</h4>
 
-    <pre class="docs-skeleton-code"><code>{{ glassCode }}</code></pre>
-  </section>
-
-
-  <!-- ======================================
-       Glass with Colours
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Glass with Colours</h3>
-
-      <p>
-        Combine glass with any colour from
-        MizuUI's shared palette.
-      </p>
-
-      <p>
-        The colour provides a subtle tint
-        while the glass appearance uses
-        the shared frosted material.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-colour-grid">
-        <div
-          v-for="colour in colours"
-          :key="colour.value"
-          class="docs-skeleton-colour"
-        >
-          <span class="docs-skeleton-colour__label">
-            {{ colour.label }}
-          </span>
-
-          <Skeleton
-            :color="colour.value"
-            variant="rounded"
-            glass
-            height="3rem"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ======================================
-       Animations
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Animations</h3>
-
-      <p>
-        Skeleton supports Shimmer, Pulse
-        and a static appearance.
-      </p>
-
-      <p>
-        Shimmer is the default animation.
-      </p>
-    </div>
-
-    <div class="docs-skeleton-grid">
-      <div
-        v-for="animation in animations"
-        :key="animation.value"
-        class="docs-skeleton-card"
-      >
-        <div class="docs-skeleton-card__visual">
-          <Skeleton
-            variant="rounded"
-            :animation="animation.value"
-            height="4rem"
-          />
+            <p>{{ variant.description }}</p>
+          </div>
         </div>
 
-        <h4>{{ animation.label }}</h4>
+        <pre class="docs-skeleton-code"><code>{{ variantsCode }}</code></pre>
+      </section>
 
-        <p>{{ animation.description }}</p>
-      </div>
-    </div>
+      <!-- ======================================
+           Sizes
+           ====================================== -->
 
-    <pre class="docs-skeleton-code"><code>{{ animationCode }}</code></pre>
-  </section>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
 
+          <p>
+            Skeleton supports small, medium and large
+            sizes for text placeholders.
+          </p>
 
-  <!-- ======================================
-       Profile Loading
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Profile Loading</h3>
-
-      <p>
-        Combine a circular Skeleton with
-        text placeholders to represent
-        a loading user profile.
-      </p>
-
-      <p>
-        No specialised profile component
-        is required.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-skeleton-profile">
-        <Skeleton
-          variant="circle"
-          width="3.5rem"
-        />
-
-        <div class="docs-skeleton-profile__details">
-          <Skeleton width="65%" />
-          <Skeleton
-            width="40%"
-            size="sm"
-          />
+          <p>
+            For other shapes, use width and height
+            to control their dimensions.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <pre class="docs-skeleton-code"><code>{{ profileCode }}</code></pre>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-skeleton-stack">
+            <div
+              v-for="size in sizes"
+              :key="size.value"
+              class="docs-skeleton-size-row"
+            >
+              <span class="docs-skeleton-label">
+                {{ size.label }}
+              </span>
 
+              <div class="docs-skeleton-size-example">
+                <Skeleton
+                  :size="size.value"
+                  width="80%"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <!-- ======================================
-       Card Loading
-       ====================================== -->
+      <!-- ======================================
+           Multiple Lines
+           ====================================== -->
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Card Loading</h3>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Multiple Lines</h3>
 
-      <p>
-        Skeleton components can be composed
-        to represent a card containing an
-        image, title and description.
-      </p>
+          <p>
+            Use count to generate multiple
+            identical placeholders.
+          </p>
 
-      <p>
-        The layout remains independent of
-        the Skeleton component itself.
-      </p>
-    </div>
+          <p>
+            This is useful for paragraphs,
+            descriptions and lists of loading content.
+          </p>
+        </div>
 
-    <div class="docs-preview">
-      <div class="docs-skeleton-card-layout">
-        <Skeleton
-          variant="rounded"
-          height="10rem"
-        />
+        <div class="docs-preview">
+          <div class="docs-skeleton-feature">
+            <Skeleton
+              :count="4"
+            />
+          </div>
+        </div>
 
-        <Skeleton width="75%" />
+        <pre class="docs-skeleton-code"><code>{{ countCode }}</code></pre>
+      </section>
 
-        <Skeleton
-          :count="3"
-          size="sm"
-        />
-      </div>
-    </div>
+      <!-- ======================================
+           Custom Dimensions
+           ====================================== -->
 
-    <pre class="docs-skeleton-code"><code>{{ cardCode }}</code></pre>
-  </section>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Custom Dimensions</h3>
 
+          <p>
+            Use width and height to create placeholders
+            for images, cards and other interface elements.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Table Loading
-       ====================================== -->
+        <div class="docs-preview">
+          <div class="docs-skeleton-feature">
+            <Skeleton
+              variant="rounded"
+              width="100%"
+              height="12rem"
+            />
+          </div>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Table Loading</h3>
+        <pre class="docs-skeleton-code"><code>{{ dimensionsCode }}</code></pre>
+      </section>
 
-      <p>
-        Use repeated Skeleton components
-        to represent loading rows in a
-        table or data list.
-      </p>
-    </div>
+      <!-- ======================================
+           Colours
+           ====================================== -->
 
-    <div class="docs-preview">
-      <div class="docs-skeleton-table">
-        <Skeleton
-          v-for="row in 5"
-          :key="row"
-          variant="rounded"
-          height="2.5rem"
-        />
-      </div>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-    <pre class="docs-skeleton-code"><code>{{ tableCode }}</code></pre>
-  </section>
+          <p>
+            Skeleton uses the same eleven named
+            colours as the rest of MizuUI.
+          </p>
 
+          <p>
+            All colours reference the shared design
+            tokens rather than component-specific
+            colour values.
+          </p>
 
-  <!-- ======================================
-       Accessibility
-       ====================================== -->
+          <p>
+            Colour treatments are deliberately subtle
+            so placeholders remain visually secondary
+            to loaded content.
+          </p>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+        <div class="docs-preview">
+          <div class="docs-skeleton-colour-grid">
+            <div
+              v-for="colour in colours"
+              :key="colour.value"
+              class="docs-skeleton-colour"
+            >
+              <span class="docs-skeleton-colour__label">
+                {{ colour.label }}
+              </span>
 
-      <p>
-        Skeleton is decorative and is hidden
-        from assistive technologies.
-      </p>
+              <Skeleton
+                :color="colour.value"
+                variant="rounded"
+                height="3rem"
+              />
+            </div>
+          </div>
+        </div>
 
-      <p>
-        Applications should provide an accessible
-        loading status separately when necessary.
-      </p>
+        <pre class="docs-skeleton-code"><code>{{ colourCode }}</code></pre>
+      </section>
 
-      <p>
-        Skeleton also respects the user's
-        reduced-motion preference.
-      </p>
-    </div>
-  </section>
+      <!-- ======================================
+           Glass
+           ====================================== -->
 
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Glass</h3>
 
-  <!-- ======================================
-       Properties
-       ====================================== -->
+          <p>
+            Enable glass to apply MizuUI's shared
+            frosted-glass material.
+          </p>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+          <p>
+            The glass treatment uses the same
+            underlying material tokens as other
+            MizuUI components.
+          </p>
+        </div>
 
-      <p>
-        Available properties for the Skeleton component.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <div class="docs-skeleton-glass-grid">
+            <div class="docs-skeleton-option">
+              <Skeleton
+                variant="rounded"
+                glass
+                height="5rem"
+              />
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+              <span>Default Glass</span>
+            </div>
 
-        <tbody>
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>text</td>
-            <td>text, rectangle, rounded or circle</td>
-          </tr>
+            <div class="docs-skeleton-option">
+              <Skeleton
+                variant="rounded"
+                color="mizu"
+                glass
+                height="5rem"
+              />
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
+              <span>Mizu Glass</span>
+            </div>
 
-          <tr>
-            <td>width</td>
-            <td>String</td>
-            <td>100%</td>
-            <td>CSS width of each placeholder</td>
-          </tr>
+            <div class="docs-skeleton-option">
+              <Skeleton
+                variant="rounded"
+                color="purple"
+                glass
+                height="5rem"
+              />
 
-          <tr>
-            <td>height</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Optional CSS height override</td>
-          </tr>
+              <span>Purple Glass</span>
+            </div>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>mizu</td>
-            <td>
-              mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+            <div class="docs-skeleton-option">
+              <Skeleton
+                variant="rounded"
+                color="cyan"
+                glass
+                height="5rem"
+              />
 
-          <tr>
-            <td>glass</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Enables the shared frosted-glass appearance</td>
-          </tr>
+              <span>Cyan Glass</span>
+            </div>
+          </div>
+        </div>
 
-          <tr>
-            <td>animation</td>
-            <td>String</td>
-            <td>shimmer</td>
-            <td>shimmer, pulse or none</td>
-          </tr>
+        <pre class="docs-skeleton-code"><code>{{ glassCode }}</code></pre>
+      </section>
 
-          <tr>
-            <td>count</td>
-            <td>Number</td>
-            <td>1</td>
-            <td>Number of placeholders, from 1 to 20</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+      <!-- ======================================
+           Glass with Colours
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Glass with Colours</h3>
+
+          <p>
+            Combine glass with any colour from
+            MizuUI's shared palette.
+          </p>
+
+          <p>
+            The colour provides a subtle tint
+            while the glass appearance uses
+            the shared frosted material.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-skeleton-colour-grid">
+            <div
+              v-for="colour in colours"
+              :key="colour.value"
+              class="docs-skeleton-colour"
+            >
+              <span class="docs-skeleton-colour__label">
+                {{ colour.label }}
+              </span>
+
+              <Skeleton
+                :color="colour.value"
+                variant="rounded"
+                glass
+                height="3rem"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           Animations
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Animations</h3>
+
+          <p>
+            Skeleton supports Shimmer, Pulse
+            and a static appearance.
+          </p>
+
+          <p>
+            Shimmer is the default animation.
+          </p>
+        </div>
+
+        <div class="docs-skeleton-grid">
+          <div
+            v-for="animation in animations"
+            :key="animation.value"
+            class="docs-skeleton-card"
+          >
+            <div class="docs-skeleton-card__visual">
+              <Skeleton
+                variant="rounded"
+                :animation="animation.value"
+                height="4rem"
+              />
+            </div>
+
+            <h4>{{ animation.label }}</h4>
+
+            <p>{{ animation.description }}</p>
+          </div>
+        </div>
+
+        <pre class="docs-skeleton-code"><code>{{ animationCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Profile Loading
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Profile Loading</h3>
+
+          <p>
+            Combine a circular Skeleton with
+            text placeholders to represent
+            a loading user profile.
+          </p>
+
+          <p>
+            No specialised profile component
+            is required.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-skeleton-profile">
+            <Skeleton
+              variant="circle"
+              width="3.5rem"
+            />
+
+            <div class="docs-skeleton-profile__details">
+              <Skeleton width="65%" />
+              <Skeleton
+                width="40%"
+                size="sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        <pre class="docs-skeleton-code"><code>{{ profileCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Card Loading
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Card Loading</h3>
+
+          <p>
+            Skeleton components can be composed
+            to represent a card containing an
+            image, title and description.
+          </p>
+
+          <p>
+            The layout remains independent of
+            the Skeleton component itself.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-skeleton-card-layout">
+            <Skeleton
+              variant="rounded"
+              height="10rem"
+            />
+
+            <Skeleton width="75%" />
+
+            <Skeleton
+              :count="3"
+              size="sm"
+            />
+          </div>
+        </div>
+
+        <pre class="docs-skeleton-code"><code>{{ cardCode }}</code></pre>
+      </section>
+
+      <!-- ======================================
+           Table Loading
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Table Loading</h3>
+
+          <p>
+            Use repeated Skeleton components
+            to represent loading rows in a
+            table or data list.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-skeleton-table">
+            <Skeleton
+              v-for="row in 5"
+              :key="row"
+              variant="rounded"
+              height="2.5rem"
+            />
+          </div>
+        </div>
+
+        <pre class="docs-skeleton-code"><code>{{ tableCode }}</code></pre>
+      </section>
+    </template>
+
+    <template #api>
+      <!-- ======================================
+           Properties
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for the Skeleton component.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>text</td>
+                <td>text, rectangle, rounded or circle</td>
+              </tr>
+
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
+
+              <tr>
+                <td>width</td>
+                <td>String</td>
+                <td>100%</td>
+                <td>CSS width of each placeholder</td>
+              </tr>
+
+              <tr>
+                <td>height</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Optional CSS height override</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>mizu</td>
+                <td>
+                  mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
+
+              <tr>
+                <td>glass</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Enables the shared frosted-glass appearance</td>
+              </tr>
+
+              <tr>
+                <td>animation</td>
+                <td>String</td>
+                <td>shimmer</td>
+                <td>shimmer, pulse or none</td>
+              </tr>
+
+              <tr>
+                <td>count</td>
+                <td>Number</td>
+                <td>1</td>
+                <td>Number of placeholders, from 1 to 20</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <template #accessibility>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
+
+          <p>
+            Skeleton is decorative and is hidden
+            from assistive technologies.
+          </p>
+
+          <p>
+            Applications should provide an accessible
+            loading status separately when necessary.
+          </p>
+
+          <p>
+            Skeleton also respects the user's
+            reduced-motion preference.
+          </p>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 

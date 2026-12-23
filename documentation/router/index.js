@@ -14,7 +14,7 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: () => import('../pages/Home.vue'),
+    component: () => import('../views/Home.vue'),
   },
 
   {
@@ -288,8 +288,11 @@ const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes,
 
-  scrollBehavior() {
-    return { top: 0 }
+  scrollBehavior(to, from, savedPosition) {
+    // Switching doc tabs only changes the query, so keep the scroll position.
+    if (to.path === from.path) return false
+
+    return savedPosition || { top: 0 }
   },
 })
 

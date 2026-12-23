@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { SplitButton } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 const colors = [
   'glass',
   'mizu',
@@ -91,391 +92,390 @@ function handleItemSelect(item) {
 </script>
 
 <template>
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / SplitButton
-    </div>
-
-    <h2>SplitButton</h2>
-
-    <p>
-      A combined action button with a dropdown menu.
-      The main button performs the primary action, while the
-      dropdown displays developer-defined actions.
-      Supports MizuUI's glass styling, colours and SVG icons.
-    </p>
-  </section>
-
-  <!-- Default -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default Glass</h3>
-
+  <Documentation title="SplitButton">
+    <template #description>
       <p>
-        The main button performs an action immediately.
-        The dropdown arrow opens a menu of additional actions.
+        A combined action button with a dropdown menu.
+        The main button performs the primary action, while the
+        dropdown displays developer-defined actions.
+        Supports MizuUI's glass styling, colours and SVG icons.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <SplitButton
-        label="Save"
-        icon="mi mi-save"
-        :model="actions"
-        @click="handleMainClick('Save')"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+    <template #examples>
+      <!-- Default -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default Glass</h3>
 
-  <!-- Shape -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Shape</h3>
+          <p>
+            The main button performs an action immediately.
+            The dropdown arrow opens a menu of additional actions.
+          </p>
+        </div>
 
-      <p>
-        Choose between pill-shaped and softly rounded SplitButtons,
-        matching Button's shape options.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <SplitButton
+            label="Save"
+            icon="mi mi-save"
+            :model="actions"
+            @click="handleMainClick('Save')"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        label="Rounded"
-        color="blue"
-        :model="actions"
-        @click="handleMainClick('Rounded')"
-        @item-select="handleItemSelect"
-      />
+      <!-- Shape -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Shape</h3>
 
-      <SplitButton
-        label="Square"
-        color="blue"
-        :rounded="false"
-        :model="actions"
-        @click="handleMainClick('Square')"
-        @item-select="handleItemSelect"
-      />
+          <p>
+            Choose between pill-shaped and softly rounded SplitButtons,
+            matching Button's shape options.
+          </p>
+        </div>
 
-      <SplitButton
-        label="Square Mizu"
-        icon="mi mi-save"
-        color="mizu"
-        variant="solid"
-        :rounded="false"
-        :model="actions"
-        @click="handleMainClick('Square Mizu')"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+        <div class="docs-preview">
+          <SplitButton
+            label="Rounded"
+            color="blue"
+            :model="actions"
+            @click="handleMainClick('Rounded')"
+            @item-select="handleItemSelect"
+          />
 
-  <!-- Developer-defined actions -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Developer-defined Actions</h3>
+          <SplitButton
+            label="Square"
+            color="blue"
+            :rounded="false"
+            :model="actions"
+            @click="handleMainClick('Square')"
+            @item-select="handleItemSelect"
+          />
 
-      <p>
-        Menu items can contain custom properties such as record IDs.
-        Selecting an item returns the complete original object.
-      </p>
-    </div>
+          <SplitButton
+            label="Square Mizu"
+            icon="mi mi-save"
+            color="mizu"
+            variant="solid"
+            :rounded="false"
+            :model="actions"
+            @click="handleMainClick('Square Mizu')"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        label="Customer"
-        icon="mi mi-user"
-        color="blue"
-        :model="customerActions"
-        @click="handleMainClick('Open customer')"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+      <!-- Developer-defined actions -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Developer-defined Actions</h3>
 
-  <!-- Icons -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icons</h3>
+          <p>
+            Menu items can contain custom properties such as record IDs.
+            Selecting an item returns the complete original object.
+          </p>
+        </div>
 
-      <p>
-        The main button and menu items support MizuUI's SVG icons.
-        Use iconPos to place the main icon on the right.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <SplitButton
+            label="Customer"
+            icon="mi mi-user"
+            color="blue"
+            :model="customerActions"
+            @click="handleMainClick('Open customer')"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        label="Save"
-        icon="mi mi-save"
-        color="mizu"
-        variant="solid"
-        :model="actions"
-        @click="handleMainClick('Save')"
-        @item-select="handleItemSelect"
-      />
+      <!-- Icons -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icons</h3>
 
-      <SplitButton
-        label="Export"
-        icon="mi mi-download"
-        icon-pos="right"
-        color="green"
-        :model="actions"
-        @click="handleMainClick('Export')"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+          <p>
+            The main button and menu items support MizuUI's SVG icons.
+            Use iconPos to place the main icon on the right.
+          </p>
+        </div>
 
-  <!-- Colours -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+        <div class="docs-preview">
+          <SplitButton
+            label="Save"
+            icon="mi mi-save"
+            color="mizu"
+            variant="solid"
+            :model="actions"
+            @click="handleMainClick('Save')"
+            @item-select="handleItemSelect"
+          />
 
-      <p>
-        Glass is the default. Optional colours affect both buttons
-        and the dropdown menu highlights.
-      </p>
-    </div>
+          <SplitButton
+            label="Export"
+            icon="mi mi-download"
+            icon-pos="right"
+            color="green"
+            :model="actions"
+            @click="handleMainClick('Export')"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        v-for="color in colors"
-        :key="color"
-        :label="color"
-        :color="color"
-        :model="actions"
-        @click="handleMainClick(color)"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+      <!-- Colours -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-  <!-- Variants -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
+          <p>
+            Glass is the default. Optional colours affect both buttons
+            and the dropdown menu highlights.
+          </p>
+        </div>
 
-      <p>
-        Choose between glass, solid, outlined and text appearances.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <SplitButton
+            v-for="color in colors"
+            :key="color"
+            :label="color"
+            :color="color"
+            :model="actions"
+            @click="handleMainClick(color)"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        v-for="variant in variants"
-        :key="variant"
-        :label="variant"
-        :variant="variant"
-        color="mizu"
-        :model="actions"
-        @click="handleMainClick(variant)"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+      <!-- Variants -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Variants</h3>
 
-  <!-- Sizes -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
+          <p>
+            Choose between glass, solid, outlined and text appearances.
+          </p>
+        </div>
 
-      <p>
-        The same three sizes as Button.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <SplitButton
+            v-for="variant in variants"
+            :key="variant"
+            :label="variant"
+            :variant="variant"
+            color="mizu"
+            :model="actions"
+            @click="handleMainClick(variant)"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        v-for="size in sizes"
-        :key="size"
-        :label="size"
-        :size="size"
-        color="blue"
-        :model="actions"
-        @click="handleMainClick(size)"
-        @item-select="handleItemSelect"
-      />
-    </div>
-  </section>
+      <!-- Sizes -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
 
-  <!-- Disabled -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>States</h3>
+          <p>
+            The same three sizes as Button.
+          </p>
+        </div>
 
-      <p>
-        Disabled SplitButtons cannot perform actions or open menus.
-        Individual menu items can also be disabled.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <SplitButton
+            v-for="size in sizes"
+            :key="size"
+            :label="size"
+            :size="size"
+            color="blue"
+            :model="actions"
+            @click="handleMainClick(size)"
+            @item-select="handleItemSelect"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <SplitButton
-        label="Disabled"
-        icon="mi mi-lock"
-        color="gray"
-        :model="actions"
-        disabled
-      />
-    </div>
-  </section>
+      <!-- Disabled -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>States</h3>
 
-  <!-- Interaction -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interaction</h3>
+          <p>
+            Disabled SplitButtons cannot perform actions or open menus.
+            Individual menu items can also be disabled.
+          </p>
+        </div>
 
-      <p>
-        The main button emits click. Menu items emit item-select,
-        returning the complete original item object.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <SplitButton
+            label="Disabled"
+            icon="mi mi-lock"
+            color="gray"
+            :model="actions"
+            disabled
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <span class="docs-interaction" aria-live="polite">
-        {{ lastAction }}
-      </span>
-    </div>
-  </section>
+      <!-- Interaction -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interaction</h3>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+          <p>
+            The main button emits click. Menu items emit item-select,
+            returning the complete original item object.
+          </p>
+        </div>
 
-      <p>
-        Available properties for the SplitButton component.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <span class="docs-interaction" aria-live="polite">
+            {{ lastAction }}
+          </span>
+        </div>
+      </section>
+    </template>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
 
-        <tbody>
-          <tr>
-            <td>label</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Main button text</td>
-          </tr>
+          <p>
+            Available properties for the SplitButton component.
+          </p>
+        </div>
 
-          <tr>
-            <td>icon</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Main button SVG icon, e.g. mi mi-save</td>
-          </tr>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tr>
-            <td>iconPos</td>
-            <td>String</td>
-            <td>left</td>
-            <td>left or right</td>
-          </tr>
+            <tbody>
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Main button text</td>
+              </tr>
 
-          <tr>
-            <td>model</td>
-            <td>Array</td>
-            <td>[]</td>
-            <td>Developer-defined menu items</td>
-          </tr>
+              <tr>
+                <td>icon</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Main button SVG icon, e.g. mi mi-save</td>
+              </tr>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>
-              glass, mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+              <tr>
+                <td>iconPos</td>
+                <td>String</td>
+                <td>left</td>
+                <td>left or right</td>
+              </tr>
 
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>glass, solid, outlined or text</td>
-          </tr>
+              <tr>
+                <td>model</td>
+                <td>Array</td>
+                <td>[]</td>
+                <td>Developer-defined menu items</td>
+              </tr>
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>
+                  glass, mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
 
-          <tr>
-            <td>rounded</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>
-              Uses pill-shaped corners. Set to false for a
-              rectangle with softly rounded corners.
-            </td>
-          </tr>
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>glass, solid, outlined or text</td>
+              </tr>
 
-          <tr>
-            <td>disabled</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables both buttons</td>
-          </tr>
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
 
-          <tr>
-            <td>type</td>
-            <td>String</td>
-            <td>button</td>
-            <td>button, submit or reset</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <tr>
+                <td>rounded</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>
+                  Uses pill-shaped corners. Set to false for a
+                  rectangle with softly rounded corners.
+                </td>
+              </tr>
 
-  <!-- Events -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Events</h3>
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables both buttons</td>
+              </tr>
 
-      <p>
-        Events emitted by SplitButton.
-      </p>
-    </div>
+              <tr>
+                <td>type</td>
+                <td>String</td>
+                <td>button</td>
+                <td>button, submit or reset</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Payload</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+      <!-- Events -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Events</h3>
 
-        <tbody>
-          <tr>
-            <td>click</td>
-            <td>MouseEvent</td>
-            <td>Emitted when the primary button is clicked</td>
-          </tr>
+          <p>
+            Events emitted by SplitButton.
+          </p>
+        </div>
 
-          <tr>
-            <td>item-select</td>
-            <td>Object</td>
-            <td>Returns the complete selected menu item</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>click</td>
+                <td>MouseEvent</td>
+                <td>Emitted when the primary button is clicked</td>
+              </tr>
+
+              <tr>
+                <td>item-select</td>
+                <td>Object</td>
+                <td>Returns the complete selected menu item</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>

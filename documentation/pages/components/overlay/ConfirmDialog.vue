@@ -4,6 +4,7 @@ import {
   Button,
   ConfirmDialog,
 } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 /* ==========================================
    MizuUI - ConfirmDialog Documentation
@@ -166,513 +167,511 @@ const eventsCode = `<ConfirmDialog
 </script>
 
 <template>
-  <!-- ======================================
-       Introduction
-       ====================================== -->
-
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / ConfirmDialog
-    </div>
-
-    <h2>ConfirmDialog</h2>
-
-    <p>
-      Ask users to confirm important actions
-      before they are performed.
-    </p>
-
-    <p>
-      ConfirmDialog builds on MizuUI's Dialog
-      component and provides configurable
-      confirmation buttons, colours, icons,
-      loading states and custom content.
-    </p>
-
-    <p>
-      Use ConfirmDialog for destructive actions,
-      irreversible operations and decisions
-      that require explicit acknowledgement.
-    </p>
-  </section>
-
-  <!-- ======================================
-       Usage
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="ConfirmDialog">
+    <template #description>
       <p>
-        Import ConfirmDialog and control its
-        visibility using v-model:visible.
+        Ask users to confirm important actions
+        before they are performed.
       </p>
 
       <p>
-        Listen for the confirm event to perform
-        the requested action.
-      </p>
-    </div>
-
-    <pre class="docs-confirm-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Default
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default</h3>
-
-      <p>
-        The default confirmation uses MizuUI's
-        accent colour and provides Confirm
-        and Cancel actions.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <Button
-        label="Open Confirmation"
-        color="mizu"
-        @click="basicVisible = true"
-      />
-
-      <ConfirmDialog
-        v-model:visible="basicVisible"
-        title="Confirm action"
-        message="Are you sure you want to continue?"
-        confirm-label="Continue"
-        @confirm="handleConfirm('Continue')"
-        @cancel="handleCancel('Continue')"
-      />
-    </div>
-
-    <pre class="docs-confirm-code"><code>{{ basicCode }}</code></pre>
-  </section>
-
-  <!-- ======================================
-       Destructive Confirmation
-       ====================================== -->
-
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Destructive Confirmation</h3>
-
-      <p>
-        Use the red colour and a warning icon
-        for destructive or irreversible actions.
+        ConfirmDialog builds on MizuUI's Dialog
+        component and provides configurable
+        confirmation buttons, colours, icons,
+        loading states and custom content.
       </p>
 
       <p>
-        Clearly describe the consequences
-        before the user confirms.
+        Use ConfirmDialog for destructive actions,
+        irreversible operations and decisions
+        that require explicit acknowledgement.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <Button
-        label="Delete Deployment"
-        color="red"
-        @click="deleteVisible = true"
-      />
+    <template #examples>
+      <!-- ======================================
+           Usage
+           ====================================== -->
 
-      <ConfirmDialog
-        v-model:visible="deleteVisible"
-        title="Delete deployment?"
-        message="This will permanently delete the deployment. This action cannot be undone."
-        confirm-label="Delete"
-        color="red"
-        icon="exclamation-triangle"
-        @confirm="handleConfirm('Delete deployment')"
-        @cancel="handleCancel('Delete deployment')"
-      />
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-    <pre class="docs-confirm-code"><code>{{ deleteCode }}</code></pre>
-  </section>
+          <p>
+            Import ConfirmDialog and control its
+            visibility using v-model:visible.
+          </p>
 
-  <!-- ======================================
-       Colours
-       ====================================== -->
+          <p>
+            Listen for the confirm event to perform
+            the requested action.
+          </p>
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+        <pre class="docs-confirm-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-      <p>
-        ConfirmDialog supports all eleven
-        official MizuUI colours.
-      </p>
+      <!-- ======================================
+           Default
+           ====================================== -->
 
-      <p>
-        The selected colour controls the
-        confirmation button and optional icon.
-      </p>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default</h3>
 
-    <div class="docs-preview">
-      <div class="docs-confirm-colours">
-        <Button
-          v-for="colour in colours"
-          :key="colour.value"
-          :label="colour.label"
-          :color="colour.value"
-          @click="openColour(colour.value)"
-        />
-      </div>
+          <p>
+            The default confirmation uses MizuUI's
+            accent colour and provides Confirm
+            and Cancel actions.
+          </p>
+        </div>
 
-      <ConfirmDialog
-        v-model:visible="colourVisible"
-        title="Confirm action"
-        message="Continue with the selected colour?"
-        :color="selectedColour"
-        confirm-label="Continue"
-        @confirm="handleConfirm(`${selectedColour} confirmation`)"
-        @cancel="handleCancel(`${selectedColour} confirmation`)"
-      />
-    </div>
+        <div class="docs-preview">
+          <Button
+            label="Open Confirmation"
+            color="mizu"
+            @click="basicVisible = true"
+          />
 
-    <pre class="docs-confirm-code"><code>{{ colourCode }}</code></pre>
-  </section>
+          <ConfirmDialog
+            v-model:visible="basicVisible"
+            title="Confirm action"
+            message="Are you sure you want to continue?"
+            confirm-label="Continue"
+            @confirm="handleConfirm('Continue')"
+            @cancel="handleCancel('Continue')"
+          />
+        </div>
 
-  <!-- ======================================
-       Custom Content
-       ====================================== -->
+        <pre class="docs-confirm-code"><code>{{ basicCode }}</code></pre>
+      </section>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Custom Content</h3>
+      <!-- ======================================
+           Destructive Confirmation
+           ====================================== -->
 
-      <p>
-        Use the default slot to provide custom
-        confirmation content instead of the
-        message property.
-      </p>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Destructive Confirmation</h3>
 
-    <div class="docs-preview">
-      <Button
-        label="Publish Changes"
-        color="green"
-        @click="customVisible = true"
-      />
+          <p>
+            Use the red colour and a warning icon
+            for destructive or irreversible actions.
+          </p>
 
-      <ConfirmDialog
-        v-model:visible="customVisible"
-        title="Publish changes?"
-        confirm-label="Publish"
-        color="green"
-        @confirm="handleConfirm('Publish changes')"
-        @cancel="handleCancel('Publish changes')"
-      >
-        <p>
-          Your changes will become visible
-          to everyone with access.
-        </p>
+          <p>
+            Clearly describe the consequences
+            before the user confirms.
+          </p>
+        </div>
 
-        <p class="docs-confirm-muted">
-          You can make further changes after publishing.
-        </p>
-      </ConfirmDialog>
-    </div>
+        <div class="docs-preview">
+          <Button
+            label="Delete Deployment"
+            color="red"
+            @click="deleteVisible = true"
+          />
 
-    <pre class="docs-confirm-code"><code>{{ customCode }}</code></pre>
-  </section>
+          <ConfirmDialog
+            v-model:visible="deleteVisible"
+            title="Delete deployment?"
+            message="This will permanently delete the deployment. This action cannot be undone."
+            confirm-label="Delete"
+            color="red"
+            icon="exclamation-triangle"
+            @confirm="handleConfirm('Delete deployment')"
+            @cancel="handleCancel('Delete deployment')"
+          />
+        </div>
 
-  <!-- ======================================
-       Loading
-       ====================================== -->
+        <pre class="docs-confirm-code"><code>{{ deleteCode }}</code></pre>
+      </section>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Loading</h3>
+      <!-- ======================================
+           Colours
+           ====================================== -->
 
-      <p>
-        Use loading to disable confirmation
-        controls while an asynchronous
-        operation is in progress.
-      </p>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-      <p>
-        Set closeOnConfirm to false so the
-        dialog remains open until the
-        operation succeeds.
-      </p>
-    </div>
+          <p>
+            ConfirmDialog supports all eleven
+            official MizuUI colours.
+          </p>
 
-    <div class="docs-preview">
-      <Button
-        label="Save Changes"
-        color="blue"
-        @click="loadingVisible = true"
-      />
+          <p>
+            The selected colour controls the
+            confirmation button and optional icon.
+          </p>
+        </div>
 
-      <ConfirmDialog
-        v-model:visible="loadingVisible"
-        title="Save changes?"
-        message="Your changes will be saved."
-        confirm-label="Save"
-        color="blue"
-        :loading="loading"
-        :close-on-confirm="false"
-        @confirm="simulateAsyncConfirm"
-        @cancel="handleCancel('Save changes')"
-      />
-    </div>
+        <div class="docs-preview">
+          <div class="docs-confirm-colours">
+            <Button
+              v-for="colour in colours"
+              :key="colour.value"
+              :label="colour.label"
+              :color="colour.value"
+              @click="openColour(colour.value)"
+            />
+          </div>
 
-    <pre class="docs-confirm-code"><code>{{ loadingCode }}</code></pre>
-  </section>
+          <ConfirmDialog
+            v-model:visible="colourVisible"
+            title="Confirm action"
+            message="Continue with the selected colour?"
+            :color="selectedColour"
+            confirm-label="Continue"
+            @confirm="handleConfirm(`${selectedColour} confirmation`)"
+            @cancel="handleCancel(`${selectedColour} confirmation`)"
+          />
+        </div>
 
-  <!-- ======================================
-       Interaction
-       ====================================== -->
+        <pre class="docs-confirm-code"><code>{{ colourCode }}</code></pre>
+      </section>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Interaction</h3>
+      <!-- ======================================
+           Custom Content
+           ====================================== -->
 
-      <p>
-        Interact with the examples above to
-        see the latest confirmation or
-        cancellation event.
-      </p>
-    </div>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Custom Content</h3>
 
-    <div class="docs-preview">
-      <span
-        class="docs-confirm-status"
-        role="status"
-        aria-live="polite"
-      >
-        {{ lastAction }}
-      </span>
-    </div>
-  </section>
+          <p>
+            Use the default slot to provide custom
+            confirmation content instead of the
+            message property.
+          </p>
+        </div>
 
-  <!-- ======================================
-       Accessibility
-       ====================================== -->
+        <div class="docs-preview">
+          <Button
+            label="Publish Changes"
+            color="green"
+            @click="customVisible = true"
+          />
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+          <ConfirmDialog
+            v-model:visible="customVisible"
+            title="Publish changes?"
+            confirm-label="Publish"
+            color="green"
+            @confirm="handleConfirm('Publish changes')"
+            @cancel="handleCancel('Publish changes')"
+          >
+            <p>
+              Your changes will become visible
+              to everyone with access.
+            </p>
 
-      <p>
-        ConfirmDialog inherits the accessibility
-        behaviour of the Dialog component.
-      </p>
+            <p class="docs-confirm-muted">
+              You can make further changes after publishing.
+            </p>
+          </ConfirmDialog>
+        </div>
 
-      <ul class="docs-confirm-list">
-        <li>
-          Uses the native dialog element
-          and modal focus behaviour.
-        </li>
+        <pre class="docs-confirm-code"><code>{{ customCode }}</code></pre>
+      </section>
 
-        <li>
-          Provides a visible title and
-          accessible dialog label.
-        </li>
+      <!-- ======================================
+           Loading
+           ====================================== -->
 
-        <li>
-          Supports Escape to cancel
-          when closable is enabled.
-        </li>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Loading</h3>
 
-        <li>
-          Prevents backdrop dismissal
-          by default.
-        </li>
+          <p>
+            Use loading to disable confirmation
+            controls while an asynchronous
+            operation is in progress.
+          </p>
 
-        <li>
-          Disables actions during loading
-          to prevent duplicate confirmation.
-        </li>
+          <p>
+            Set closeOnConfirm to false so the
+            dialog remains open until the
+            operation succeeds.
+          </p>
+        </div>
 
-        <li>
-          Respects reduced-motion preferences.
-        </li>
-      </ul>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <Button
+            label="Save Changes"
+            color="blue"
+            @click="loadingVisible = true"
+          />
 
-  <!-- ======================================
-       Properties
-       ====================================== -->
+          <ConfirmDialog
+            v-model:visible="loadingVisible"
+            title="Save changes?"
+            message="Your changes will be saved."
+            confirm-label="Save"
+            color="blue"
+            :loading="loading"
+            :close-on-confirm="false"
+            @confirm="simulateAsyncConfirm"
+            @cancel="handleCancel('Save changes')"
+          />
+        </div>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <pre class="docs-confirm-code"><code>{{ loadingCode }}</code></pre>
+      </section>
 
-      <p>
-        Available properties for ConfirmDialog.
-      </p>
-    </div>
+      <!-- ======================================
+           Interaction
+           ====================================== -->
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Interaction</h3>
 
-        <tbody>
-          <tr>
-            <td>visible</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Controls dialog visibility</td>
-          </tr>
+          <p>
+            Interact with the examples above to
+            see the latest confirmation or
+            cancellation event.
+          </p>
+        </div>
 
-          <tr>
-            <td>title</td>
-            <td>String</td>
-            <td>Confirm action</td>
-            <td>Dialog heading</td>
-          </tr>
+        <div class="docs-preview">
+          <span
+            class="docs-confirm-status"
+            role="status"
+            aria-live="polite"
+          >
+            {{ lastAction }}
+          </span>
+        </div>
+      </section>
+    </template>
 
-          <tr>
-            <td>message</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Confirmation message</td>
-          </tr>
+    <template #api>
+      <!-- ======================================
+           Properties
+           ====================================== -->
 
-          <tr>
-            <td>confirmLabel</td>
-            <td>String</td>
-            <td>Confirm</td>
-            <td>Confirmation button label</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
 
-          <tr>
-            <td>cancelLabel</td>
-            <td>String</td>
-            <td>Cancel</td>
-            <td>Cancellation button label</td>
-          </tr>
+          <p>
+            Available properties for ConfirmDialog.
+          </p>
+        </div>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>mizu</td>
-            <td>
-              mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tr>
-            <td>icon</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Optional icon name</td>
-          </tr>
+            <tbody>
+              <tr>
+                <td>visible</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Controls dialog visibility</td>
+              </tr>
 
-          <tr>
-            <td>loading</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables actions while processing</td>
-          </tr>
+              <tr>
+                <td>title</td>
+                <td>String</td>
+                <td>Confirm action</td>
+                <td>Dialog heading</td>
+              </tr>
 
-          <tr>
-            <td>closable</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Allows dismissal using Escape or close button</td>
-          </tr>
+              <tr>
+                <td>message</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Confirmation message</td>
+              </tr>
 
-          <tr>
-            <td>dismissableMask</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Allows backdrop dismissal</td>
-          </tr>
+              <tr>
+                <td>confirmLabel</td>
+                <td>String</td>
+                <td>Confirm</td>
+                <td>Confirmation button label</td>
+              </tr>
 
-          <tr>
-            <td>closeOnConfirm</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Closes after confirmation when enabled</td>
-          </tr>
+              <tr>
+                <td>cancelLabel</td>
+                <td>String</td>
+                <td>Cancel</td>
+                <td>Cancellation button label</td>
+              </tr>
 
-          <tr>
-            <td>width</td>
-            <td>String</td>
-            <td>26rem</td>
-            <td>Dialog width</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>mizu</td>
+                <td>
+                  mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
 
-  <!-- ======================================
-       Events
-       ====================================== -->
+              <tr>
+                <td>icon</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Optional icon name</td>
+              </tr>
 
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Events</h3>
+              <tr>
+                <td>loading</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables actions while processing</td>
+              </tr>
 
-      <p>
-        ConfirmDialog emits the following events.
-      </p>
-    </div>
+              <tr>
+                <td>closable</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Allows dismissal using Escape or close button</td>
+              </tr>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Event</th>
-            <th>Payload</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+              <tr>
+                <td>dismissableMask</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Allows backdrop dismissal</td>
+              </tr>
 
-        <tbody>
-          <tr>
-            <td>update:visible</td>
-            <td>Boolean</td>
-            <td>Emitted when visibility changes</td>
-          </tr>
+              <tr>
+                <td>closeOnConfirm</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Closes after confirmation when enabled</td>
+              </tr>
 
-          <tr>
-            <td>confirm</td>
-            <td>None</td>
-            <td>Emitted when Confirm is clicked</td>
-          </tr>
+              <tr>
+                <td>width</td>
+                <td>String</td>
+                <td>26rem</td>
+                <td>Dialog width</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <tr>
-            <td>cancel</td>
-            <td>None</td>
-            <td>Emitted when Cancel or dismissal is requested</td>
-          </tr>
+      <!-- ======================================
+           Events
+           ====================================== -->
 
-          <tr>
-            <td>show</td>
-            <td>None</td>
-            <td>Emitted when the dialog opens</td>
-          </tr>
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Events</h3>
 
-          <tr>
-            <td>hide</td>
-            <td>None</td>
-            <td>Emitted after the dialog closes</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+          <p>
+            ConfirmDialog emits the following events.
+          </p>
+        </div>
 
-    <pre class="docs-confirm-code"><code>{{ eventsCode }}</code></pre>
-  </section>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>update:visible</td>
+                <td>Boolean</td>
+                <td>Emitted when visibility changes</td>
+              </tr>
+
+              <tr>
+                <td>confirm</td>
+                <td>None</td>
+                <td>Emitted when Confirm is clicked</td>
+              </tr>
+
+              <tr>
+                <td>cancel</td>
+                <td>None</td>
+                <td>Emitted when Cancel or dismissal is requested</td>
+              </tr>
+
+              <tr>
+                <td>show</td>
+                <td>None</td>
+                <td>Emitted when the dialog opens</td>
+              </tr>
+
+              <tr>
+                <td>hide</td>
+                <td>None</td>
+                <td>Emitted after the dialog closes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre class="docs-confirm-code"><code>{{ eventsCode }}</code></pre>
+      </section>
+    </template>
+
+    <template #accessibility>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
+
+          <p>
+            ConfirmDialog inherits the accessibility
+            behaviour of the Dialog component.
+          </p>
+
+          <ul class="docs-confirm-list">
+            <li>
+              Uses the native dialog element
+              and modal focus behaviour.
+            </li>
+
+            <li>
+              Provides a visible title and
+              accessible dialog label.
+            </li>
+
+            <li>
+              Supports Escape to cancel
+              when closable is enabled.
+            </li>
+
+            <li>
+              Prevents backdrop dismissal
+              by default.
+            </li>
+
+            <li>
+              Disables actions during loading
+              to prevent duplicate confirmation.
+            </li>
+
+            <li>
+              Respects reduced-motion preferences.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

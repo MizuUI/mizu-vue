@@ -5,10 +5,16 @@ import {
   Tag,
 } from '@/index.js'
 
-const emit = defineEmits(['navigate'])
+import { useRouter } from 'vue-router'
+
+import { findNavigationByLabel } from '../config/navigation.js'
+
+const router = useRouter()
 
 function navigate(page) {
-  emit('navigate', page)
+  const item = findNavigationByLabel(page)
+
+  if (item?.to) router.push(item.to)
 }
 </script>
 

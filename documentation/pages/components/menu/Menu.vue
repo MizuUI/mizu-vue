@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { Menu } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 /* ==========================================
    MizuUI Documentation - Menu
    ========================================== */
@@ -416,15 +417,8 @@ const keyboard = [
 </script>
 
 <template>
-  <div class="docs-page">
-
-    <!-- ======================================
-         Introduction
-         ====================================== -->
-
-    <section class="docs-intro">
-      <h1>Menu</h1>
-
+  <Documentation title="Menu">
+    <template #description>
       <p>
         Menu displays a collection of actions in a
         compact vertical list.
@@ -441,81 +435,82 @@ const keyboard = [
         hierarchical navigation. It is designed
         for flat collections of actions.
       </p>
-    </section>
+    </template>
 
-    <!-- ======================================
-         Import
-         ====================================== -->
+    <template #examples>
+      <!-- ======================================
+           Import
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Import</h2>
+      <section class="docs-section">
+        <h2>Import</h2>
 
-      <pre><code>import { Menu } from '@mizuui/mizu-vue'</code></pre>
-    </section>
+        <pre><code>import { Menu } from '@mizuui/mizu-vue'</code></pre>
+      </section>
 
-    <!-- ======================================
-         Basic
-         ====================================== -->
+      <!-- ======================================
+           Basic
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Basic</h2>
+      <section class="docs-section">
+        <h2>Basic</h2>
 
-      <p>
-        Set <code>popup</code> to
-        <code>false</code> to display an inline
-        menu that remains visible.
-      </p>
+        <p>
+          Set <code>popup</code> to
+          <code>false</code> to display an inline
+          menu that remains visible.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="basicItems"
-            :popup="false"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <Menu
+              :model="basicItems"
+              :popup="false"
+            />
+          </div>
         </div>
-      </div>
 
-      <pre><code>&lt;Menu
+        <pre><code>&lt;Menu
   :model="items"
   :popup="false"
 /&gt;</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Popup
-         ====================================== -->
+      <!-- ======================================
+           Popup
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Popup</h2>
+      <section class="docs-section">
+        <h2>Popup</h2>
 
-      <p>
-        By default, Menu operates as a popup.
-        Use its exposed <code>toggle()</code>
-        method to open or close it.
-      </p>
+        <p>
+          By default, Menu operates as a popup.
+          Use its exposed <code>toggle()</code>
+          method to open or close it.
+        </p>
 
-      <div class="docs-preview">
-        <button
-          type="button"
-          class="docs-action-button"
-          aria-label="Open popup menu"
-          @click="togglePopup"
-        >
-          Open Menu
-        </button>
+        <div class="docs-preview">
+          <button
+            type="button"
+            class="docs-action-button"
+            aria-label="Open popup menu"
+            @click="togglePopup"
+          >
+            Open Menu
+          </button>
 
-        <Menu
-          ref="popupMenu"
-          :model="popupItems"
-          @item-select="handlePopupSelect"
-        />
+          <Menu
+            ref="popupMenu"
+            :model="popupItems"
+            @item-select="handlePopupSelect"
+          />
 
-        <div class="docs-event-output">
-          {{ popupSelection }}
+          <div class="docs-event-output">
+            {{ popupSelection }}
+          </div>
         </div>
-      </div>
 
-      <pre><code>&lt;script setup&gt;
+        <pre><code>&lt;script setup&gt;
 import { ref } from 'vue'
 import { Menu } from '@mizuui/mizu-vue'
 
@@ -539,173 +534,173 @@ function toggleMenu(event) {
   &lt;Menu ref="menu" :model="items" /&gt;
 &lt;/template&gt;</code></pre>
 
-      <p class="docs-note">
-        Popup positioning and outside-click behaviour
-        are managed by MizuUI's usePopover composable.
-      </p>
-    </section>
+        <p class="docs-note">
+          Popup positioning and outside-click behaviour
+          are managed by MizuUI's usePopover composable.
+        </p>
+      </section>
 
-    <!-- ======================================
-         Icons
-         ====================================== -->
+      <!-- ======================================
+           Icons
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Icons</h2>
+      <section class="docs-section">
+        <h2>Icons</h2>
 
-      <p>
-        Add an <code>icon</code> property to
-        display an icon before the item label.
-      </p>
+        <p>
+          Add an <code>icon</code> property to
+          display an icon before the item label.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="iconItems"
-            :popup="false"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <Menu
+              :model="iconItems"
+              :popup="false"
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Descriptions
-         ====================================== -->
+      <!-- ======================================
+           Descriptions
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Descriptions</h2>
+      <section class="docs-section">
+        <h2>Descriptions</h2>
 
-      <p>
-        Menu items can include supporting text
-        using the <code>description</code>
-        property.
-      </p>
+        <p>
+          Menu items can include supporting text
+          using the <code>description</code>
+          property.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="descriptionItems"
-            :popup="false"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <Menu
+              :model="descriptionItems"
+              :popup="false"
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Separators
-         ====================================== -->
+      <!-- ======================================
+           Separators
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Separators</h2>
+      <section class="docs-section">
+        <h2>Separators</h2>
 
-      <p>
-        Use <code>separator: true</code> to
-        divide related actions into groups.
-      </p>
+        <p>
+          Use <code>separator: true</code> to
+          divide related actions into groups.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="separatorItems"
-            :popup="false"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <Menu
+              :model="separatorItems"
+              :popup="false"
+            />
+          </div>
         </div>
-      </div>
 
-      <pre><code>const items = [
+        <pre><code>const items = [
   { label: 'Edit', icon: 'edit' },
   { label: 'Copy', icon: 'copy' },
   { separator: true },
   { label: 'Delete', icon: 'trash' },
 ]</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Disabled
-         ====================================== -->
+      <!-- ======================================
+           Disabled
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Disabled Items</h2>
+      <section class="docs-section">
+        <h2>Disabled Items</h2>
 
-      <p>
-        Set <code>disabled: true</code> on an
-        individual item to prevent selection.
-      </p>
+        <p>
+          Set <code>disabled: true</code> on an
+          individual item to prevent selection.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="disabledItems"
-            :popup="false"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================
-         Colours
-         ====================================== -->
-
-    <section class="docs-section">
-      <h2>Colours</h2>
-
-      <p>
-        Menu supports the neutral glass appearance
-        and all eleven official MizuUI colours.
-      </p>
-
-      <p>
-        The colour controls the highlight
-        applied to hovered and active items.
-      </p>
-
-      <div class="docs-grid docs-grid--three">
-        <div
-          v-for="color in colors"
-          :key="color"
-          class="docs-example"
-        >
-          <h3 class="docs-capitalize">
-            {{ color }}
-          </h3>
-
-          <div class="docs-preview">
+        <div class="docs-preview">
+          <div class="docs-menu-example">
             <Menu
-              :model="colorItems"
+              :model="disabledItems"
               :popup="false"
-              :color="color"
             />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Commands
-         ====================================== -->
+      <!-- ======================================
+           Colours
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Commands</h2>
+      <section class="docs-section">
+        <h2>Colours</h2>
 
-      <p>
-        Each item can define a
-        <code>command</code> callback that
-        executes when selected.
-      </p>
+        <p>
+          Menu supports the neutral glass appearance
+          and all eleven official MizuUI colours.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="commandItems"
-            :popup="false"
-          />
+        <p>
+          The colour controls the highlight
+          applied to hovered and active items.
+        </p>
 
-          <div class="docs-event-output">
-            {{ commandResult }}
+        <div class="docs-grid docs-grid--three">
+          <div
+            v-for="color in colors"
+            :key="color"
+            class="docs-example"
+          >
+            <h3 class="docs-capitalize">
+              {{ color }}
+            </h3>
+
+            <div class="docs-preview">
+              <Menu
+                :model="colorItems"
+                :popup="false"
+                :color="color"
+              />
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <pre><code>const items = [
+      <!-- ======================================
+           Commands
+           ====================================== -->
+
+      <section class="docs-section">
+        <h2>Commands</h2>
+
+        <p>
+          Each item can define a
+          <code>command</code> callback that
+          executes when selected.
+        </p>
+
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <Menu
+              :model="commandItems"
+              :popup="false"
+            />
+
+            <div class="docs-event-output">
+              {{ commandResult }}
+            </div>
+          </div>
+        </div>
+
+        <pre><code>const items = [
   {
     label: 'Refresh',
     icon: 'refresh',
@@ -714,55 +709,57 @@ function toggleMenu(event) {
     },
   },
 ]</code></pre>
-    </section>
+      </section>
 
-    <!-- ======================================
-         Events
-         ====================================== -->
+      <!-- ======================================
+           Events
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Events</h2>
+      <section class="docs-section">
+        <h2>Events</h2>
 
-      <p>
-        The <code>item-select</code> event
-        provides the complete original menu
-        item object.
-      </p>
+        <p>
+          The <code>item-select</code> event
+          provides the complete original menu
+          item object.
+        </p>
 
-      <div class="docs-preview">
-        <div class="docs-menu-example">
-          <Menu
-            :model="basicItems"
-            :popup="false"
-            @item-select="handleItemSelect"
-          />
+        <div class="docs-preview">
+          <div class="docs-menu-example">
+            <Menu
+              :model="basicItems"
+              :popup="false"
+              @item-select="handleItemSelect"
+            />
 
-          <div class="docs-event-output">
-            {{ eventResult }}
+            <div class="docs-event-output">
+              {{ eventResult }}
+            </div>
           </div>
         </div>
-      </div>
 
-      <pre><code>&lt;Menu
+        <pre><code>&lt;Menu
   :model="items"
   :popup="false"
   @item-select="handleItemSelect"
 /&gt;</code></pre>
-    </section>
+      </section>
+    </template>
 
-    <!-- ======================================
-         Model Structure
-         ====================================== -->
+    <template #api>
+      <!-- ======================================
+           Model Structure
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Model Structure</h2>
+      <section class="docs-section">
+        <h2>Model Structure</h2>
 
-      <p>
-        The model is an array of menu item
-        objects.
-      </p>
+        <p>
+          The model is an array of menu item
+          objects.
+        </p>
 
-      <pre><code>const items = [
+        <pre><code>const items = [
   {
     id: 'profile',
     label: 'Profile',
@@ -781,229 +778,231 @@ function toggleMenu(event) {
   },
 ]</code></pre>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tbody>
-            <tr
-              v-for="property in modelProperties"
-              :key="property.name"
-            >
-              <td>
-                <code>{{ property.name }}</code>
-              </td>
+            <tbody>
+              <tr
+                v-for="property in modelProperties"
+                :key="property.name"
+              >
+                <td>
+                  <code>{{ property.name }}</code>
+                </td>
 
-              <td>{{ property.type }}</td>
-              <td>{{ property.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+                <td>{{ property.type }}</td>
+                <td>{{ property.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <!-- ======================================
-         Keyboard Navigation
-         ====================================== -->
+      <!-- ======================================
+           Properties
+           ====================================== -->
 
-    <section class="docs-section">
-      <h2>Keyboard Navigation</h2>
+      <section class="docs-section">
+        <h2>Properties</h2>
 
-      <p>
-        Menu supports keyboard navigation
-        between enabled items.
-      </p>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Key</th>
-              <th>Behaviour</th>
-            </tr>
-          </thead>
+            <tbody>
+              <tr
+                v-for="property in properties"
+                :key="property.name"
+              >
+                <td>
+                  <code>{{ property.name }}</code>
+                </td>
 
-          <tbody>
-            <tr
-              v-for="entry in keyboard"
-              :key="entry.key"
-            >
-              <td>
-                <code>{{ entry.key }}</code>
-              </td>
+                <td>{{ property.type }}</td>
 
-              <td>{{ entry.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+                <td>
+                  <code>{{ property.default }}</code>
+                </td>
 
-    <!-- ======================================
-         Accessibility
-         ====================================== -->
+                <td>{{ property.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <section class="docs-section">
-      <h2>Accessibility</h2>
+      <!-- ======================================
+           Events Reference
+           ====================================== -->
 
-      <ul class="docs-list">
-        <li>
-          The menu container uses
-          <code>role="menu"</code>.
-        </li>
+      <section class="docs-section">
+        <h2>Event Reference</h2>
 
-        <li>
-          Menu actions use native buttons with
-          <code>role="menuitem"</code>.
-        </li>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Payload</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-        <li>
-          Separators use
-          <code>role="separator"</code>.
-        </li>
+            <tbody>
+              <tr
+                v-for="event in events"
+                :key="event.name"
+              >
+                <td>
+                  <code>{{ event.name }}</code>
+                </td>
 
-        <li>
-          Disabled actions use native button
-          disabled behaviour.
-        </li>
+                <td>
+                  <code>{{ event.payload }}</code>
+                </td>
 
-        <li>
-          Popup menus support Escape to close.
-        </li>
+                <td>{{ event.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <li>
-          Focus indicators use the shared
-          <code>--mizu-focus</code> token.
-        </li>
-      </ul>
-    </section>
+      <!-- ======================================
+           Methods
+           ====================================== -->
 
-    <!-- ======================================
-         Properties
-         ====================================== -->
+      <section class="docs-section">
+        <h2>Methods</h2>
 
-    <section class="docs-section">
-      <h2>Properties</h2>
+        <p>
+          Popup Menu exposes methods that can
+          be called through a Vue template ref.
+        </p>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tbody>
-            <tr
-              v-for="property in properties"
-              :key="property.name"
-            >
-              <td>
-                <code>{{ property.name }}</code>
-              </td>
+            <tbody>
+              <tr
+                v-for="method in methods"
+                :key="method.name"
+              >
+                <td>
+                  <code>{{ method.name }}</code>
+                </td>
 
-              <td>{{ property.type }}</td>
+                <td>{{ method.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-              <td>
-                <code>{{ property.default }}</code>
-              </td>
+        <p class="docs-note">
+          The component also exposes the
+          <code>isOpen</code> reactive state.
+        </p>
+      </section>
+    </template>
 
-              <td>{{ property.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <template #accessibility>
+      <!-- ======================================
+           Keyboard Navigation
+           ====================================== -->
 
-    <!-- ======================================
-         Events Reference
-         ====================================== -->
+      <section class="docs-section">
+        <h2>Keyboard Navigation</h2>
 
-    <section class="docs-section">
-      <h2>Event Reference</h2>
+        <p>
+          Menu supports keyboard navigation
+          between enabled items.
+        </p>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Event</th>
-              <th>Payload</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Behaviour</th>
+              </tr>
+            </thead>
 
-          <tbody>
-            <tr
-              v-for="event in events"
-              :key="event.name"
-            >
-              <td>
-                <code>{{ event.name }}</code>
-              </td>
+            <tbody>
+              <tr
+                v-for="entry in keyboard"
+                :key="entry.key"
+              >
+                <td>
+                  <code>{{ entry.key }}</code>
+                </td>
 
-              <td>
-                <code>{{ event.payload }}</code>
-              </td>
+                <td>{{ entry.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-              <td>{{ event.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <!-- ======================================
+           Accessibility
+           ====================================== -->
 
-    <!-- ======================================
-         Methods
-         ====================================== -->
+      <section class="docs-section">
+        <h2>Accessibility</h2>
 
-    <section class="docs-section">
-      <h2>Methods</h2>
+        <ul class="docs-list">
+          <li>
+            The menu container uses
+            <code>role="menu"</code>.
+          </li>
 
-      <p>
-        Popup Menu exposes methods that can
-        be called through a Vue template ref.
-      </p>
+          <li>
+            Menu actions use native buttons with
+            <code>role="menuitem"</code>.
+          </li>
 
-      <div class="docs-table-wrapper">
-        <table class="docs-table">
-          <thead>
-            <tr>
-              <th>Method</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+          <li>
+            Separators use
+            <code>role="separator"</code>.
+          </li>
 
-          <tbody>
-            <tr
-              v-for="method in methods"
-              :key="method.name"
-            >
-              <td>
-                <code>{{ method.name }}</code>
-              </td>
+          <li>
+            Disabled actions use native button
+            disabled behaviour.
+          </li>
 
-              <td>{{ method.description }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          <li>
+            Popup menus support Escape to close.
+          </li>
 
-      <p class="docs-note">
-        The component also exposes the
-        <code>isOpen</code> reactive state.
-      </p>
-    </section>
-
-  </div>
+          <li>
+            Focus indicators use the shared
+            <code>--mizu-focus</code> token.
+          </li>
+        </ul>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>
@@ -1017,30 +1016,6 @@ function toggleMenu(event) {
   padding-bottom: 4rem;
 
   color: var(--mizu-text);
-}
-
-/* ==========================================
-   Introduction
-   ========================================== */
-
-.docs-intro {
-  margin-bottom: 3.5rem;
-}
-
-.docs-intro h1 {
-  margin: 0 0 1.25rem;
-
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.docs-intro p {
-  max-width: 75ch;
-  margin: 0 0 1rem;
-
-  color: var(--mizu-text-muted);
-  line-height: 1.7;
 }
 
 /* ==========================================

@@ -1,134 +1,135 @@
 <script setup>
 import { Button, Card } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 </script>
 
 <template>
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Card
-    </div>
-
-    <h2>Card</h2>
-
-    <p>
-      A versatile content container featuring MizuUI's
-      signature frosted-glass appearance.
-    </p>
-  </section>
-
-  <!-- Default -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default Glass</h3>
+  <Documentation title="Card">
+    <template #description>
       <p>
-        Cards use the MizuUI glass surface by default.
+        A versatile content container featuring MizuUI's
+        signature frosted-glass appearance.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <Card class="docs-example-card">
-        <template #header>
-          Customer Details
-        </template>
+    <template #examples>
+      <!-- Default -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default Glass</h3>
+          <p>
+            Cards use the MizuUI glass surface by default.
+          </p>
+        </div>
 
-        <p>
-          Manage customer information using MizuUI's
-          reusable components.
-        </p>
-      </Card>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <Card class="docs-example-card">
+            <template #header>
+              Customer Details
+            </template>
 
-  <!-- Card with actions -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Header and Footer</h3>
-      <p>
-        Optional slots provide a consistent structure
-        for content and actions.
-      </p>
-    </div>
+            <p>
+              Manage customer information using MizuUI's
+              reusable components.
+            </p>
+          </Card>
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Card class="docs-example-card">
-        <template #header>
-          Account Settings
-        </template>
+      <!-- Card with actions -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Header and Footer</h3>
+          <p>
+            Optional slots provide a consistent structure
+            for content and actions.
+          </p>
+        </div>
 
-        <p>
-          Update your application preferences
-          and manage your account.
-        </p>
+        <div class="docs-preview">
+          <Card class="docs-example-card">
+            <template #header>
+              Account Settings
+            </template>
 
-        <template #footer>
-          <div class="docs-card-actions">
-            <Button label="Cancel" />
-            <Button label="Save Changes" color="blue" />
-          </div>
-        </template>
-      </Card>
-    </div>
-  </section>
+            <p>
+              Update your application preferences
+              and manage your account.
+            </p>
 
-  <!-- Solid -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Solid</h3>
-      <p>
-        Disable the glass appearance when a traditional
-        content surface is more appropriate.
-      </p>
-    </div>
+            <template #footer>
+              <div class="docs-card-actions">
+                <Button label="Cancel" />
+                <Button label="Save Changes" color="blue" />
+              </div>
+            </template>
+          </Card>
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Card :glass="false" class="docs-example-card">
-        <template #header>
-          Standard Card
-        </template>
+      <!-- Solid -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Solid</h3>
+          <p>
+            Disable the glass appearance when a traditional
+            content surface is more appropriate.
+          </p>
+        </div>
 
-        <p>
-          A simple solid surface using MizuUI's
-          shared design tokens.
-        </p>
-      </Card>
-    </div>
-  </section>
+        <div class="docs-preview">
+          <Card :glass="false" class="docs-example-card">
+            <template #header>
+              Standard Card
+            </template>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
-    </div>
+            <p>
+              A simple solid surface using MizuUI's
+              shared design tokens.
+            </p>
+          </Card>
+        </div>
+      </section>
+    </template>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+        </div>
 
-        <tbody>
-          <tr>
-            <td>glass</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Enables frosted glass</td>
-          </tr>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tr>
-            <td>padding</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Applies internal padding</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+            <tbody>
+              <tr>
+                <td>glass</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Enables frosted glass</td>
+              </tr>
+
+              <tr>
+                <td>padding</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Applies internal padding</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

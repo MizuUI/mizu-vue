@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { Button, Input, Icon } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 const tooltipText = ref('This tooltip text can change')
 const inputValue = ref('')
 
@@ -15,300 +16,301 @@ const delayExamples = [
 </script>
 
 <template>
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Directives / Tooltip
-    </div>
-
-    <h2>Tooltip</h2>
-
-    <p>
-      A lightweight directive that displays helpful information
-      when an element is hovered over or receives keyboard focus.
-      Tooltips use MizuUI's signature frosted-glass styling and
-      automatically position themselves within the viewport.
-    </p>
-  </section>
-
-  <!-- Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="Tooltip" section="Directives">
+    <template #description>
       <p>
-        Tooltip is a Vue directive rather than a standalone component.
-        Register it once when creating your application, then use
-        v-tooltip on buttons, inputs and other elements.
+        A lightweight directive that displays helpful information
+        when an element is hovered over or receives keyboard focus.
+        Tooltips use MizuUI's signature frosted-glass styling and
+        automatically position themselves within the viewport.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <Button
-        label="Hover over me"
-        v-tooltip="'This is a MizuUI tooltip'"
-      />
+    <template #examples>
+      <!-- Usage -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-      <Button
-        label="Keyboard focus"
-        color="blue"
-        v-tooltip="'Tooltips also appear when using the keyboard'"
-      />
-    </div>
-  </section>
+          <p>
+            Tooltip is a Vue directive rather than a standalone component.
+            Register it once when creating your application, then use
+            v-tooltip on buttons, inputs and other elements.
+          </p>
+        </div>
 
-  <!-- Positions -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Positions</h3>
+        <div class="docs-preview">
+          <Button
+            label="Hover over me"
+            v-tooltip="'This is a MizuUI tooltip'"
+          />
 
-      <p>
-        Tooltips can appear above, below, to the left or to the right
-        of an element. The default position is top.
-        Tooltips automatically adjust to remain within the viewport.
-      </p>
-    </div>
+          <Button
+            label="Keyboard focus"
+            color="blue"
+            v-tooltip="'Tooltips also appear when using the keyboard'"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Button
-        v-for="position in positions"
-        :key="position"
-        :label="position"
-        color="mizu"
-        v-tooltip="{
-          value: `Tooltip on the ${position}`,
-          position,
-        }"
-      />
-    </div>
-  </section>
+      <!-- Positions -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Positions</h3>
 
-  <!-- Icon Buttons -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icon Buttons</h3>
+          <p>
+            Tooltips can appear above, below, to the left or to the right
+            of an element. The default position is top.
+            Tooltips automatically adjust to remain within the viewport.
+          </p>
+        </div>
 
-      <p>
-        Tooltips are particularly useful for icon-only buttons,
-        helping users understand what each action does.
-        Always provide an aria-label so the button remains
-        accessible without the tooltip.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <Button
+            v-for="position in positions"
+            :key="position"
+            :label="position"
+            color="mizu"
+            v-tooltip="{
+              value: `Tooltip on the ${position}`,
+              position,
+            }"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Button
-        icon="mi mi-save"
-        color="blue"
-        variant="solid"
-        aria-label="Save"
-        v-tooltip="'Save changes'"
-      />
+      <!-- Icon Buttons -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icon Buttons</h3>
 
-      <Button
-        icon="mi mi-pencil"
-        color="mizu"
-        variant="solid"
-        aria-label="Edit"
-        v-tooltip="'Edit record'"
-      />
+          <p>
+            Tooltips are particularly useful for icon-only buttons,
+            helping users understand what each action does.
+            Always provide an aria-label so the button remains
+            accessible without the tooltip.
+          </p>
+        </div>
 
-      <Button
-        icon="mi mi-copy"
-        color="purple"
-        aria-label="Copy"
-        v-tooltip="'Copy to clipboard'"
-      />
+        <div class="docs-preview">
+          <Button
+            icon="mi mi-save"
+            color="blue"
+            variant="solid"
+            aria-label="Save"
+            v-tooltip="'Save changes'"
+          />
 
-      <Button
-        icon="mi mi-trash"
-        color="red"
-        variant="outlined"
-        aria-label="Delete"
-        v-tooltip="'Delete record'"
-      />
+          <Button
+            icon="mi mi-pencil"
+            color="mizu"
+            variant="solid"
+            aria-label="Edit"
+            v-tooltip="'Edit record'"
+          />
 
-      <Button
-        icon="mi mi-download"
-        color="green"
-        aria-label="Download"
-        v-tooltip="'Download file'"
-      />
-    </div>
-  </section>
+          <Button
+            icon="mi mi-copy"
+            color="purple"
+            aria-label="Copy"
+            v-tooltip="'Copy to clipboard'"
+          />
 
-  <!-- Inputs -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Form Controls</h3>
+          <Button
+            icon="mi mi-trash"
+            color="red"
+            variant="outlined"
+            aria-label="Delete"
+            v-tooltip="'Delete record'"
+          />
 
-      <p>
-        Tooltips can provide additional guidance for form fields
-        without permanently displaying lengthy instructions.
-        They work with MizuUI components and native HTML elements.
-      </p>
-    </div>
+          <Button
+            icon="mi mi-download"
+            color="green"
+            aria-label="Download"
+            v-tooltip="'Download file'"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <div class="docs-tooltip-field">
-        <label for="tooltip-reference">Reference Number</label>
+      <!-- Inputs -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Form Controls</h3>
 
-        <Input
-          id="tooltip-reference"
-          v-model="inputValue"
-          icon="mi mi-tag"
-          placeholder="Enter reference"
-          v-tooltip="'Enter the unique reference assigned to this record'"
-        />
-      </div>
+          <p>
+            Tooltips can provide additional guidance for form fields
+            without permanently displaying lengthy instructions.
+            They work with MizuUI components and native HTML elements.
+          </p>
+        </div>
 
-      <div class="docs-tooltip-field">
-        <label for="tooltip-native">Native HTML Input</label>
+        <div class="docs-preview">
+          <div class="docs-tooltip-field">
+            <label for="tooltip-reference">Reference Number</label>
 
-        <input
-          id="tooltip-native"
-          type="text"
-          placeholder="Native input"
-          class="docs-tooltip-native"
-          v-tooltip="'Tooltips also work with standard HTML elements'"
-        />
-      </div>
-    </div>
-  </section>
+            <Input
+              id="tooltip-reference"
+              v-model="inputValue"
+              icon="mi mi-tag"
+              placeholder="Enter reference"
+              v-tooltip="'Enter the unique reference assigned to this record'"
+            />
+          </div>
 
-  <!-- Dynamic Content -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Dynamic Content</h3>
+          <div class="docs-tooltip-field">
+            <label for="tooltip-native">Native HTML Input</label>
 
-      <p>
-        Tooltip text can be bound to reactive Vue data.
-        When the value changes, the tooltip uses the updated text
-        the next time it appears.
-      </p>
-    </div>
+            <input
+              id="tooltip-native"
+              type="text"
+              placeholder="Native input"
+              class="docs-tooltip-native"
+              v-tooltip="'Tooltips also work with standard HTML elements'"
+            />
+          </div>
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <div class="docs-tooltip-field">
-        <label for="tooltip-dynamic">Tooltip Text</label>
+      <!-- Dynamic Content -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Dynamic Content</h3>
 
-        <Input
-          id="tooltip-dynamic"
-          v-model="tooltipText"
-          placeholder="Enter tooltip text"
-        />
-      </div>
+          <p>
+            Tooltip text can be bound to reactive Vue data.
+            When the value changes, the tooltip uses the updated text
+            the next time it appears.
+          </p>
+        </div>
 
-      <Button
-        label="Preview Tooltip"
-        color="blue"
-        v-tooltip="tooltipText"
-      />
-    </div>
-  </section>
+        <div class="docs-preview">
+          <div class="docs-tooltip-field">
+            <label for="tooltip-dynamic">Tooltip Text</label>
 
-  <!-- Delay -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Show Delay</h3>
+            <Input
+              id="tooltip-dynamic"
+              v-model="tooltipText"
+              placeholder="Enter tooltip text"
+            />
+          </div>
 
-      <p>
-        Control how long the pointer must remain over an element
-        before the tooltip appears.
-        The default delay is 300 milliseconds, helping prevent
-        tooltips from appearing during brief pointer movements.
-      </p>
-    </div>
+          <Button
+            label="Preview Tooltip"
+            color="blue"
+            v-tooltip="tooltipText"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <Button
-        v-for="example in delayExamples"
-        :key="example.delay"
-        :label="example.label"
-        v-tooltip="{
-          value: `Displayed after ${example.delay}ms`,
-          delay: example.delay,
-        }"
-      />
-    </div>
-  </section>
+      <!-- Delay -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Show Delay</h3>
 
-  <!-- Accessibility -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Accessibility</h3>
+          <p>
+            Control how long the pointer must remain over an element
+            before the tooltip appears.
+            The default delay is 300 milliseconds, helping prevent
+            tooltips from appearing during brief pointer movements.
+          </p>
+        </div>
 
-      <p>
-        Tooltips appear on both pointer hover and keyboard focus.
-        They use aria-describedby to associate the tooltip text
-        with its target and can be dismissed using Escape.
-      </p>
+        <div class="docs-preview">
+          <Button
+            v-for="example in delayExamples"
+            :key="example.delay"
+            :label="example.label"
+            v-tooltip="{
+              value: `Displayed after ${example.delay}ms`,
+              delay: example.delay,
+            }"
+          />
+        </div>
+      </section>
+    </template>
 
-      <p>
-        Tooltips should provide supplementary information rather
-        than essential instructions. Important labels and validation
-        messages should remain visible without requiring hover.
-      </p>
-    </div>
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
 
-    <div class="docs-preview">
-      <Button
-        label="Focus me with Tab"
-        icon="mi mi-info-circle"
-        color="mizu"
-        variant="outlined"
-        v-tooltip="'Press Escape to dismiss this tooltip'"
-      />
-    </div>
-  </section>
+          <p>
+            Tooltip accepts a simple string or an object containing
+            the following configuration properties.
+          </p>
+        </div>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-      <p>
-        Tooltip accepts a simple string or an object containing
-        the following configuration properties.
-      </p>
-    </div>
+            <tbody>
+              <tr>
+                <td>value</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Text displayed inside the tooltip</td>
+              </tr>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+              <tr>
+                <td>position</td>
+                <td>String</td>
+                <td>top</td>
+                <td>top, bottom, left or right</td>
+              </tr>
 
-        <tbody>
-          <tr>
-            <td>value</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Text displayed inside the tooltip</td>
-          </tr>
+              <tr>
+                <td>delay</td>
+                <td>Number</td>
+                <td>300</td>
+                <td>Delay before displaying the tooltip, in milliseconds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
 
-          <tr>
-            <td>position</td>
-            <td>String</td>
-            <td>top</td>
-            <td>top, bottom, left or right</td>
-          </tr>
+    <template #accessibility>
+      <!-- Accessibility -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Accessibility</h3>
 
-          <tr>
-            <td>delay</td>
-            <td>Number</td>
-            <td>300</td>
-            <td>Delay before displaying the tooltip, in milliseconds</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            Tooltips appear on both pointer hover and keyboard focus.
+            They use aria-describedby to associate the tooltip text
+            with its target and can be dismissed using Escape.
+          </p>
+
+          <p>
+            Tooltips should provide supplementary information rather
+            than essential instructions. Important labels and validation
+            messages should remain visible without requiring hover.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <Button
+            label="Focus me with Tab"
+            icon="mi mi-info-circle"
+            color="mizu"
+            variant="outlined"
+            v-tooltip="'Press Escape to dismiss this tooltip'"
+          />
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

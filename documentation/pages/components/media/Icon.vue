@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { Icon } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 const search = ref('')
 const copiedIcon = ref('')
 
@@ -43,158 +44,157 @@ const colors = [
 </script>
 
 <template>
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Icons
-    </div>
-
-    <h2>Icons</h2>
-
-    <p>
-      MizuUI includes a collection of SVG icons designed to work
-      seamlessly with our components, colours and themes.
-    </p>
-  </section>
-
-  <!-- Gallery -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icon Gallery</h3>
-
+  <Documentation title="Icons">
+    <template #description>
       <p>
-        Browse the available icons. Search by name and click an icon
-        to copy its name.
+        MizuUI includes a collection of SVG icons designed to work
+        seamlessly with our components, colours and themes.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-icon-search">
-      <input
-        v-model="search"
-        type="search"
-        placeholder="Search icons..."
-        aria-label="Search icons"
-      />
+    <template #examples>
+      <!-- Gallery -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icon Gallery</h3>
 
-      <span>{{ filteredIcons.length }} icons</span>
-    </div>
-
-    <div class="docs-icon-grid">
-      <button
-        v-for="name in filteredIcons"
-        :key="name"
-        type="button"
-        class="docs-icon-item"
-        :title="`Copy ${name}`"
-        @click="copyIcon(name)"
-      >
-        <Icon :name="name" :size="28" />
-
-        <span class="docs-icon-name">
-          {{ name }}
-        </span>
-
-        <span
-          v-if="copiedIcon === name"
-          class="docs-icon-copied"
-        >
-          Copied!
-        </span>
-      </button>
-    </div>
-
-    <p v-if="filteredIcons.length === 0" class="docs-icon-empty">
-      No icons found.
-    </p>
-  </section>
-
-  <!-- Sizes -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
-
-      <p>
-        Icons can be displayed at any size using the size property.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-icon-examples">
-        <div v-for="size in [16, 20, 24, 32, 40, 48]" :key="size">
-          <Icon name="check" :size="size" />
-          <span>{{ size }}px</span>
+          <p>
+            Browse the available icons. Search by name and click an icon
+            to copy its name.
+          </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Colours -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+        <div class="docs-icon-search">
+          <input
+            v-model="search"
+            type="search"
+            placeholder="Search icons..."
+            aria-label="Search icons"
+          />
 
-      <p>
-        Icons inherit their surrounding text colour by default,
-        or can be assigned a specific colour.
-      </p>
-    </div>
-
-    <div class="docs-preview">
-      <div class="docs-icon-examples">
-        <div v-for="color in colors" :key="color">
-          <Icon name="check" :size="32" :color="color" />
-          <span>{{ color }}</span>
+          <span>{{ filteredIcons.length }} icons</span>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <div class="docs-icon-grid">
+          <button
+            v-for="name in filteredIcons"
+            :key="name"
+            type="button"
+            class="docs-icon-item"
+            :title="`Copy ${name}`"
+            @click="copyIcon(name)"
+          >
+            <Icon :name="name" :size="28" />
 
-      <p>
-        Available properties for the Icon component.
-      </p>
-    </div>
+            <span class="docs-icon-name">
+              {{ name }}
+            </span>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+            <span
+              v-if="copiedIcon === name"
+              class="docs-icon-copied"
+            >
+              Copied!
+            </span>
+          </button>
+        </div>
 
-        <tbody>
-          <tr>
-            <td>name</td>
-            <td>String</td>
-            <td>Required</td>
-            <td>Name of the SVG icon without the file extension.</td>
-          </tr>
+        <p v-if="filteredIcons.length === 0" class="docs-icon-empty">
+          No icons found.
+        </p>
+      </section>
 
-          <tr>
-            <td>size</td>
-            <td>String | Number</td>
-            <td>24</td>
-            <td>Icon size in pixels or a valid CSS size.</td>
-          </tr>
+      <!-- Sizes -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>currentColor</td>
-            <td>Any valid CSS colour or CSS variable.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            Icons can be displayed at any size using the size property.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-icon-examples">
+            <div v-for="size in [16, 20, 24, 32, 40, 48]" :key="size">
+              <Icon name="check" :size="size" />
+              <span>{{ size }}px</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colours -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
+
+          <p>
+            Icons inherit their surrounding text colour by default,
+            or can be assigned a specific colour.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <div class="docs-icon-examples">
+            <div v-for="color in colors" :key="color">
+              <Icon name="check" :size="32" :color="color" />
+              <span>{{ color }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
+
+          <p>
+            Available properties for the Icon component.
+          </p>
+        </div>
+
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>name</td>
+                <td>String</td>
+                <td>Required</td>
+                <td>Name of the SVG icon without the file extension.</td>
+              </tr>
+
+              <tr>
+                <td>size</td>
+                <td>String | Number</td>
+                <td>24</td>
+                <td>Icon size in pixels or a valid CSS size.</td>
+              </tr>
+
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>currentColor</td>
+                <td>Any valid CSS colour or CSS variable.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

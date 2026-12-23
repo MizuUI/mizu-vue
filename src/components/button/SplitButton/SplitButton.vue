@@ -71,10 +71,6 @@ const emit = defineEmits(['click', 'item-select'])
 const menuRef = ref(null)
 const dropdownRef = ref(null)
 
-const buttonColor = computed(() =>
-  props.color === 'glass' ? 'neutral' : props.color
-)
-
 const menuColor = computed(() =>
   props.color === 'glass' ? 'glass' : props.color
 )
@@ -128,7 +124,7 @@ function handleItemSelect(item) {
       :label="label"
       :icon="icon"
       :icon-pos="iconPos"
-      :color="buttonColor"
+      :color="color"
       :variant="variant"
       :size="size"
       :rounded="false"
@@ -142,7 +138,7 @@ function handleItemSelect(item) {
     <Button
       ref="dropdownRef"
       icon="mi mi-chevron-down"
-      :color="buttonColor"
+      :color="color"
       :variant="variant"
       :size="size"
       :rounded="false"

@@ -1,5 +1,6 @@
 <script setup>
 import { Button, Toast, useToast } from '@/index.js'
+import Documentation from '../../../views/Documentation.vue'
 
 /* ==========================================
    MizuUI - Toast Documentation
@@ -210,451 +211,447 @@ const hostCode = `<template>
 </script>
 
 <template>
-  <!-- Toast Host -->
-  <Toast />
-
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / Toast
-    </div>
-
-    <h2>Toast</h2>
-
-    <p>
-      Display lightweight notifications using MizuUI's
-      frosted-glass styling, eleven optional colours,
-      two appearance variants, severity levels and icons.
-    </p>
-
-    <p>
-      Notifications appear in the top-right corner and
-      disappear automatically or remain until dismissed.
-    </p>
-  </section>
-
-  <!-- Usage -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Usage</h3>
-
+  <Documentation title="Toast">
+    <template #description>
       <p>
-        Mount Toast once in your application shell.
-        Use the useToast composable to display notifications
-        from anywhere in your application.
-      </p>
-    </div>
-
-    <pre class="docs-toast-code"><code>{{ hostCode }}</code></pre>
-
-    <pre class="docs-toast-code"><code>{{ usageCode }}</code></pre>
-  </section>
-
-  <!-- Default Glass -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Glass</h3>
-
-      <p>
-        Glass provides MizuUI's signature frosted appearance,
-        including a translucent surface, soft illumination,
-        glass accent and frosted icon badge.
+        Display lightweight notifications using MizuUI's
+        frosted-glass styling, eleven optional colours,
+        two appearance variants, severity levels and icons.
       </p>
 
       <p>
-        Use color="glass" to select this appearance without
-        a colour tint. The default variant is also glass.
+        Notifications appear in the top-right corner and
+        disappear automatically or remain until dismissed.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <Button
-        label="Glass"
-        @click="showToast('glass', 'glass')"
-      />
-    </div>
-  </section>
+    <template #examples>
+      <!-- Usage -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Usage</h3>
 
-  <!-- Colours -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+          <p>
+            Mount Toast once in your application shell.
+            Use the useToast composable to display notifications
+            from anywhere in your application.
+          </p>
+        </div>
 
-      <p>
-        Eleven optional colours are available, including
-        MizuUI's signature brand gradient.
-      </p>
+        <pre class="docs-toast-code"><code>{{ hostCode }}</code></pre>
 
-      <p>
-        With the glass variant, colours tint the frosted
-        surface, accent and icon badge.
-      </p>
-    </div>
+        <pre class="docs-toast-code"><code>{{ usageCode }}</code></pre>
+      </section>
 
-    <div class="docs-preview">
-      <Button
-        v-for="color in colors"
-        :key="color"
-        :label="capitalise(color)"
-        :color="color"
-        @click="showToast(color, 'glass')"
-      />
-    </div>
-  </section>
+      <!-- Default Glass -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Glass</h3>
 
-  <!-- Variants -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Variants</h3>
+          <p>
+            Glass provides MizuUI's signature frosted appearance,
+            including a translucent surface, soft illumination,
+            glass accent and frosted icon badge.
+          </p>
 
-      <p>
-        Toast supports glass and solid variants.
-        Both support the same eleven colours and Glass.
-      </p>
-
-      <p>
-        Glass uses a translucent, colour-tinted surface
-        with soft illumination.
-        Solid uses a more opaque surface with a coloured
-        accent line and icon.
-      </p>
-
-      <p>
-        Unlike Button, the solid Toast keeps its main
-        surface in the current theme colour rather than
-        filling the entire notification with the selected colour.
-      </p>
-    </div>
-
-    <div class="docs-variants">
-      <div
-        v-for="variant in variants"
-        :key="variant"
-        class="docs-variant"
-      >
-        <h4>{{ capitalise(variant) }}</h4>
+          <p>
+            Use color="glass" to select this appearance without
+            a colour tint. The default variant is also glass.
+          </p>
+        </div>
 
         <div class="docs-preview">
           <Button
             label="Glass"
-            :variant="variant"
-            @click="showToast('glass', variant)"
+            @click="showToast('glass', 'glass')"
+          />
+        </div>
+      </section>
+
+      <!-- Colours -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
+
+          <p>
+            Eleven optional colours are available, including
+            MizuUI's signature brand gradient.
+          </p>
+
+          <p>
+            With the glass variant, colours tint the frosted
+            surface, accent and icon badge.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <Button
+            v-for="color in colors"
+            :key="color"
+            :label="capitalise(color)"
+            :color="color"
+            @click="showToast(color, 'glass')"
+          />
+        </div>
+      </section>
+
+      <!-- Variants -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Variants</h3>
+
+          <p>
+            Toast supports glass and solid variants.
+            Both support the same eleven colours and Glass.
+          </p>
+
+          <p>
+            Glass uses a translucent, colour-tinted surface
+            with soft illumination.
+            Solid uses a more opaque surface with a coloured
+            accent line and icon.
+          </p>
+
+          <p>
+            Unlike Button, the solid Toast keeps its main
+            surface in the current theme colour rather than
+            filling the entire notification with the selected colour.
+          </p>
+        </div>
+
+        <div class="docs-variants">
+          <div
+            v-for="variant in variants"
+            :key="variant"
+            class="docs-variant"
+          >
+            <h4>{{ capitalise(variant) }}</h4>
+
+            <div class="docs-preview">
+              <Button
+                label="Glass"
+                :variant="variant"
+                @click="showToast('glass', variant)"
+              />
+
+              <Button
+                v-for="color in colors"
+                :key="`${variant}-${color}`"
+                :label="capitalise(color)"
+                :color="color"
+                :variant="variant"
+                @click="showToast(color, variant)"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Severity -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Severity</h3>
+
+          <p>
+            Four severity levels provide default colours and
+            icons. These are used when no colour or icon
+            is explicitly supplied.
+          </p>
+        </div>
+
+        <div class="docs-preview">
+          <Button
+            label="Success"
+            color="green"
+            @click="showSeverity('success')"
           />
 
           <Button
-            v-for="color in colors"
-            :key="`${variant}-${color}`"
-            :label="capitalise(color)"
-            :color="color"
-            :variant="variant"
-            @click="showToast(color, variant)"
+            label="Info"
+            color="blue"
+            @click="showSeverity('info')"
+          />
+
+          <Button
+            label="Warning"
+            color="amber"
+            @click="showSeverity('warn')"
+          />
+
+          <Button
+            label="Error"
+            color="red"
+            @click="showSeverity('error')"
           />
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Severity -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Severity</h3>
+      <!-- Icons -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icons</h3>
 
-      <p>
-        Four severity levels provide default colours and
-        icons. These are used when no colour or icon
-        is explicitly supplied.
-      </p>
-    </div>
+          <p>
+            Override the default severity icon using the icon
+            property. Icons can be combined with any colour
+            or variant.
+          </p>
+        </div>
 
-    <div class="docs-preview">
-      <Button
-        label="Success"
-        color="green"
-        @click="showSeverity('success')"
-      />
+        <div class="docs-preview">
+          <Button
+            label="Save"
+            icon="mi mi-save"
+            color="green"
+            @click="showSaveIcon"
+          />
 
-      <Button
-        label="Info"
-        color="blue"
-        @click="showSeverity('info')"
-      />
+          <Button
+            label="Search"
+            icon="mi mi-search"
+            color="blue"
+            @click="showSearchIcon"
+          />
 
-      <Button
-        label="Warning"
-        color="amber"
-        @click="showSeverity('warn')"
-      />
+          <Button
+            label="Mizu"
+            icon="mi mi-star"
+            color="mizu"
+            @click="showMizuIcon"
+          />
+        </div>
+      </section>
 
-      <Button
-        label="Error"
-        color="red"
-        @click="showSeverity('error')"
-      />
-    </div>
-  </section>
+      <!-- Lifetime -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Lifetime</h3>
 
-  <!-- Icons -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icons</h3>
+          <p>
+            Notifications disappear after 3 seconds by default.
+            Set life in milliseconds to change the duration.
+            Use 0 for persistent notifications.
+          </p>
+        </div>
 
-      <p>
-        Override the default severity icon using the icon
-        property. Icons can be combined with any colour
-        or variant.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <Button
+            label="1 Second"
+            color="blue"
+            @click="showShort"
+          />
 
-    <div class="docs-preview">
-      <Button
-        label="Save"
-        icon="mi mi-save"
-        color="green"
-        @click="showSaveIcon"
-      />
+          <Button
+            label="10 Seconds"
+            color="green"
+            @click="showLong"
+          />
 
-      <Button
-        label="Search"
-        icon="mi mi-search"
-        color="blue"
-        @click="showSearchIcon"
-      />
+          <Button
+            label="Persistent"
+            color="amber"
+            @click="showPersistent"
+          />
+        </div>
+      </section>
 
-      <Button
-        label="Mizu"
-        icon="mi mi-star"
-        color="mizu"
-        @click="showMizuIcon"
-      />
-    </div>
-  </section>
+      <!-- Multiple Notifications -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Multiple Notifications</h3>
 
-  <!-- Lifetime -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Lifetime</h3>
+          <p>
+            Notifications stack vertically and maintain their
+            own dismissal timers.
+          </p>
 
-      <p>
-        Notifications disappear after 3 seconds by default.
-        Set life in milliseconds to change the duration.
-        Use 0 for persistent notifications.
-      </p>
-    </div>
+          <p>
+            Every notification includes a close button.
+            Use clear() to dismiss all notifications.
+          </p>
+        </div>
 
-    <div class="docs-preview">
-      <Button
-        label="1 Second"
-        color="blue"
-        @click="showShort"
-      />
+        <div class="docs-preview">
+          <Button
+            label="Show Multiple"
+            color="mizu"
+            @click="showMultiple"
+          />
 
-      <Button
-        label="10 Seconds"
-        color="green"
-        @click="showLong"
-      />
+          <Button
+            label="Clear All"
+            color="gray"
+            @click="clearAll"
+          />
+        </div>
+      </section>
+    </template>
 
-      <Button
-        label="Persistent"
-        color="amber"
-        @click="showPersistent"
-      />
-    </div>
-  </section>
+    <template #api>
+      <!-- Methods -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Methods</h3>
 
-  <!-- Multiple Notifications -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Multiple Notifications</h3>
+          <p>
+            Methods returned by useToast().
+          </p>
+        </div>
 
-      <p>
-        Notifications stack vertically and maintain their
-        own dismissal timers.
-      </p>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-      <p>
-        Every notification includes a close button.
-        Use clear() to dismiss all notifications.
-      </p>
-    </div>
+            <tbody>
+              <tr>
+                <td>add(options)</td>
+                <td>Adds a notification and returns its ID</td>
+              </tr>
 
-    <div class="docs-preview">
-      <Button
-        label="Show Multiple"
-        color="mizu"
-        @click="showMultiple"
-      />
+              <tr>
+                <td>remove(id)</td>
+                <td>Dismisses a notification by ID</td>
+              </tr>
 
-      <Button
-        label="Clear All"
-        color="gray"
-        @click="clearAll"
-      />
-    </div>
-  </section>
+              <tr>
+                <td>clear()</td>
+                <td>Dismisses all notifications</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-  <!-- Methods -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Methods</h3>
+      <!-- Toast Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Toast Properties</h3>
 
-      <p>
-        Methods returned by useToast().
-      </p>
-    </div>
+          <p>
+            Properties set on the mounted Toast component.
+          </p>
+        </div>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-        <tbody>
-          <tr>
-            <td>add(options)</td>
-            <td>Adds a notification and returns its ID</td>
-          </tr>
+            <tbody>
+              <tr>
+                <td>variant</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>
+                  Default appearance for notifications:
+                  glass or solid.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <tr>
-            <td>remove(id)</td>
-            <td>Dismisses a notification by ID</td>
-          </tr>
+      <!-- Notification Options -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Notification Options</h3>
 
-          <tr>
-            <td>clear()</td>
-            <td>Dismisses all notifications</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <p>
+            Available options when calling toast.add().
+          </p>
+        </div>
 
-  <!-- Toast Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Toast Properties</h3>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-      <p>
-        Properties set on the mounted Toast component.
-      </p>
-    </div>
+            <tbody>
+              <tr>
+                <td>severity</td>
+                <td>String</td>
+                <td>info</td>
+                <td>success, info, warn or error</td>
+              </tr>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+              <tr>
+                <td>summary</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Notification heading</td>
+              </tr>
 
-        <tbody>
-          <tr>
-            <td>variant</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>
-              Default appearance for notifications:
-              glass or solid.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <tr>
+                <td>detail</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Notification description</td>
+              </tr>
 
-  <!-- Notification Options -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Notification Options</h3>
+              <tr>
+                <td>life</td>
+                <td>Number</td>
+                <td>3000</td>
+                <td>
+                  Lifetime in milliseconds.
+                  Use 0 for persistent notifications.
+                </td>
+              </tr>
 
-      <p>
-        Available options when calling toast.add().
-      </p>
-    </div>
+              <tr>
+                <td>color</td>
+                <td>String | null</td>
+                <td>null</td>
+                <td>
+                  glass, mizu, blue, green, red, amber,
+                  cyan, purple, gray, black, white or pink.
+                  Defaults to the severity colour.
+                </td>
+              </tr>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+              <tr>
+                <td>variant</td>
+                <td>String | null</td>
+                <td>null</td>
+                <td>
+                  glass or solid. Overrides the Toast
+                  component's default variant.
+                </td>
+              </tr>
 
-        <tbody>
-          <tr>
-            <td>severity</td>
-            <td>String</td>
-            <td>info</td>
-            <td>success, info, warn or error</td>
-          </tr>
-
-          <tr>
-            <td>summary</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Notification heading</td>
-          </tr>
-
-          <tr>
-            <td>detail</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Notification description</td>
-          </tr>
-
-          <tr>
-            <td>life</td>
-            <td>Number</td>
-            <td>3000</td>
-            <td>
-              Lifetime in milliseconds.
-              Use 0 for persistent notifications.
-            </td>
-          </tr>
-
-          <tr>
-            <td>color</td>
-            <td>String | null</td>
-            <td>null</td>
-            <td>
-              glass, mizu, blue, green, red, amber,
-              cyan, purple, gray, black, white or pink.
-              Defaults to the severity colour.
-            </td>
-          </tr>
-
-          <tr>
-            <td>variant</td>
-            <td>String | null</td>
-            <td>null</td>
-            <td>
-              glass or solid. Overrides the Toast
-              component's default variant.
-            </td>
-          </tr>
-
-          <tr>
-            <td>icon</td>
-            <td>String</td>
-            <td>''</td>
-            <td>
-              MizuUI icon.
-              Defaults to the severity icon.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <tr>
+                <td>icon</td>
+                <td>String</td>
+                <td>''</td>
+                <td>
+                  MizuUI icon.
+                  Defaults to the severity icon.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>
 
 <style scoped>

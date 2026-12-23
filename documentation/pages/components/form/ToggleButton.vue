@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { ToggleButton } from '@/index.js'
 
+import Documentation from '../../../views/Documentation.vue'
 const colors = [
   'glass',
   'mizu',
@@ -40,309 +41,308 @@ const sizeValues = ref(
 </script>
 
 <template>
-  <!-- Introduction -->
-  <section class="docs-intro">
-    <div class="docs-breadcrumb">
-      Components / ToggleButton
-    </div>
-
-    <h2>ToggleButton</h2>
-
-    <p>
-      A button that stays pressed. Built on MizuUI's Button,
-      using aria-pressed so assistive technology announces its state.
-      Supports optional SVG icons and different labels for each state.
-    </p>
-  </section>
-
-  <!-- Default -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Default Glass</h3>
-
+  <Documentation title="ToggleButton">
+    <template #description>
       <p>
-        Off is neutral glass. On is brighter, pressed-in glass.
+        A button that stays pressed. Built on MizuUI's Button,
+        using aria-pressed so assistive technology announces its state.
+        Supports optional SVG icons and different labels for each state.
       </p>
-    </div>
+    </template>
 
-    <div class="docs-preview">
-      <ToggleButton
-        v-model="bold"
-        label="Bold"
-      />
+    <template #examples>
+      <!-- Default -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Default Glass</h3>
 
-      <span class="docs-interaction" aria-live="polite">
-        On: {{ bold }}
-      </span>
-    </div>
-  </section>
+          <p>
+            Off is neutral glass. On is brighter, pressed-in glass.
+          </p>
+        </div>
 
-  <!-- On / Off labels -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>On and Off Labels</h3>
+        <div class="docs-preview">
+          <ToggleButton
+            v-model="bold"
+            label="Bold"
+          />
 
-      <p>
-        Use onLabel and offLabel to change the text with the state.
-      </p>
-    </div>
+          <span class="docs-interaction" aria-live="polite">
+            On: {{ bold }}
+          </span>
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <ToggleButton
-        v-model="following"
-        on-label="Following"
-        off-label="Follow"
-        color="mizu"
-      />
+      <!-- On / Off labels -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>On and Off Labels</h3>
 
-      <span class="docs-interaction" aria-live="polite">
-        On: {{ following }}
-      </span>
-    </div>
-  </section>
+          <p>
+            Use onLabel and offLabel to change the text with the state.
+          </p>
+        </div>
 
-  <!-- Icons -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Icons</h3>
+        <div class="docs-preview">
+          <ToggleButton
+            v-model="following"
+            on-label="Following"
+            off-label="Follow"
+            color="mizu"
+          />
 
-      <p>
-        ToggleButton supports MizuUI's SVG icons.
-        Use icon for a fixed icon, or onIcon and offIcon to change
-        the icon with the selected state.
-        Icons can also appear on the right or without a text label.
-      </p>
-    </div>
+          <span class="docs-interaction" aria-live="polite">
+            On: {{ following }}
+          </span>
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <!-- Changing icons -->
-      <ToggleButton
-        v-model="favourite"
-        on-icon="mi mi-star-fill"
-        off-icon="mi mi-star"
-        on-label="Favourited"
-        off-label="Favourite"
-        color="amber"
-      />
+      <!-- Icons -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Icons</h3>
 
-      <!-- Fixed icon -->
-      <ToggleButton
-        v-model="notifications"
-        icon="mi mi-bell"
-        label="Notifications"
-        color="blue"
-      />
+          <p>
+            ToggleButton supports MizuUI's SVG icons.
+            Use icon for a fixed icon, or onIcon and offIcon to change
+            the icon with the selected state.
+            Icons can also appear on the right or without a text label.
+          </p>
+        </div>
 
-      <!-- Right-aligned icon -->
-      <ToggleButton
-        v-model="pinned"
-        icon="mi mi-thumbtack"
-        icon-pos="right"
-        on-label="Pinned"
-        off-label="Pin"
-        color="purple"
-      />
+        <div class="docs-preview">
+          <!-- Changing icons -->
+          <ToggleButton
+            v-model="favourite"
+            on-icon="mi mi-star-fill"
+            off-icon="mi mi-star"
+            on-label="Favourited"
+            off-label="Favourite"
+            color="amber"
+          />
 
-      <!-- Icon only -->
-      <ToggleButton
-        v-model="liked"
-        on-icon="mi mi-heart-fill"
-        off-icon="mi mi-heart"
-        color="pink"
-        aria-label="Like"
-      />
-    </div>
-  </section>
+          <!-- Fixed icon -->
+          <ToggleButton
+            v-model="notifications"
+            icon="mi mi-bell"
+            label="Notifications"
+            color="blue"
+          />
 
-  <!-- Colours -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Colours</h3>
+          <!-- Right-aligned icon -->
+          <ToggleButton
+            v-model="pinned"
+            icon="mi mi-thumbtack"
+            icon-pos="right"
+            on-label="Pinned"
+            off-label="Pin"
+            color="purple"
+          />
 
-      <p>
-        When on, coloured toggles use a solid fill.
-        When off, all toggles use neutral glass.
-      </p>
-    </div>
+          <!-- Icon only -->
+          <ToggleButton
+            v-model="liked"
+            on-icon="mi mi-heart-fill"
+            off-icon="mi mi-heart"
+            color="pink"
+            aria-label="Like"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <ToggleButton
-        v-for="color in colors"
-        :key="color"
-        v-model="colorValues[color]"
-        :color="color"
-        :label="color"
-      />
-    </div>
-  </section>
+      <!-- Colours -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Colours</h3>
 
-  <!-- Sizes -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Sizes</h3>
+          <p>
+            When on, coloured toggles use a solid fill.
+            When off, all toggles use neutral glass.
+          </p>
+        </div>
 
-      <p>
-        The same three sizes as Button.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <ToggleButton
+            v-for="color in colors"
+            :key="color"
+            v-model="colorValues[color]"
+            :color="color"
+            :label="color"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <ToggleButton
-        v-for="size in sizes"
-        :key="size"
-        v-model="sizeValues[size]"
-        :size="size"
-        :label="size"
-        color="blue"
-      />
-    </div>
-  </section>
+      <!-- Sizes -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Sizes</h3>
 
-  <!-- States -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>States</h3>
+          <p>
+            The same three sizes as Button.
+          </p>
+        </div>
 
-      <p>
-        Disabled toggles cannot be changed.
-      </p>
-    </div>
+        <div class="docs-preview">
+          <ToggleButton
+            v-for="size in sizes"
+            :key="size"
+            v-model="sizeValues[size]"
+            :size="size"
+            :label="size"
+            color="blue"
+          />
+        </div>
+      </section>
 
-    <div class="docs-preview">
-      <ToggleButton
-        v-model="disabledOn"
-        label="Disabled on"
-        color="blue"
-        disabled
-      />
+      <!-- States -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>States</h3>
 
-      <ToggleButton
-        v-model="disabledOff"
-        label="Disabled off"
-        disabled
-      />
-    </div>
-  </section>
+          <p>
+            Disabled toggles cannot be changed.
+          </p>
+        </div>
 
-  <!-- Properties -->
-  <section class="docs-section">
-    <div class="docs-section-heading">
-      <h3>Properties</h3>
+        <div class="docs-preview">
+          <ToggleButton
+            v-model="disabledOn"
+            label="Disabled on"
+            color="blue"
+            disabled
+          />
 
-      <p>
-        Available properties for the ToggleButton component.
-      </p>
-    </div>
+          <ToggleButton
+            v-model="disabledOff"
+            label="Disabled off"
+            disabled
+          />
+        </div>
+      </section>
+    </template>
 
-    <div class="docs-table-wrapper">
-      <table class="docs-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
+    <template #api>
+      <!-- Properties -->
+      <section class="docs-section">
+        <div class="docs-section-heading">
+          <h3>Properties</h3>
 
-        <tbody>
-          <tr>
-            <td>modelValue</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Pressed state used by v-model</td>
-          </tr>
+          <p>
+            Available properties for the ToggleButton component.
+          </p>
+        </div>
 
-          <tr>
-            <td>label</td>
-            <td>String</td>
-            <td>''</td>
-            <td>Text used in both states</td>
-          </tr>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
 
-          <tr>
-            <td>onLabel</td>
-            <td>String</td>
-            <td>undefined</td>
-            <td>Text when on; falls back to label</td>
-          </tr>
+            <tbody>
+              <tr>
+                <td>modelValue</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Pressed state used by v-model</td>
+              </tr>
 
-          <tr>
-            <td>offLabel</td>
-            <td>String</td>
-            <td>undefined</td>
-            <td>Text when off; falls back to label</td>
-          </tr>
+              <tr>
+                <td>label</td>
+                <td>String</td>
+                <td>''</td>
+                <td>Text used in both states</td>
+              </tr>
 
-          <tr>
-            <td>icon</td>
-            <td>String</td>
-            <td>''</td>
-            <td>
-              Fixed SVG icon used in both states,
-              for example mi mi-bell
-            </td>
-          </tr>
+              <tr>
+                <td>onLabel</td>
+                <td>String</td>
+                <td>undefined</td>
+                <td>Text when on; falls back to label</td>
+              </tr>
 
-          <tr>
-            <td>onIcon</td>
-            <td>String</td>
-            <td>undefined</td>
-            <td>
-              SVG icon displayed when on;
-              falls back to icon
-            </td>
-          </tr>
+              <tr>
+                <td>offLabel</td>
+                <td>String</td>
+                <td>undefined</td>
+                <td>Text when off; falls back to label</td>
+              </tr>
 
-          <tr>
-            <td>offIcon</td>
-            <td>String</td>
-            <td>undefined</td>
-            <td>
-              SVG icon displayed when off;
-              falls back to icon
-            </td>
-          </tr>
+              <tr>
+                <td>icon</td>
+                <td>String</td>
+                <td>''</td>
+                <td>
+                  Fixed SVG icon used in both states,
+                  for example mi mi-bell
+                </td>
+              </tr>
 
-          <tr>
-            <td>iconPos</td>
-            <td>String</td>
-            <td>left</td>
-            <td>left or right</td>
-          </tr>
+              <tr>
+                <td>onIcon</td>
+                <td>String</td>
+                <td>undefined</td>
+                <td>
+                  SVG icon displayed when on;
+                  falls back to icon
+                </td>
+              </tr>
 
-          <tr>
-            <td>color</td>
-            <td>String</td>
-            <td>glass</td>
-            <td>
-              glass, mizu, blue, green, red, amber, cyan,
-              purple, gray, black, white or pink
-            </td>
-          </tr>
+              <tr>
+                <td>offIcon</td>
+                <td>String</td>
+                <td>undefined</td>
+                <td>
+                  SVG icon displayed when off;
+                  falls back to icon
+                </td>
+              </tr>
 
-          <tr>
-            <td>size</td>
-            <td>String</td>
-            <td>md</td>
-            <td>sm, md or lg</td>
-          </tr>
+              <tr>
+                <td>iconPos</td>
+                <td>String</td>
+                <td>left</td>
+                <td>left or right</td>
+              </tr>
 
-          <tr>
-            <td>rounded</td>
-            <td>Boolean</td>
-            <td>true</td>
-            <td>Uses pill-shaped corners</td>
-          </tr>
+              <tr>
+                <td>color</td>
+                <td>String</td>
+                <td>glass</td>
+                <td>
+                  glass, mizu, blue, green, red, amber, cyan,
+                  purple, gray, black, white or pink
+                </td>
+              </tr>
 
-          <tr>
-            <td>disabled</td>
-            <td>Boolean</td>
-            <td>false</td>
-            <td>Disables interaction</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <tr>
+                <td>size</td>
+                <td>String</td>
+                <td>md</td>
+                <td>sm, md or lg</td>
+              </tr>
+
+              <tr>
+                <td>rounded</td>
+                <td>Boolean</td>
+                <td>true</td>
+                <td>Uses pill-shaped corners</td>
+              </tr>
+
+              <tr>
+                <td>disabled</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Disables interaction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+  </Documentation>
 </template>

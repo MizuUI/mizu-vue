@@ -23,10 +23,10 @@
 
   /* Frosted fill: translucent white, so the background shows through */
   --mizu-glass-bg: rgba(255, 255, 255, 0.4);
-  --mizu-glass-bg-hover: rgba(255, 255, 255, 0.55);
+  --mizu-glass-bg-hover: rgba(255, 255, 255, 0.62);
 
   /* Edge used by inputs and other bordered controls */
-  --mizu-glass-border: rgba(255, 255, 255, 0.45);
+  --mizu-glass-border: rgba(255, 255, 255, 0.7);
 
   /* Frosting strength */
   --mizu-glass-blur: 18px;
@@ -38,12 +38,26 @@
 
 --mizu-glass-highlight:
   linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.18) 42%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 62%
+  ),
+  linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.24),
     rgba(255, 255, 255, 0.24)
   );
 
 --mizu-glass-highlight-hover:
+  linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.26) 42%,
+    rgba(255, 255, 255, 0.09) 50%,
+    transparent 62%
+  ),
   linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.32),
@@ -112,15 +126,22 @@
     --mizu-border: #34343c;
 
     /* Frosted white over dark: clearly lighter than black */
-    --mizu-glass-bg: rgba(255, 255, 255, 0.1);
-    --mizu-glass-bg-hover: rgba(255, 255, 255, 0.15);
-    --mizu-glass-border: rgba(255, 255, 255, 0.16);
+    --mizu-glass-bg: rgba(255, 255, 255, 0.07);
+    --mizu-glass-bg-hover: rgba(255, 255, 255, 0.14);
+    --mizu-glass-border: rgba(255, 255, 255, 0.24);
 
     --mizu-glass-highlight:
       linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.1) 42%,
+        rgba(255, 255, 255, 0.03) 50%,
+        transparent 62%
+      ),
+      linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.03) 45%,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
         transparent 65%
       ),
       radial-gradient(
@@ -131,9 +152,16 @@
 
     --mizu-glass-highlight-hover:
       linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.15) 42%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 62%
+      ),
+      linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.04) 45%,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.06) 45%,
         transparent 65%
       ),
       radial-gradient(
@@ -142,7 +170,7 @@
         transparent 70%
       );
 
-    --mizu-glass-shadow: inset 0 0 14px rgba(255, 255, 255, 0.03);
+    --mizu-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 14px rgba(255, 255, 255, 0.04);
 
     --mizu-glass-shadow-color: rgba(0, 0, 0, 0.28);
 

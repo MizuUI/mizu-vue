@@ -713,6 +713,11 @@ onBeforeUnmount(() => {
   font-family: var(--mizu-font-family);
 }
 
+/* Raise the entire picker while its calendar is open */
+.mizu-date-picker--open {
+  z-index: 100;
+}
+
 /* ==========================================
    Trigger
    ========================================== */

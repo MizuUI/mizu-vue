@@ -434,8 +434,18 @@ const styles = computed(() => ({
    ========================================== */
 
 .mizu-fieldset:focus-within {
-  z-index: 2;
   border-color: var(--mizu-fieldset-color);
+}
+
+/* ==========================================
+   Active Dropdown Stacking
+   ========================================== */
+
+.mizu-fieldset:has(
+  .mizu-date-picker--open,
+  .mizu-time-picker--open
+) {
+  z-index: 10;
 }
 
 /* ==========================================

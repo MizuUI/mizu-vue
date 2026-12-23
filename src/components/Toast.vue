@@ -317,54 +317,70 @@ function dismiss(id) {
     0 6px 26px var(--mizu-toast-glow);
 }
 
-/* Colour wash: strongest behind the icon,
-   fading across. ::after is reserved for
-   the shared glass edge. */
+/* ==========================================
+   Toast Colour Wash
+
+   A simple translucent gradient avoids
+   masked layers and negative stacking.
+   ========================================== */
+
 .mizu-toast.mizu-glass::before {
   content: '';
 
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
 
   border-radius: inherit;
 
-  background: var(--mizu-toast-tint, none);
-  opacity: 0.22;
-
-  -webkit-mask-image: linear-gradient(
+  background: linear-gradient(
     100deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.5) 50%,
-    rgba(0, 0, 0, 0.25) 100%
-  );
-
-  mask-image: linear-gradient(
-    100deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.5) 50%,
-    rgba(0, 0, 0, 0.25) 100%
+    color-mix(
+      in srgb,
+      var(--mizu-toast-accent) 18%,
+      transparent
+    ) 0%,
+    color-mix(
+      in srgb,
+      var(--mizu-toast-accent) 8%,
+      transparent
+    ) 50%,
+    transparent 100%
   );
 
   pointer-events: none;
 }
 
-/* Specular sheen: light catching the top */
+/* ==========================================
+   Specular Sheen
+   ========================================== */
+
 .mizu-toast__sheen {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
 
   border-radius: inherit;
 
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.3) 0%,
-    rgba(255, 255, 255, 0.08) 35%,
-    transparent 60%
+    rgba(255, 255, 255, 0.2),
+    transparent 55%
   );
 
   pointer-events: none;
+}
+
+/* ==========================================
+   Toast Foreground
+   ========================================== */
+
+.mizu-toast__accent,
+.mizu-toast__icon,
+.mizu-toast__content,
+.mizu-toast__close {
+  position: relative;
+  z-index: 1;
 }
 
 .mizu-glass .mizu-toast__accent {

@@ -1,6 +1,8 @@
 <script setup>
 import { Button } from '@/index.js'
-import { site } from '../config/site.js'
+import pkg from '../../package.json'
+
+const majorVersion = pkg.version.split('.')[0]
 
 /* ==========================================
    MizuUI Documentation - AppHeader
@@ -56,8 +58,8 @@ const baseUrl = import.meta.env.BASE_URL
       </div>
 
       <div class="docs-brand-text">
-        <h1>{{ site.name }}</h1>
-        <p>{{ site.description }}</p>
+        <h1>MizuUI</h1>
+        <p>Vue Component Library</p>
       </div>
     </div>
 
@@ -70,9 +72,9 @@ const baseUrl = import.meta.env.BASE_URL
       <!-- Major Version -->
       <span
         class="docs-version"
-        :aria-label="`MizuUI version ${site.majorVersion}`"
+        :aria-label="`MizuUI version ${majorVersion}`"
       >
-        v{{ site.majorVersion }}
+        v{{ majorVersion }}
       </span>
 
       <!-- Mobile Navigation -->

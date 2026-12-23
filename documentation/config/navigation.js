@@ -69,7 +69,7 @@ export const navigation = [
   {
     key: 'form',
     label: 'Form',
-    icon: 'edit',
+    icon: 'pencil',
     items: [
       {
         key: 'checkbox',
@@ -173,7 +173,7 @@ export const navigation = [
   {
     key: 'overlay',
     label: 'Overlay',
-    icon: 'layers',
+    icon: 'window-maximize',
     items: [
       {
         key: 'confirm-dialog',

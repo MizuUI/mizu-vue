@@ -298,6 +298,13 @@ const routes = [
   },
 
   {
+    path: '/components/steps',
+    name: 'steps',
+    component: () =>
+      import('../pages/components/menu/Steps.vue'),
+  },
+
+  {
     path: '/components/tab-menu',
     name: 'tab-menu',
     component: () =>

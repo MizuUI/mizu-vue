@@ -47,6 +47,7 @@ export { default as Panel } from './components/layout/Panel/Panel.vue'
 export { default as Slider } from './components/form/Slider/Slider.vue'
 export { default as PanelMenu } from './components/menu/PanelMenu/PanelMenu.vue'
 export { default as TabMenu } from './components/menu/TabMenu/TabMenu.vue'
+export { default as Steps } from './components/menu/Steps/Steps.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

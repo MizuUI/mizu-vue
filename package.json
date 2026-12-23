@@ -13,13 +13,17 @@
     ".": {
       "import": "./dist/mizu-vue.js"
     },
-    "./styles.css": "./dist/mizu-vue.css"
+    "./styles.css": "./dist/mizu-vue.css",
+    "./ai/*": "./ai/*"
   },
   "files": [
-    "dist"
+    "dist",
+    "ai"
   ],
   "scripts": {
     "dev": "vite",
+    "ai:build": "node scripts/generate-ai-docs.mjs",
+    "prebuild": "npm run ai:build",
     "build": "vite build",
     "docs:build": "vite build --mode docs",
     "docs:preview": "vite preview --mode docs"

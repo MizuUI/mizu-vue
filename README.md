@@ -167,6 +167,14 @@ When using MizuUI with an AI coding assistant, provide guidance such as:
 >
 > Use application-level CSS for layout rather than modifying the library.
 
+The package also ships generated reference documentation in `ai/`, so an assistant can read exactly which components are installed and how to use them:
+
+- `node_modules/@mizuui/mizu-vue/ai/README.md`: setup, conventions and a component index
+- `node_modules/@mizuui/mizu-vue/ai/components/<Name>.md`: props, events, slots, methods and examples
+- `node_modules/@mizuui/mizu-vue/ai/components.json`: the same data as JSON
+
+It is generated from the component source by `npm run ai:build`, which also runs before every `npm run build`.
+
 This guidance improves consistency, although an instruction file alone cannot guarantee that an AI assistant will follow every rule.
 
 ## Local Development

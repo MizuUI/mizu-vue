@@ -62,3 +62,5 @@ logs/
 
 # npm package archives
 *.tgz
+# Generated AI documentation (npm run ai:build)
+ai/

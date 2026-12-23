@@ -600,6 +600,8 @@ const range = ref([20, 80])
 />`,
 
   update: 'npm install @mizuui/mizu-vue@latest',
+
+  ai: 'ls node_modules/@mizuui/mizu-vue/ai\ncat node_modules/@mizuui/mizu-vue/ai/README.md',
 }
 
 /* ==========================================
@@ -1351,6 +1353,41 @@ const setupTopics = [
         Source changes only reach consuming
         applications after the library has
         been rebuilt and published.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       AI Assistants
+       ====================================== -->
+
+  <section class="docs-section">
+    <div class="docs-section-heading">
+      <h3>Using with AI assistants</h3>
+
+      <p>
+        The package ships generated reference
+        documentation so an AI assistant can see
+        exactly which components are installed.
+      </p>
+    </div>
+
+    <div class="docs-install-stack">
+      <CodeBlock
+        title="Terminal"
+        :code="code.ai"
+      />
+
+      <div class="docs-install-note">
+        <strong>What is included?</strong>
+
+        ai/README.md covers setup and conventions
+        and lists every component. ai/components
+        holds one page per component with props,
+        events, slots and methods, and
+        ai/components.json contains the same data.
+        Point your assistant at node_modules/@mizuui/mizu-vue/ai/README.md,
+        or add that path to its instructions file.
       </div>
     </div>
   </section>

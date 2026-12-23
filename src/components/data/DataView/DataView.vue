@@ -32,6 +32,11 @@ const props = defineProps({
     validator: (value) => ['list', 'grid'].includes(value),
   },
 
+  striped: {
+    type: Boolean,
+    default: false,
+  },
+
   dataKey: {
     type: String,
     default: '',
@@ -177,7 +182,7 @@ function itemKey(item, index) {
 <template>
   <div
     class="mizu-dataview"
-    :class="`mizu-dataview--${layout}`"
+    :class="[`mizu-dataview--${layout}`, { 'mizu-dataview--striped': striped }]"
     :style="{ '--mizu-dataview-min': gridMinWidth }"
   >
     <div
@@ -328,6 +333,10 @@ function itemKey(item, index) {
     border-color 0.18s ease,
     box-shadow 0.18s ease,
     background 0.18s ease;
+}
+
+.mizu-dataview--striped .mizu-dataview__item:nth-child(even) {
+  background: color-mix(in srgb, var(--mizu-text) 10%, transparent);
 }
 
 .mizu-dataview__item:hover {

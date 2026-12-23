@@ -39,6 +39,10 @@ const layoutCode = `<DataView :value="products" :layout="layout" paginator :rows
   <template #grid="{ data }">...</template>
 </DataView>`
 
+const stripedCode = `<DataView :value="products" layout="list" striped>
+  <template #list="{ data }">...</template>
+</DataView>`
+
 const searchCode = `<DataView
   :value="products"
   :filter-value="search"
@@ -209,6 +213,34 @@ const emptyCode = `<DataView :value="[]" empty-message="Nothing here yet" />`
 
       <section class="docs-section">
         <div class="docs-section-heading">
+          <h3>Striped</h3>
+
+          <p>
+            Add <code>striped</code> to alternate the background of
+            every other item, in both list and grid layouts.
+          </p>
+        </div>
+
+        <div class="docs-preview docs-dataview-preview">
+          <DataView :value="products.slice(0, 5)" data-key="id" layout="list" striped>
+            <template #list="{ data }">
+              <div class="docs-dataview-row">
+                <div>
+                  <strong>{{ data.name }}</strong>
+                  <div class="docs-dataview-muted">{{ data.category }}</div>
+                </div>
+
+                <span class="docs-dataview-price">£{{ data.price }}</span>
+              </div>
+            </template>
+          </DataView>
+        </div>
+
+        <pre class="docs-dataview-code"><code>{{ stripedCode }}</code></pre>
+      </section>
+
+      <section class="docs-section">
+        <div class="docs-section-heading">
           <h3>Empty and Loading</h3>
         </div>
 
@@ -250,6 +282,7 @@ const emptyCode = `<DataView :value="[]" empty-message="Nothing here yet" />`
             <tbody>
               <tr><td>value</td><td>Array</td><td>[]</td><td>Items to display</td></tr>
               <tr><td>layout</td><td>String</td><td>list</td><td>list or grid</td></tr>
+              <tr><td>striped</td><td>Boolean</td><td>false</td><td>Alternate item backgrounds</td></tr>
               <tr><td>dataKey</td><td>String</td><td></td><td>Field that uniquely identifies an item</td></tr>
               <tr><td>gridMinWidth</td><td>String</td><td>15rem</td><td>Minimum card width in the grid layout</td></tr>
               <tr><td>sortField</td><td>String</td><td></td><td>Field to sort by</td></tr>

@@ -65,15 +65,15 @@ defineProps({
    ========================================== */
 
 .mizu-card.mizu-glass {
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: color-mix(in srgb, var(--mizu-white) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mizu-white) 30%, transparent);
 
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 
   box-shadow:
-    0 10px 20px -8px rgba(15, 23, 42, 0.12),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+    0 10px 20px -8px color-mix(in srgb, var(--mizu-ink) 12%, transparent),
+    0 2px 6px color-mix(in srgb, var(--mizu-ink) 6%, transparent);
 }
 
 /* ==========================================
@@ -82,12 +82,12 @@ defineProps({
 
 @media (prefers-color-scheme: dark) {
   .mizu-card.mizu-glass {
-    background: rgba(15, 23, 42, 0.4);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mizu-ink) 40%, transparent);
+    border-color: color-mix(in srgb, var(--mizu-white) 10%, transparent);
 
     box-shadow:
-      0 10px 20px -8px rgba(0, 0, 0, 0.3),
-      0 2px 6px rgba(0, 0, 0, 0.15);
+      0 10px 20px -8px color-mix(in srgb, var(--mizu-shade) 30%, transparent),
+      0 2px 6px color-mix(in srgb, var(--mizu-shade) 15%, transparent);
   }
 }
 
@@ -96,20 +96,20 @@ defineProps({
    ========================================== */
 
 .mizu-card.mizu-glass:hover {
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: color-mix(in srgb, var(--mizu-white) 40%, transparent);
 
   box-shadow:
-    0 14px 28px -10px rgba(15, 23, 42, 0.18),
-    0 4px 10px rgba(15, 23, 42, 0.08);
+    0 14px 28px -10px color-mix(in srgb, var(--mizu-ink) 18%, transparent),
+    0 4px 10px color-mix(in srgb, var(--mizu-ink) 8%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   .mizu-card.mizu-glass:hover {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: color-mix(in srgb, var(--mizu-white) 18%, transparent);
 
     box-shadow:
-      0 14px 28px -10px rgba(0, 0, 0, 0.4),
-      0 4px 10px rgba(0, 0, 0, 0.2);
+      0 14px 28px -10px color-mix(in srgb, var(--mizu-shade) 40%, transparent),
+      0 4px 10px color-mix(in srgb, var(--mizu-shade) 20%, transparent);
   }
 }
 

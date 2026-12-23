@@ -108,16 +108,16 @@ const dividerStyle = computed(() => ({
    beneath for definition on light backgrounds.
    Matches the glass accent bar and icon badge in Toast. */
 .mizu-divider--glass {
-  --mizu-divider-line: rgba(255, 255, 255, 0.9);
-  --mizu-divider-highlight: rgba(15, 23, 42, 0.08);
-  --mizu-divider-glow: rgba(255, 255, 255, 0.55);
+  --mizu-divider-line: color-mix(in srgb, var(--mizu-white) 90%, transparent);
+  --mizu-divider-highlight: color-mix(in srgb, var(--mizu-ink) 8%, transparent);
+  --mizu-divider-glow: color-mix(in srgb, var(--mizu-white) 55%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   .mizu-divider--glass {
-    --mizu-divider-line: rgba(255, 255, 255, 0.35);
-    --mizu-divider-highlight: rgba(0, 0, 0, 0.35);
-    --mizu-divider-glow: rgba(255, 255, 255, 0.12);
+    --mizu-divider-line: color-mix(in srgb, var(--mizu-white) 35%, transparent);
+    --mizu-divider-highlight: color-mix(in srgb, var(--mizu-shade) 35%, transparent);
+    --mizu-divider-glow: color-mix(in srgb, var(--mizu-white) 12%, transparent);
   }
 }
 

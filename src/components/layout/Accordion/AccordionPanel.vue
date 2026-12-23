@@ -390,15 +390,15 @@ defineExpose({ focus })
   -webkit-mask-image: linear-gradient(
     170deg,
     #000 0%,
-    rgba(0, 0, 0, 0.35) 45%,
-    rgba(0, 0, 0, 0.1) 100%
+    color-mix(in srgb, var(--mizu-shade) 35%, transparent) 45%,
+    color-mix(in srgb, var(--mizu-shade) 10%, transparent) 100%
   );
 
   mask-image: linear-gradient(
     170deg,
     #000 0%,
-    rgba(0, 0, 0, 0.35) 45%,
-    rgba(0, 0, 0, 0.1) 100%
+    color-mix(in srgb, var(--mizu-shade) 35%, transparent) 45%,
+    color-mix(in srgb, var(--mizu-shade) 10%, transparent) 100%
   );
 
   pointer-events: none;
@@ -522,7 +522,7 @@ defineExpose({ focus })
   );
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 35%, transparent),
     inset 0 0 0 1px var(--mizu-glass-border),
     0 0 12px var(--mizu-accordion-glow);
 
@@ -600,16 +600,16 @@ defineExpose({ focus })
 
 .mizu-accordion-panel--solid {
   --mizu-accordion-solid-bg: var(--mizu-accordion-tint);
-  --mizu-accordion-solid-fg: #ffffff;
+  --mizu-accordion-solid-fg: var(--mizu-white);
   --mizu-accordion-solid-hover:
-    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)),
+    linear-gradient(color-mix(in srgb, var(--mizu-shade) 12%, transparent), color-mix(in srgb, var(--mizu-shade) 12%, transparent)),
     var(--mizu-accordion-solid-bg);
 
   background: var(--mizu-surface);
 
   box-shadow:
     inset 0 0 0 1px var(--mizu-border),
-    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 1px 2px color-mix(in srgb, var(--mizu-ink) 8%, transparent),
     0 6px 18px var(--mizu-glass-shadow-color);
 
   transition: box-shadow 0.25s ease;
@@ -624,7 +624,7 @@ defineExpose({ focus })
 
 /* White needs dark text, as on Button */
 .mizu-accordion-panel--solid.mizu-accordion-panel--color-white {
-  --mizu-accordion-solid-fg: #171717;
+  --mizu-accordion-solid-fg: var(--mizu-black);
 }
 
 /* Neutral solid: a plain surface header */
@@ -656,7 +656,7 @@ defineExpose({ focus })
 
 /* Mizu gradient header, matching solid Mizu Button */
 .mizu-accordion-panel--solid.mizu-accordion-panel--color-mizu .mizu-accordion-panel__trigger {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--mizu-shade) 15%, transparent);
 }
 
 /* Icon and chevron follow the header text */
@@ -667,11 +667,11 @@ defineExpose({ focus })
 
 /* Chevron: a white glass bead over the colour */
 .mizu-accordion-panel--solid .mizu-accordion-panel__chevron {
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--mizu-white) 20%, transparent);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 35%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--mizu-white) 30%, transparent);
 }
 
 /* Light headers need a darker bead */
@@ -714,7 +714,7 @@ defineExpose({ focus })
 
   .mizu-accordion-panel__chevron {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 12%, transparent),
       inset 0 0 0 1px var(--mizu-glass-border),
       0 0 14px var(--mizu-accordion-glow);
   }
@@ -737,14 +737,14 @@ defineExpose({ focus })
 
 /* Hover: a brighter pane of glass, not grey */
 .mizu-glass.mizu-accordion-panel--color-glass .mizu-accordion-panel__trigger {
-  --mizu-accordion-hover: rgba(255, 255, 255, 0.22);
+  --mizu-accordion-hover: color-mix(in srgb, var(--mizu-white) 22%, transparent);
 }
 
 /* Separator: a lit line with a faint shadow,
    matching the glass Divider */
 .mizu-glass.mizu-accordion-panel--color-glass {
-  --mizu-accordion-line: rgba(255, 255, 255, 0.9);
-  --mizu-accordion-line-shadow: rgba(15, 23, 42, 0.08);
+  --mizu-accordion-line: color-mix(in srgb, var(--mizu-white) 90%, transparent);
+  --mizu-accordion-line-shadow: color-mix(in srgb, var(--mizu-ink) 8%, transparent);
 }
 
 /* Chevron: a frosted bead, matching Toast */
@@ -752,41 +752,41 @@ defineExpose({ focus })
   background:
     radial-gradient(
       120% 90% at 50% 0%,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.35) 55%,
-      rgba(255, 255, 255, 0.5) 100%
+      color-mix(in srgb, var(--mizu-white) 85%, transparent) 0%,
+      color-mix(in srgb, var(--mizu-white) 35%, transparent) 55%,
+      color-mix(in srgb, var(--mizu-white) 50%, transparent) 100%
     );
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 90%, transparent),
+    inset 0 -1px 2px color-mix(in srgb, var(--mizu-white) 40%, transparent),
     inset 0 0 0 1px var(--mizu-accordion-ring),
-    0 0 12px rgba(255, 255, 255, 0.55);
+    0 0 12px color-mix(in srgb, var(--mizu-white) 55%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   .mizu-glass.mizu-accordion-panel--color-glass .mizu-accordion-panel__trigger {
-    --mizu-accordion-hover: rgba(255, 255, 255, 0.06);
+    --mizu-accordion-hover: color-mix(in srgb, var(--mizu-white) 6%, transparent);
   }
 
   .mizu-glass.mizu-accordion-panel--color-glass {
-    --mizu-accordion-line: rgba(255, 255, 255, 0.35);
-    --mizu-accordion-line-shadow: rgba(0, 0, 0, 0.35);
+    --mizu-accordion-line: color-mix(in srgb, var(--mizu-white) 35%, transparent);
+    --mizu-accordion-line-shadow: color-mix(in srgb, var(--mizu-shade) 35%, transparent);
   }
 
   .mizu-glass.mizu-accordion-panel--color-glass .mizu-accordion-panel__chevron {
     background:
       radial-gradient(
         120% 90% at 50% 0%,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.1) 55%,
-        rgba(255, 255, 255, 0.18) 100%
+        color-mix(in srgb, var(--mizu-white) 30%, transparent) 0%,
+        color-mix(in srgb, var(--mizu-white) 10%, transparent) 55%,
+        color-mix(in srgb, var(--mizu-white) 18%, transparent) 100%
       );
 
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
       inset 0 0 0 1px var(--mizu-glass-border),
-      0 0 14px rgba(255, 255, 255, 0.12);
+      0 0 14px color-mix(in srgb, var(--mizu-white) 12%, transparent);
   }
 }
 

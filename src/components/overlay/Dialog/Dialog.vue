@@ -289,7 +289,7 @@ onBeforeUnmount(() => {
    ========================================== */
 
 .mizu-dialog::backdrop {
-  background: rgba(235, 240, 250, 0.35);
+  background: color-mix(in srgb, var(--mizu-scrim) 35%, transparent);
 
   -webkit-backdrop-filter:
     blur(20px)
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
 
 @media (prefers-color-scheme: dark) {
   .mizu-dialog::backdrop {
-    background: rgba(5, 7, 15, 0.5);
+    background: color-mix(in srgb, var(--mizu-backdrop) 50%, transparent);
   }
 }
 

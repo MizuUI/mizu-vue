@@ -1855,7 +1855,7 @@ defineExpose({ exportCSV })
 }
 
 .mizu-datatable__table .mizu-datatable__frozen--edge {
-  box-shadow: 6px 0 12px -6px rgb(0 0 0 / 0.45);
+  box-shadow: 6px 0 12px -6px color-mix(in srgb, var(--mizu-shade) 45%, transparent);
 }
 
 /* ==========================================
@@ -1909,7 +1909,7 @@ defineExpose({ exportCSV })
   padding: 0.05rem 0.55rem;
   border-radius: 999px;
   background: var(--mizu-gradient);
-  color: #fff;
+  color: var(--mizu-white);
   font-size: 0.75rem;
   font-weight: 700;
 }

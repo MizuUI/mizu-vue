@@ -451,8 +451,8 @@ defineExpose({
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 32px rgba(15, 23, 42, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    0 12px 32px color-mix(in srgb, var(--mizu-ink) 18%, transparent);
 
   font-family: var(--mizu-font-family);
   color: var(--mizu-text);
@@ -484,8 +484,8 @@ defineExpose({
     var(--mizu-menu-surface);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 32px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    0 12px 32px color-mix(in srgb, var(--mizu-ink) 18%, transparent),
     0 4px 20px color-mix(
       in srgb,
       var(--mizu-menu-color) 18%,
@@ -497,9 +497,9 @@ defineExpose({
 .mizu-menu--mizu {
   --mizu-menu-highlight: linear-gradient(
     135deg,
-    rgba(32, 200, 255, 0.22),
-    rgba(139, 77, 255, 0.26) 55%,
-    rgba(237, 56, 255, 0.2)
+    color-mix(in srgb, var(--mizu-brand-cyan) 22%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 26%, transparent) 55%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 20%, transparent)
   );
 
   border-color: color-mix(
@@ -513,9 +513,9 @@ defineExpose({
   background:
     linear-gradient(
       135deg,
-      rgba(32, 200, 255, 0.1),
-      rgba(139, 77, 255, 0.12) 55%,
-      rgba(237, 56, 255, 0.08)
+      color-mix(in srgb, var(--mizu-brand-cyan) 10%, transparent),
+      color-mix(in srgb, var(--mizu-brand-violet) 12%, transparent) 55%,
+      color-mix(in srgb, var(--mizu-brand-magenta) 8%, transparent)
     ),
     var(--mizu-menu-surface);
 }

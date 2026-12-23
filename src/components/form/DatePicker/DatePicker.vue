@@ -770,16 +770,16 @@ onBeforeUnmount(() => {
 .mizu-date-picker--mizu {
   --mizu-glass-bg: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.35),
-    rgba(139, 77, 255, 0.35) 62%,
-    rgba(237, 56, 255, 0.35)
+    color-mix(in srgb, var(--mizu-brand-cyan) 35%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 35%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 35%, transparent)
   );
 
   --mizu-glass-bg-hover: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.45),
-    rgba(139, 77, 255, 0.45) 62%,
-    rgba(237, 56, 255, 0.45)
+    color-mix(in srgb, var(--mizu-brand-cyan) 45%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 45%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 45%, transparent)
   );
 }
 
@@ -888,8 +888,8 @@ onBeforeUnmount(() => {
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 32px rgba(15, 23, 42, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    0 12px 32px color-mix(in srgb, var(--mizu-ink) 18%, transparent);
 }
 
 /* ==========================================
@@ -1033,7 +1033,7 @@ onBeforeUnmount(() => {
 .mizu-date-picker__day--selected {
   background: var(--mizu-picker-color);
   border-color: transparent;
-  color: #ffffff;
+  color: var(--mizu-white);
   font-weight: 600;
   opacity: 1;
 }
@@ -1048,7 +1048,7 @@ onBeforeUnmount(() => {
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.16),
+      color-mix(in srgb, var(--mizu-white) 16%, transparent),
       transparent 65%
     ),
     var(--mizu-glass-bg-hover);
@@ -1057,13 +1057,13 @@ onBeforeUnmount(() => {
   color: var(--mizu-text);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 2px 6px rgba(0, 0, 0, 0.12);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 45%, transparent),
+    0 2px 6px color-mix(in srgb, var(--mizu-shade) 12%, transparent);
 }
 
 /* Selected - white needs dark text */
 .mizu-date-picker--white .mizu-date-picker__day--selected {
-  color: #171717;
+  color: var(--mizu-black);
 }
 
 .mizu-date-picker__day:disabled {

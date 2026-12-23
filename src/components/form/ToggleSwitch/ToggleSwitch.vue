@@ -197,8 +197,8 @@ defineExpose({
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 2px rgba(15, 23, 42, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.25);
+    inset 0 1px 2px color-mix(in srgb, var(--mizu-ink) 12%, transparent),
+    0 1px 0 color-mix(in srgb, var(--mizu-white) 25%, transparent);
 
   transition:
     background 0.2s ease,
@@ -219,11 +219,11 @@ defineExpose({
   height: 16px;
 
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--mizu-white);
 
   box-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.25),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+    0 1px 3px color-mix(in srgb, var(--mizu-ink) 25%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--mizu-ink) 6%, transparent);
 
   transition:
     transform 0.2s ease,
@@ -265,12 +265,12 @@ defineExpose({
 + .mizu-switch__track {
   background: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.2),
-    rgba(139, 77, 255, 0.2) 62%,
-    rgba(237, 56, 255, 0.2)
+    color-mix(in srgb, var(--mizu-brand-cyan) 20%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 20%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 20%, transparent)
   );
 
-  border-color: rgba(139, 77, 255, 0.35);
+  border-color: color-mix(in srgb, var(--mizu-brand-violet) 35%, transparent);
 }
 
 /* ==========================================
@@ -303,7 +303,7 @@ defineExpose({
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.16),
+      color-mix(in srgb, var(--mizu-white) 16%, transparent),
       transparent 65%
     ),
     var(--mizu-glass-bg-hover);
@@ -326,7 +326,7 @@ defineExpose({
 .mizu-switch__input:checked
 + .mizu-switch__track
 .mizu-switch__thumb {
-  background: #171717;
+  background: var(--mizu-black);
 }
 
 /* ==========================================
@@ -354,12 +354,12 @@ defineExpose({
 + .mizu-switch__track {
   background: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.3),
-    rgba(139, 77, 255, 0.3) 62%,
-    rgba(237, 56, 255, 0.3)
+    color-mix(in srgb, var(--mizu-brand-cyan) 30%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 30%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 30%, transparent)
   );
 
-  border-color: rgba(139, 77, 255, 0.5);
+  border-color: color-mix(in srgb, var(--mizu-brand-violet) 50%, transparent);
 }
 
 /* ==========================================

@@ -351,16 +351,16 @@ function handleClick(event) {
 .mizu-button--glass.mizu-button--color-mizu {
   --mizu-glass-bg: linear-gradient(
     90deg,
-    rgba(237, 56, 255, 0.35) 0%,
-    rgba(139, 77, 255, 0.35) 35%,
-    rgba(32, 200, 255, 0.35) 100%
+    color-mix(in srgb, var(--mizu-brand-magenta) 35%, transparent) 0%,
+    color-mix(in srgb, var(--mizu-brand-violet) 35%, transparent) 35%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 35%, transparent) 100%
   );
 
   --mizu-glass-bg-hover: linear-gradient(
     90deg,
-    rgba(237, 56, 255, 0.45) 0%,
-    rgba(139, 77, 255, 0.45) 35%,
-    rgba(32, 200, 255, 0.45) 100%
+    color-mix(in srgb, var(--mizu-brand-magenta) 45%, transparent) 0%,
+    color-mix(in srgb, var(--mizu-brand-violet) 45%, transparent) 35%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 45%, transparent) 100%
   );
 }
 
@@ -369,7 +369,7 @@ function handleClick(event) {
    ========================================== */
 
 .mizu-button--solid {
-  color: #ffffff;
+  color: var(--mizu-white);
   background: var(--mizu-button-color);
   border: 1px solid transparent;
 }
@@ -378,13 +378,13 @@ function handleClick(event) {
   background: color-mix(
     in srgb,
     var(--mizu-button-color) 85%,
-    black
+    var(--mizu-shade)
   );
 }
 
 /* White solid needs dark text */
 .mizu-button--solid.mizu-button--color-white {
-  color: #171717;
+  color: var(--mizu-black);
 }
 
 /* ==========================================
@@ -394,13 +394,13 @@ function handleClick(event) {
 .mizu-button--solid.mizu-button--color-mizu {
   border: 0;
   background: var(--mizu-gradient);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--mizu-shade) 15%, transparent);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--mizu-shade) 12%, transparent),
     0 8px 20px -8px var(--mizu-glow),
-    0 1px 2px rgba(15, 23, 42, 0.2);
+    0 1px 2px color-mix(in srgb, var(--mizu-ink) 20%, transparent);
 }
 
 /* Darken the gradient on hover */
@@ -409,10 +409,10 @@ function handleClick(event) {
   filter: brightness(0.85);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--mizu-shade) 12%, transparent),
     0 14px 28px -10px var(--mizu-glow),
-    0 1px 2px rgba(15, 23, 42, 0.2);
+    0 1px 2px color-mix(in srgb, var(--mizu-ink) 20%, transparent);
 }
 
 /* Darken further while pressed */
@@ -529,7 +529,7 @@ function handleClick(event) {
   background: linear-gradient(
     105deg,
     transparent 35%,
-    rgba(255, 255, 255, 0.35) 50%,
+    color-mix(in srgb, var(--mizu-white) 35%, transparent) 50%,
     transparent 65%
   );
 

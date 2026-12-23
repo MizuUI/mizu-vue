@@ -1131,16 +1131,16 @@ defineExpose({
 .mizu-select--mizu {
   --mizu-select-trigger-bg: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.35),
-    rgba(139, 77, 255, 0.35) 62%,
-    rgba(237, 56, 255, 0.35)
+    color-mix(in srgb, var(--mizu-brand-cyan) 35%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 35%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 35%, transparent)
   );
 
   --mizu-select-trigger-hover: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.45),
-    rgba(139, 77, 255, 0.45) 62%,
-    rgba(237, 56, 255, 0.45)
+    color-mix(in srgb, var(--mizu-brand-cyan) 45%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 45%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 45%, transparent)
   );
 }
 
@@ -1264,8 +1264,8 @@ defineExpose({
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 32px rgba(15, 23, 42, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    0 12px 32px color-mix(in srgb, var(--mizu-ink) 18%, transparent);
 }
 
 /* ==========================================

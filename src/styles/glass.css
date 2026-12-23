@@ -11,7 +11,6 @@
 
   --mizu-glass-fill: var(--mizu-glass-bg);
   --mizu-glass-fill-hover: var(--mizu-glass-bg-hover);
-  --mizu-glass-edge-color: 255, 255, 255;
   --mizu-glass-glow: var(--mizu-glass-shadow-color);
 
   border: 1px solid transparent;
@@ -83,10 +82,10 @@
 
   background: linear-gradient(
     180deg,
-    rgba(var(--mizu-glass-edge-color), 0.42) 0%,
-    rgba(var(--mizu-glass-edge-color), 0.1) 35%,
-    rgba(var(--mizu-glass-edge-color), 0.05) 65%,
-    rgba(var(--mizu-glass-edge-color), 0.16) 100%
+    color-mix(in srgb, var(--mizu-glass-edge) 42%, transparent) 0%,
+    color-mix(in srgb, var(--mizu-glass-edge) 10%, transparent) 35%,
+    color-mix(in srgb, var(--mizu-glass-edge) 5%, transparent) 65%,
+    color-mix(in srgb, var(--mizu-glass-edge) 16%, transparent) 100%
   );
 
   -webkit-mask:
@@ -116,10 +115,10 @@
 .mizu-glass:hover:not(:disabled)::after {
   background: linear-gradient(
     180deg,
-    rgba(var(--mizu-glass-edge-color), 0.55) 0%,
-    rgba(var(--mizu-glass-edge-color), 0.14) 35%,
-    rgba(var(--mizu-glass-edge-color), 0.07) 65%,
-    rgba(var(--mizu-glass-edge-color), 0.22) 100%
+    color-mix(in srgb, var(--mizu-glass-edge) 55%, transparent) 0%,
+    color-mix(in srgb, var(--mizu-glass-edge) 14%, transparent) 35%,
+    color-mix(in srgb, var(--mizu-glass-edge) 7%, transparent) 65%,
+    color-mix(in srgb, var(--mizu-glass-edge) 22%, transparent) 100%
   );
 }
 

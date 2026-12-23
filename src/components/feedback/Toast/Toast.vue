@@ -364,7 +364,7 @@ function dismiss(id) {
 
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.2),
+    color-mix(in srgb, var(--mizu-white) 20%, transparent),
     transparent 55%
   );
 
@@ -398,7 +398,7 @@ function dismiss(id) {
   );
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 35%, transparent),
     inset 0 0 0 1px var(--mizu-glass-border),
     0 0 16px var(--mizu-toast-glow);
 }
@@ -414,7 +414,7 @@ function dismiss(id) {
 
   .mizu-glass .mizu-toast__icon {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 12%, transparent),
       inset 0 0 0 1px var(--mizu-glass-border),
       0 0 18px var(--mizu-toast-glow);
   }
@@ -437,14 +437,14 @@ function dismiss(id) {
 
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0.6) 100%
+    color-mix(in srgb, var(--mizu-white) 85%, transparent) 0%,
+    color-mix(in srgb, var(--mizu-white) 35%, transparent) 50%,
+    color-mix(in srgb, var(--mizu-white) 60%, transparent) 100%
   );
 
   box-shadow:
     inset 0 0 0 1px var(--mizu-toast-ring),
-    0 0 8px rgba(255, 255, 255, 0.5);
+    0 0 8px color-mix(in srgb, var(--mizu-white) 50%, transparent);
 }
 
 /* Icon: a frosted bead of glass */
@@ -452,45 +452,45 @@ function dismiss(id) {
   background:
     radial-gradient(
       120% 90% at 50% 0%,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.35) 55%,
-      rgba(255, 255, 255, 0.5) 100%
+      color-mix(in srgb, var(--mizu-white) 85%, transparent) 0%,
+      color-mix(in srgb, var(--mizu-white) 35%, transparent) 55%,
+      color-mix(in srgb, var(--mizu-white) 50%, transparent) 100%
     );
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 90%, transparent),
+    inset 0 -1px 2px color-mix(in srgb, var(--mizu-white) 40%, transparent),
     inset 0 0 0 1px var(--mizu-toast-ring),
-    0 0 14px rgba(255, 255, 255, 0.55);
+    0 0 14px color-mix(in srgb, var(--mizu-white) 55%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   .mizu-glass.mizu-toast--color-glass .mizu-toast__accent {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.15) 50%,
-      rgba(255, 255, 255, 0.3) 100%
+      color-mix(in srgb, var(--mizu-white) 45%, transparent) 0%,
+      color-mix(in srgb, var(--mizu-white) 15%, transparent) 50%,
+      color-mix(in srgb, var(--mizu-white) 30%, transparent) 100%
     );
 
     box-shadow:
       inset 0 0 0 1px var(--mizu-glass-border),
-      0 0 8px rgba(255, 255, 255, 0.15);
+      0 0 8px color-mix(in srgb, var(--mizu-white) 15%, transparent);
   }
 
   .mizu-glass.mizu-toast--color-glass .mizu-toast__icon {
     background:
       radial-gradient(
         120% 90% at 50% 0%,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.1) 55%,
-        rgba(255, 255, 255, 0.18) 100%
+        color-mix(in srgb, var(--mizu-white) 30%, transparent) 0%,
+        color-mix(in srgb, var(--mizu-white) 10%, transparent) 55%,
+        color-mix(in srgb, var(--mizu-white) 18%, transparent) 100%
       );
 
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
       inset 0 0 0 1px var(--mizu-glass-border),
-      0 0 14px rgba(255, 255, 255, 0.12);
+      0 0 14px color-mix(in srgb, var(--mizu-white) 12%, transparent);
   }
 }
 
@@ -524,7 +524,7 @@ function dismiss(id) {
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 25%, transparent),
     0 8px 24px var(--mizu-glass-shadow-color);
 }
 

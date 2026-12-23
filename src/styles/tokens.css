@@ -76,14 +76,25 @@
 
   /* Mizu brand */
   --mizu-mizu: #6d5dfc;
+  --mizu-brand-cyan: #20c8ff;
+  --mizu-brand-blue: #1d9ce0;
+  --mizu-brand-violet: #8b4dff;
+  --mizu-brand-magenta: #ed38ff;
   --mizu-gradient: linear-gradient(
     273deg,
-    #20c8ff 0%,
-    #1d9ce0 32%,
-    #8b4dff 62%,
-    #ed38ff 100%
+    var(--mizu-brand-cyan) 0%,
+    var(--mizu-brand-blue) 32%,
+    var(--mizu-brand-violet) 62%,
+    var(--mizu-brand-magenta) 100%
   );
-  --mizu-glow: rgba(139, 77, 255, 0.55);
+  --mizu-glow: color-mix(in srgb, var(--mizu-brand-violet) 55%, transparent);
+
+  /* Neutral bases for shadows, overlays and edges (use with color-mix) */
+  --mizu-shade: #000000;
+  --mizu-ink: #0f172a;
+  --mizu-backdrop: #05070f;
+  --mizu-scrim: #ebf0fa;
+  --mizu-glass-edge: var(--mizu-white);
 }
 
 /* ==========================================
@@ -136,6 +147,8 @@
     --mizu-glass-shadow-color: rgba(0, 0, 0, 0.28);
 
     --mizu-focus: #8b8cff;
+
+    --mizu-scrim: #14141a;
 
     --mizu-mizu: #8b7dff;
     --mizu-gradient: linear-gradient(

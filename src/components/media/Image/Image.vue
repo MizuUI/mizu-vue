@@ -852,7 +852,7 @@ button.mizu-image__frame:focus-visible {
     linear-gradient(
       105deg,
       transparent 30%,
-      rgba(255, 255, 255, 0.35) 50%,
+      color-mix(in srgb, var(--mizu-white) 35%, transparent) 50%,
       transparent 70%
     ),
     var(--mizu-glass-bg);
@@ -920,8 +920,8 @@ button.mizu-image__frame:focus-visible {
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.55);
-  color: #172033;
+  background: color-mix(in srgb, var(--mizu-white) 55%, transparent);
+  color: var(--mizu-text);
 
   -webkit-backdrop-filter:
     blur(12px) saturate(160%);
@@ -930,8 +930,8 @@ button.mizu-image__frame:focus-visible {
     blur(12px) saturate(160%);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 4px 12px rgba(15, 23, 42, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 80%, transparent),
+    0 4px 12px color-mix(in srgb, var(--mizu-ink) 18%, transparent);
 
   opacity: 0;
   transform: scale(0.85);
@@ -974,8 +974,8 @@ button.mizu-image__frame:focus-visible {
 
   border-radius: 0.75rem;
 
-  background: rgba(255, 255, 255, 0.55);
-  color: #172033;
+  background: color-mix(in srgb, var(--mizu-white) 55%, transparent);
+  color: var(--mizu-text);
 
   -webkit-backdrop-filter:
     blur(16px) saturate(170%);
@@ -991,8 +991,8 @@ button.mizu-image__frame:focus-visible {
 @media (prefers-color-scheme: dark) {
   .mizu-image__badge,
   .mizu-image__overlay-caption {
-    background: rgba(20, 20, 26, 0.55);
-    color: #f5f5f7;
+    background: color-mix(in srgb, var(--mizu-scrim) 55%, transparent);
+    color: var(--mizu-text);
   }
 }
 
@@ -1037,7 +1037,7 @@ button.mizu-image__frame:focus-visible {
    ========================================== */
 
 .mizu-image-lightbox::backdrop {
-  background: rgba(235, 240, 250, 0.4);
+  background: color-mix(in srgb, var(--mizu-scrim) 40%, transparent);
 
   -webkit-backdrop-filter:
     blur(24px) saturate(140%);
@@ -1052,7 +1052,7 @@ button.mizu-image__frame:focus-visible {
 
 @media (prefers-color-scheme: dark) {
   .mizu-image-lightbox::backdrop {
-    background: rgba(5, 7, 15, 0.6);
+    background: color-mix(in srgb, var(--mizu-backdrop) 60%, transparent);
   }
 }
 
@@ -1093,8 +1093,8 @@ button.mizu-image__frame:focus-visible {
   border-radius: 1rem;
 
   box-shadow:
-    0 30px 80px rgba(15, 23, 42, 0.35),
-    0 8px 24px rgba(15, 23, 42, 0.2);
+    0 30px 80px color-mix(in srgb, var(--mizu-ink) 35%, transparent),
+    0 8px 24px color-mix(in srgb, var(--mizu-ink) 20%, transparent);
 
   user-select: none;
   touch-action: none;

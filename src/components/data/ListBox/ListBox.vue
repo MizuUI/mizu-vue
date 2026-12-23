@@ -794,9 +794,9 @@ const styles = computed(() => ({
   background:
     linear-gradient(
       135deg,
-      rgba(32, 200, 255, 0.14),
-      rgba(139, 77, 255, 0.16) 55%,
-      rgba(237, 56, 255, 0.12)
+      color-mix(in srgb, var(--mizu-brand-cyan) 14%, transparent),
+      color-mix(in srgb, var(--mizu-brand-violet) 16%, transparent) 55%,
+      color-mix(in srgb, var(--mizu-brand-magenta) 12%, transparent)
     ),
     var(--mizu-glass-bg);
 }
@@ -1018,9 +1018,9 @@ const styles = computed(() => ({
   background:
     linear-gradient(
       135deg,
-      rgba(32, 200, 255, 0.22),
-      rgba(139, 77, 255, 0.26) 55%,
-      rgba(237, 56, 255, 0.2)
+      color-mix(in srgb, var(--mizu-brand-cyan) 22%, transparent),
+      color-mix(in srgb, var(--mizu-brand-violet) 26%, transparent) 55%,
+      color-mix(in srgb, var(--mizu-brand-magenta) 20%, transparent)
     );
 
   border-color: color-mix(

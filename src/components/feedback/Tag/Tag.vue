@@ -137,9 +137,9 @@ const tagStyle = computed(() => ({
 
   background: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.18),
-    rgba(139, 77, 255, 0.18) 62%,
-    rgba(237, 56, 255, 0.18)
+    color-mix(in srgb, var(--mizu-brand-cyan) 18%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 18%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 18%, transparent)
   );
 }
 

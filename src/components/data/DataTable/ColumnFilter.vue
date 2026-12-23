@@ -287,8 +287,8 @@ function handleKeydown(event) {
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 32px rgba(15, 23, 42, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    0 12px 32px color-mix(in srgb, var(--mizu-ink) 18%, transparent);
 
   font-family: var(--mizu-font-family);
   font-size: var(--mizu-font-size-md);
@@ -347,7 +347,7 @@ function handleKeydown(event) {
 .mizu-column-filter__action--primary {
   border-color: transparent;
   background: var(--mizu-gradient);
-  color: #fff;
+  color: var(--mizu-white);
   font-weight: 600;
 }
 

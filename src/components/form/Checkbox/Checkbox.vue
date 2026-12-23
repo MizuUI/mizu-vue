@@ -206,8 +206,8 @@ defineExpose({
     saturate(var(--mizu-glass-saturate));
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 2px 5px rgba(0, 0, 0, 0.08);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),
+    0 2px 5px color-mix(in srgb, var(--mizu-shade) 8%, transparent);
 
   transition:
     background 0.2s ease,
@@ -244,12 +244,12 @@ defineExpose({
 + .mizu-checkbox__box {
   background: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.35),
-    rgba(139, 77, 255, 0.35) 62%,
-    rgba(237, 56, 255, 0.35)
+    color-mix(in srgb, var(--mizu-brand-cyan) 35%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 35%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 35%, transparent)
   );
 
-  border-color: rgba(139, 77, 255, 0.4);
+  border-color: color-mix(in srgb, var(--mizu-brand-violet) 40%, transparent);
 }
 
 /* ==========================================
@@ -262,8 +262,8 @@ defineExpose({
   border-color: transparent;
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 2px 6px rgba(0, 0, 0, 0.12);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 25%, transparent),
+    0 2px 6px color-mix(in srgb, var(--mizu-shade) 12%, transparent);
 }
 
 /* ==========================================
@@ -286,7 +286,7 @@ defineExpose({
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.16),
+      color-mix(in srgb, var(--mizu-white) 16%, transparent),
       transparent 65%
     ),
     var(--mizu-glass-bg-hover);
@@ -294,9 +294,9 @@ defineExpose({
   border-color: var(--mizu-glass-border);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 6px rgba(0, 0, 0, 0.12);
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 45%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--mizu-white) 8%, transparent),
+    0 2px 6px color-mix(in srgb, var(--mizu-shade) 12%, transparent);
 }
 
 /* ==========================================
@@ -307,7 +307,7 @@ defineExpose({
   width: 14px;
   height: 14px;
 
-  color: #ffffff;
+  color: var(--mizu-white);
 
   opacity: 0;
   transform: scale(0.6);
@@ -331,7 +331,7 @@ defineExpose({
 
 /* White checkbox needs dark checkmark */
 .mizu-checkbox--white .mizu-checkbox__check {
-  color: #171717;
+  color: var(--mizu-black);
 }
 
 /* ==========================================
@@ -359,12 +359,12 @@ defineExpose({
 + .mizu-checkbox__box {
   background: linear-gradient(
     273deg,
-    rgba(32, 200, 255, 0.45),
-    rgba(139, 77, 255, 0.45) 62%,
-    rgba(237, 56, 255, 0.45)
+    color-mix(in srgb, var(--mizu-brand-cyan) 45%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 45%, transparent) 62%,
+    color-mix(in srgb, var(--mizu-brand-magenta) 45%, transparent)
   );
 
-  border-color: rgba(139, 77, 255, 0.6);
+  border-color: color-mix(in srgb, var(--mizu-brand-violet) 60%, transparent);
 }
 
 /* ==========================================

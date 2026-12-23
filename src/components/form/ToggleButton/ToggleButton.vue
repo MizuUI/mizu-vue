@@ -153,13 +153,13 @@ function toggle() {
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.2),
+      color-mix(in srgb, var(--mizu-white) 20%, transparent),
       transparent 60%
     ),
     var(--mizu-glass-bg-hover);
 
   box-shadow:
-    inset 0 2px 6px rgba(15, 23, 42, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    inset 0 2px 6px color-mix(in srgb, var(--mizu-ink) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent);
 }
 </style>

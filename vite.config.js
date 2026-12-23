@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
 
     build: {
       lib: {
-        entry: fileURLToPath(new URL('./src/index.js', import.meta.url)),
+        entry: fileURLToPath(new URL('./src/plugins.js', import.meta.url)),
         name: 'MizuUI',
         fileName: 'mizu-vue',
         formats: ['es'],

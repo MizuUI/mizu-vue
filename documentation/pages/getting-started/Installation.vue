@@ -299,256 +299,40 @@ const name = ref('')
   />
 </template>`,
 
-  plugin: `import {
-  defineComponent,
-  h,
-} from 'vue'
-
-import {
-  Accordion,
-  AccordionPanel,
-  Button,
-  Card,
-  Checkbox,
-  Column,
-  ConfirmDialog,
-  DataTable,
-  DataView,
-  DatePicker,
-  Dialog,
-  Divider,
-  Fieldset,
-  FileUpload,
-  FormField,
-  Icon,
-  Image,
-  ImageCarousel,
-  Input,
-  Label,
-  ListBox,
-  Menu,
-  OTP,
-  Paginator,
-  Panel,
-  PanelMenu,
-  PickList,
-  ProgressBar,
-  Radio,
-  Rating,
-  Select,
-  Skeleton,
-  Slider,
-  Spinner,
-  SplitButton,
-  TabMenu,
-  Tag,
-  Textarea,
-  TimePicker,
-  Toast,
-  ToggleButton,
-  ToggleSwitch,
-  Tooltip,
-} from '@mizuui/mizu-vue'
-
-/* ==========================================
-   Application Defaults
-   ========================================== */
-
-const defaults = {
-  color: 'blue',
-
-  button: {
-    variant: 'glass',
-    ripple: true,
-    sheen: false,
-    lift: false,
-    rounded: true,
-  },
-}
-
-/* ==========================================
-   Apply Component Defaults
-   ========================================== */
-
-function withAppDefaults(
-  Component,
-  componentDefaults = {}
-) {
-  return defineComponent({
-    name: 'ConfiguredMizuComponent',
-
-    inheritAttrs: false,
-
-    setup(_, { attrs, slots }) {
-      return () =>
-        h(
-          Component,
-          {
-            ...componentDefaults,
-            ...attrs,
-          },
-          slots
-        )
-    },
-  })
-}
-
-/* ==========================================
-   MizuUI Plugin
-   ========================================== */
-
-export default {
-  install(app) {
-    const color = {
-      color: defaults.color,
-    }
-
-    const components = {
-      /* ====================================
-         Buttons
-         ==================================== */
-
-      Button: withAppDefaults(Button, {
-        ...color,
-        ...defaults.button,
-      }),
-
-      SplitButton: withAppDefaults(SplitButton, {
-        ...color,
-        variant: defaults.button.variant,
-        rounded: defaults.button.rounded,
-      }),
-
-      /* ====================================
-         Form Controls
-         ==================================== */
-
-      Input: withAppDefaults(Input, color),
-      Textarea: withAppDefaults(Textarea, color),
-
-      Checkbox: withAppDefaults(Checkbox, color),
-      Radio: withAppDefaults(Radio, color),
-
-      Select: withAppDefaults(Select, color),
-      ListBox: withAppDefaults(ListBox, color),
-      PickList: withAppDefaults(PickList, color),
-      DataTable: withAppDefaults(DataTable, color),
-      DataView: withAppDefaults(DataView, color),
-      Paginator: withAppDefaults(Paginator, color),
-
-      DatePicker: withAppDefaults(DatePicker, color),
-      TimePicker: withAppDefaults(TimePicker, color),
-
-      Slider: withAppDefaults(Slider, color),
-      Rating: withAppDefaults(Rating, color),
-      OTP: withAppDefaults(OTP, color),
-      FileUpload: withAppDefaults(FileUpload, color),
-
-      ToggleButton: withAppDefaults(
-        ToggleButton,
-        color
-      ),
-
-      ToggleSwitch: withAppDefaults(
-        ToggleSwitch,
-        color
-      ),
-
-      /* ====================================
-         Containers
-         ==================================== */
-
-      Accordion: withAppDefaults(
-        Accordion,
-        color
-      ),
-
-      // Inherits from Accordion
-      AccordionPanel,
-
-      Panel: withAppDefaults(Panel, color),
-
-      // Fieldset has no material variant
-      Fieldset: withAppDefaults(
-        Fieldset,
-        color
-      ),
-
-      Card,
-
-      Divider: withAppDefaults(
-        Divider,
-        color
-      ),
-
-      /* ====================================
-         Feedback
-         ==================================== */
-
-      ProgressBar: withAppDefaults(
-        ProgressBar,
-        color
-      ),
-
-      Skeleton: withAppDefaults(Skeleton, color),
-      Spinner: withAppDefaults(Spinner, color),
-      Tag: withAppDefaults(Tag, color),
-
-      /* ====================================
-         Dialogs
-         ==================================== */
-
-      Dialog,
-
-      ConfirmDialog: withAppDefaults(
-        ConfirmDialog,
-        color
-      ),
-
-      /* ====================================
-         Utilities
-         ==================================== */
-
-      FormField,
-      Icon,
-      Image,
-      ImageCarousel,
-      Label,
-      Toast,
-
-      /* ====================================
-         Menus
-         ==================================== */
-
-      Menu,
-      PanelMenu: withAppDefaults(PanelMenu, color),
-      TabMenu: withAppDefaults(TabMenu, color),
-    }
-
-    Object.entries(components).forEach(
-      ([name, component]) => {
-        app.component(name, component)
-      }
-    )
-
-    /* ====================================
-       Directives
-       ==================================== */
-
-    app.directive('tooltip', Tooltip)
-  },
-}`,
-
-  main: `import { createApp } from 'vue'
-import App from './App.vue'
-
-import MizuVue from './plugins/mizuvue'
-
+  plugin: `import { createApp } from 'vue'
+import { createMizuUI } from '@mizuui/mizu-vue'
 import '@mizuui/mizu-vue/styles.css'
+
+import App from './App.vue'
 
 const app = createApp(App)
 
-app.use(MizuVue)
+// Registers every MizuUI component and the v-tooltip directive
+app.use(createMizuUI())
+
+app.mount('#app')`,
+
+  main: `import { createApp } from 'vue'
+import { createMizuUI } from '@mizuui/mizu-vue'
+import '@mizuui/mizu-vue/styles.css'
+
+import App from './App.vue'
+
+const app = createApp(App)
+
+app.use(
+  createMizuUI({
+    color: 'blue',
+
+    defaults: {
+      Button: {
+        variant: 'glass',
+        ripple: true,
+        rounded: true,
+      },
+    },
+  })
+)
 
 app.mount('#app')`,
 
@@ -577,17 +361,28 @@ const selectedServices = ref([])
   </Panel>
 </template>`,
 
-  defaults: `const defaults = {
-  color: 'blue',
+  defaults: `app.use(
+  createMizuUI({
+    // Applied to every component that has a color prop
+    color: 'blue',
 
-  button: {
-    variant: 'glass',
-    ripple: true,
-    sheen: false,
-    lift: false,
-    rounded: true,
-  },
-}`,
+    // Applied to individual components by name
+    defaults: {
+      Button: {
+        variant: 'glass',
+        ripple: true,
+        sheen: false,
+        lift: false,
+        rounded: true,
+      },
+
+      SplitButton: {
+        variant: 'glass',
+        rounded: true,
+      },
+    },
+  })
+)`,
 
   overrides: `<template>
   <!-- Uses application defaults -->
@@ -1021,8 +816,8 @@ const setupTopics = [
       <h3>Available Components</h3>
 
       <p>
-        The following components are included
-        in the global registration example.
+        The following components are registered
+        by createMizuUI.
       </p>
 
       <p>
@@ -1071,13 +866,14 @@ const setupTopics = [
       <h3>Global Registration</h3>
 
       <p>
-        Keep component registration in a small
-        application plugin rather than main.js.
+        Register every MizuUI component with one
+        call to createMizuUI. No component list
+        needs to be maintained in your application.
       </p>
 
       <p>
-        The example registers the components
-        and applies application-specific defaults.
+        Optional defaults are applied to all
+        components that support them.
       </p>
     </div>
 
@@ -1086,24 +882,23 @@ const setupTopics = [
         <span class="docs-install-step__number">1</span>
 
         <div class="docs-install-step__body">
-          <h4>Create the plugin</h4>
+          <h4>Install the plugin</h4>
 
           <CodeBlock
-            title="src/plugins/mizuvue.js"
+            title="src/main.js"
             :code="code.plugin"
           />
 
           <div class="docs-install-note">
-            <strong>Component-specific defaults.</strong>
+            <strong>What is registered.</strong>
 
-            Only components supporting the color
-            property receive the application colour.
+            Every exported component, plus the
+            v-tooltip directive. useToast is
+            imported directly and the Toast host
+            is mounted once in App.vue.
 
-            Fieldset and Slider do not receive
-            a material variant.
-
-            AccordionPanel remains unwrapped
-            so it can inherit Accordion settings.
+            AccordionPanel still inherits its colour
+            from Accordion unless you set one.
           </div>
         </div>
       </div>
@@ -1112,7 +907,7 @@ const setupTopics = [
         <span class="docs-install-step__number">2</span>
 
         <div class="docs-install-step__body">
-          <h4>Register the plugin</h4>
+          <h4>Optionally set application defaults</h4>
 
           <CodeBlock
             title="src/main.js"
@@ -1146,8 +941,8 @@ const setupTopics = [
 
       <p>
         MizuUI components use their own defaults.
-        Your application plugin can override
-        selected properties globally.
+        createMizuUI can override selected
+        properties globally.
       </p>
 
       <p>
@@ -1170,11 +965,12 @@ const setupTopics = [
       <div class="docs-install-note">
         <strong>Defaults live in your application.</strong>
 
-        The plugin applies them without modifying
-        the MizuUI component source.
+        The plugin changes prop defaults without
+        modifying the MizuUI component source.
 
-        Not every component supports the same
-        properties, so only apply compatible defaults.
+        A global color only reaches components that
+        have a color prop, and a per-component default
+        is ignored if that component has no such prop.
       </div>
     </div>
   </section>
@@ -1333,8 +1129,9 @@ const setupTopics = [
         </p>
 
         <p>
-          Register it using app.directive
-          in the application plugin.
+          createMizuUI registers it as v-tooltip.
+          Without the plugin, register it using
+          app.directive.
         </p>
 
         <CodeBlock
@@ -1519,8 +1316,7 @@ const setupTopics = [
           icon="mi mi-info-circle"
         >
           This page imports components directly
-          rather than using the application
-          defaults plugin.
+          rather than using the createMizuUI plugin.
         </AccordionPanel>
       </Accordion>
     </div>
@@ -1549,8 +1345,8 @@ const setupTopics = [
       <div class="docs-install-note">
         <strong>New components?</strong>
 
-        Add them to your application plugin
-        if you want them available globally.
+        Components added to MizuUI are registered
+        automatically by createMizuUI.
 
         Source changes only reach consuming
         applications after the library has

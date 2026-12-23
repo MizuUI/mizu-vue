@@ -215,7 +215,7 @@ npm run docs:preview
 
 - `src/components/` contains reusable Vue components.
 - `src/styles/` contains design tokens and shared styling.
-- `src/index.js` defines public exports.
+- `src/index.js` defines public exports; `src/plugins.js` is the build entry and adds `createMizuUI`.
 - `documentation/` contains live examples and component documentation.
 - `.github/workflows/` contains automated deployment and publishing workflows.
 

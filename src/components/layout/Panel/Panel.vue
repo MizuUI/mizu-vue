@@ -295,7 +295,10 @@ const styles = computed(() => ({
   font-family: var(--mizu-font-family);
   color: var(--mizu-text);
 
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 /* ==========================================
@@ -309,11 +312,24 @@ const styles = computed(() => ({
     var(--mizu-glass-border)
   );
 
-  background: color-mix(
+  background-color: color-mix(
     in srgb,
     var(--mizu-panel-color) 10%,
     var(--mizu-glass-bg)
   );
+}
+
+/* Panels hold content, so hover only brightens the fill; the shared sheen stays constant */
+.mizu-panel.mizu-glass:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--mizu-panel-color) 10%,
+    var(--mizu-glass-bg-hover)
+  );
+
+  box-shadow:
+    var(--mizu-glass-shadow),
+    0 8px 22px var(--mizu-glass-shadow-color);
 }
 
 .mizu-panel--solid {

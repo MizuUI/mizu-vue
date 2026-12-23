@@ -16,9 +16,8 @@
   border: 1px solid transparent;
 
   /* Highlight layers sit above the frosted fill */
-  background:
-    var(--mizu-glass-highlight),
-    var(--mizu-glass-fill);
+  background-color: var(--mizu-glass-fill);
+  background-image: var(--mizu-glass-highlight);
 
   -webkit-backdrop-filter:
     blur(var(--mizu-glass-blur))
@@ -33,7 +32,7 @@
     0 6px 18px var(--mizu-glass-glow);
 
   transition:
-    background 0.25s ease,
+    background-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
@@ -102,10 +101,9 @@
    Hover
    ========================================== */
 
+/* Only the fill changes, so the hover fades instead of swapping the sheen */
 .mizu-glass:hover:not(:disabled) {
-  background:
-    var(--mizu-glass-highlight-hover),
-    var(--mizu-glass-fill-hover);
+  background-color: var(--mizu-glass-fill-hover);
 
   box-shadow:
     var(--mizu-glass-shadow),

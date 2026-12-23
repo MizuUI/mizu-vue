@@ -3,8 +3,13 @@ import {
   computed,
   ref,
   watch,
+  useAttrs,
   useId,
 } from 'vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 /* ==========================================
    MizuUI - Slider
@@ -110,6 +115,30 @@ const emit = defineEmits([
    ========================================== */
 
 const uid = useId()
+
+// Accessibility attributes belong on the native range input, not the wrapper
+const attrs = useAttrs()
+const FORWARDED = ['id', 'aria-describedby', 'aria-invalid']
+
+const inputAttrs = computed(() =>
+  Object.fromEntries(
+    Object.entries(attrs).filter(([key]) => FORWARDED.includes(key))
+  )
+)
+
+const rootAttrs = computed(() =>
+  Object.fromEntries(
+    Object.entries(attrs).filter(([key]) => !FORWARDED.includes(key))
+  )
+)
+
+const rootRef = ref(null)
+
+function focus() {
+  rootRef.value?.querySelector('input')?.focus()
+}
+
+defineExpose({ focus })
 
 const startId = `${uid}-start`
 const endId = `${uid}-end`
@@ -370,6 +399,8 @@ watch(
 
 <template>
   <div
+    ref="rootRef"
+    v-bind="rootAttrs"
     :class="classes"
     :style="styles"
   >
@@ -395,7 +426,8 @@ watch(
 
       <input
         v-if="!range"
-        :id="endId"
+        v-bind="inputAttrs"
+        :id="inputAttrs.id ?? endId"
         class="mizu-slider__input"
         type="range"
         :min="minimum"
@@ -414,7 +446,8 @@ watch(
 
       <template v-else>
         <input
-          :id="startId"
+          v-bind="inputAttrs"
+          :id="inputAttrs.id ?? startId"
           class="mizu-slider__input mizu-slider__input--start"
           :class="{
             'mizu-slider__input--active':
@@ -439,6 +472,8 @@ watch(
 
         <input
           :id="endId"
+          :aria-describedby="inputAttrs['aria-describedby']"
+          :aria-invalid="inputAttrs['aria-invalid']"
           class="mizu-slider__input mizu-slider__input--end"
           :class="{
             'mizu-slider__input--active':

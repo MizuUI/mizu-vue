@@ -404,4 +404,10 @@ defineExpose({
   -webkit-appearance: none;
   margin: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-input {
+    transition: none;
+  }
+}
 </style>

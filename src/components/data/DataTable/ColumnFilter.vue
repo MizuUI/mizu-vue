@@ -355,4 +355,11 @@ function handleKeydown(event) {
   background: var(--mizu-gradient);
   filter: brightness(1.1);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-column-filter__trigger,
+  .mizu-column-filter__action {
+    transition: none;
+  }
+}
 </style>

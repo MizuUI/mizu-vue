@@ -35,7 +35,7 @@ async function copyIcon(name) {
 
 const colors = [
   'var(--mizu-text)',
-  'var(--mizu-primary)',
+  'var(--mizu-focus)',
   '#2563eb',
   '#16a34a',
   '#dc2626',
@@ -226,7 +226,7 @@ const colors = [
 }
 
 .docs-icon-search input:focus {
-  border-color: var(--mizu-primary);
+  border-color: var(--mizu-focus);
 }
 
 .docs-icon-search span {
@@ -259,8 +259,8 @@ const colors = [
 }
 
 .docs-icon-item:hover {
-  border-color: var(--mizu-primary);
-  background: var(--mizu-surface-hover);
+  border-color: var(--mizu-focus);
+  background: color-mix(in srgb, var(--mizu-text) 6%, transparent);
 }
 
 .docs-icon-name {
@@ -275,7 +275,7 @@ const colors = [
   top: 6px;
   right: 6px;
   font-size: 10px;
-  color: var(--mizu-primary);
+  color: var(--mizu-focus);
 }
 
 .docs-icon-empty {

@@ -214,10 +214,19 @@ function handleKeydown(event) {
 const accessibleLabel = computed(() =>
   `${value.value} out of ${maximum.value} stars`
 )
+
+const root = ref(null)
+
+function focus() {
+  root.value?.focus()
+}
+
+defineExpose({ focus })
 </script>
 
 <template>
   <div
+    ref="root"
     :class="classes"
     :role="interactive ? 'slider' : 'img'"
     :tabindex="interactive ? 0 : undefined"

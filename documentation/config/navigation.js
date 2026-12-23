@@ -306,9 +306,9 @@ export const navigation = [
     icon: 'th-large',
     items: [
       {
-        key: 'accordian',
-        label: 'Accordian',
-        to: '/components/accordian',
+        key: 'accordion',
+        label: 'Accordion',
+        to: '/components/accordion',
       },
       {
         key: 'card',

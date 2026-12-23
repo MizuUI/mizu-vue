@@ -165,10 +165,10 @@ const routes = [
   },
 
   {
-    path: '/components/accordian',
-    name: 'accordian',
+    path: '/components/accordion',
+    name: 'accordion',
     component: () =>
-      import('../pages/components/Accordian.vue'),
+      import('../pages/components/Accordion.vue'),
   },
 
   {

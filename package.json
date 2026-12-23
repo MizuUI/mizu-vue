@@ -25,7 +25,7 @@
     "ai:build": "node scripts/generate-ai-docs.mjs",
     "prebuild": "npm run ai:build",
     "build": "vite build",
-    "docs:build": "vite build --mode docs",
+    "docs:build": "npm run ai:build && vite build --mode docs && node scripts/publish-ai-docs.mjs",
     "docs:preview": "vite preview --mode docs"
   },
   "repository": {

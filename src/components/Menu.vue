@@ -391,7 +391,7 @@ defineExpose({
 
   background: color-mix(
     in srgb,
-    var(--mizu-surface) 85%,
+    var(--mizu-surface) 95%,
     transparent
   );
 

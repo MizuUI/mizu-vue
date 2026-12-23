@@ -1,99 +1,179 @@
 <script setup>
 import {
   ref,
-  shallowRef,
   watch,
   onMounted,
   onUnmounted,
 } from 'vue'
 
-import AppSidebar from '../layout/AppSidebar.vue'
+import {
+  RouterView,
+  useRouter,
+} from 'vue-router'
 
-import HomeDocs from './Home.vue'
-import InstallationDocs from './getting-started/Installation.vue'
-import ButtonDocs from './components/Button.vue'
-import CardDocs from './components/Card.vue'
-import DialogDocs from './components/Dialog.vue'
-import ConfirmDialogDocs from './components/ConfirmDialog.vue'
-import InputDocs from './components/Input.vue'
-import TextareaDocs from './components/Textarea.vue'
-import CheckboxDocs from './components/Checkbox.vue'
-import RadioDocs from './components/Radio.vue'
-import SelectDocs from './components/Select.vue'
-import DatePickerDocs from './components/DatePicker.vue'
-import TimePickerDocs from './components/TimePicker.vue'
-import ToggleButtonDocs from './components/ToggleButton.vue'
-import ToggleSwitchDocs from './components/ToggleSwitch.vue'
-import DividerDocs from './components/Divider.vue'
-import IconDocs from './components/Icon.vue'
-import SplitButtonDocs from './components/SplitButton.vue'
-import TooltipDocs from './components/Tooltip.vue'
-import FormFieldDocs from './components/FormField.vue'
-import TagDocs from './components/Tag.vue'
-import ToastDocs from './components/Toast.vue'
-import AccordianDocs from './components/Accordian.vue'
-import OTPDocs from './components/OTP.vue'
-import RatingDocs from './components/Rating.vue'
-import SpinnerDocs from './components/Spinner.vue'
-import ImageDocs from './components/Image.vue'
-import ImageCarouselDocs from './components/ImageCarousel.vue'
-import SkeletonDocs from './components/Skeleton.vue'
-import ProgressBarDocs from './components/ProgressBar.vue'
-import FileUploadDocs from './components/FileUpload.vue'
-import ListBoxDocs from './components/ListBox.vue'
-import PickListDocs from './components/PickList.vue'
-import FieldsetDocs from './components/Fieldset.vue'
-import PanelDocs from './components/Panel.vue'
-import SliderDocs from './components/Slider.vue'
+import AppSidebar from '../layout/AppSidebar.vue'
 
 /* ==========================================
    MizuUI Documentation - Navigation
+
+   Pages are now loaded by Vue Router.
+
+   Navigation contains paths rather than
+   imported Vue components.
    ========================================== */
 
 const navigation = [
-  { label: 'Home', component: HomeDocs },
-  { label: 'Installation', component: InstallationDocs },
-  { label: 'Button', component: ButtonDocs },
-  { label: 'Card', component: CardDocs },
-  { label: 'Dialog', component: DialogDocs },
-  { label: 'ConfirmDialog', component: ConfirmDialogDocs },
-  { label: 'Input', component: InputDocs },
-  { label: 'Textarea', component: TextareaDocs },
-  { label: 'Checkbox', component: CheckboxDocs },
-  { label: 'Radio', component: RadioDocs },
-  { label: 'Select', component: SelectDocs },
-  { label: 'DatePicker', component: DatePickerDocs },
-  { label: 'TimePicker', component: TimePickerDocs },
-  { label: 'ToggleButton', component: ToggleButtonDocs },
-  { label: 'ToggleSwitch', component: ToggleSwitchDocs },
-  { label: 'Divider', component: DividerDocs },
-  { label: 'Icon', component: IconDocs },
-  { label: 'SplitButton', component: SplitButtonDocs },
-  { label: 'ToolTip', component: TooltipDocs },
-  { label: 'FormField', component: FormFieldDocs },
-  { label: 'Tag', component: TagDocs },
-  { label: 'Toast', component: ToastDocs },
-  { label: 'Accordian', component: AccordianDocs },
-  { label: 'OTP', component: OTPDocs },
-  { label: 'Rating', component: RatingDocs },
-  { label: 'Spinner', component: SpinnerDocs },
-  { label: 'Image', component: ImageDocs },
-  { label: 'ImageCarousel', component: ImageCarouselDocs },
-  { label: 'Skeleton', component: SkeletonDocs },
-  { label: 'ProgressBar', component: ProgressBarDocs },
-  { label: 'FileUpload', component: FileUploadDocs },
-  { label: 'ListBox', component: ListBoxDocs },
-  { label: 'PickList', component: PickListDocs },
-  { label: 'Fieldset', component: FieldsetDocs },
-  { label: 'Panel', component: PanelDocs },
-  { label: 'Slider', component: SliderDocs },
+  {
+    label: 'Home',
+    path: '/',
+  },
+  {
+    label: 'Installation',
+    path: '/getting-started/installation',
+  },
+  {
+    label: 'Button',
+    path: '/components/button',
+  },
+  {
+    label: 'Card',
+    path: '/components/card',
+  },
+  {
+    label: 'Dialog',
+    path: '/components/dialog',
+  },
+  {
+    label: 'ConfirmDialog',
+    path: '/components/confirm-dialog',
+  },
+  {
+    label: 'Input',
+    path: '/components/input',
+  },
+  {
+    label: 'Textarea',
+    path: '/components/textarea',
+  },
+  {
+    label: 'Checkbox',
+    path: '/components/checkbox',
+  },
+  {
+    label: 'Radio',
+    path: '/components/radio',
+  },
+  {
+    label: 'Select',
+    path: '/components/select',
+  },
+  {
+    label: 'DatePicker',
+    path: '/components/date-picker',
+  },
+  {
+    label: 'TimePicker',
+    path: '/components/time-picker',
+  },
+  {
+    label: 'ToggleButton',
+    path: '/components/toggle-button',
+  },
+  {
+    label: 'ToggleSwitch',
+    path: '/components/toggle-switch',
+  },
+  {
+    label: 'Divider',
+    path: '/components/divider',
+  },
+  {
+    label: 'Icon',
+    path: '/components/icon',
+  },
+  {
+    label: 'SplitButton',
+    path: '/components/split-button',
+  },
+  {
+    label: 'ToolTip',
+    path: '/components/tooltip',
+  },
+  {
+    label: 'FormField',
+    path: '/components/form-field',
+  },
+  {
+    label: 'Tag',
+    path: '/components/tag',
+  },
+  {
+    label: 'Toast',
+    path: '/components/toast',
+  },
+  {
+    label: 'Accordian',
+    path: '/components/accordian',
+  },
+  {
+    label: 'OTP',
+    path: '/components/otp',
+  },
+  {
+    label: 'Rating',
+    path: '/components/rating',
+  },
+  {
+    label: 'Spinner',
+    path: '/components/spinner',
+  },
+  {
+    label: 'Image',
+    path: '/components/image',
+  },
+  {
+    label: 'ImageCarousel',
+    path: '/components/image-carousel',
+  },
+  {
+    label: 'Skeleton',
+    path: '/components/skeleton',
+  },
+  {
+    label: 'ProgressBar',
+    path: '/components/progress-bar',
+  },
+  {
+    label: 'FileUpload',
+    path: '/components/file-upload',
+  },
+  {
+    label: 'ListBox',
+    path: '/components/list-box',
+  },
+  {
+    label: 'PickList',
+    path: '/components/pick-list',
+  },
+  {
+    label: 'Fieldset',
+    path: '/components/fieldset',
+  },
+  {
+    label: 'Panel',
+    path: '/components/panel',
+  },
+  {
+    label: 'Slider',
+    path: '/components/slider',
+  },
 ]
 
 /* ==========================================
-   Selected Documentation Page
+   Router
    ========================================== */
 
-const selectedPage = shallowRef(HomeDocs)
+const router = useRouter()
 
 /* ==========================================
    Mobile Navigation
@@ -109,30 +189,44 @@ function closeSidebar() {
   isSidebarOpen.value = false
 }
 
+/* ==========================================
+   Programmatic Navigation
+
+   Supports existing documentation pages
+   that emit navigate with a component label.
+   ========================================== */
+
 function navigateTo(label) {
-  const item = navigation.find((entry) => entry.label === label)
+  const item = navigation.find(
+    (entry) => entry.label === label
+  )
 
-  if (item) {
-    selectPage(item.component)
-  }
-}
+  if (!item) return
 
-function selectPage(component) {
-  selectedPage.value = component
+  router.push(item.path)
   closeSidebar()
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth',
-  })
 }
+
+/* ==========================================
+   Route Changes
+   ========================================== */
+
+watch(
+  () => router.currentRoute.value.fullPath,
+  () => {
+    closeSidebar()
+  }
+)
 
 /* ==========================================
    Keyboard Dismissal
    ========================================== */
 
 function handleKeydown(event) {
-  if (event.key === 'Escape' && isSidebarOpen.value) {
+  if (
+    event.key === 'Escape' &&
+    isSidebarOpen.value
+  ) {
     closeSidebar()
   }
 }
@@ -142,15 +236,24 @@ function handleKeydown(event) {
    ========================================== */
 
 watch(isSidebarOpen, (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
+  document.body.style.overflow = open
+    ? 'hidden'
+    : ''
 })
 
 onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
+  window.addEventListener(
+    'keydown',
+    handleKeydown
+  )
 })
 
 onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener(
+    'keydown',
+    handleKeydown
+  )
+
   document.body.style.overflow = ''
 })
 
@@ -166,7 +269,11 @@ defineExpose({
 
 <template>
   <div class="docs-layout">
-    <!-- Mobile Backdrop -->
+
+    <!-- ======================================
+         Mobile Backdrop
+         ====================================== -->
+
     <div
       v-if="isSidebarOpen"
       class="docs-sidebar-backdrop"
@@ -174,7 +281,10 @@ defineExpose({
       @click="closeSidebar"
     />
 
-    <!-- Sidebar -->
+    <!-- ======================================
+         Sidebar
+         ====================================== -->
+
     <div
       id="docs-mobile-navigation"
       class="docs-sidebar-container"
@@ -182,18 +292,23 @@ defineExpose({
     >
       <AppSidebar
         :navigation="navigation"
-        :selected-page="selectedPage"
-        @select="selectPage"
+        @navigate="closeSidebar"
       />
     </div>
 
-    <!-- Documentation Content -->
+    <!-- ======================================
+         Documentation Content
+         ====================================== -->
+
     <main class="docs-content">
-      <component
-        :is="selectedPage"
-        @navigate="navigateTo"
-      />
+      <RouterView v-slot="{ Component }">
+        <component
+          :is="Component"
+          @navigate="navigateTo"
+        />
+      </RouterView>
     </main>
+
   </div>
 </template>
 
@@ -205,17 +320,27 @@ defineExpose({
 .docs-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
+
   min-height: calc(100vh - 83px);
 }
+
+/* ==========================================
+   Sidebar
+   ========================================== */
 
 .docs-sidebar-container {
   min-width: 0;
 }
 
+/* ==========================================
+   Content
+   ========================================== */
+
 .docs-content {
   min-width: 0;
   max-width: 1400px;
   width: 100%;
+
   padding: 40px;
 }
 
@@ -239,6 +364,7 @@ defineExpose({
 
   .docs-sidebar-container {
     position: fixed;
+
     top: 65px;
     left: 0;
     bottom: 0;
@@ -251,9 +377,11 @@ defineExpose({
     background: var(--mizu-surface);
     border-right: 1px solid var(--mizu-border);
 
-    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.12);
+    box-shadow:
+      12px 0 32px rgba(0, 0, 0, 0.12);
 
     transform: translateX(-100%);
+
     transition: transform 0.25s ease;
   }
 
@@ -263,12 +391,14 @@ defineExpose({
 
   .docs-sidebar-backdrop {
     display: block;
+
     position: fixed;
     inset: 65px 0 0;
 
     z-index: 25;
 
     background: rgba(0, 0, 0, 0.35);
+
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
@@ -279,11 +409,19 @@ defineExpose({
   }
 }
 
+/* ==========================================
+   Small Screens
+   ========================================== */
+
 @media (max-width: 380px) {
   .docs-content {
     padding: 20px 16px;
   }
 }
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .docs-sidebar-container {

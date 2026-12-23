@@ -166,6 +166,13 @@ function page(route) {
 
   const source = name ? `ai/components/${name}.md` : 'ai/README.md'
   const markdown = readFileSync(join(root, source), 'utf8')
+    // README links are relative to ai/, which breaks when served from a page URL
+    .replace(/\]\(components\/(\w+)\.md\)/g, (_, component) =>
+      routes.includes(`/components/${kebab(component)}`)
+        ? `](${base}components/${kebab(component)}/)`
+        : `](${base}ai/components/${component}.md)`
+    )
+    .replace(/\]\(components\.json\)/g, `](${base}ai/components.json)`)
 
   let html = template
     .replace(

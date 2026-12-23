@@ -1,6 +1,7 @@
 <script setup>
 import {
   computed,
+  onBeforeUnmount,
   ref,
   useId,
   useSlots,
@@ -14,9 +15,13 @@ import Icon from './Icon.vue'
 
    Semantic grouping for related form controls.
 
-   Uses a native fieldset and legend with
-   an outlined appearance rather than a
-   Panel-style content surface.
+   Uses a native fieldset and legend with an
+   outlined appearance rather than a Panel-style
+   content surface.
+
+   Overflow is only clipped while collapsed or
+   animating, so dropdowns (Select, DatePicker,
+   TimePicker) can extend beyond the Fieldset.
    ========================================== */
 
 /* ==========================================
@@ -100,6 +105,14 @@ const isCollapsed = ref(
   props.collapsible && props.collapsed
 )
 
+// True while the collapse/expand animation runs
+const isAnimating = ref(false)
+
+let animationTimer = null
+
+// Slightly longer than the 0.25s CSS transition
+const ANIMATION_FALLBACK = 400
+
 /* ==========================================
    Synchronise State
    ========================================== */
@@ -112,17 +125,87 @@ watch(
 )
 
 /* ==========================================
+   Animation Tracking
+
+   Content is clipped during the animation and
+   while collapsed. Once fully expanded, clipping
+   is removed so dropdowns are not cut off.
+   ========================================== */
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+  )
+}
+
+function finishAnimation() {
+  clearTimeout(animationTimer)
+  animationTimer = null
+  isAnimating.value = false
+}
+
+function startAnimation() {
+  if (prefersReducedMotion()) {
+    finishAnimation()
+    return
+  }
+
+  clearTimeout(animationTimer)
+  isAnimating.value = true
+
+  // Fallback in case transitionend never fires
+  animationTimer = setTimeout(
+    finishAnimation,
+    ANIMATION_FALLBACK
+  )
+}
+
+function handleTransitionEnd(event) {
+  if (
+    event.target === event.currentTarget &&
+    event.propertyName === 'grid-template-rows'
+  ) {
+    finishAnimation()
+  }
+}
+
+watch(isCollapsed, (next, previous) => {
+  if (next !== previous) {
+    startAnimation()
+  }
+})
+
+onBeforeUnmount(() => {
+  clearTimeout(animationTimer)
+})
+
+/* ==========================================
    Legend
    ========================================== */
 
+const hasLegendText = computed(() =>
+  Boolean(props.legend || slots.legend)
+)
+
 const hasLegend = computed(() =>
   Boolean(
-    props.legend ||
+    hasLegendText.value ||
     props.icon ||
-    slots.legend ||
     props.collapsible
   )
 )
+
+// Only needed when there is no visible text
+const toggleLabel = computed(() => {
+  if (hasLegendText.value) return undefined
+
+  return isCollapsed.value
+    ? 'Expand section'
+    : 'Collapse section'
+})
 
 /* ==========================================
    Toggle
@@ -168,6 +251,9 @@ const classes = computed(() => [
     'mizu-fieldset--collapsed':
       isCollapsed.value,
 
+    'mizu-fieldset--clipped':
+      isCollapsed.value || isAnimating.value,
+
     'mizu-fieldset--disabled':
       props.disabled,
   },
@@ -187,26 +273,20 @@ const styles = computed(() => ({
   >
     <!-- ======================================
          Legend
-
-         The legend sizes naturally to its
-         content instead of filling or
-         shrinking within the Fieldset.
          ====================================== -->
 
     <legend
       v-if="hasLegend"
       class="mizu-fieldset__legend"
     >
-      <!-- ==================================
-           Collapsible Legend
-           ================================== -->
-
+      <!-- Collapsible legend -->
       <button
         v-if="collapsible"
         type="button"
         class="mizu-fieldset__toggle"
         :aria-expanded="!isCollapsed"
         :aria-controls="contentId"
+        :aria-label="toggleLabel"
         @click="toggle"
       >
         <Icon
@@ -216,7 +296,10 @@ const styles = computed(() => ({
           aria-hidden="true"
         />
 
-        <span class="mizu-fieldset__legend-text">
+        <span
+          v-if="hasLegendText"
+          class="mizu-fieldset__legend-text"
+        >
           <slot name="legend">
             {{ legend }}
           </slot>
@@ -229,10 +312,7 @@ const styles = computed(() => ({
         />
       </button>
 
-      <!-- ==================================
-           Static Legend
-           ================================== -->
-
+      <!-- Static legend -->
       <span
         v-else
         class="mizu-fieldset__static"
@@ -244,7 +324,10 @@ const styles = computed(() => ({
           aria-hidden="true"
         />
 
-        <span class="mizu-fieldset__legend-text">
+        <span
+          v-if="hasLegendText"
+          class="mizu-fieldset__legend-text"
+        >
           <slot name="legend">
             {{ legend }}
           </slot>
@@ -264,6 +347,7 @@ const styles = computed(() => ({
       :id="contentId"
       class="mizu-fieldset__region"
       :inert="isCollapsed || undefined"
+      @transitionend="handleTransitionEnd"
     >
       <div class="mizu-fieldset__inner">
         <div class="mizu-fieldset__content">
@@ -288,6 +372,7 @@ const styles = computed(() => ({
     var(--mizu-border)
   );
 
+  position: relative;
   display: block;
 
   width: 100%;
@@ -321,48 +406,48 @@ const styles = computed(() => ({
 .mizu-fieldset--sm {
   --mizu-fieldset-padding-x: 0.875rem;
   --mizu-fieldset-padding-y: 0.75rem;
-
-  --mizu-fieldset-legend-size:
-    var(--mizu-font-size-sm);
-
+  --mizu-fieldset-legend-size: var(--mizu-font-size-sm);
   --mizu-fieldset-icon-size: 0.9375rem;
 }
 
 .mizu-fieldset--md {
   --mizu-fieldset-padding-x: 1.125rem;
   --mizu-fieldset-padding-y: 1rem;
-
-  --mizu-fieldset-legend-size:
-    var(--mizu-font-size-sm);
-
+  --mizu-fieldset-legend-size: var(--mizu-font-size-sm);
   --mizu-fieldset-icon-size: 1rem;
 }
 
 .mizu-fieldset--lg {
   --mizu-fieldset-padding-x: 1.375rem;
   --mizu-fieldset-padding-y: 1.25rem;
-
-  --mizu-fieldset-legend-size:
-    var(--mizu-font-size-md);
-
+  --mizu-fieldset-legend-size: var(--mizu-font-size-md);
   --mizu-fieldset-icon-size: 1.125rem;
 }
 
 /* ==========================================
    Group Focus
+
+   The active group takes the full accent
+   colour and is raised above later sibling
+   Fieldsets, so an open dropdown inside it
+   stays on top.
    ========================================== */
 
 .mizu-fieldset:focus-within {
+  z-index: 2;
   border-color: var(--mizu-fieldset-color);
 }
 
 /* ==========================================
    Legend
+
+   Sizes to its content; the label is never
+   truncated.
    ========================================== */
 
 .mizu-fieldset__legend {
   width: max-content;
-  max-width: calc(100% - 1rem);
+  max-width: 100%;
   box-sizing: border-box;
 
   margin: 0 0 0 -0.375rem;
@@ -372,20 +457,14 @@ const styles = computed(() => ({
   white-space: nowrap;
 }
 
-/* ==========================================
-   Legend Layout
-   ========================================== */
-
 .mizu-fieldset__static,
 .mizu-fieldset__toggle {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-
   gap: 0.5rem;
 
   width: max-content;
-  max-width: none;
   min-width: max-content;
   box-sizing: border-box;
 
@@ -399,18 +478,9 @@ const styles = computed(() => ({
   white-space: nowrap;
 }
 
-/* ==========================================
-   Legend Text
-   ========================================== */
-
 .mizu-fieldset__legend-text {
   display: block;
-
   flex: 0 0 auto;
-  min-width: max-content;
-
-  overflow: visible;
-  text-overflow: clip;
 
   white-space: nowrap;
   text-align: left;
@@ -424,7 +494,6 @@ const styles = computed(() => ({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   flex: 0 0 auto;
 
   font-size: var(--mizu-fieldset-icon-size);
@@ -435,9 +504,6 @@ const styles = computed(() => ({
 
 /* ==========================================
    Toggle
-
-   Compact rounded control integrated
-   into the native legend.
    ========================================== */
 
 .mizu-fieldset__toggle {
@@ -451,13 +517,8 @@ const styles = computed(() => ({
 
   cursor: pointer;
 
-  transition:
-    background-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
-
-/* ==========================================
-   Toggle Hover
-   ========================================== */
 
 @media (hover: hover) {
   .mizu-fieldset__toggle:hover {
@@ -468,10 +529,6 @@ const styles = computed(() => ({
     );
   }
 }
-
-/* ==========================================
-   Toggle Focus
-   ========================================== */
 
 .mizu-fieldset__toggle:focus-visible {
   outline: 2px solid var(--mizu-focus);
@@ -486,13 +543,9 @@ const styles = computed(() => ({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   flex: 0 0 auto;
 
-  font-size: calc(
-    var(--mizu-fieldset-icon-size) * 0.85
-  );
-
+  font-size: calc(var(--mizu-fieldset-icon-size) * 0.85);
   line-height: 1;
 
   color: var(--mizu-fieldset-color);
@@ -500,12 +553,7 @@ const styles = computed(() => ({
   transition: transform 0.25s ease;
 }
 
-/* ==========================================
-   Collapsed Chevron
-   ========================================== */
-
-.mizu-fieldset--collapsed
-.mizu-fieldset__chevron {
+.mizu-fieldset--collapsed .mizu-fieldset__chevron {
   transform: rotate(-90deg);
 }
 
@@ -519,27 +567,28 @@ const styles = computed(() => ({
 
   min-width: 0;
 
-  transition:
-    grid-template-rows 0.25s ease;
+  transition: grid-template-rows 0.25s ease;
 }
 
-/* ==========================================
-   Collapsed Region
-   ========================================== */
-
-.mizu-fieldset--collapsed
-.mizu-fieldset__region {
+.mizu-fieldset--collapsed .mizu-fieldset__region {
   grid-template-rows: 0fr;
 }
 
 /* ==========================================
    Inner Content
+
+   Visible by default so dropdowns can escape.
+   Clipped only while collapsed or animating.
    ========================================== */
 
 .mizu-fieldset__inner {
   min-width: 0;
   min-height: 0;
 
+  overflow: visible;
+}
+
+.mizu-fieldset--clipped .mizu-fieldset__inner {
   overflow: hidden;
 }
 
@@ -548,32 +597,19 @@ const styles = computed(() => ({
    ========================================== */
 
 .mizu-fieldset__content {
-  padding-top: calc(
-    var(--mizu-fieldset-padding-y) * 0.5
-  );
+  padding-top: calc(var(--mizu-fieldset-padding-y) * 0.5);
 
   line-height: 1.6;
 
   transition: opacity 0.2s ease;
 }
 
-/* ==========================================
-   Collapsed Content
-   ========================================== */
-
-.mizu-fieldset--collapsed
-.mizu-fieldset__content {
+.mizu-fieldset--collapsed .mizu-fieldset__content {
   opacity: 0;
 }
 
-/* ==========================================
-   Collapsed Fieldset
-   ========================================== */
-
 .mizu-fieldset--collapsed {
-  padding-bottom: calc(
-    var(--mizu-fieldset-padding-y) * 0.5
-  );
+  padding-bottom: calc(var(--mizu-fieldset-padding-y) * 0.5);
 }
 
 /* ==========================================
@@ -584,8 +620,7 @@ const styles = computed(() => ({
   border-style: dashed;
 }
 
-.mizu-fieldset--disabled
-.mizu-fieldset__content {
+.mizu-fieldset--disabled .mizu-fieldset__content {
   opacity: 0.55;
 }
 

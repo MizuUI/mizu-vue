@@ -159,6 +159,18 @@ export const navigation = [
         to: '/components/data-table',
       },
       {
+        key: 'data-view',
+        label: 'DataView',
+        to: '/components/data-view',
+      },
+
+      {
+        key: 'paginator',
+        label: 'Paginator',
+        to: '/components/paginator',
+      },
+
+      {
         key: 'list-box',
         label: 'ListBox',
         to: '/components/list-box',

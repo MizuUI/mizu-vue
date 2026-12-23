@@ -235,6 +235,20 @@ const routes = [
   },
 
   {
+    path: '/components/data-view',
+    name: 'data-view',
+    component: () =>
+      import('../pages/components/data/DataView.vue'),
+  },
+
+  {
+    path: '/components/paginator',
+    name: 'paginator',
+    component: () =>
+      import('../pages/components/data/Paginator.vue'),
+  },
+
+  {
     path: '/components/list-box',
     name: 'list-box',
     component: () =>

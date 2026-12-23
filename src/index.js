@@ -38,6 +38,8 @@ export { default as ProgressBar } from './components/feedback/ProgressBar/Progre
 export { default as FileUpload } from './components/form/FileUpload/FileUpload.vue'
 export { default as Column } from './components/data/Column/Column.vue'
 export { default as DataTable } from './components/data/DataTable/DataTable.vue'
+export { default as DataView } from './components/data/DataView/DataView.vue'
+export { default as Paginator } from './components/data/Paginator/Paginator.vue'
 export { default as ListBox } from './components/data/ListBox/ListBox.vue'
 export { default as PickList } from './components/data/PickList/PickList.vue'
 export { default as Fieldset } from './components/layout/Fieldset/Fieldset.vue'

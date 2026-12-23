@@ -298,6 +298,13 @@ const routes = [
   },
 
   {
+    path: '/components/stepper',
+    name: 'stepper',
+    component: () =>
+      import('../pages/components/menu/Stepper.vue'),
+  },
+
+  {
     path: '/components/steps',
     name: 'steps',
     component: () =>

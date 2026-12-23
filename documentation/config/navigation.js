@@ -230,6 +230,11 @@ export const navigation = [
         to: '/components/panel-menu',
       },
       {
+        key: 'stepper',
+        label: 'Stepper',
+        to: '/components/stepper',
+      },
+      {
         key: 'steps',
         label: 'Steps',
         to: '/components/steps',

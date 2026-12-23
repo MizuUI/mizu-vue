@@ -408,6 +408,27 @@ const styles = computed(() => ({
   --mizu-panelmenu-accent: var(--mizu-panelmenu-color);
   --mizu-panelmenu-active-base: transparent;
 
+  --mizu-panelmenu-fill-7: linear-gradient(
+    color-mix(in srgb, var(--mizu-panelmenu-color) 7%, transparent),
+    color-mix(in srgb, var(--mizu-panelmenu-color) 7%, transparent)
+  );
+  --mizu-panelmenu-fill-9: linear-gradient(
+    color-mix(in srgb, var(--mizu-panelmenu-color) 9%, transparent),
+    color-mix(in srgb, var(--mizu-panelmenu-color) 9%, transparent)
+  );
+  --mizu-panelmenu-fill-12: linear-gradient(
+    color-mix(in srgb, var(--mizu-panelmenu-color) 12%, transparent),
+    color-mix(in srgb, var(--mizu-panelmenu-color) 12%, transparent)
+  );
+  --mizu-panelmenu-fill-15: linear-gradient(
+    color-mix(in srgb, var(--mizu-panelmenu-color) 15%, transparent),
+    color-mix(in srgb, var(--mizu-panelmenu-color) 15%, transparent)
+  );
+  --mizu-panelmenu-fill-16: linear-gradient(
+    color-mix(in srgb, var(--mizu-panelmenu-color) 16%, transparent),
+    color-mix(in srgb, var(--mizu-panelmenu-color) 16%, transparent)
+  );
+
   --mizu-panelmenu-indent: 1.125rem;
   --mizu-panelmenu-gap: 0.25rem;
   --mizu-panelmenu-padding: 0.65rem 0.75rem;
@@ -431,6 +452,37 @@ const styles = computed(() => ({
 
 .mizu-panelmenu--mizu {
   --mizu-panelmenu-accent: var(--mizu-gradient);
+
+  --mizu-panelmenu-fill-7: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mizu-brand-magenta) 7%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 7%, transparent) 40%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 7%, transparent)
+  );
+  --mizu-panelmenu-fill-9: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mizu-brand-magenta) 9%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 9%, transparent) 40%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 9%, transparent)
+  );
+  --mizu-panelmenu-fill-12: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mizu-brand-magenta) 12%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 12%, transparent) 40%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 12%, transparent)
+  );
+  --mizu-panelmenu-fill-15: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mizu-brand-magenta) 15%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 15%, transparent) 40%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 15%, transparent)
+  );
+  --mizu-panelmenu-fill-16: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mizu-brand-magenta) 16%, transparent),
+    color-mix(in srgb, var(--mizu-brand-violet) 16%, transparent) 40%,
+    color-mix(in srgb, var(--mizu-brand-cyan) 16%, transparent)
+  );
 }
 
 /* ==========================================

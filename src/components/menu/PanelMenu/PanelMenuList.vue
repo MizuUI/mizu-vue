@@ -306,11 +306,7 @@ const entries = computed(() =>
 .mizu-panelmenu__group {
   font-weight: 600;
 
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 7%,
-    transparent
-  );
+  background: var(--mizu-panelmenu-fill-7);
 
   border-color: color-mix(
     in srgb,
@@ -320,11 +316,7 @@ const entries = computed(() =>
 }
 
 .mizu-panelmenu__group.mizu-panelmenu__item--expanded {
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 12%,
-    transparent
-  );
+  background: var(--mizu-panelmenu-fill-12);
 
   border-color: color-mix(
     in srgb,
@@ -370,19 +362,11 @@ const entries = computed(() =>
 
 @media (hover: hover) {
   .mizu-panelmenu__item:hover:not(:disabled) {
-    background: color-mix(
-      in srgb,
-      var(--mizu-panelmenu-color) 9%,
-      transparent
-    );
+    background: var(--mizu-panelmenu-fill-9);
   }
 
   .mizu-panelmenu__group:hover:not(:disabled) {
-    background: color-mix(
-      in srgb,
-      var(--mizu-panelmenu-color) 16%,
-      transparent
-    );
+    background: var(--mizu-panelmenu-fill-16);
   }
 
   /* Links nudge towards their content */
@@ -397,11 +381,9 @@ const entries = computed(() =>
    ========================================== */
 
 .mizu-panelmenu__item--active {
-  background: color-mix(
-    in srgb,
-    var(--mizu-panelmenu-color) 15%,
-    var(--mizu-panelmenu-active-base)
-  );
+  background:
+    var(--mizu-panelmenu-fill-15),
+    var(--mizu-panelmenu-active-base);
 
   border-color: color-mix(
     in srgb,

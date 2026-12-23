@@ -11,6 +11,13 @@ import Icon from './Icon.vue'
 
 /* ==========================================
    MizuUI - PickList
+
+   Two ListBoxes with transfer controls and
+   optional reordering.
+
+   Moved items arrive unselected. Selection
+   only ever reflects what the user has
+   explicitly ticked.
    ========================================== */
 
 /* ==========================================
@@ -218,6 +225,13 @@ function sameOrder(a, b) {
   )
 }
 
+function sameValues(a, b) {
+  return (
+    a.length === b.length &&
+    a.every((value) => includesValue(b, value))
+  )
+}
+
 function plural(count, word) {
   return `${count} ${word}${count === 1 ? '' : 's'}`
 }
@@ -251,17 +265,11 @@ function filterItems(items, query) {
 }
 
 const visibleSource = computed(() =>
-  filterItems(
-    props.source,
-    sourceFilter.value
-  )
+  filterItems(props.source, sourceFilter.value)
 )
 
 const visibleTarget = computed(() =>
-  filterItems(
-    props.target,
-    targetFilter.value
-  )
+  filterItems(props.target, targetFilter.value)
 )
 
 /* ==========================================
@@ -278,14 +286,18 @@ const targetFiltering = computed(() =>
   targetFilter.value.trim().length > 0
 )
 
+function isFiltering(side) {
+  return side === 'source'
+    ? sourceFiltering.value
+    : targetFiltering.value
+}
+
 /* ==========================================
    Eligible Items
    ========================================== */
 
 function eligibleItems(items) {
-  return items.filter((item) =>
-    !isDisabled(item)
-  )
+  return items.filter((item) => !isDisabled(item))
 }
 
 const eligibleSource = computed(() =>
@@ -334,6 +346,30 @@ async function announce(message) {
 }
 
 /* ==========================================
+   Focus Recovery
+
+   If the clicked button becomes disabled
+   after its action, move focus to the next
+   enabled button in the same group so focus
+   is never lost to the document body.
+   ========================================== */
+
+function recoverFocus(event) {
+  const button = event?.currentTarget
+  const group = button?.parentElement
+
+  if (!button || !group) return
+
+  nextTick(() => {
+    if (!button.disabled) return
+
+    group
+      .querySelector('button:not(:disabled)')
+      ?.focus()
+  })
+}
+
+/* ==========================================
    Transfer Helpers
    ========================================== */
 
@@ -341,13 +377,8 @@ function splitList(list, movedItems) {
   const movedSet = new Set(movedItems)
 
   return {
-    moved: list.filter((item) =>
-      movedSet.has(item)
-    ),
-
-    remaining: list.filter((item) =>
-      !movedSet.has(item)
-    ),
+    moved: list.filter((item) => movedSet.has(item)),
+    remaining: list.filter((item) => !movedSet.has(item)),
   }
 }
 
@@ -356,10 +387,7 @@ function splitList(list, movedItems) {
    ========================================== */
 
 function applyTransfer(direction, movedItems) {
-  if (
-    props.disabled ||
-    !movedItems.length
-  ) {
+  if (props.disabled || !movedItems.length) {
     return
   }
 
@@ -396,46 +424,31 @@ function applyTransfer(direction, movedItems) {
     : remaining
 
   /* ========================================
+     Clear Selection
+
+     Moved items arrive unselected, and the
+     origin list no longer contains them.
+     ======================================== */
+
+  sourceSelection.value = []
+  targetSelection.value = []
+
+  /* ========================================
      Update Models
      ======================================== */
 
   emit('update:source', nextSource)
   emit('update:target', nextTarget)
 
-  /* ========================================
-     Update Highlighted Items
-     ======================================== */
-
-  const movedValues = moved.map(getValue)
-
-  if (toTarget) {
-    sourceSelection.value = []
-    targetSelection.value = movedValues
-
-    emit('move-to-target', {
-      items: moved,
-    })
-  } else {
-    targetSelection.value = []
-    sourceSelection.value = movedValues
-
-    emit('move-to-source', {
-      items: moved,
-    })
-  }
-
-  /* ========================================
-     Change Event
-     ======================================== */
+  emit(
+    toTarget ? 'move-to-target' : 'move-to-source',
+    { items: moved }
+  )
 
   emit('change', {
     source: nextSource,
     target: nextTarget,
   })
-
-  /* ========================================
-     Announcement
-     ======================================== */
 
   announce(
     `${plural(moved.length, 'item')} moved to ${
@@ -451,41 +464,27 @@ function applyTransfer(direction, movedItems) {
    ========================================== */
 
 function moveToTarget() {
-  applyTransfer(
-    'target',
-    selectedVisibleSource.value
-  )
+  applyTransfer('target', selectedVisibleSource.value)
 }
 
 function moveToSource() {
-  applyTransfer(
-    'source',
-    selectedVisibleTarget.value
-  )
+  applyTransfer('source', selectedVisibleTarget.value)
 }
 
 /* ==========================================
    Move All
 
-   IMPORTANT:
-   Move All operates on visible items only.
-
-   When filtering is active, hidden items
-   remain in their original list.
+   Operates on visible items only. When
+   filtering is active, hidden items remain
+   in their original list.
    ========================================== */
 
 function moveAllToTarget() {
-  applyTransfer(
-    'target',
-    eligibleSource.value
-  )
+  applyTransfer('target', eligibleSource.value)
 }
 
 function moveAllToSource() {
-  applyTransfer(
-    'source',
-    eligibleTarget.value
-  )
+  applyTransfer('source', eligibleTarget.value)
 }
 
 /* ==========================================
@@ -504,23 +503,20 @@ function selectionFor(side) {
     : targetSelection.value
 }
 
+/*
+  Reordering is paused while a list is
+  filtered: moving items relative to hidden
+  neighbours gives unpredictable results.
+*/
 function canReorderSide(side) {
-  if (props.disabled) {
+  if (props.disabled) return false
+  if (props.reorder === 'none') return false
+
+  if (side === 'source' && props.reorder !== 'both') {
     return false
   }
 
-  if (props.reorder === 'none') {
-    return false
-  }
-
-  if (
-    side === 'source' &&
-    props.reorder !== 'both'
-  ) {
-    return false
-  }
-
-  return true
+  return !isFiltering(side)
 }
 
 /* ==========================================
@@ -543,10 +539,7 @@ function canMove(side, direction) {
     isHighlighted(item, selection) &&
     !isDisabled(item)
 
-  if (
-    direction === 'up' ||
-    direction === 'top'
-  ) {
+  if (direction === 'up' || direction === 'top') {
     return list.some((item, index) =>
       selected(item) &&
       index > 0 &&
@@ -579,16 +572,10 @@ function reorderList(side, direction) {
 
   let next = [...list]
 
-  /* ========================================
-     Move Up
-     ======================================== */
+  /* Move Up */
 
   if (direction === 'up') {
-    for (
-      let index = 1;
-      index < next.length;
-      index++
-    ) {
+    for (let index = 1; index < next.length; index++) {
       if (
         selected(next[index]) &&
         !selected(next[index - 1])
@@ -601,16 +588,10 @@ function reorderList(side, direction) {
     }
   }
 
-  /* ========================================
-     Move Down
-     ======================================== */
+  /* Move Down */
 
   if (direction === 'down') {
-    for (
-      let index = next.length - 2;
-      index >= 0;
-      index--
-    ) {
+    for (let index = next.length - 2; index >= 0; index--) {
       if (
         selected(next[index]) &&
         !selected(next[index + 1])
@@ -623,19 +604,11 @@ function reorderList(side, direction) {
     }
   }
 
-  /* ========================================
-     Move Top / Bottom
-     ======================================== */
+  /* Move Top / Bottom */
 
-  if (
-    direction === 'top' ||
-    direction === 'bottom'
-  ) {
+  if (direction === 'top' || direction === 'bottom') {
     const highlighted = next.filter(selected)
-
-    const others = next.filter((item) =>
-      !selected(item)
-    )
+    const others = next.filter((item) => !selected(item))
 
     next = direction === 'top'
       ? [...highlighted, ...others]
@@ -646,14 +619,8 @@ function reorderList(side, direction) {
     return
   }
 
-  /* ========================================
-     Emit Reorder
-     ======================================== */
-
   emit(
-    side === 'source'
-      ? 'update:source'
-      : 'update:target',
+    side === 'source' ? 'update:source' : 'update:target',
     next
   )
 
@@ -664,24 +631,31 @@ function reorderList(side, direction) {
   })
 
   emit('change', {
-    source:
-      side === 'source'
-        ? next
-        : props.source,
-
-    target:
-      side === 'target'
-        ? next
-        : props.target,
+    source: side === 'source' ? next : props.source,
+    target: side === 'target' ? next : props.target,
   })
 
   announce(
-    `${props[
+    `${
       side === 'source'
-        ? 'sourceHeader'
-        : 'targetHeader'
-    ]} items reordered`
+        ? props.sourceHeader
+        : props.targetHeader
+    } items reordered`
   )
+}
+
+/* ==========================================
+   Button Handlers
+   ========================================== */
+
+function handleTransfer(button, event) {
+  button.action()
+  recoverFocus(event)
+}
+
+function handleReorder(side, direction, event) {
+  reorderList(side, direction)
+  recoverFocus(event)
 }
 
 /* ==========================================
@@ -692,12 +666,8 @@ const transferButtons = computed(() => [
   {
     key: 'to-target',
     icon: 'angle-right',
-
-    label:
-      `Move selected to ${props.targetHeader}`,
-
+    label: `Move selected to ${props.targetHeader}`,
     action: moveToTarget,
-
     disabled:
       props.disabled ||
       selectedVisibleSource.value.length === 0,
@@ -706,14 +676,10 @@ const transferButtons = computed(() => [
   {
     key: 'all-to-target',
     icon: 'angle-double-right',
-
-    label:
-      sourceFiltering.value
-        ? `Move all filtered items to ${props.targetHeader}`
-        : `Move all to ${props.targetHeader}`,
-
+    label: sourceFiltering.value
+      ? `Move all filtered items to ${props.targetHeader}`
+      : `Move all to ${props.targetHeader}`,
     action: moveAllToTarget,
-
     disabled:
       props.disabled ||
       eligibleSource.value.length === 0,
@@ -722,12 +688,8 @@ const transferButtons = computed(() => [
   {
     key: 'to-source',
     icon: 'angle-left',
-
-    label:
-      `Move selected to ${props.sourceHeader}`,
-
+    label: `Move selected to ${props.sourceHeader}`,
     action: moveToSource,
-
     disabled:
       props.disabled ||
       selectedVisibleTarget.value.length === 0,
@@ -736,14 +698,10 @@ const transferButtons = computed(() => [
   {
     key: 'all-to-source',
     icon: 'angle-double-left',
-
-    label:
-      targetFiltering.value
-        ? `Move all filtered items to ${props.sourceHeader}`
-        : `Move all to ${props.sourceHeader}`,
-
+    label: targetFiltering.value
+      ? `Move all filtered items to ${props.sourceHeader}`
+      : `Move all to ${props.sourceHeader}`,
     action: moveAllToSource,
-
     disabled:
       props.disabled ||
       eligibleTarget.value.length === 0,
@@ -755,37 +713,40 @@ const transferButtons = computed(() => [
    ========================================== */
 
 function reorderButtons(side) {
-  const header =
-    side === 'source'
-      ? props.sourceHeader
-      : props.targetHeader
+  const header = side === 'source'
+    ? props.sourceHeader
+    : props.targetHeader
+
+  const paused = isFiltering(side)
+    ? ' (clear the filter to reorder)'
+    : ''
 
   return [
     {
       key: 'top',
       icon: 'angle-double-up',
-      label: `Move selected to top of ${header}`,
+      label: `Move selected to top of ${header}${paused}`,
       disabled: !canMove(side, 'top'),
     },
 
     {
       key: 'up',
       icon: 'angle-up',
-      label: `Move selected up in ${header}`,
+      label: `Move selected up in ${header}${paused}`,
       disabled: !canMove(side, 'up'),
     },
 
     {
       key: 'down',
       icon: 'angle-down',
-      label: `Move selected down in ${header}`,
+      label: `Move selected down in ${header}${paused}`,
       disabled: !canMove(side, 'down'),
     },
 
     {
       key: 'bottom',
       icon: 'angle-double-down',
-      label: `Move selected to bottom of ${header}`,
+      label: `Move selected to bottom of ${header}${paused}`,
       disabled: !canMove(side, 'bottom'),
     },
   ]
@@ -811,50 +772,36 @@ function countText(list, selection) {
 }
 
 /* ==========================================
-   Keep Highlights Valid
+   Keep Selection Valid
+
+   Selection is limited to items that exist
+   and are currently visible, so counts and
+   actions always match what the user sees.
    ========================================== */
 
-function prune(selection, list) {
-  const values = list.map(getValue)
+function prune(selection, items) {
+  const values = items.map(getValue)
 
   return selection.filter((value) =>
     includesValue(values, value)
   )
 }
 
-watch(
-  () => props.source,
-  (list) => {
-    const next = prune(
-      sourceSelection.value,
-      list
-    )
+watch(visibleSource, (items) => {
+  const next = prune(sourceSelection.value, items)
 
-    if (
-      next.length !==
-      sourceSelection.value.length
-    ) {
-      sourceSelection.value = next
-    }
+  if (!sameValues(next, sourceSelection.value)) {
+    sourceSelection.value = next
   }
-)
+})
 
-watch(
-  () => props.target,
-  (list) => {
-    const next = prune(
-      targetSelection.value,
-      list
-    )
+watch(visibleTarget, (items) => {
+  const next = prune(targetSelection.value, items)
 
-    if (
-      next.length !==
-      targetSelection.value.length
-    ) {
-      targetSelection.value = next
-    }
+  if (!sameValues(next, targetSelection.value)) {
+    targetSelection.value = next
   }
-)
+})
 
 /* ==========================================
    Appearance
@@ -868,17 +815,13 @@ const classes = computed(() => [
   `mizu-picklist--${props.size}`,
 
   {
-    'mizu-picklist--disabled':
-      props.disabled,
+    'mizu-picklist--disabled': props.disabled,
   },
 ])
 
 const styles = computed(() => ({
-  '--mizu-picklist-color':
-    `var(--mizu-${props.color})`,
-
-  '--mizu-picklist-height':
-    props.height,
+  '--mizu-picklist-color': `var(--mizu-${props.color})`,
+  '--mizu-picklist-height': props.height,
 }))
 </script>
 
@@ -909,11 +852,12 @@ const styles = computed(() => ({
           :disabled="button.disabled"
           :aria-label="button.label"
           :title="button.label"
-          @click="reorderList('source', button.key)"
+          @click="handleReorder('source', button.key, $event)"
         >
           <Icon
             :name="button.icon"
             class="mizu-picklist__icon"
+            aria-hidden="true"
           />
         </button>
       </div>
@@ -936,8 +880,6 @@ const styles = computed(() => ({
           </span>
         </div>
 
-        <!-- Source Filter -->
-
         <div
           v-if="filter"
           class="mizu-picklist__filter"
@@ -952,8 +894,6 @@ const styles = computed(() => ({
             autocomplete="off"
           />
         </div>
-
-        <!-- Source List -->
 
         <ListBox
           v-model="sourceSelection"
@@ -990,11 +930,12 @@ const styles = computed(() => ({
           :disabled="button.disabled"
           :aria-label="button.label"
           :title="button.label"
-          @click="button.action"
+          @click="handleTransfer(button, $event)"
         >
           <Icon
             :name="button.icon"
             class="mizu-picklist__icon"
+            aria-hidden="true"
           />
         </button>
       </div>
@@ -1017,8 +958,6 @@ const styles = computed(() => ({
           </span>
         </div>
 
-        <!-- Target Filter -->
-
         <div
           v-if="filter"
           class="mizu-picklist__filter"
@@ -1033,8 +972,6 @@ const styles = computed(() => ({
             autocomplete="off"
           />
         </div>
-
-        <!-- Target List -->
 
         <ListBox
           v-model="targetSelection"
@@ -1072,11 +1009,12 @@ const styles = computed(() => ({
           :disabled="button.disabled"
           :aria-label="button.label"
           :title="button.label"
-          @click="reorderList('target', button.key)"
+          @click="handleReorder('target', button.key, $event)"
         >
           <Icon
             :name="button.icon"
             class="mizu-picklist__icon"
+            aria-hidden="true"
           />
         </button>
       </div>
@@ -1109,6 +1047,8 @@ const styles = computed(() => ({
   --mizu-picklist-icon-size: 1.25rem;
 
   container-type: inline-size;
+
+  position: relative;
 
   width: 100%;
   min-width: 0;
@@ -1235,18 +1175,10 @@ const styles = computed(() => ({
     box-shadow 0.15s ease;
 }
 
-/* ==========================================
-   Filter Placeholder
-   ========================================== */
-
 .mizu-picklist__filter-input::placeholder {
   color: var(--mizu-text-muted);
   opacity: 1;
 }
-
-/* ==========================================
-   Filter Hover
-   ========================================== */
 
 .mizu-picklist__filter-input:hover:not(:disabled) {
   background: color-mix(
@@ -1258,10 +1190,6 @@ const styles = computed(() => ({
   border-color: var(--mizu-picklist-color);
 }
 
-/* ==========================================
-   Filter Focus
-   ========================================== */
-
 .mizu-picklist__filter-input:focus {
   border-color: var(--mizu-picklist-color);
 
@@ -1272,10 +1200,6 @@ const styles = computed(() => ({
   );
 }
 
-/* ==========================================
-   Filter Disabled
-   ========================================== */
-
 .mizu-picklist__filter-input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -1283,15 +1207,13 @@ const styles = computed(() => ({
 
 /* ==========================================
    ListBox
+
+   Fixed height keeps both lists aligned.
    ========================================== */
 
 .mizu-picklist__listbox {
   min-width: 0;
 }
-
-/*
- * Fixed height keeps both lists aligned.
- */
 
 .mizu-picklist__listbox :deep(.mizu-listbox__list) {
   height: var(--mizu-picklist-height);
@@ -1426,18 +1348,8 @@ const styles = computed(() => ({
 
 .mizu-picklist__button:disabled {
   opacity: 0.35;
-
   color: var(--mizu-text-muted);
-
   cursor: not-allowed;
-}
-
-/* ==========================================
-   Disabled
-   ========================================== */
-
-.mizu-picklist--disabled {
-  pointer-events: none;
 }
 
 /* ==========================================
@@ -1481,21 +1393,14 @@ const styles = computed(() => ({
     margin-top: 0;
   }
 
-  /*
-   * Rotate transfer icons only.
-   * Reorder icons retain their direction.
-   */
-
+  /* Rotate transfer icons only; reorder icons keep direction */
   .mizu-picklist__controls--transfer
   .mizu-picklist__icon {
     transform: rotate(90deg);
   }
 
   .mizu-picklist__listbox :deep(.mizu-listbox__list) {
-    height: min(
-      var(--mizu-picklist-height),
-      12rem
-    );
+    height: min(var(--mizu-picklist-height), 12rem);
   }
 }
 

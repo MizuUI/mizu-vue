@@ -268,7 +268,6 @@ defineExpose({
       type="text"
       class="mizu-otp__input"
       :value="value"
-      :maxlength="length"
       inputmode="numeric"
       pattern="[0-9]*"
       autocomplete="one-time-code"

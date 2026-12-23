@@ -1,4 +1,4 @@
-import { ref, nextTick, onBeforeUnmount } from 'vue'
+import { ref, nextTick, onBeforeUnmount, onMounted } from 'vue'
 
 export function usePopover() {
   const isOpen = ref(false)
@@ -139,6 +139,7 @@ export function usePopover() {
 
     if (panelRef.value?.contains(target)) return
     if (triggerRef.value?.contains(target)) return
+    if (anchor?.contains?.(target)) return
 
     close()
   }
@@ -168,11 +169,13 @@ export function usePopover() {
      Event Listeners
      ========================================== */
 
-  document.addEventListener('pointerdown', handlePointerDown)
-  document.addEventListener('keydown', handleKeydown)
+  onMounted(() => {
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeydown)
 
-  window.addEventListener('resize', handleViewportChange)
-  window.addEventListener('scroll', handleViewportChange, true)
+    window.addEventListener('resize', handleViewportChange)
+    window.addEventListener('scroll', handleViewportChange, true)
+  })
 
   onBeforeUnmount(() => {
     document.removeEventListener('pointerdown', handlePointerDown)

@@ -80,10 +80,13 @@ export function sortRows(rows, meta) {
     .map((row, index) => ({ row, index }))
     .sort((left, right) => {
       for (const { field, order } of meta) {
-        const result = compareValues(
-          resolveField(left.row, field),
-          resolveField(right.row, field)
-        )
+        const a = resolveField(left.row, field)
+        const b = resolveField(right.row, field)
+
+        // Empty values stay last in both directions
+        if (isEmpty(a) !== isEmpty(b)) return isEmpty(a) ? 1 : -1
+
+        const result = compareValues(a, b)
 
         if (result !== 0) return result * order
       }
@@ -114,8 +117,15 @@ export function matches(value, filter, matchMode) {
     return filter.includes(value)
   }
 
+  const numericMode = ['gt', 'gte', 'lt', 'lte'].includes(matchMode)
+
+  // Empty cells never satisfy a numeric comparison
+  if (numericMode && isEmpty(cell)) return false
+
   switch (matchMode) {
     case 'equals':
+      if (isEmpty(cell)) return false
+
       return typeof cell === 'number' || typeof target === 'number'
         ? Number(cell) === Number(target)
         : String(cell).toLowerCase() === String(target).toLowerCase()

@@ -212,7 +212,7 @@ const toggleLabel = computed(() => {
    ========================================== */
 
 function toggle(event) {
-  if (!props.collapsible) {
+  if (!props.collapsible || props.disabled) {
     return
   }
 
@@ -287,6 +287,7 @@ const styles = computed(() => ({
         :aria-expanded="!isCollapsed"
         :aria-controls="contentId"
         :aria-label="toggleLabel"
+        :disabled="disabled"
         @click="toggle"
       >
         <Icon

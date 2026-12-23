@@ -4,6 +4,7 @@ import {
   camelize,
   computed,
   onBeforeUnmount,
+  toRaw,
   onBeforeUpdate,
   onMounted,
   onUpdated,
@@ -647,6 +648,12 @@ function selectRow(row) {
   }
 }
 
+const someVisibleSelected = computed(
+  () =>
+    !allVisibleSelected.value &&
+    visibleRows.value.some((row) => isSelected(row))
+)
+
 const allVisibleSelected = computed(
   () =>
     visibleRows.value.length > 0 &&
@@ -848,7 +855,10 @@ onMounted(() => {
 
 onUpdated(measureFrozen)
 
-onBeforeUnmount(() => resizeObserver?.disconnect())
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  stopResize?.()
+})
 
 /* ==========================================
    Column resizing
@@ -885,6 +895,8 @@ function setWidth(column, width) {
   }
 }
 
+let stopResize = null
+
 function startResize(column, event) {
   snapshotWidths()
 
@@ -893,9 +905,16 @@ function startResize(column, event) {
 
   const move = (e) => setWidth(column, startWidth + e.clientX - startX)
 
-  const stop = () => {
+  const cleanup = () => {
     window.removeEventListener('pointermove', move)
     window.removeEventListener('pointerup', stop)
+    window.removeEventListener('pointercancel', stop)
+
+    stopResize = null
+  }
+
+  const stop = () => {
+    cleanup()
 
     emit('column-resize', {
       column: column.key,
@@ -903,8 +922,11 @@ function startResize(column, event) {
     })
   }
 
+  stopResize = cleanup
+
   window.addEventListener('pointermove', move)
   window.addEventListener('pointerup', stop)
+  window.addEventListener('pointercancel', stop)
 }
 
 function onResizerKeydown(column, event) {
@@ -998,7 +1020,9 @@ function canEdit(column) {
 
 function isEditing(row, column) {
   return (
-    editing.value?.row === row && editing.value?.key === column.key
+    !!editing.value &&
+    toRaw(editing.value.row) === toRaw(row) &&
+    editing.value.key === column.key
   )
 }
 
@@ -1118,7 +1142,8 @@ function exportCSV({ selectionOnly = false, filename = 'export' } = {}) {
 
   const rows = selectionOnly ? selectedRows.value : processed.value
 
-  const blob = new Blob([toCSV(rows, columns)], {
+  // The byte order mark lets Excel read UTF-8 correctly
+  const blob = new Blob(['\uFEFF', toCSV(rows, columns)], {
     type: 'text/csv;charset=utf-8;',
   })
 
@@ -1129,7 +1154,7 @@ function exportCSV({ selectionOnly = false, filename = 'export' } = {}) {
   link.download = `${filename}.csv`
   link.click()
 
-  URL.revokeObjectURL(url)
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 defineExpose({ exportCSV })
@@ -1197,9 +1222,35 @@ defineExpose({ exportCSV })
                 <Checkbox
                   v-if="column.selection && selectionMode === 'multiple'"
                   :model-value="allVisibleSelected"
+                  :indeterminate="someVisibleSelected"
                   aria-label="Select all rows"
                   @update:model-value="toggleAll"
                 />
+
+                <button
+                  v-else-if="column.slots.header && column.sortable"
+                  type="button"
+                  class="mizu-datatable__sort"
+                  @click="toggleSort(column, $event)"
+                >
+                  <component
+                    :is="column.slots.header"
+                    :column="column"
+                  />
+
+                  <span class="mizu-datatable__sort-icon">
+                    <Icon
+                      :name="
+                        sortOrderFor(column.sortKey) === 1
+                          ? 'sort-up'
+                          : sortOrderFor(column.sortKey) === -1
+                            ? 'sort-down'
+                            : 'sort'
+                      "
+                      size="0.9rem"
+                    />
+                  </span>
+                </button>
 
                 <component
                   :is="column.slots.header"

@@ -8,7 +8,17 @@ defineOptions({
 const attrs = useAttrs()
 
 const props = defineProps({
+  // Boolean, or an array when several checkboxes share one v-model
   modelValue: {
+    type: [Boolean, Array],
+    default: false,
+  },
+  value: {
+    type: [String, Number, Boolean, Object],
+    default: undefined,
+  },
+  // Partial "select all" state; the next click selects everything
+  indeterminate: {
     type: Boolean,
     default: false,
   },
@@ -80,11 +90,28 @@ const checkboxStyle = computed(() => ({
    Change Handling
    ========================================== */
 
-function handleChange(event) {
-  const checked = event.target.checked
+const isArrayModel = computed(() => Array.isArray(props.modelValue))
 
-  emit('update:modelValue', checked)
-  emit('change', checked)
+const isChecked = computed(() =>
+  isArrayModel.value
+    ? props.modelValue.includes(props.value)
+    : props.modelValue
+)
+
+function handleChange(event) {
+  const checked = props.indeterminate ? true : event.target.checked
+
+  // Keep the native state in step when the bound state does not change
+  event.target.checked = checked || props.indeterminate
+
+  const next = isArrayModel.value
+    ? checked
+      ? [...props.modelValue, props.value]
+      : props.modelValue.filter((entry) => entry !== props.value)
+    : checked
+
+  emit('update:modelValue', next)
+  emit('change', next)
 }
 
 /* ==========================================
@@ -110,9 +137,10 @@ defineExpose({
       ref="inputRef"
       type="checkbox"
       class="mizu-checkbox__input"
-      :checked="modelValue"
+      :checked="isChecked || indeterminate"
       :disabled="disabled"
       :required="required"
+      :aria-checked="indeterminate ? 'mixed' : undefined"
       :aria-invalid="
         invalid ? 'true' : (attrs['aria-invalid'] ?? undefined)
       "
@@ -132,7 +160,7 @@ defineExpose({
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path d="M5 12l5 5L19 7" />
+        <path :d="indeterminate ? 'M6 12h12' : 'M5 12l5 5L19 7'" />
       </svg>
     </span>
 

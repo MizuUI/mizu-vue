@@ -108,7 +108,12 @@ function createInstance(el, binding) {
 
       positionTooltip(el, tooltip, instance.options.position)
 
-      el.setAttribute('aria-describedby', tooltip.id)
+      instance.previousDescribedby = el.getAttribute('aria-describedby')
+
+      el.setAttribute(
+        'aria-describedby',
+        [instance.previousDescribedby, tooltip.id].filter(Boolean).join(' ')
+      )
 
       instance.tooltip = tooltip
       instance.visible = true
@@ -121,9 +126,14 @@ function createInstance(el, binding) {
     if (instance.tooltip) {
       instance.tooltip.remove()
       instance.tooltip = null
+
+      if (instance.previousDescribedby) {
+        el.setAttribute('aria-describedby', instance.previousDescribedby)
+      } else {
+        el.removeAttribute('aria-describedby')
+      }
     }
 
-    el.removeAttribute('aria-describedby')
     instance.visible = false
   }
 

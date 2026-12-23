@@ -18,7 +18,7 @@ const props = defineProps({
       ['standard', 'inline', 'floating'].includes(value),
   },
   modelValue: {
-    type: [String, Number, Boolean, Object],
+    type: [String, Number, Boolean, Object, Array],
     default: null,
   },
   required: {

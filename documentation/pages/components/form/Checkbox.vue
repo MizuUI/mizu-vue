@@ -288,9 +288,23 @@ function resetForm() {
             <tbody>
               <tr>
                 <td>modelValue</td>
+                <td>Boolean | Array</td>
+                <td>false</td>
+                <td>Checked state used by v-model. Bind an array together with value to share one model across a group</td>
+              </tr>
+
+              <tr>
+                <td>value</td>
+                <td>String | Number | Boolean | Object</td>
+                <td>undefined</td>
+                <td>Entry added to or removed from an array model</td>
+              </tr>
+
+              <tr>
+                <td>indeterminate</td>
                 <td>Boolean</td>
                 <td>false</td>
-                <td>Checked state used by v-model</td>
+                <td>Partial state for a select-all checkbox; the next click checks it</td>
               </tr>
 
               <tr>

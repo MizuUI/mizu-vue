@@ -16,7 +16,8 @@ const props = defineProps({
   type: {
     type: String,
     default: 'text',
-    validator: (value) => ['text', 'number'].includes(value),
+    validator: (value) =>
+      ['text', 'number', 'password', 'email', 'tel', 'search', 'url'].includes(value),
   },
   placeholder: {
     type: String,

@@ -230,7 +230,8 @@ const canUpload = computed(() =>
 )
 
 const showUploadButton = computed(() =>
-  hasFiles.value && !props.auto
+  hasFiles.value &&
+  (!props.auto || (hasUploadableFiles.value && !isUploading.value))
 )
 
 
@@ -1042,8 +1043,8 @@ defineExpose({
       role="alert"
     >
       <li
-        v-for="message in messages"
-        :key="message"
+        v-for="(message, index) in messages"
+        :key="`${index}-${message}`"
       >
         {{ message }}
       </li>

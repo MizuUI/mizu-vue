@@ -91,6 +91,12 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+
+  // Blocks clicks and shows a spinner, for example while submitting
+  loading: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits(['click'])
@@ -113,6 +119,7 @@ const classes = computed(() => [
     'mizu-button--rounded': props.rounded,
     'mizu-button--sheen': props.sheen,
     'mizu-button--lift': props.lift,
+    'mizu-button--loading': props.loading,
     'mizu-button--icon-only': props.icon && !props.label,
   },
 ])
@@ -158,7 +165,7 @@ const ripples = ref([])
 let rippleId = 0
 
 function createRipple(event) {
-  if (!props.ripple || props.disabled) return
+  if (!props.ripple || props.disabled || props.loading) return
 
   const rect = event.currentTarget.getBoundingClientRect()
   const size = Math.max(rect.width, rect.height) * 2
@@ -182,25 +189,44 @@ function removeRipple(id) {
    ========================================== */
 
 function handleClick(event) {
+  if (props.loading) {
+    event.preventDefault()
+    return
+  }
+
   if (!props.disabled) {
     emit('click', event)
   }
 }
+
+const buttonRef = ref(null)
+
+defineExpose({
+  focus: (options) => buttonRef.value?.focus(options),
+})
 </script>
 
 <template>
   <button
+    ref="buttonRef"
     :type="type"
     :disabled="disabled"
+    :aria-busy="loading || undefined"
     :class="classes"
     :style="buttonStyle"
     @pointerdown="createRipple"
     @click="handleClick"
   >
     <span class="mizu-button__content">
+      <span
+        v-if="loading"
+        class="mizu-button__spinner"
+        aria-hidden="true"
+      />
+
       <slot>
         <Icon
-          v-if="icon && iconPos === 'left'"
+          v-if="icon && !loading && iconPos === 'left'"
           :name="iconName"
           :color="iconColor"
           class="mizu-button__icon"
@@ -618,6 +644,33 @@ function handleClick(event) {
 }
 
 /* ==========================================
+   Loading
+   ========================================== */
+
+.mizu-button--loading {
+  cursor: progress;
+}
+
+.mizu-button__spinner {
+  flex: none;
+
+  width: 1em;
+  height: 1em;
+
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+
+  animation: mizu-button-spin 0.7s linear infinite;
+}
+
+@keyframes mizu-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
    Reduced Motion
    ========================================== */
 
@@ -635,6 +688,10 @@ function handleClick(event) {
   .mizu-button__ripple,
   .mizu-button--sheen::before {
     display: none;
+  }
+
+  .mizu-button__spinner {
+    animation-duration: 2s;
   }
 }
 </style>

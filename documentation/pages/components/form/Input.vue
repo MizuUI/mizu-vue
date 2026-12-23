@@ -607,7 +607,7 @@ function resetRequired() {
                 <td>type</td>
                 <td>String</td>
                 <td>text</td>
-                <td>text or number</td>
+                <td>text, number, password, email, tel, search or url</td>
               </tr>
 
               <tr>

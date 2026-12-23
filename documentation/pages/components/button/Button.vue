@@ -497,6 +497,13 @@ function save() {
               </tr>
 
               <tr>
+                <td>loading</td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>Shows a spinner and ignores clicks, for example while submitting</td>
+              </tr>
+
+              <tr>
                 <td>type</td>
                 <td>String</td>
                 <td>button</td>

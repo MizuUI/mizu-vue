@@ -1,4 +1,5 @@
 <script setup>
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import Icon from '../../media/Icon/Icon.vue'
 import { useToast } from '../../../composables/useToast.js'
 
@@ -16,6 +17,52 @@ const props = defineProps({
 })
 
 const { toasts, remove } = useToast()
+
+/* ==========================================
+   Top Layer
+
+   A modal Dialog sits in the browser top layer,
+   which z-index cannot rise above. The container
+   is a manual popover so toasts stay visible and
+   clickable above open dialogs.
+   ========================================== */
+
+const containerRef = ref(null)
+let hideTimer = null
+
+function raise() {
+  const el = containerRef.value
+
+  if (!el?.showPopover) return
+
+  // Re-showing moves the container above anything opened since
+  if (el.matches(':popover-open')) el.hidePopover()
+
+  el.showPopover()
+}
+
+watch(
+  () => toasts.value.length,
+  async (count, previous) => {
+    clearTimeout(hideTimer)
+
+    if (count > 0) {
+      await nextTick()
+
+      if (count > previous) raise()
+    } else {
+      // Wait for the leave transition before hiding
+      hideTimer = setTimeout(() => {
+        if (containerRef.value?.matches(':popover-open')) {
+          containerRef.value.hidePopover()
+        }
+      }, 500)
+    }
+  },
+  { flush: 'post' }
+)
+
+onBeforeUnmount(() => clearTimeout(hideTimer))
 
 /* ==========================================
    Severity Defaults
@@ -124,7 +171,10 @@ function dismiss(id) {
 <template>
   <Teleport to="body">
     <div
+      ref="containerRef"
       class="mizu-toast-container"
+      popover="manual"
+      role="region"
       aria-label="Notifications"
     >
       <TransitionGroup
@@ -210,11 +260,18 @@ function dismiss(id) {
 
 .mizu-toast-container {
   position: fixed;
-  top: 1.25rem;
-  right: 1.25rem;
+  inset: 1.25rem 1.25rem auto auto;
   z-index: 9999;
 
   width: min(380px, calc(100vw - 2.5rem));
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+
+  border: 0;
+  background: transparent;
+  color: inherit;
 
   pointer-events: none;
 }

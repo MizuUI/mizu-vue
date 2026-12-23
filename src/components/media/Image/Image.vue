@@ -452,6 +452,7 @@ onBeforeUnmount(() => {
 
   if (dialogRef.value?.open) {
     dialogRef.value.close()
+    emit('hide')
   }
 })
 

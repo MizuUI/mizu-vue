@@ -851,6 +851,10 @@ defineExpose({
   color: var(--mizu-white);
 }
 
+.mizu-stepper--white .mizu-stepper__step--complete .mizu-stepper__marker {
+  color: var(--mizu-black);
+}
+
 .mizu-stepper__step--error .mizu-stepper__marker {
   border-color: var(--mizu-red);
   background: color-mix(

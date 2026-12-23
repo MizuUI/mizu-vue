@@ -161,7 +161,19 @@ function handleChange({ from, to }) {
 
 /* Colours */
 
-const colors = ['mizu', 'blue', 'green', 'red', 'amber', 'purple']
+const colors = [
+  'mizu',
+  'blue',
+  'green',
+  'red',
+  'amber',
+  'cyan',
+  'purple',
+  'gray',
+  'black',
+  'white',
+  'pink',
+]
 
 const colorStep = ref('b')
 

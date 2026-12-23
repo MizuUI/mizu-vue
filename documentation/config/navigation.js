@@ -72,6 +72,11 @@ export const navigation = [
     icon: 'pencil',
     items: [
       {
+        key: 'auto-complete',
+        label: 'AutoComplete',
+        to: '/components/auto-complete',
+      },
+      {
         key: 'checkbox',
         label: 'Checkbox',
         to: '/components/checkbox',
@@ -95,6 +100,11 @@ export const navigation = [
         key: 'input',
         label: 'Input',
         to: '/components/input',
+      },
+      {
+        key: 'multi-select',
+        label: 'MultiSelect',
+        to: '/components/multi-select',
       },
       {
         key: 'otp',
@@ -163,22 +173,25 @@ export const navigation = [
         label: 'DataView',
         to: '/components/data-view',
       },
-
-      {
-        key: 'paginator',
-        label: 'Paginator',
-        to: '/components/paginator',
-      },
-
       {
         key: 'list-box',
         label: 'ListBox',
         to: '/components/list-box',
       },
       {
+        key: 'paginator',
+        label: 'Paginator',
+        to: '/components/paginator',
+      },
+      {
         key: 'pick-list',
         label: 'PickList',
         to: '/components/pick-list',
+      },
+      {
+        key: 'timeline',
+        label: 'Timeline',
+        to: '/components/timeline',
       },
     ],
   },
@@ -203,6 +216,16 @@ export const navigation = [
         to: '/components/dialog',
       },
       {
+        key: 'drawer',
+        label: 'Drawer',
+        to: '/components/drawer',
+      },
+      {
+        key: 'popover',
+        label: 'Popover',
+        to: '/components/popover',
+      },
+      {
         key: 'tooltip',
         label: 'Tooltip',
         to: '/components/tooltip',
@@ -219,6 +242,11 @@ export const navigation = [
     label: 'Menu',
     icon: 'bars',
     items: [
+      {
+        key: 'breadcrumb',
+        label: 'Breadcrumb',
+        to: '/components/breadcrumb',
+      },
       {
         key: 'menu-component',
         label: 'Menu',
@@ -244,6 +272,11 @@ export const navigation = [
         label: 'TabMenu',
         to: '/components/tab-menu',
       },
+      {
+        key: 'tabs',
+        label: 'Tabs',
+        to: '/components/tabs',
+      },
     ],
   },
 
@@ -256,6 +289,16 @@ export const navigation = [
     label: 'Feedback',
     icon: 'info-circle',
     items: [
+      {
+        key: 'badge',
+        label: 'Badge',
+        to: '/components/badge',
+      },
+      {
+        key: 'message',
+        label: 'Message',
+        to: '/components/message',
+      },
       {
         key: 'progress-bar',
         label: 'ProgressBar',
@@ -310,6 +353,11 @@ export const navigation = [
     label: 'Media',
     icon: 'image',
     items: [
+      {
+        key: 'avatar',
+        label: 'Avatar',
+        to: '/components/avatar',
+      },
       {
         key: 'image',
         label: 'Image',

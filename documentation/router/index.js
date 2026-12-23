@@ -317,6 +317,76 @@ const routes = [
     component: () =>
       import('../pages/components/menu/TabMenu.vue'),
   },
+
+  {
+    path: '/components/avatar',
+    name: 'avatar',
+    component: () =>
+      import('../pages/components/media/Avatar.vue'),
+  },
+
+  {
+    path: '/components/badge',
+    name: 'badge',
+    component: () =>
+      import('../pages/components/feedback/Badge.vue'),
+  },
+
+  {
+    path: '/components/message',
+    name: 'message',
+    component: () =>
+      import('../pages/components/feedback/Message.vue'),
+  },
+
+  {
+    path: '/components/breadcrumb',
+    name: 'breadcrumb',
+    component: () =>
+      import('../pages/components/menu/Breadcrumb.vue'),
+  },
+
+  {
+    path: '/components/tabs',
+    name: 'tabs',
+    component: () =>
+      import('../pages/components/menu/Tabs.vue'),
+  },
+
+  {
+    path: '/components/timeline',
+    name: 'timeline',
+    component: () =>
+      import('../pages/components/data/Timeline.vue'),
+  },
+
+  {
+    path: '/components/popover',
+    name: 'popover',
+    component: () =>
+      import('../pages/components/overlay/Popover.vue'),
+  },
+
+  {
+    path: '/components/drawer',
+    name: 'drawer',
+    component: () =>
+      import('../pages/components/overlay/Drawer.vue'),
+  },
+
+  {
+    path: '/components/multi-select',
+    name: 'multi-select',
+    component: () =>
+      import('../pages/components/form/MultiSelect.vue'),
+  },
+
+  {
+    path: '/components/auto-complete',
+    name: 'auto-complete',
+    component: () =>
+      import('../pages/components/form/AutoComplete.vue'),
+  },
 ]
 
 const router = createRouter({

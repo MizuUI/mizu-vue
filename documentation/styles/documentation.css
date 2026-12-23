@@ -383,3 +383,8 @@ a {
     transition: none;
   }
 }
+
+/* Page-level display rules must not undo a code block replaced by a panel */
+.docs-page pre[hidden] {
+  display: none !important;
+}

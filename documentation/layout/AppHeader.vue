@@ -1,9 +1,16 @@
 <script setup>
-import { version } from '../../package.json'
 import { Button } from '@/index.js'
+import { site } from '../config/site.js'
 
 /* ==========================================
    MizuUI Documentation - AppHeader
+
+   Sticky glass header with a frosted
+   backdrop and major-version badge.
+   ========================================== */
+
+/* ==========================================
+   Properties
    ========================================== */
 
 defineProps({
@@ -13,14 +20,26 @@ defineProps({
   },
 })
 
+/* ==========================================
+   Events
+   ========================================== */
+
 const emit = defineEmits(['toggle-menu'])
+
+/* ==========================================
+   Configuration
+   ========================================== */
 
 const baseUrl = import.meta.env.BASE_URL
 </script>
 
 <template>
   <header class="docs-header">
-    <!-- Branding -->
+
+    <!-- ======================================
+         Branding
+         ====================================== -->
+
     <div class="docs-brand">
       <div class="docs-logo">
         <img
@@ -37,15 +56,23 @@ const baseUrl = import.meta.env.BASE_URL
       </div>
 
       <div class="docs-brand-text">
-        <h1>MizuUI</h1>
-        <p>Vue Component Library</p>
+        <h1>{{ site.name }}</h1>
+        <p>{{ site.description }}</p>
       </div>
     </div>
 
-    <!-- Header Actions -->
+    <!-- ======================================
+         Header Actions
+         ====================================== -->
+
     <div class="docs-header-actions">
-      <span class="docs-version">
-        v{{ version }}
+
+      <!-- Major Version -->
+      <span
+        class="docs-version"
+        :aria-label="`MizuUI version ${site.majorVersion}`"
+      >
+        v{{ site.majorVersion }}
       </span>
 
       <!-- Mobile Navigation -->
@@ -66,12 +93,13 @@ const baseUrl = import.meta.env.BASE_URL
 
 <style scoped>
 /* ==========================================
-   Header
+   MizuUI Documentation - Header
    ========================================== */
 
 .docs-header {
-  position: relative;
-  z-index: 20;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 
   display: flex;
   align-items: center;
@@ -80,16 +108,67 @@ const baseUrl = import.meta.env.BASE_URL
 
   padding: 18px 32px;
 
-  background: var(--mizu-glass-bg);
+  /* Frosted glass */
+  background: color-mix(
+    in srgb,
+    var(--mizu-surface) 55%,
+    transparent
+  );
 
-  border-bottom: 1px solid var(--mizu-border);
+  border-bottom: 1px solid color-mix(
+    in srgb,
+    var(--mizu-border) 65%,
+    transparent
+  );
 
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter:
+    blur(24px)
+    saturate(160%);
+
+  backdrop-filter:
+    blur(24px)
+    saturate(160%);
+
+  box-shadow:
+    0 8px 32px rgba(15, 23, 42, 0.04);
 }
 
 /* ==========================================
-   Subtle Mizu Accent
+   Glass Fade
+
+   A subtle gradient extends below the
+   header, softening content as it scrolls
+   underneath.
+
+   Pointer events pass through so the
+   documentation remains interactive.
+   ========================================== */
+
+.docs-header::before {
+  content: '';
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  height: 28px;
+
+  background: linear-gradient(
+    to bottom,
+    color-mix(
+      in srgb,
+      var(--mizu-surface) 18%,
+      transparent
+    ),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   Mizu Accent
    ========================================== */
 
 .docs-header::after {
@@ -102,12 +181,7 @@ const baseUrl = import.meta.env.BASE_URL
 
   height: 2px;
 
-  background: linear-gradient(
-    90deg,
-    rgba(32, 200, 255, 0.65),
-    rgba(139, 77, 255, 0.65) 65%,
-    rgba(237, 56, 255, 0.65)
-  );
+  background: var(--mizu-gradient);
 
   opacity: 0.65;
   pointer-events: none;
@@ -160,6 +234,10 @@ const baseUrl = import.meta.env.BASE_URL
   }
 }
 
+/* ==========================================
+   Branding Text
+   ========================================== */
+
 .docs-brand-text {
   min-width: 0;
 }
@@ -194,7 +272,7 @@ const baseUrl = import.meta.env.BASE_URL
 }
 
 /* ==========================================
-   Version
+   Version Badge
    ========================================== */
 
 .docs-version {
@@ -208,7 +286,7 @@ const baseUrl = import.meta.env.BASE_URL
 
   background: var(--mizu-glass-bg);
 
-  color: var(--mizu-text-muted);
+  color: var(--mizu-text);
 
   font-size: 12px;
   font-weight: 600;
@@ -257,11 +335,25 @@ const baseUrl = import.meta.env.BASE_URL
   .docs-menu-button {
     display: inline-flex;
   }
+
+  .docs-header::before {
+    height: 16px;
+  }
 }
 
 @media (max-width: 380px) {
   .docs-brand p {
     display: none;
+  }
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-header {
+    scroll-behavior: auto;
   }
 }
 </style>

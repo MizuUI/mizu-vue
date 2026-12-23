@@ -263,10 +263,24 @@ const routes = [
   },
 
   {
+    path: '/components/menu',
+    name: 'menu',
+    component: () =>
+      import('../pages/components/Menu.vue'),
+  },
+
+  {
     path: '/components/panel-menu',
     name: 'panel-menu',
     component: () =>
       import('../pages/components/PanelMenu.vue'),
+  },
+
+  {
+    path: '/components/tab-menu',
+    name: 'tab-menu',
+    component: () =>
+      import('../pages/components/TabMenu.vue'),
   },
 ]
 

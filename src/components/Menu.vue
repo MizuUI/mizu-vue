@@ -3,6 +3,15 @@ import { computed, nextTick, ref, useId, watch } from 'vue'
 import Icon from './Icon.vue'
 import { usePopover } from '../composables/usePopover.js'
 
+/* ==========================================
+   MizuUI - Menu
+
+   Flat list of actions, shown as a popup
+   or inline. Colours tint the surface,
+   border, icons and highlights; glass
+   remains neutral.
+   ========================================== */
+
 const props = defineProps({
   model: {
     type: Array,
@@ -53,9 +62,6 @@ const {
 const generatedId = useId()
 const menuId = `${generatedId}-menu`
 
-const activeIndex = ref(-1)
-const itemRefs = ref([])
-
 /* ==========================================
    Menu items
    ========================================== */
@@ -95,6 +101,16 @@ function nextSelectable(start, direction) {
 
   return -1
 }
+
+/* ==========================================
+   State
+
+   Inline menus start with the first enabled
+   item focusable so Tab can reach the menu.
+   ========================================== */
+
+const activeIndex = ref(firstSelectable())
+const itemRefs = ref([])
 
 /* ==========================================
    Icons
@@ -147,6 +163,12 @@ function focusItem(index) {
   })
 }
 
+function hoverItem(item, index) {
+  if (isSelectable(item)) {
+    activeIndex.value = index
+  }
+}
+
 /* ==========================================
    Open / Close
    ========================================== */
@@ -164,6 +186,9 @@ async function show(options = {}) {
 }
 
 function hide() {
+  // Inline menus are always visible
+  if (!props.popup) return
+
   close(true)
 }
 
@@ -180,7 +205,7 @@ function toggle(options = {}) {
    ========================================== */
 
 function selectItem(item) {
-  if (!isSelectable(item)) return
+  if (props.disabled || !isSelectable(item)) return
 
   // Return the complete original object
   emit('item-select', item)
@@ -198,6 +223,8 @@ function selectItem(item) {
    ========================================== */
 
 function handleKeydown(event) {
+  if (props.disabled) return
+
   switch (event.key) {
     case 'ArrowDown':
       event.preventDefault()
@@ -228,12 +255,16 @@ function handleKeydown(event) {
       break
 
     case 'Escape':
-      event.preventDefault()
-      hide()
+      if (props.popup) {
+        event.preventDefault()
+        hide()
+      }
       break
 
     case 'Tab':
-      close()
+      if (props.popup) {
+        close()
+      }
       break
   }
 }
@@ -300,13 +331,14 @@ defineExpose({
           }"
           :disabled="item.disabled"
           :tabindex="index === activeIndex ? 0 : -1"
-          @mouseenter="activeIndex = index"
+          @mouseenter="hoverItem(item, index)"
           @click="selectItem(item)"
         >
           <Icon
             v-if="item.icon"
             :name="iconName(item.icon)"
             class="mizu-menu__icon"
+            aria-hidden="true"
           />
 
           <span class="mizu-menu__content">
@@ -348,14 +380,21 @@ defineExpose({
         type="button"
         role="menuitem"
         class="mizu-menu__item"
+        :class="{
+          'mizu-menu__item--active': index === activeIndex,
+          'mizu-menu__item--disabled': item.disabled,
+        }"
         :disabled="item.disabled"
         :tabindex="index === activeIndex ? 0 : -1"
+        @mouseenter="hoverItem(item, index)"
+        @focus="activeIndex = index"
         @click="selectItem(item)"
       >
         <Icon
           v-if="item.icon"
           :name="iconName(item.icon)"
           class="mizu-menu__icon"
+          aria-hidden="true"
         />
 
         <span class="mizu-menu__content">
@@ -381,6 +420,18 @@ defineExpose({
    ========================================== */
 
 .mizu-menu {
+  --mizu-menu-surface: color-mix(
+    in srgb,
+    var(--mizu-surface) 95%,
+    transparent
+  );
+
+  --mizu-menu-highlight: color-mix(
+    in srgb,
+    var(--mizu-menu-color) 18%,
+    transparent
+  );
+
   min-width: 200px;
   max-width: min(320px, calc(100vw - 16px));
 
@@ -389,11 +440,7 @@ defineExpose({
   border: 1px solid var(--mizu-glass-border);
   border-radius: 0.75rem;
 
-  background: color-mix(
-    in srgb,
-    var(--mizu-surface) 95%,
-    transparent
-  );
+  background: var(--mizu-menu-surface);
 
   -webkit-backdrop-filter:
     blur(16px)
@@ -413,6 +460,64 @@ defineExpose({
 
 .mizu-menu--popup {
   z-index: 2000;
+}
+
+/* ==========================================
+   Coloured Menus
+
+   A faint colour wash layered over the
+   same 95% surface keeps text readable.
+   ========================================== */
+
+.mizu-menu:not(.mizu-menu--glass) {
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-menu-color) 40%,
+    var(--mizu-glass-border)
+  );
+
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--mizu-menu-color) 10%, transparent),
+      color-mix(in srgb, var(--mizu-menu-color) 10%, transparent)
+    ),
+    var(--mizu-menu-surface);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 32px rgba(15, 23, 42, 0.18),
+    0 4px 20px color-mix(
+      in srgb,
+      var(--mizu-menu-color) 18%,
+      transparent
+    );
+}
+
+/* Mizu brand gradient */
+.mizu-menu--mizu {
+  --mizu-menu-highlight: linear-gradient(
+    135deg,
+    rgba(32, 200, 255, 0.22),
+    rgba(139, 77, 255, 0.26) 55%,
+    rgba(237, 56, 255, 0.2)
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--mizu-mizu) 45%,
+    var(--mizu-glass-border)
+  );
+}
+
+.mizu-menu.mizu-menu--mizu {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(32, 200, 255, 0.1),
+      rgba(139, 77, 255, 0.12) 55%,
+      rgba(237, 56, 255, 0.08)
+    ),
+    var(--mizu-menu-surface);
 }
 
 /* ==========================================
@@ -437,15 +542,13 @@ defineExpose({
   text-align: left;
 
   cursor: pointer;
+
+  transition: background 0.15s ease;
 }
 
 .mizu-menu__item:hover:not(:disabled),
 .mizu-menu__item--active:not(:disabled) {
-  background: color-mix(
-    in srgb,
-    var(--mizu-menu-color) 15%,
-    transparent
-  );
+  background: var(--mizu-menu-highlight);
 }
 
 .mizu-menu--glass .mizu-menu__item:hover:not(:disabled),
@@ -468,8 +571,22 @@ defineExpose({
    ========================================== */
 
 .mizu-menu__icon {
+  flex-shrink: 0;
+
   font-size: 1rem;
   color: var(--mizu-text-muted);
+}
+
+/* Coloured icons; black and white keep the
+   text colour so they never disappear */
+.mizu-menu:not(.mizu-menu--glass):not(.mizu-menu--black):not(.mizu-menu--white)
+.mizu-menu__icon {
+  color: var(--mizu-menu-color);
+}
+
+.mizu-menu--black .mizu-menu__icon,
+.mizu-menu--white .mizu-menu__icon {
+  color: var(--mizu-text);
 }
 
 /* ==========================================
@@ -512,6 +629,16 @@ defineExpose({
   );
 }
 
+.mizu-menu:not(.mizu-menu--glass) .mizu-menu__separator {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--mizu-menu-color) 35%, var(--mizu-glass-border)) 20%,
+    color-mix(in srgb, var(--mizu-menu-color) 35%, var(--mizu-glass-border)) 80%,
+    transparent
+  );
+}
+
 /* ==========================================
    Disabled Menu
    ========================================== */
@@ -519,5 +646,15 @@ defineExpose({
 .mizu-menu--disabled {
   opacity: 0.5;
   pointer-events: none;
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mizu-menu__item {
+    transition: none;
+  }
 }
 </style>

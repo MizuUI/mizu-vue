@@ -42,6 +42,7 @@ export { default as Fieldset } from './components/Fieldset.vue'
 export { default as Panel } from './components/Panel.vue'
 export { default as Slider } from './components/Slider.vue'
 export { default as PanelMenu } from './components/PanelMenu.vue'
+export { default as TabMenu } from './components/TabMenu.vue'
 
 // Directives
 export { default as Tooltip } from './directives/tooltip.js'

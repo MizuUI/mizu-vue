@@ -291,6 +291,7 @@ defineExpose({
 .mizu-switch__input:checked
 + .mizu-switch__track {
   background: var(--mizu-gradient);
+  background-origin: border-box;
 }
 
 /* ==========================================

@@ -274,6 +274,7 @@ function handleItemSelect(item) {
 
 .mizu-split-button--solid.mizu-split-button--mizu {
   background: var(--mizu-gradient);
+  background-origin: border-box;
 
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--mizu-white) 30%, transparent),

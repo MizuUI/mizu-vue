@@ -276,6 +276,7 @@ defineExpose({
 .mizu-radio__input:checked
 + .mizu-radio__circle {
   background: var(--mizu-gradient);
+  background-origin: border-box;
 }
 
 /* ==========================================

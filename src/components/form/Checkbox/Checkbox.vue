@@ -302,6 +302,7 @@ defineExpose({
 .mizu-checkbox__input:checked
 + .mizu-checkbox__box {
   background: var(--mizu-gradient);
+  background-origin: border-box;
 }
 
 /* ==========================================

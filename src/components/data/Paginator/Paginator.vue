@@ -304,6 +304,7 @@ function changeRows(rows) {
 
 .mizu-paginator__page--active {
   background: var(--mizu-gradient);
+  background-origin: border-box;
   color: var(--mizu-white);
   font-weight: 600;
 
@@ -312,6 +313,7 @@ function changeRows(rows) {
 
 .mizu-paginator__page--active:hover:not(:disabled) {
   background: var(--mizu-gradient);
+  background-origin: border-box;
 }
 
 .mizu-paginator__rows {

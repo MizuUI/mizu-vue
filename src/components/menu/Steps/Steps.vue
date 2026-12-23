@@ -264,6 +264,7 @@ const styles = computed(() => ({
 .mizu-steps {
   --mizu-steps-color: var(--mizu-mizu);
   --mizu-steps-fill: var(--mizu-steps-color);
+  --mizu-steps-line: var(--mizu-steps-color);
 
   --mizu-steps-marker: 2rem;
   --mizu-steps-font-size: var(--mizu-font-size-md);
@@ -277,6 +278,15 @@ const styles = computed(() => ({
 
 .mizu-steps--mizu {
   --mizu-steps-fill: var(--mizu-gradient);
+
+  /* Reverse of the marker gradient, so each marker edge meets the same colour on the line */
+  --mizu-steps-line: linear-gradient(
+    to right,
+    var(--mizu-brand-cyan),
+    var(--mizu-brand-blue) 32%,
+    var(--mizu-brand-violet) 62%,
+    var(--mizu-brand-magenta)
+  );
 }
 
 .mizu-steps--sm {
@@ -334,7 +344,7 @@ const styles = computed(() => ({
 
 /* The line leading into a step is filled once the previous step is complete */
 .mizu-steps__step--complete + .mizu-steps__step::before {
-  background: var(--mizu-steps-fill);
+  background: var(--mizu-steps-line);
 }
 
 /* ==========================================
@@ -419,6 +429,7 @@ const styles = computed(() => ({
 .mizu-steps__step--complete .mizu-steps__marker {
   border-color: transparent;
   background: var(--mizu-steps-fill);
+  background-origin: border-box;
   color: var(--mizu-white);
 }
 

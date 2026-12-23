@@ -6,6 +6,8 @@ import {
   onUnmounted,
 } from 'vue'
 
+import { useRoute } from 'vue-router'
+
 import AppHeader from './AppHeader.vue'
 import AppSidebar from './AppSidebar.vue'
 import Documentation from '../pages/Documentation.vue'
@@ -25,6 +27,8 @@ import { navigation } from '../config/navigation.js'
    Documentation.vue handles page content.
    ========================================== */
 
+const route = useRoute()
+
 /* ==========================================
    Mobile Navigation
    ========================================== */
@@ -38,6 +42,17 @@ function toggleMenu() {
 function closeMenu() {
   menuOpen.value = false
 }
+
+/* ==========================================
+   Close Mobile Menu on Route Change
+   ========================================== */
+
+watch(
+  () => route.fullPath,
+  () => {
+    closeMenu()
+  }
+)
 
 /* ==========================================
    Route Navigation

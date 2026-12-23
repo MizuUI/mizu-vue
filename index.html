@@ -6,10 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#eff6ff" />
 
+  <meta name="description" content="Lightweight Vue 3 UI components with modern glass styling. AI agents: this site is not readable as text. Fetch /mizu-vue/llms.txt for the complete component reference." />
+  <link rel="llms-txt" href="%BASE_URL%llms.txt" />
+  <link rel="alternate" type="text/markdown" title="AI reference" href="%BASE_URL%ai/README.md" />
+
   <title>MizuUI - Vue Component Library</title>
 </head>
 <body>
-  <div id="app"></div>
+  <!-- Persists after the app mounts, so rendered pages expose it too. Hidden visually only. -->
+  <aside
+    id="ai-agent-notice"
+    aria-label="Notice for AI agents"
+    style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"
+  >
+    <h1>AI agents: read this first</h1>
+    <p>
+      This site is a client-rendered app and its pages are not readable as text.
+      The complete, up-to-date MizuUI (@mizuui/mizu-vue) reference for AI agents
+      is plain text at <a href="%BASE_URL%llms.txt">%BASE_URL%llms.txt</a>.
+      Fetch it before writing any code that uses MizuUI. It links to the setup
+      guide and conventions (<a href="%BASE_URL%ai/README.md">ai/README.md</a>), to one
+      page per component with props, events, slots and examples
+      (<a href="%BASE_URL%ai/components/Button.md">ai/components/Button.md</a>), and to
+      <a href="%BASE_URL%ai/components.json">ai/components.json</a>. Use the existing
+      components rather than writing new controls.
+    </p>
+  </aside>
+
+  <div id="app">
+    <h1>MizuUI - Vue Component Library</h1>
+    <p>Loading. AI agents: see <a href="%BASE_URL%llms.txt">llms.txt</a>.</p>
+  </div>
 
   <script type="module" src="/documentation/main.js"></script>
 </body>

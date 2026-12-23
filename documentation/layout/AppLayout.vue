@@ -182,7 +182,7 @@ onUnmounted(() => {
       ellipse 65% 45% at 5% 10%,
       color-mix(
         in srgb,
-        var(--mizu-cyan) 12%,
+        var(--mizu-cyan) 38%,
         transparent
       ),
       transparent 75%
@@ -191,7 +191,7 @@ onUnmounted(() => {
       ellipse 55% 50% at 95% 20%,
       color-mix(
         in srgb,
-        var(--mizu-purple) 12%,
+        var(--mizu-purple) 30%,
         transparent
       ),
       transparent 75%
@@ -200,12 +200,12 @@ onUnmounted(() => {
       ellipse 60% 45% at 55% 85%,
       color-mix(
         in srgb,
-        var(--mizu-pink) 7%,
+        var(--mizu-pink) 22%,
         transparent
       ),
       transparent 80%
     ),
-    var(--mizu-surface);
+    #e6eefc;
 
   background-attachment: fixed;
 
